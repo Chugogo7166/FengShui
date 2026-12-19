@@ -1,6 +1,7 @@
 import { enableAudio } from './effects/audio'
 import type { Session } from './state/session'
 import './style.css'
+import './design-skin.css'
 import { mountStage } from './board/stage'
 import { campaigns, levels } from './data/loader'
 import { applyLocale } from './i18n'

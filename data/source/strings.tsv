@@ -188,6 +188,7 @@ level.rotate	level	 ↻ 旋轉		↻ Rotate
 level.rotated	level	 已旋轉。		Rotated.
 level.saveError	level	 無法保存進度。		Progress could not be saved.
 level.scale	level	 比例尺　0 ━ 1 ━ 2 ━ 3 ━ 4 ━ 5　單位：格		Scale 0 ━ 1 ━ 2 ━ 3 ━ 4 ━ 5 · Tiles
+level.submitCaption	level	請師父驗收		Master’s Review
 level.submit	level	 完稿送審		Submit Plan
 level.tips	level	 老師提點		Master’s Tips
 level.tray	level	 家具卡		Furniture Cards
@@ -204,6 +205,7 @@ menu.quit	menu	 離開遊戲		Quit
 menu.safeToClose	menu	 進度已保存，可關閉此視窗。		Your progress is saved. You can close this window.
 menu.settings	menu	 設定		Settings
 menu.start	menu	 開始遊戲		Play
+notebook.cover	notebook	筆記本		Notebook
 notebook.contents	notebook	 居家篇・格局目錄		Home · Layout Index
 notebook.empty	notebook	 此處尚無筆記。		No notes here yet.
 notebook.how	notebook	 ② 怎麼調整？		② How do I fix it?

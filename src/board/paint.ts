@@ -224,7 +224,19 @@ export class BoardPainter {
         continue
       }
       furnitureArt(items,item.def,item.pose,c,false,this.textures)
-      if(view.selected===item.id&&!view.apertureMode)for(const [x,y] of item.cells)overlay.rect(x*c+1,y*c+1,c-2,c-2).stroke({color:0x358a83,width:2,alpha:.65})
+      if(view.selected===item.id&&!view.apertureMode){
+        const shape=new Set(item.cells.map(pointKey))
+        for(const [x,y] of item.cells)for(const side of sides){
+          if(!shape.has(pointKey(step([x,y],side))))line(overlay,...edgeLine([x,y,side],c),0x358a83,3,.90)
+        }
+        const left=Math.min(...item.cells.map(([x])=>x))*c
+        const right=(Math.max(...item.cells.map(([x])=>x))+1)*c
+        const top=Math.min(...item.cells.map(([,y])=>y))*c
+        const bottom=(Math.max(...item.cells.map(([,y])=>y))+1)*c
+        for(const [x,y] of [[left,top],[right,top],[left,bottom],[right,bottom]]){
+          overlay.roundRect(x-5,y-5,10,10,2).fill(0xfff9eb).stroke({color:0x358a83,width:2})
+        }
+      }
     }
     for(const options of view.openings??[])for(const edge of openingEdges(options)){
       const [x,y,x2,y2]=edgeLine(edge,c)

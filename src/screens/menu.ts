@@ -1,5 +1,6 @@
-import titleArt from '../../docs/design/img/S01-title.jpg'
-import mapArt from '../../docs/design/img/S02-category.jpg'
+import titleArt from '../../assets/ui/title.webp'
+import mapArt from '../../assets/ui/category.webp'
+import listArt from '../../assets/ui/level-list.webp'
 import { campaigns, levels } from '../data/loader'
 import { t } from '../i18n'
 import { preferences, progress, savePreferences } from '../state/progress'
@@ -12,7 +13,7 @@ export function title(nav:Navigation):Screen {
   return { render(){
     const root=el('main','title-screen')
     root.style.backgroundImage='url('+titleArt+')'
-    const heading=position(el('h1','title-ink',[t('game.title'),el('span','seal',[t('game.seal')])]),290,104,710,165)
+    const heading=position(el('h1','title-ink',[t('game.title'),el('span','seal',[t('game.seal')])]),327,98,675,167)
     const list=position(el('section','title-list',[
       el('h2','',[t('menu.book')]),
       button('menu.start',()=>nav.go('category'),'active'),
@@ -20,7 +21,7 @@ export function title(nav:Navigation):Screen {
       button('menu.settings',()=>settings(nav.stage)),
       button('menu.credits',()=>credits(nav.stage)),
       button('menu.quit',()=>confirmation(nav.stage,'quit',nav.quit)),
-    ]),1438,284,412,556)
+    ]),1451,280,381,560)
     root.append(heading,list)
     return root
   } }
@@ -29,13 +30,13 @@ export function category(nav:Navigation):Screen {
   return { render(){
     const root=el('main','map-screen')
     root.style.backgroundImage='url('+mapArt+')'
-    const boxes:Record<string,[number,number]>={home:[507,970],office:[1271,755],site:[843,419]}
+    const boxes:Record<string,[number,number,number,number]>={home:[515,981,214,77],office:[1280,764,218,78],site:[855,429,218,76]}
     const buttons=campaigns.categories.map(cat=>position(button(cat.label,()=>{
       if(cat.comingSoon)modal(nav.stage,'category.soon',el('p','notice',[t(cat.label),' · ',t('category.soon')]))
       else nav.category(cat.id)
-    },'map-choice'),...boxes[cat.id],237,92))
-    root.append(position(button('ui.back',()=>nav.go('title'),'map-back'),43,30,220,98),
-      position(el('h1','map-title',[t('category.title'),el('span','seal',[t('game.seal')])]),702,0,521,125),...buttons)
+    },'map-choice'),...boxes[cat.id]))
+    root.append(position(button('ui.back',()=>nav.go('title'),'map-back'),72,46,173,70),
+      position(el('h1','map-title',[t('category.title'),el('span','seal',[t('game.seal')])]),725,7,484,112),...buttons)
     return root
   } }
 }
@@ -45,7 +46,8 @@ export function unlocked(categoryId:string,index:number) {
 }
 export function levelList(nav:Navigation,categoryId:string):Screen {
   let page=0
-  const root=el('main','list-screen')
+  const root=el('main','list-screen'+(categoryId==='home'?' home-list':''))
+  if(categoryId==='home')root.style.backgroundImage='url('+listArt+')'
   const cat=campaigns.categories.find(c=>c.id===categoryId)??campaigns.categories[0]
   const render=()=>{
     const complete=cat.levels.filter(id=>progress.levels[id]?.cleared).length
@@ -55,15 +57,18 @@ export function levelList(nav:Navigation,categoryId:string):Screen {
     const entries=Array.from({length:Math.min(cat.tabSize,cat.total-page*cat.tabSize)},(_,index)=>{
       const i=index+page*cat.tabSize,id=cat.levels[i]
       const level=levels[id],live=Boolean(level)&&unlocked(cat.id,i),cleared=progress.levels[id]?.cleared
-      const control=buttonText(String(i+1).padStart(2,'0')+'　'+t(level?.title??'levelList.pending'),()=>nav.level(id),'level-row '+(live&&!cleared?'active':''))
-      control.append(el('span',cleared?'cleared':'level-icon',[cleared?t('status.clear'):live?'→':'♙']))
+      const no=String(i+1).padStart(2,'0'), name=t(level?.title??'levelList.pending')
+      const control=buttonText('',()=>nav.level(id),'level-row '+(live&&!cleared?'active':''))
+      control.setAttribute('aria-label',no+' '+name+(cleared?' '+t('status.clear'):live?'':' '+t('status.locked')))
+      const mark=el('span',cleared?'cleared':live?'level-icon':'level-lock',[cleared?'✓':live?'→':''])
+      mark.setAttribute('aria-hidden','true')
+      control.append(el('span','level-row-number',[no]),el('span','level-row-name',[name]),mark)
       control.disabled=!live
-      if(!live)control.setAttribute('aria-label',control.textContent+' '+t('status.locked'))
       return control
     })
     const half=Math.ceil(cat.tabSize/2)
     root.replaceChildren(button('ui.back',()=>nav.go('category'),'map-back'),el('aside','list-heading',[
-      el('h1','',[t('levelList.title',{category:t(cat.label)})]),el('p','',[t('levelList.complete',{n:complete,total:cat.total})]),
+      el('h1','',[t('levelList.title',{category:t(cat.label)}),el('span','seal',[t('game.seal')])]),el('p','',[t('levelList.complete',{n:complete,total:cat.total})]),
     ]),el('div','level-book',[tabs,el('div','level-pages',[el('section','',[...entries.slice(0,half)]),el('section','',[...entries.slice(half)])])]))
     return root
   }

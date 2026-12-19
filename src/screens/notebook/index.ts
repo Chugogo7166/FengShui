@@ -13,8 +13,9 @@ const symbols:Record<string,[string,string]> = {
 }
 export function diagram(rule:Rule) {
   const [left,right] = symbols[rule.id]??['▦','▣']
+  const illustrated=rule.id==='water_fire'||rule.id==='beam'
   const pane = (good:boolean) => el('div',good?'example good':'example bad',[
-    el('div','example-grid',[el('b','example-symbol first',[left]),el('b','example-symbol second',[right])]),
+    el('div','example-grid'+(illustrated?' illustrated '+rule.id:''),illustrated?[]:[el('b','example-symbol first',[left]),el('b','example-symbol second',[right])]),
     el('strong','stamp',[t(good?'status.good':'status.bad')]),t(good?rule.good.name:rule.bad.name),
   ])
   return el('div','diagram',[pane(false),el('span','diagram-arrow',['→']),pane(true)])
@@ -25,6 +26,12 @@ export function notebook(stage:HTMLElement, rules:Rule[], current:string[], star
   let chosen=start
   let tab='all'
   let dialog:HTMLDialogElement
+  const tipArt=stage.querySelector('.tips')?.cloneNode(true) as HTMLElement|undefined
+  if(tipArt){
+    tipArt.classList.add('book-tip-strip')
+    tipArt.setAttribute('aria-hidden','true')
+    tipArt.inert=true
+  }
   const body=el('div','book-content')
   const update = () => {
     const rule=order.find(r=>r.id===chosen)
@@ -51,18 +58,25 @@ export function notebook(stage:HTMLElement, rules:Rule[], current:string[], star
       const next=button('notebook.next',()=>select(order[position+1].id),'page-nav')
       prev.disabled=position===0
       next.disabled=position===order.length-1
-      pages.append(el('section','book-page',[el('h3','',[t('notebook.title')]),card,prev]),
-        el('section','book-page',[el('h3','',[t('notebook.omen')]),el('div','omens',[t(rule.bad.omen),' → ',t(rule.good.omen)]),
+      pages.append(el('section','book-page',[el('h3','',[t('notebook.title'),el('span','seal',[t('game.seal')])]),card,prev]),
+        el('section','book-page',[el('h3','',[t('notebook.omen')]),el('div','omens',[
+          el('span','bad',[el('strong','stamp',[t('status.bad')]),t(rule.bad.omen),el('small','',[t(rule.bad.name)])]),
+          el('b','',['→']),el('span','good',[el('strong','stamp',[t('status.good')]),t(rule.good.omen),el('small','',[t(rule.good.name)])]),
+        ]),
           ...(['where','how','ok'] as const).flatMap(key=>[el('h4','',[t('notebook.'+key)]),el('p','',[t(rule.notebook[key])])]),
           el('p','master',[t('notebook.master'),'　',t(rule.notebook.master)]),next]))
     } else {
       const split=Math.ceil(view.length/2)
-      const list=(part:Rule[])=>part.map(r=>buttonText(
-        String(r.notebook.order).padStart(2,'0')+'　'+t(r.bad.name)+' → '+t(r.good.name),()=>select(r.id),'index-row '+(current.includes(r.id)?'in-play':'')))
-      pages.append(el('section','book-page',[el('h3','',[t(tab==='all'?'notebook.contents':'room.'+tab)]),...list(view.slice(0,split))]),
-        el('section','book-page index-right',[...list(view.slice(split)),view[0]?button('notebook.next',()=>select(view[0].id),'page-nav'):el('p','',[t('notebook.empty')])]))
+      const list=(part:Rule[])=>part.map(r=>{
+        const row=buttonText('',()=>select(r.id),'index-row '+(current.includes(r.id)?'in-play':''))
+        row.append(el('span','index-number',[String(r.notebook.order).padStart(2,'0')]),el('span','index-bad'+(t(r.bad.name).length>=10?' long':''),[t(r.bad.name)]),el('span','',['→']),el('span','index-good',[t(r.good.name)]))
+        return row
+      })
+      const heads=()=>el('div','notebook-index-head',[el('strong','stamp bad',[t('status.bad')]),el('strong','stamp good',[t('status.good')])])
+      pages.append(el('section','book-page index-left',[el('h3','',[t(tab==='all'?'notebook.contents':'room.'+tab)]),heads(),...list(view.slice(0,split))]),
+        el('section','book-page index-right',[heads(),...list(view.slice(split)),view[0]?button('notebook.next',()=>select(view[0].id),'page-nav'):el('p','',[t('notebook.empty')])]))
     }
-    body.replaceChildren(pages,side)
+    body.replaceChildren(...(tipArt?[tipArt]:[]),pages,side)
   }
   update()
   dialog=modal(stage,'notebook.title',body,'notebook-modal')

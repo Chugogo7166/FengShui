@@ -59,7 +59,7 @@ export class LevelScreen implements Screen {
     position(this.surface,...this.origin,w,h)
     position(this.boardLabels,...this.origin,w,h)
     position(this.controls,...this.origin,w,h)
-    this.painter=new BoardPainter(this.surface,this.cell,()=>this.drawProperties())
+    this.painter=new BoardPainter(this.surface,this.cell,()=>{this.drawProperties();this.drawTray()})
     this.unsubscribe=this.session.subscribe(event=>{
       if(event.type==='changed'&&!actions.solution&&!saveLevel(level.id,this.session.save))this.say('level.saveError')
       if(event.type==='ruleChanged'&&event.pass && event.id in effects.ruleChanged) {
@@ -103,9 +103,14 @@ export class LevelScreen implements Screen {
       el('span','compass',[t('direction.N'),' ▲']),
     ]),425,908,1068,90)
     this.status.setAttribute('role','status')
+    const cover=button('notebook.title',()=>this.openNotes(),'notebook-cover')
+    cover.setAttribute('aria-label',t('notebook.title'))
+    cover.replaceChildren(el('span','',[t('notebook.cover')]))
+    const send=button('level.submit',()=>this.review(),'send')
+    send.setAttribute('aria-label',t('level.submit'))
+    send.append(el('small','',[t('level.submitCaption')]))
     this.root.append(paper,this.surface,this.boardLabels,this.controls,frame,this.tips,this.tools,this.tray,
-      this.properties,button('notebook.title',()=>this.openNotes(),'notebook-cover'),
-      button('level.submit',()=>this.review(),'send'),this.status,this.memoHost)
+      this.properties,cover,send,this.status,this.memoHost)
     document.addEventListener('keydown',this.keyboard)
     this.root.addEventListener('contextmenu',event=>{
       if(this.apertureMode){event.preventDefault();this.say('opening.help')}
@@ -161,7 +166,7 @@ export class LevelScreen implements Screen {
     this.painter.draw(this.session.index,{selected:this.selected,highlights:this.highlights,apertureMode:this.apertureMode,
       preview:this.preview,opening:this.openingPreview,openings:a&&this.apertureMode?this.candidates(a):[],fortune:this.fortune,
       grid:preferences.drawing.grid,access:preferences.drawing.access,dragging:Boolean(this.held),
-      faultIds:preferences.drawing.faults?Object.values(this.session.results).flatMap(result=>result.pass?[]:result.culprits):[]})
+      faultIds:preferences.drawing.faults&&this.markedRule?this.session.results[this.markedRule]?.culprits:[]})
   }
   private refresh() {
     this.drawLabels()
@@ -170,10 +175,14 @@ export class LevelScreen implements Screen {
     this.drawTips()
     this.drawProperties()
     this.drawMemos()
-    this.tools.replaceChildren(icon('↶','level.undo',()=>this.rewind(false)))
+    const undo=icon('↶','level.undo',()=>this.rewind(false))
+    undo.classList.add('undo-art')
+    this.tools.replaceChildren(undo)
     ;(this.tools.firstElementChild as HTMLButtonElement).disabled=!this.session.canUndo
     if(this.session.canRedo)this.tools.append(icon('↷','level.redo',()=>this.rewind(true)))
-    this.tools.append(icon('⚙','pause.title',()=>this.pause()))
+    const settings=icon('⚙','pause.title',()=>this.pause())
+    settings.classList.add('settings-art')
+    this.tools.append(settings)
     this.paint()
   }
   private drawLabels() {
@@ -196,7 +205,7 @@ export class LevelScreen implements Screen {
       const [x,y]=[item.pose.x*c,item.pose.y*c]
       const side=item.def.edges.front?.[0]?.[2]
       const symbol=side?({N:'↑',E:'→',S:'↓',W:'←'})[turn(side,item.pose.r)]:''
-      const faulty=Object.entries(this.session.results).filter(([,result])=>!result.pass&&result.culprits.includes(item.id))
+      const faulty=Object.entries(this.session.results).filter(([id,result])=>id===this.markedRule&&!result.pass&&result.culprits.includes(item.id))
       return [
         ...(preferences.drawing.names?[position(el('span','room-label furniture-name',[t(item.def.name)]),x+6,y+3)]:[]),
         ...(side&&preferences.drawing.facing?[position(el('b','room-label facing-mark',[symbol]),x+c*.73,y+4)]:[]),
@@ -291,8 +300,8 @@ export class LevelScreen implements Screen {
     if(this.apertureMode){this.tray.append(el('p','',[t('opening.tray')]));return}
     for(const item of cards){
       const id=instanceId(item), def=furniture[item.furniture]
-      const control=buttonText(t(def.name),()=>this.pick(id,[0,0]),'tray-card '+(id===this.selected?'selected':''))
-      control.prepend(el('span','furniture-glyph',[symbols[def.id]??'▥']))
+      const control=buttonText('',()=>this.pick(id,[0,0]),'tray-card '+(id===this.selected?'selected':''))
+      control.append(el('span','tray-label',[t(def.name)]),el('span','furniture-glyph',[this.painter.thumbnail(def,0)??symbols[def.id]??'▥']))
       this.furnitureDrag(control,id,[0,0])
       this.tray.append(control)
     }
@@ -389,7 +398,13 @@ export class LevelScreen implements Screen {
   private drawTips() {
     const checks=checkpoints(this.level,this.session.index,this.session.results)
     this.tips.replaceChildren(el('h3','tip-count',[t('level.tips'),el('small','',[t('level.progress',{n:checks.filter(c=>c.status==='good').length,total:checks.length})])]))
-    for(const cp of checks)this.tips.append(buttonText(t(cp.label)+' '+t('status.'+cp.status),()=>this.openNotes(cp.rule),'tip '+cp.status))
+    for(const cp of checks){
+      const status=t('status.'+cp.status)
+      const control=buttonText('',()=>this.openNotes(cp.rule),'tip '+cp.status)
+      control.setAttribute('aria-label',t(cp.label)+' '+status)
+      control.append(el('span','tip-label',[t(cp.label)]),el('strong','tip-seal',[status]))
+      this.tips.append(control)
+    }
   }
   private drawProperties() {
     const def=this.selected?this.session.definition(this.selected)??this.session.index.items.find(i=>i.id===this.selected)?.def:undefined

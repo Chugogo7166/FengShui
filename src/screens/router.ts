@@ -22,7 +22,7 @@ export function closeDialogs() {
 export function modal(stage: HTMLElement, title: string, content: HTMLElement, className = '', close?:()=>void) {
   const active = document.activeElement
   const dialog = el('dialog','modal '+className)
-  const header = el('header','modal-heading',[el('h2','',[t(title)]),icon('×','ui.close',()=>dialog.close())])
+  const header = el('header','modal-heading',[el('h2','',[t(title),className==='pause'?el('span','seal',[t('game.seal')]):null]),icon('×','ui.close',()=>dialog.close())])
   dialog.setAttribute('aria-label',t(title))
   dialog.append(header,content)
   stage.append(dialog)
