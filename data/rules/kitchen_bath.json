@@ -1,0 +1,45 @@
+{
+  "id": "kitchen_bath",
+  "room": "kitchen",
+  "bad": {
+    "name": "rule.kitchen_bath.bad",
+    "omen": "rule.kitchen_bath.bad_omen"
+  },
+  "good": {
+    "name": "rule.kitchen_bath.good",
+    "omen": "rule.kitchen_bath.good_omen"
+  },
+  "check": {
+    "type": "allOf",
+    "checks": [
+      {
+        "type": "backAgainstWall",
+        "a": {
+          "tag": "fire"
+        },
+        "edge": "back"
+      },
+      {
+        "type": "notAdjacent",
+        "a": {
+          "tag": "fire"
+        },
+        "b": {
+          "tag": "toilet"
+        },
+        "acrossWall": true,
+        "edge": "back"
+      }
+    ]
+  },
+  "highlight": "cells",
+  "notebook": {
+    "page": "kitchen",
+    "order": 12,
+    "diagram": "notes/kitchen_bath",
+    "where": "rule.kitchen_bath.where",
+    "how": "rule.kitchen_bath.how",
+    "ok": "rule.kitchen_bath.ok",
+    "master": "rule.kitchen_bath.master"
+  }
+}

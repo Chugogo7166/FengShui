@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "floor": "1F",
+  "grid": {
+    "cols": 8,
+    "rows": 10
+  },
+  "north": "up",
+  "rooms": [
+    {
+      "id": "living",
+      "label": "room.living",
+      "cells": [
+        [
+          0,
+          0,
+          8,
+          10
+        ]
+      ]
+    }
+  ],
+  "blocked": [],
+  "entry": {
+    "x": 3,
+    "y": 9,
+    "side": "S",
+    "len": 2
+  },
+  "doors": [],
+  "windows": [
+    {
+      "id": "w1",
+      "x": 3,
+      "y": 0,
+      "side": "N",
+      "len": 2,
+      "movable": true
+    }
+  ],
+  "beams": [],
+  "wealthSpot": [
+    0,
+    0
+  ],
+  "fixed": [],
+  "requireAccess": true,
+  "id": "home-001",
+  "title": "level.home-001.title",
+  "drawingNo": "A-01",
+  "tray": [
+    {
+      "furniture": "plant"
+    },
+    {
+      "furniture": "sofa",
+      "start": {
+        "x": 1,
+        "y": 4,
+        "r": 0
+      }
+    },
+    {
+      "furniture": "bed_double",
+      "start": {
+        "x": 5,
+        "y": 2,
+        "r": 0
+      }
+    },
+    {
+      "furniture": "wardrobe",
+      "start": {
+        "x": 0,
+        "y": 3,
+        "r": 0
+      }
+    }
+  ],
+  "rules": [
+    "draft",
+    "wealth",
+    "sofa",
+    "bed_window"
+  ],
+  "checkpoints": [
+    {
+      "id": "draft",
+      "label": "checkpoint.draft",
+      "rules": [
+        "draft"
+      ]
+    },
+    {
+      "id": "wealth",
+      "label": "checkpoint.wealth",
+      "focus": "plant",
+      "rules": [
+        "wealth"
+      ]
+    },
+    {
+      "id": "sofa",
+      "label": "checkpoint.sofa",
+      "focus": "sofa",
+      "rules": [
+        "sofa"
+      ]
+    },
+    {
+      "id": "bed_window",
+      "label": "checkpoint.bed_window",
+      "focus": "bed_double",
+      "rules": [
+        "bed_window"
+      ]
+    }
+  ],
+  "solution": {
+    "items": [
+      {
+        "furniture": "plant",
+        "x": 0,
+        "y": 0,
+        "r": 0
+      },
+      {
+        "furniture": "sofa",
+        "x": 0,
+        "y": 6,
+        "r": 3
+      },
+      {
+        "furniture": "bed_double",
+        "x": 5,
+        "y": 0,
+        "r": 0
+      },
+      {
+        "furniture": "wardrobe",
+        "x": 1,
+        "y": 2,
+        "r": 0
+      }
+    ],
+    "openings": {
+      "w1": [
+        1,
+        0
+      ]
+    }
+  }
+}

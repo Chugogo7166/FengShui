@@ -1,0 +1,41 @@
+{
+  "id": "one_side",
+  "room": "study",
+  "bad": {
+    "name": "rule.one_side.bad",
+    "omen": "rule.one_side.bad_omen"
+  },
+  "good": {
+    "name": "rule.one_side.good",
+    "omen": "rule.one_side.good_omen"
+  },
+  "check": {
+    "type": "anyOf",
+    "checks": [
+      {
+        "type": "backAgainstWall",
+        "a": {
+          "tag": "seat"
+        },
+        "edge": "left"
+      },
+      {
+        "type": "backAgainstWall",
+        "a": {
+          "tag": "seat"
+        },
+        "edge": "right"
+      }
+    ]
+  },
+  "highlight": "cells",
+  "notebook": {
+    "page": "study",
+    "order": 18,
+    "diagram": "notes/one_side",
+    "where": "rule.one_side.where",
+    "how": "rule.one_side.how",
+    "ok": "rule.one_side.ok",
+    "master": "rule.one_side.master"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "bed_noise",
+  "room": "bedroom",
+  "bad": {
+    "name": "rule.bed_noise.bad",
+    "omen": "rule.bed_noise.bad_omen"
+  },
+  "good": {
+    "name": "rule.bed_noise.good",
+    "omen": "rule.bed_noise.good_omen"
+  },
+  "check": {
+    "type": "allOf",
+    "checks": [
+      {
+        "type": "backAgainstWall",
+        "a": {
+          "tag": "bed"
+        },
+        "edge": "head"
+      },
+      {
+        "type": "notAdjacent",
+        "a": {
+          "tag": "bed"
+        },
+        "b": {
+          "tag": "tv"
+        },
+        "acrossWall": true,
+        "edge": "head"
+      },
+      {
+        "type": "notAdjacent",
+        "a": {
+          "tag": "bed"
+        },
+        "b": {
+          "tag": "fire"
+        },
+        "acrossWall": true,
+        "edge": "head"
+      }
+    ]
+  },
+  "highlight": "cells",
+  "notebook": {
+    "page": "bedroom",
+    "order": 17,
+    "diagram": "notes/bed_noise",
+    "where": "rule.bed_noise.where",
+    "how": "rule.bed_noise.how",
+    "ok": "rule.bed_noise.ok",
+    "master": "rule.bed_noise.master"
+  }
+}

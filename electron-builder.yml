@@ -1,0 +1,19 @@
+appId: com.fengshui.apprentice
+productName: Feng Shui Apprentice
+directories:
+  output: release
+files:
+  - dist/**
+  - desktop/**
+  - src/platform/steam/native.cjs
+  - package.json
+asarUnpack:
+  - node_modules/steamworks.js/dist/**
+  - node_modules/koffi/**
+npmRebuild: false
+win:
+  target: dir
+  signAndEditExecutable: false
+linux:
+  target: dir
+

@@ -1,0 +1,37 @@
+import { z } from 'zod'
+import { coordinate, rotation } from '../data/schemas'
+import { platform } from '../platform'
+import type { LevelSave } from './session'
+
+const save = z.object({
+  version: z.literal(1),
+  levels: z.record(z.string(),z.object({
+    cleared: z.boolean(),
+    board: z.object({
+      items: z.record(z.string(),z.object({ x: z.number().int().nonnegative(), y: z.number().int().nonnegative(), r: rotation })),
+      openings: z.record(z.string(), coordinate),
+    }),
+    memos: z.array(z.object({ id: z.string(), x: z.number(), y: z.number() })).max(4),
+  })),
+})
+const settings = z.object({
+  language: z.enum(['zh-Hant','zh-Hans','en']), textSize: z.number().min(1).max(1.4),
+  drawing:z.object({grid:z.boolean(),names:z.boolean(),facing:z.boolean(),fortune:z.boolean(),access:z.boolean(),faults:z.boolean()}).default({grid:true,names:false,facing:true,fortune:false,access:false,faults:true}),
+  music: z.number().min(0).max(1), sound: z.number().min(0).max(1),
+})
+function read<T>(schema: z.ZodType<T>, key: string): T | undefined {
+  try {
+    const result = schema.safeParse(JSON.parse(platform.read(key) ?? 'null'))
+    if (result.success) return result.data
+  } catch { /* Unreadable saves start fresh. */ }
+}
+export const progress = read(save,'progress') ?? { version: 1 as const, levels: {} }
+export function saveLevel(id: string, value: LevelSave) {
+  progress.levels[id] = value
+  return platform.write('progress',JSON.stringify(progress))
+}
+export const preferences = read(settings,'settings') ?? {
+  language: (/^en/i.test(platform.language()) ? 'en' : /^zh-(CN|SG|Hans)/i.test(platform.language()) ? 'zh-Hans' : 'zh-Hant') as 'en' | 'zh-Hans' | 'zh-Hant',
+  textSize: 1, drawing:{grid:true,names:false,facing:true,fortune:false,access:false,faults:true}, music: 0.5, sound: 0.7,
+}
+export function savePreferences() { platform.write('settings',JSON.stringify(preferences)) }

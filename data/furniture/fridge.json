@@ -1,0 +1,77 @@
+{
+  "id": "fridge",
+  "name": "furniture.fridge",
+  "room": [
+    "living",
+    "bedroom",
+    "kitchen",
+    "study",
+    "entryway",
+    "bathroom"
+  ],
+  "cells": [
+    "XX",
+    "XX"
+  ],
+  "element": "metal",
+  "tall": true,
+  "edges": {
+    "front": [
+      [
+        0,
+        0,
+        "N"
+      ],
+      [
+        1,
+        0,
+        "N"
+      ]
+    ],
+    "back": [
+      [
+        0,
+        1,
+        "S"
+      ],
+      [
+        1,
+        1,
+        "S"
+      ]
+    ],
+    "left": [
+      [
+        0,
+        0,
+        "W"
+      ],
+      [
+        0,
+        1,
+        "W"
+      ]
+    ],
+    "right": [
+      [
+        1,
+        0,
+        "E"
+      ],
+      [
+        1,
+        1,
+        "E"
+      ]
+    ]
+  },
+  "useSide": [
+    "N"
+  ],
+  "tags": [
+    "water",
+    "large"
+  ],
+  "sprite": "fridge",
+  "hint": "hint.fridge"
+}

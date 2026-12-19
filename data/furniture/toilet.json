@@ -1,0 +1,66 @@
+{
+  "id": "toilet",
+  "name": "furniture.toilet",
+  "room": [
+    "living",
+    "bedroom",
+    "kitchen",
+    "study",
+    "entryway",
+    "bathroom"
+  ],
+  "cells": [
+    "X",
+    "X"
+  ],
+  "element": "water",
+  "tall": false,
+  "edges": {
+    "front": [
+      [
+        0,
+        1,
+        "S"
+      ]
+    ],
+    "back": [
+      [
+        0,
+        0,
+        "N"
+      ]
+    ],
+    "left": [
+      [
+        0,
+        0,
+        "W"
+      ],
+      [
+        0,
+        1,
+        "W"
+      ]
+    ],
+    "right": [
+      [
+        0,
+        0,
+        "E"
+      ],
+      [
+        0,
+        1,
+        "E"
+      ]
+    ]
+  },
+  "useSide": [
+    "S"
+  ],
+  "tags": [
+    "toilet"
+  ],
+  "sprite": "toilet",
+  "hint": "hint.toilet"
+}

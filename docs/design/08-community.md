@@ -1,6 +1,6 @@
 # 08 社群功能（Steam 工作坊）
 
-玩家自訂關卡、瀏覽他人關卡、看到自己關卡被玩的次數，都用 Steam 工作坊做，不自建伺服器。手機版若也要分享關卡，屆時再評估自建後端（M5 決定）。
+玩家自訂關卡、瀏覽他人關卡、看到自己關卡被玩的次數，都用 Steam 工作坊做，不自建伺服器。手機版延後，先不建立行動版社群後端。網頁版只儲存本機草稿與公開預覽。
 
 ## 功能對應
 
@@ -27,7 +27,7 @@
 | 建立、更新、訂閱、取消訂閱物品 | 有（`workshop.createItem`、`updateItem`、`subscribe`…） |
 | 分頁查詢、依遊玩次數排序 | 有（`getAllItems`，`UGCQueryType.RankedByLifetimePlaytimeSessions` 等） |
 | 物品統計 `numPlaytimeSessions` | 有（查詢結果的 `statistics`） |
-| `StartPlaytimeTracking` / `StopPlaytimeTracking` | **沒有**，需自行補綁定（底層 Rust `steamworks` crate 已支援） |
+| `StartPlaytimeTracking` / `StopPlaytimeTracking` | 本專案以 Koffi 補 Steam SDK C 介面，正式 App 仍需實機測 |
 | 上傳時指定語言 | 沒有 |
 | overlay 開網頁 | 有（`overlay.activateToWebPage`）；Electron 需呼叫 `electronEnableSteamOverlay()`，社群回報有問題，需實測 |
 

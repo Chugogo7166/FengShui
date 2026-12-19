@@ -1,0 +1,41 @@
+{
+  "id": "plant",
+  "name": "furniture.plant",
+  "room": [
+    "living",
+    "bedroom",
+    "kitchen",
+    "study",
+    "entryway",
+    "bathroom"
+  ],
+  "cells": [
+    "X"
+  ],
+  "element": "wood",
+  "tall": false,
+  "edges": {
+    "front": [],
+    "back": [],
+    "left": [
+      [
+        0,
+        0,
+        "W"
+      ]
+    ],
+    "right": [
+      [
+        0,
+        0,
+        "E"
+      ]
+    ]
+  },
+  "useSide": [],
+  "tags": [
+    "plant"
+  ],
+  "sprite": "plant",
+  "hint": "hint.plant"
+}

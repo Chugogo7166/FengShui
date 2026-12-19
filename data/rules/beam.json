@@ -1,0 +1,28 @@
+{
+  "id": "beam",
+  "room": "bedroom",
+  "bad": {
+    "name": "rule.beam.bad",
+    "omen": "rule.beam.bad_omen"
+  },
+  "good": {
+    "name": "rule.beam.good",
+    "omen": "rule.beam.good_omen"
+  },
+  "check": {
+    "type": "notUnder",
+    "a": {
+      "tag": "beam_sensitive"
+    }
+  },
+  "highlight": "cells",
+  "notebook": {
+    "page": "bedroom",
+    "order": 8,
+    "diagram": "notes/beam",
+    "where": "rule.beam.where",
+    "how": "rule.beam.how",
+    "ok": "rule.beam.ok",
+    "master": "rule.beam.master"
+  }
+}

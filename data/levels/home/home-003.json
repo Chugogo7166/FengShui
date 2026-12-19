@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "floor": "1F",
+  "grid": {
+    "cols": 8,
+    "rows": 7
+  },
+  "north": "up",
+  "rooms": [
+    {
+      "id": "living",
+      "label": "room.living",
+      "cells": [
+        [
+          0,
+          0,
+          8,
+          7
+        ]
+      ]
+    }
+  ],
+  "blocked": [],
+  "entry": {
+    "x": 6,
+    "y": 6,
+    "side": "S",
+    "len": 1
+  },
+  "doors": [],
+  "windows": [],
+  "beams": [
+    {
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 7
+    }
+  ],
+  "wealthSpot": "auto",
+  "fixed": [],
+  "requireAccess": true,
+  "id": "home-003",
+  "title": "level.home-003.title",
+  "drawingNo": "A-03",
+  "tray": [
+    {
+      "furniture": "sofa",
+      "start": {
+        "x": 0,
+        "y": 1,
+        "r": 0
+      }
+    },
+    {
+      "furniture": "desk",
+      "start": {
+        "x": 0,
+        "y": 4,
+        "r": 0
+      }
+    }
+  ],
+  "rules": [
+    "beam",
+    "sofa"
+  ],
+  "checkpoints": [
+    {
+      "id": "beam",
+      "label": "checkpoint.beam",
+      "rules": [
+        "beam"
+      ]
+    },
+    {
+      "id": "sofa",
+      "label": "checkpoint.sofa",
+      "focus": "sofa",
+      "rules": [
+        "sofa"
+      ]
+    }
+  ],
+  "solution": {
+    "items": [
+      {
+        "furniture": "sofa",
+        "x": 2,
+        "y": 0,
+        "r": 0
+      },
+      {
+        "furniture": "desk",
+        "x": 2,
+        "y": 3,
+        "r": 0
+      }
+    ]
+  }
+}

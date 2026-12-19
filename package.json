@@ -1,0 +1,58 @@
+{
+  "name": "fengshui",
+  "version": "1.0.0",
+  "description": "格子平面圖上的風水家具擺放解謎遊戲。",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run validate && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "validate": "npm run text:export && vitest run scripts/validate.test.ts",
+    "text:export": "node scripts/export-text.mjs",
+    "catalog:export": "npm run text:export && node scripts/export-catalog.mjs",
+    "assets:build": "node scripts/assets.mjs",
+    "assets:watch": "node scripts/assets.mjs --watch",
+    "fonts:subset": "python scripts/subset-font.py",
+    "desktop": "npm run build && electron .",
+    "package:desktop": "npm run build && electron-builder --dir",
+    "schemas:export": "vite-node scripts/schemas.ts",
+    "test:browser": "node scripts/browser-smoke.mjs",
+    "levels:generate": "vite-node scripts/generate-home.ts",
+    "assets:reference": "node scripts/reference-art.mjs",
+    "predev": "npm run assets:build",
+    "prebuild": "npm run assets:build",
+    "test:editor": "node scripts/editor-roundtrip.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://syuyucheng29@github.com/Chugogo7166/FengShui.git"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Chugogo7166/FengShui/issues"
+  },
+  "homepage": "https://github.com/Chugogo7166/FengShui#readme",
+  "dependencies": {
+    "pixi.js": "^8.24.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "opencc-js": "^1.4.2",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.34.5",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^3.2.7"
+  },
+  "private": true,
+  "optionalDependencies": {
+    "koffi": "^2.16.4",
+    "steamworks.js": "^0.4.0"
+  },
+  "main": "desktop/main.cjs"
+}

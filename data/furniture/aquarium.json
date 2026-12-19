@@ -1,0 +1,57 @@
+{
+  "id": "aquarium",
+  "name": "furniture.aquarium",
+  "room": [
+    "living",
+    "bedroom",
+    "kitchen",
+    "study",
+    "entryway",
+    "bathroom"
+  ],
+  "cells": [
+    "X",
+    "X"
+  ],
+  "element": "water",
+  "tall": false,
+  "edges": {
+    "front": [],
+    "back": [],
+    "left": [
+      [
+        0,
+        0,
+        "W"
+      ],
+      [
+        0,
+        1,
+        "W"
+      ]
+    ],
+    "right": [
+      [
+        0,
+        0,
+        "E"
+      ],
+      [
+        0,
+        1,
+        "E"
+      ]
+    ]
+  },
+  "useSide": [
+    "N",
+    "E",
+    "S",
+    "W"
+  ],
+  "tags": [
+    "aquarium"
+  ],
+  "sprite": "aquarium",
+  "hint": "hint.aquarium"
+}

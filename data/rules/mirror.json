@@ -1,0 +1,33 @@
+{
+  "id": "mirror",
+  "room": "bedroom",
+  "bad": {
+    "name": "rule.mirror.bad",
+    "omen": "rule.mirror.bad_omen"
+  },
+  "good": {
+    "name": "rule.mirror.good",
+    "omen": "rule.mirror.good_omen"
+  },
+  "check": {
+    "type": "notInSight",
+    "a": {
+      "tag": "dresser"
+    },
+    "b": {
+      "tag": "bed"
+    },
+    "edge": "mirror",
+    "openings": "doorways"
+  },
+  "highlight": "cells",
+  "notebook": {
+    "page": "bedroom",
+    "order": 9,
+    "diagram": "notes/mirror",
+    "where": "rule.mirror.where",
+    "how": "rule.mirror.how",
+    "ok": "rule.mirror.ok",
+    "master": "rule.mirror.master"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "sofa",
+  "room": "living",
+  "bad": {
+    "name": "rule.sofa.bad",
+    "omen": "rule.sofa.bad_omen"
+  },
+  "good": {
+    "name": "rule.sofa.good",
+    "omen": "rule.sofa.good_omen"
+  },
+  "check": {
+    "type": "backAgainstWall",
+    "a": {
+      "tag": "sofa"
+    },
+    "edge": "back"
+  },
+  "highlight": "cells",
+  "notebook": {
+    "page": "living",
+    "order": 4,
+    "diagram": "notes/sofa",
+    "where": "rule.sofa.where",
+    "how": "rule.sofa.how",
+    "ok": "rule.sofa.ok",
+    "master": "rule.sofa.master"
+  }
+}

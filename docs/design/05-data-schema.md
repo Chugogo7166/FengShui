@@ -105,7 +105,7 @@ schemas/              每種資料的 JSON Schema（由 src/data/schemas 的 zod
     { "id": "stove", "label": "checkpoint.stove", "focus": "stove",      "rules": ["stove_entry", "water_fire"] }
   ],
   "requireAccess": true,
-  "solution": [ { "furniture": "bed_double", "x": 8, "y": 1, "r": 0 } ]
+  "solution": { "items": [ { "furniture": "bed_double", "x": 8, "y": 1, "r": 0 } ], "openings": { "d1": [6,2] } }
 }
 ```
 
@@ -114,9 +114,9 @@ schemas/              每種資料的 JSON Schema（由 src/data/schemas 的 zod
 | `rooms[].cells`、`blocked` | 格子集合：`[x, y, w, h]` 矩形的聯集，或逐格遮罩字串陣列。L 形、U 形、凹凸、中空天井都可表達；牆依邊界自動產生。斜牆、弧牆只能當裝飾，判定仍按格子 |
 | `doors`、`windows` | 位於格子邊上；`movable` 決定門窗模式能否移動；大門 `entry` 固定 |
 | `fixed` | 不可移動的家具 |
-| `tray` | 可移動的家具；有 `start` 的開局就在圖上，沒有的放家具卡；`optional: true` 的不必放入即可過關 |
+| `tray` | 可移動的家具；有 `start` 的開局就在圖上，沒有的放家具卡；`optional: true` 的不必放入即可過關。重複家具以 `instance` 設定各自 id |
 | `checkpoints` | 老師提點列的標籤：每個卡關點有短標籤、可選的焦點家具 `focus`、包含的規則（依顯示優先順序）。每條 `rules` 至少屬於一個卡關點（見 03） |
-| `solution` | 參考解；驗證時必須能過關 |
+| `solution` | 參考解，驗證時必須能過關。`items[].furniture` 指關卡實例 id；`openings` 記錄移動後的位置。舊版陣列格式匯入時轉成 `items`。 |
 | `version` | 資料格式版本；升級時由 `src/data/migrations` 轉換舊關卡（含玩家關卡） |
 
 ## campaigns.json

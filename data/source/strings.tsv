@@ -1,0 +1,458 @@
+key	位置與字數上限	zh-Hant	zh-Hans	en
+category.home	category	 居家		Home
+category.office	category	 辦公		Office
+category.site	category	 選址		Site
+category.soon	category	 即將開放		Coming soon
+category.title	category	 選擇委託		Choose a Commission
+checkpoint.bath_center	checkpoint	 廁所居中		Bathroom in the Center
+checkpoint.beam	checkpoint	 橫樑		Beam
+checkpoint.bed_door	checkpoint	 房門		Door
+checkpoint.bed_noise	checkpoint	 床頭靠電視牆或灶牆		Headboard Against a Noisy Wall
+checkpoint.bed_window	checkpoint	 床頭		Headboard
+checkpoint.center	checkpoint	 中宮受壓		Crowded Center
+checkpoint.desk_backdoor	checkpoint	 座向		Seat
+checkpoint.door_door	checkpoint	 門對門		Aligned Doors
+checkpoint.draft	checkpoint	 穿堂煞		Through Draft
+checkpoint.kitchen_bath	checkpoint	 廚廁同牆		Stove Shares a Bathroom Wall
+checkpoint.mirror	checkpoint	 鏡子		Mirror
+checkpoint.one_side	checkpoint	 單邊無靠		Unsupported Sides
+checkpoint.shoe_entry	checkpoint	 鞋櫃擋門或過高		Shoe Cabinet Blocks Entry
+checkpoint.sofa	checkpoint	 沙發		Sofa
+checkpoint.stove_entry	checkpoint	 灶位		Stove
+checkpoint.water_fire	checkpoint	 水火		Water & Fire
+checkpoint.wealth	checkpoint	 財位		Wealth
+checkpoint.window_block	checkpoint	 雜物堵窗		Cluttered Window
+community.author	community	 作者		Author
+community.browse	community	 探索關卡		Explore Levels
+community.create	community	 ＋ 製作關卡		＋ Create Level
+community.delete	community	 刪除草稿		Delete Draft
+community.description	community	 說明		Description
+community.drafts	community	 本機草稿		Local Drafts
+community.empty	community	 目前沒有關卡。		No levels yet.
+community.goal	community	 目標		Goal
+community.newest	community	 最新		Newest
+community.noSolved	community	 請先試玩並通過這份關卡。		Play and clear this level first.
+community.offline	community	 此版本可在本機製作和試玩關卡。Steam 工作坊需從 Steam 啟動並連線。		Create and play local levels here. Launch through Steam to connect to Workshop.
+community.open	community	 開啟草稿		Open Draft
+community.play	community	 開始挑戰		Play
+community.plays	community	 遊玩次數		Times Played
+community.popular	community	 熱門		Popular
+community.publish	community	 公開本機預覽		Make Local Preview
+community.republish	community	 更新本機預覽		Update Local Preview
+community.search	community	 搜尋關卡		Search Levels
+community.shared	community	 本機公開預覽		Local Preview
+community.steam	community	 在 Steam 查看		View on Steam
+community.subscribed	community	 已訂閱		Subscribed
+community.title	community	 社群創作		Community Creations
+community.unpublish	community	 移除本機預覽		Remove Local Preview
+community.workshop	community	 我的工坊		My Workshop
+confirm.continue	confirm	 繼續遊玩		Keep Playing
+confirm.delete.action	confirm	 刪除草稿		Delete Draft
+confirm.delete.local	confirm	只刪除本機草稿		Delete Local Draft Only
+confirm.delete.body	confirm	 刪除後，這份本機草稿將無法復原。		This local draft will be removed.
+confirm.delete.title	confirm	 要刪除這份草稿嗎？		Delete this draft?
+confirm.quit.action	confirm	 離開遊戲		Quit
+confirm.quit.body	confirm	 目前的擺法已自動保存，下次可繼續。		Your current layout is saved.
+confirm.quit.title	confirm	 要離開遊戲嗎？		Quit the game?
+confirm.reset.action	confirm	 重新開始		Restart
+confirm.reset.body	confirm	 盤面會回到開局並清空上一步紀錄。你的小抄會保留。		The board and undo history will reset. Your notes will stay.
+confirm.reset.title	confirm	 要重新開始嗎？		Restart the level?
+confirm.title.action	confirm	 回主選單		Main Menu
+confirm.title.body	confirm	 目前的擺法已自動保存。		Your current layout is saved.
+confirm.title.title	confirm	 要回主選單嗎？		Return to the main menu?
+credits.fontNames	credits	 辰宇落雁體、Patrick Hand		ChenYuluoyan and Patrick Hand
+credits.fonts	credits	 使用字型		Fonts
+credits.production	credits	 製作誌		Production Journal
+credits.project	credits	 《風水學徒》開發團隊		Feng Shui Apprentice Team
+direction.E	direction	 東		East
+direction.N	direction	 北		North
+direction.S	direction	 南		South
+direction.W	direction	 西		West
+editor.access	editor	 必須檢查動線		Require Access
+editor.apply	editor	 套用		Apply
+editor.batch	editor	 檢查官方關卡		Check Official Levels
+editor.batchFail	editor	 參考解未通過		Solution fails
+editor.batchPass	editor	 參考解通過		Solution passes
+editor.beam	editor	 橫樑		Beam
+editor.blank	editor	 新建空白關卡		New Blank Level
+editor.done	editor	 已記錄參考解。		Reference solution recorded.
+editor.erase	editor	 移除		Remove
+editor.export	editor	 匯出 JSON		Export JSON
+editor.fixed	editor	 固定		Fixed
+editor.furniture	editor	 家具		Furniture
+editor.grid	editor	 格局		Layout
+editor.height	editor	 列數		Rows
+editor.import	editor	 匯入 JSON		Import JSON
+editor.in	editor	 向內		Inward
+editor.invalid	editor	 關卡資料不符格式，請檢查格局、門窗和家具。		Check the layout, openings, and furniture data.
+editor.length	editor	 長度		Length
+editor.levelName	editor	 關卡名稱		Level Name
+editor.movable	editor	 可移動		Movable
+editor.openings	editor	 門窗與樑		Doors, Windows & Beams
+editor.openingsInvalid	editor	 開口必須位於正確的牆段並避開其他開口。		Openings must sit on valid walls and avoid other openings.
+editor.optional	editor	 可選		Optional
+editor.out	editor	 向外		Outward
+editor.outside	editor	 屋外		Outdoors
+editor.paint	editor	 塗格		Paint Tiles
+editor.rotation	editor	 旋轉角度		Rotation
+editor.rules	editor	 規則		Rules
+editor.save	editor	 保存草稿		Save Draft
+editor.saveFailed	editor	 無法保存草稿。		Could not save the draft.
+editor.saved	editor	 草稿已保存。		Draft saved.
+editor.side	editor	 牆邊		Wall Side
+editor.solved	editor	 有參考解		Solution recorded
+editor.start	editor	 開局在圖上		Start on Board
+editor.swing	editor	 開門方向		Door Swing
+editor.template	editor	 載入官方關卡		Load Official Level
+editor.test	editor	 試玩		Playtest
+editor.title	editor	 關卡編輯器		Level Editor
+editor.tool	editor	 工具		Tool
+editor.tray	editor	 放在家具卡		Start in Tray
+editor.unsolved	editor	 尚無參考解		No solution
+editor.untitled	editor	 未命名關卡		Untitled Level
+editor.wealthAuto	editor	自動財位		Automatic Wealth Corner
+editor.width	editor	 欄數		Columns
+element.earth	element	 土		Earth
+element.fire	element	 火		Fire
+element.metal	element	 金		Metal
+element.water	element	 水		Water
+element.wood	element	 木		Wood
+furniture.aquarium	furniture	 魚缸		Aquarium
+furniture.bed_double	furniture	 雙人床		Double Bed
+furniture.desk	furniture	 書桌椅		Desk and Chair
+furniture.dresser	furniture	 梳妝台		Dressing Table
+furniture.fridge	furniture	 冰箱		Refrigerator
+furniture.office_screen	furniture	 辦公屏風		Office Screen
+furniture.plant	furniture	 發財盆栽		Fortune Plant
+furniture.prep	furniture	 備餐櫃		Prep Cabinet
+furniture.shoe_cabinet	furniture	 鞋櫃		Shoe Cabinet
+furniture.sink	furniture	 水槽		Sink
+furniture.sofa	furniture	 雙人沙發		Sofa
+furniture.stove	furniture	 爐灶		Stove
+furniture.toilet	furniture	 馬桶		Toilet
+furniture.tv_stand	furniture	 電視櫃		TV Stand
+furniture.wardrobe	furniture	 衣櫃		Wardrobe
+game.seal	game	 印		印
+game.title	game	 風水學徒		Feng Shui Apprentice
+hint.aquarium	hint	 任一側留出通路。		Keep at least one side accessible.
+hint.bed_double	hint	 床頭靠實牆，避開橫樑。		Anchor the headboard against a solid wall and avoid beams.
+hint.desk	hint	 椅背別朝門。		Turn the back away from doors.
+hint.dresser	hint	 轉開鏡面，座位別背對門。		Turn the mirror and keep the chair back out of line with doors.
+hint.fridge	hint	 冰箱和爐灶不要共邊。		Keep away from the stove.
+hint.office_screen	hint	 阻隔門口視線。		Use the screen to block direct sightlines.
+hint.plant	hint	 把盆栽放到財位。		Place the plant in the wealth corner.
+hint.prep	hint	 可用來隔開水火。		Use it to separate fire and water.
+hint.shoe_cabinet	hint	 入口留出通路。		Leave the entrance clear.
+hint.sink	hint	 別與爐灶共邊。		Keep away from the stove.
+hint.sofa	hint	 讓靠背貼實牆。		Set the entire back against a solid wall.
+hint.stove	hint	 避開大門直線，也別貼著水槽或冰箱。		Keep clear of the entry sightline and water furniture.
+hint.toilet	hint	 避開屋內中央。		Keep away from the center.
+hint.tv_stand	hint	 櫃前留空。		Leave the front clear.
+hint.wardrobe	hint	 高櫃可以遮擋直線視線。		A tall cabinet blocks a direct sightline.
+howto.step1	howto	 點家具卡拿起家具，再點格子放下。也可以直接拖曳。		Select a furniture card, then tap a tile. You can also drag it.
+howto.step2	howto	 家具要放在室內，避開隔牆、其他家具和門口。		Keep furniture indoors, clear of walls, other pieces, and doors.
+howto.step3	howto	 用旋轉調整朝向；用門窗模式沿牆移動門和窗。		Rotate pieces as needed. Use Door & Window Mode to move openings.
+howto.step4	howto	 點老師提點或筆記本查看格局，也可把圖解貼到桌面。		Open the notebook from a tip, then pin a diagram to the desk.
+howto.step5	howto	 必放家具到位、規則全吉且動線可走後，按完稿送審。		Submit when all required furniture is placed, the rules pass, and routes are clear.
+language.en	language	 English		English
+language.zh-Hans	language	 简体中文		简体中文
+language.zh-Hant	language	 繁體中文		繁體中文
+level.cancelled	level	 已收好工具。		Tools put away.
+level.cells	level	 {n} 格		{n} tiles
+level.drawing	level	 {name}平面配置圖		{name} Floor Plan
+level.drawingNo	level	 圖號		Drawing
+level.entry	level	 ▲ 大門		▲ Entry
+level.fortune	level	 標示財位		Wealth Corner
+level.held	level	 已拿起{name}。點格子或拖曳放下。		Holding {name}. Tap a tile or drag to place it.
+level.home-001.title	level	 一室好風水		One Room, Good Feng Shui
+level.home-002.title	level	 廚居有序		Kitchen in Order
+level.home-003.title	level	 樑下留白		Under the Beam
+level.home-004.title	level	 玄關藏風		Sheltered Entry
+level.home-005.title	level	 明鏡安放		Mirror Placement
+level.home-006.title	level	 安床有靠		A Solid Headboard
+level.home-007.title	level	 廊道轉彎		Turning the Corner
+level.home-008.title	level	 灶前留步		Room at the Stove
+level.home-009.title	level	 客廳聚氣		A Welcoming Living Room
+level.home-010.title	level	 小宅納福		Fortune in a Small Home
+level.number	level	 第 {n} 關		Level {n}
+level.office-001.title	level	 座向有靠		A Well Placed Seat
+level.outside	level	 屋外・不可擺放		Outdoors · No placement
+level.pick	level	 拿起		Pick up
+level.placeAt	level	 放在第 {x} 欄、第 {y} 列		Place at column {x}, row {y}
+level.placed	level	 已擺放。		Placed.
+level.progress	level	 — {n} / {total} —		— {n} / {total} —
+level.redo	level	 下一步		Redo
+level.renderer	level	 平面圖無法啟動畫面。		The board renderer could not start.
+level.return	level	 放回		Return
+level.rotate	level	 ↻ 旋轉		↻ Rotate
+level.rotated	level	 已旋轉。		Rotated.
+level.saveError	level	 無法保存進度。		Progress could not be saved.
+level.scale	level	 比例尺　0 ━ 1 ━ 2 ━ 3 ━ 4 ━ 5　單位：格		Scale 0 ━ 1 ━ 2 ━ 3 ━ 4 ━ 5 · Tiles
+level.submit	level	 完稿送審		Submit Plan
+level.tips	level	 老師提點		Master’s Tips
+level.tray	level	 家具卡		Furniture Cards
+level.trayEmpty	level	 家具都已放入。		All furniture is on the plan.
+level.undo	level	 上一步		Undo
+levelList.complete	levelList	 已完成 {n} / {total}		Cleared {n} / {total}
+levelList.pending	levelList	 待開放		Coming soon
+levelList.range	levelList	 {a}–{b}		{a}–{b}
+levelList.title	levelList	 {category}委託		{category} Commissions
+menu.book	menu	 委託簿		Commission Book
+menu.community	menu	 社群創作		Community
+menu.credits	menu	 開發者名單		Credits
+menu.quit	menu	 離開遊戲		Quit
+menu.safeToClose	menu	 進度已保存，可關閉此視窗。		Your progress is saved. You can close this window.
+menu.settings	menu	 設定		Settings
+menu.start	menu	 開始遊戲		Play
+notebook.contents	notebook	 居家篇・格局目錄		Home · Layout Index
+notebook.empty	notebook	 此處尚無筆記。		No notes here yet.
+notebook.how	notebook	 ② 怎麼調整？		② How do I fix it?
+notebook.index	notebook	 目錄		Index
+notebook.master	notebook	 師父說		The master says
+notebook.move	notebook	 移動小抄		Move Note
+notebook.next	notebook	 下一頁 →		Next →
+notebook.ok	notebook	 ③ 怎樣才算吉？		③ When is it resolved?
+notebook.omen	notebook	 民俗寓意		Folk Meaning
+notebook.pin	notebook	 貼到桌面		Pin to Desk
+notebook.prev	notebook	 ← 上一頁		← Previous
+notebook.title	notebook	 學徒筆記		Apprentice’s Notebook
+notebook.where	notebook	 ① 哪裡有問題？		① What is wrong?
+opening.done	opening	 完成門窗調整		Finish Door & Window Mode
+opening.door	opening	 房門		Door
+opening.entry	opening	 大門		Entry
+opening.fixed	opening	 固定		Fixed
+opening.help	opening	 選門窗，再沿同一面牆拖曳或用按鈕移動。		Select a door or window and drag or step along its wall.
+opening.invalid	opening	 門窗須沿同一面牆，且門口不能被擋住。		Keep the opening on its wall and leave the doorway clear.
+opening.mode	opening	 門窗模式		Door & Window Mode
+opening.next	opening	 下一格 →		Next Tile →
+opening.prev	opening	 ← 前一格		← Previous Tile
+opening.tray	opening	 門窗模式中不能拿家具。		Furniture is locked while you move doors and windows.
+opening.window	opening	 窗戶		Window
+pause.howto	pause	 操作說明		How to Play
+pause.quit	pause	 離開遊戲		Quit
+pause.reset	pause	 重新開始		Restart
+pause.resume	pause	 回到遊戲		Resume
+pause.settings	pause	 遊戲設定		Game Settings
+pause.title	pause	 遊戲選單		Game Menu
+pause.titleReturn	pause	 返回主選單		Main Menu
+placement.bounds	placement	 家具超出圖框。		Furniture falls outside the plan.
+placement.outside	placement	 屋外不能放家具。		Furniture must stay indoors.
+placement.overlap	placement	 這裡與別件家具重疊。		This overlaps another piece.
+placement.swing	placement	 要保留門扇與進出空間。		Leave the door swing and passage clear.
+placement.wall	placement	 家具不能橫跨隔牆。		Furniture cannot cross a wall.
+property.dimensions	property	 {w}×{h} 格		{w}×{h}
+property.element	property	 五行		Element
+property.facing	property	 朝向		Facing
+property.select	property	 選一件家具來查看它的擺放方式。		Select a piece to see its placement tips.
+property.size	property	 占格		Size
+property.title	property	 家具屬性		Furniture Details
+result.accessNo	result	 動線受阻　凶		Access · Blocked
+result.accessYes	result	 動線可走　吉		Access · Good
+result.approved	result	 合格		Approved
+result.edit	result	 回去修改		Revise Plan
+result.fail	result	 還差 {n} 處		{n} Checks Left
+result.illegal	result	 盤面有不合法的擺放。		Some placements are invalid.
+result.list	result	 返回列表		Back to List
+result.missing	result	 還有 {n} 件必放家具		{n} required pieces remain
+result.next	result	 下一關		Next Level
+result.overall	result	 整體		Overall
+result.pass	result	 全部通過		All Checks Passed
+result.stay	result	 留在此關		Stay Here
+result.title	result	 老師批閱		Master’s Review
+result.trayYes	result	 家具已放完　吉		Furniture · Placed
+room.bathroom	room	 衛浴		Bathroom
+room.bedroom	room	 臥室		Bedroom
+room.entryway	room	 玄關		Entryway
+room.kitchen	room	 廚房		Kitchen
+room.living	room	 客餐廳		Living Room
+room.study	room	 書房		Study
+rule.bath_center.bad	rule	 廁所居中		Bathroom in the Center
+rule.bath_center.bad_omen	rule	 不順		Discord
+rule.bath_center.good	rule	 衛浴靠邊		Bathroom at the Edge
+rule.bath_center.good_omen	rule	 安穩		Harmony
+rule.bath_center.how	rule	 將馬桶移到周邊。		Move the toilet to the edge of the plan.
+rule.bath_center.master	rule	 將馬桶移到周邊。		Move the toilet to the edge of the plan.
+rule.bath_center.ok	rule	 將馬桶移到周邊。		Move the toilet to the edge of the plan.
+rule.bath_center.where	rule	 馬桶占了中央格。		Bathroom in the Center.
+rule.beam.bad	rule	 橫樑壓頂		Furniture Under a Beam
+rule.beam.bad_omen	rule	 不順		Discord
+rule.beam.good	rule	 樑下留白		Clear Beam
+rule.beam.good_omen	rule	 安穩		Harmony
+rule.beam.how	rule	 把床、座椅和桌子移出斜線樑帶。		Move furniture outside the hatched beam area.
+rule.beam.master	rule	 把床、座椅和桌子移出斜線樑帶。		Move furniture outside the hatched beam area.
+rule.beam.ok	rule	 把床、座椅和桌子移出斜線樑帶。		Move furniture outside the hatched beam area.
+rule.beam.where	rule	 家具與樑帶重疊。		Furniture Under a Beam.
+rule.bed_door.bad	rule	 門沖床		Bed in the Doorway’s Sight
+rule.bed_door.bad_omen	rule	 不順		Discord
+rule.bed_door.good	rule	 床位避沖		Offset Bed
+rule.bed_door.good_omen	rule	 安穩		Harmony
+rule.bed_door.how	rule	 避開門口直線，或用高櫃完整遮住視線。		Move the bed out of the doorway’s sightline or block the sightline with a tall cabinet.
+rule.bed_door.master	rule	 避開門口直線，或用高櫃完整遮住視線。		Move the bed out of the doorway’s sightline or block the sightline with a tall cabinet.
+rule.bed_door.ok	rule	 避開門口直線，或用高櫃完整遮住視線。		Move the bed out of the doorway’s sightline or block the sightline with a tall cabinet.
+rule.bed_door.where	rule	 房門能直視床身。		Bed in the Doorway’s Sight.
+rule.bed_noise.bad	rule	 床頭靠電視牆或灶牆		Headboard Against a Noisy Wall
+rule.bed_noise.bad_omen	rule	 不順		Discord
+rule.bed_noise.good	rule	 床頭清靜		Quiet Headboard
+rule.bed_noise.good_omen	rule	 安穩		Harmony
+rule.bed_noise.how	rule	 換到另一段實牆。		Find a solid wall away from stoves and TVs.
+rule.bed_noise.master	rule	 換到另一段實牆。		Find a solid wall away from stoves and TVs.
+rule.bed_noise.ok	rule	 換到另一段實牆。		Find a solid wall away from stoves and TVs.
+rule.bed_noise.where	rule	 床頭靠到有電視或爐灶的牆。		Headboard Against a Noisy Wall.
+rule.bed_window.bad	rule	 床頭無靠		Unsupported Headboard
+rule.bed_window.bad_omen	rule	 不順		Discord
+rule.bed_window.good	rule	 床頭有靠		Supported Headboard
+rule.bed_window.good_omen	rule	 安穩		Harmony
+rule.bed_window.how	rule	 把床頭完整靠在實牆上。		Place the entire headboard against a solid wall.
+rule.bed_window.master	rule	 把床頭完整靠在實牆上。		Place the entire headboard against a solid wall.
+rule.bed_window.ok	rule	 把床頭完整靠在實牆上。		Place the entire headboard against a solid wall.
+rule.bed_window.where	rule	 床頭懸空或貼到窗門。		Unsupported Headboard.
+rule.center.bad	rule	 中宮受壓		Crowded Center
+rule.center.bad_omen	rule	 不順		Discord
+rule.center.good	rule	 明堂開闊		Open Center
+rule.center.good_omen	rule	 安穩		Harmony
+rule.center.how	rule	 將大型家具移到周邊。		Move bulky pieces out of the central area.
+rule.center.master	rule	 將大型家具移到周邊。		Move bulky pieces out of the central area.
+rule.center.ok	rule	 將大型家具移到周邊。		Move bulky pieces out of the central area.
+rule.center.where	rule	 大型家具占了房屋中心。		Crowded Center.
+rule.desk_backdoor.bad	rule	 背門而坐		Seat Back Facing Door
+rule.desk_backdoor.bad_omen	rule	 不順		Discord
+rule.desk_backdoor.good	rule	 坐實朝空		Open Seating
+rule.desk_backdoor.good_omen	rule	 安穩		Harmony
+rule.desk_backdoor.how	rule	 轉開椅背，使它避開門口方向。		Turn the seat back away from the doors.
+rule.desk_backdoor.master	rule	 轉開椅背，使它避開門口方向。		Turn the seat back away from the doors.
+rule.desk_backdoor.ok	rule	 轉開椅背，使它避開門口方向。		Turn the seat back away from the doors.
+rule.desk_backdoor.where	rule	 座位背對門。		Seat Back Facing Door.
+rule.door_door.bad	rule	 門對門		Aligned Doors
+rule.door_door.bad_omen	rule	 不順		Discord
+rule.door_door.good	rule	 門戶錯開		Offset Doors
+rule.door_door.good_omen	rule	 安穩		Harmony
+rule.door_door.how	rule	 沿隔牆移開房門。		Slide the room door away from the entry’s sightline.
+rule.door_door.master	rule	 沿隔牆移開房門。		Slide the room door away from the entry’s sightline.
+rule.door_door.ok	rule	 沿隔牆移開房門。		Slide the room door away from the entry’s sightline.
+rule.door_door.where	rule	 兩道門在同一條直線。		Aligned Doors.
+rule.draft.bad	rule	 穿堂煞		Through Draft
+rule.draft.bad_omen	rule	 不順		Discord
+rule.draft.good	rule	 藏風聚氣		Sheltered Air
+rule.draft.good_omen	rule	 安穩		Harmony
+rule.draft.how	rule	 移開窗，或用高櫃遮住整條直線。		Move the window or block the direct sightline with tall furniture.
+rule.draft.master	rule	 移開窗，或用高櫃遮住整條直線。		Move the window or block the direct sightline with tall furniture.
+rule.draft.ok	rule	 移開窗，或用高櫃遮住整條直線。		Move the window or block the direct sightline with tall furniture.
+rule.draft.where	rule	 門與窗直通。		Through Draft.
+rule.kitchen_bath.bad	rule	 廚廁同牆		Stove Shares a Bathroom Wall
+rule.kitchen_bath.bad_omen	rule	 不順		Discord
+rule.kitchen_bath.good	rule	 爐灶靠實牆		Stove Against Solid Wall
+rule.kitchen_bath.good_omen	rule	 安穩		Harmony
+rule.kitchen_bath.how	rule	 改靠另一段實牆。		Move the stove to a solid wall away from the toilet.
+rule.kitchen_bath.master	rule	 改靠另一段實牆。		Move the stove to a solid wall away from the toilet.
+rule.kitchen_bath.ok	rule	 改靠另一段實牆。		Move the stove to a solid wall away from the toilet.
+rule.kitchen_bath.where	rule	 爐灶靠到牆後有馬桶的位置。		Stove Shares a Bathroom Wall.
+rule.mirror.bad	rule	 鏡子對床或門		Mirror Facing Bed or Door
+rule.mirror.bad_omen	rule	 不順		Discord
+rule.mirror.good	rule	 鏡面側放		Offset Mirror
+rule.mirror.good_omen	rule	 安穩		Harmony
+rule.mirror.how	rule	 轉開鏡面或移到不同一列。		Turn the mirror away from the bed and doors.
+rule.mirror.master	rule	 轉開鏡面或移到不同一列。		Turn the mirror away from the bed and doors.
+rule.mirror.ok	rule	 轉開鏡面或移到不同一列。		Turn the mirror away from the bed and doors.
+rule.mirror.where	rule	 鏡面照到床或門。		Mirror Facing Bed or Door.
+rule.one_side.bad	rule	 單邊無靠		Unsupported Sides
+rule.one_side.bad_omen	rule	 不順		Discord
+rule.one_side.good	rule	 左右環抱		Supported Sides
+rule.one_side.good_omen	rule	 安穩		Harmony
+rule.one_side.how	rule	 把桌椅其中一整側貼實牆。		Place an entire side of the desk against a wall.
+rule.one_side.master	rule	 把桌椅其中一整側貼實牆。		Place an entire side of the desk against a wall.
+rule.one_side.ok	rule	 把桌椅其中一整側貼實牆。		Place an entire side of the desk against a wall.
+rule.one_side.where	rule	 桌椅兩側都懸空。		Unsupported Sides.
+rule.shoe_entry.bad	rule	 鞋櫃擋門或過高		Shoe Cabinet Blocks Entry
+rule.shoe_entry.bad_omen	rule	 不順		Discord
+rule.shoe_entry.good	rule	 鞋櫃隱藏		Clear Entry
+rule.shoe_entry.good_omen	rule	 安穩		Harmony
+rule.shoe_entry.how	rule	 將鞋櫃移離門口兩格。		Keep the cabinet two tiles away from doorways.
+rule.shoe_entry.master	rule	 將鞋櫃移離門口兩格。		Keep the cabinet two tiles away from doorways.
+rule.shoe_entry.ok	rule	 將鞋櫃移離門口兩格。		Keep the cabinet two tiles away from doorways.
+rule.shoe_entry.where	rule	 鞋櫃太靠近門口。		Shoe Cabinet Blocks Entry.
+rule.sofa.bad	rule	 沙發無靠		Unsupported Sofa
+rule.sofa.bad_omen	rule	 不順		Discord
+rule.sofa.good	rule	 沙發有靠		Supported Sofa
+rule.sofa.good_omen	rule	 安穩		Harmony
+rule.sofa.how	rule	 整條靠背貼齊實牆。		Keep the entire back against a solid wall.
+rule.sofa.master	rule	 整條靠背貼齊實牆。		Keep the entire back against a solid wall.
+rule.sofa.ok	rule	 整條靠背貼齊實牆。		Keep the entire back against a solid wall.
+rule.sofa.where	rule	 沙發背後是開口或走道。		Unsupported Sofa.
+rule.stove_entry.bad	rule	 開門見灶		Stove Visible From Entry
+rule.stove_entry.bad_omen	rule	 不順		Discord
+rule.stove_entry.good	rule	 財庫隱密		Screened Stove
+rule.stove_entry.good_omen	rule	 安穩		Harmony
+rule.stove_entry.how	rule	 把爐灶移到大門直線之外。		Move the stove out of sight from the entry.
+rule.stove_entry.master	rule	 把爐灶移到大門直線之外。		Move the stove out of sight from the entry.
+rule.stove_entry.ok	rule	 把爐灶移到大門直線之外。		Move the stove out of sight from the entry.
+rule.stove_entry.where	rule	 大門朝屋內能看到爐灶。		Stove Visible From Entry.
+rule.water_fire.bad	rule	 水火相沖		Water and Fire Clash
+rule.water_fire.bad_omen	rule	 不順		Discord
+rule.water_fire.good	rule	 水火相濟		Water and Fire Apart
+rule.water_fire.good_omen	rule	 安穩		Harmony
+rule.water_fire.how	rule	 移開爐灶，或放備餐櫃隔開。		Separate the stove from the sink and refrigerator so they share no edges.
+rule.water_fire.master	rule	 轉了方向還共邊，就不算喔！		Turning a piece does not help if it still shares an edge.
+rule.water_fire.ok	rule	 移開爐灶，或放備餐櫃隔開。		Separate the stove from the sink and refrigerator so they share no edges.
+rule.water_fire.where	rule	 爐灶與水槽或冰箱共邊。		Water and Fire Clash.
+rule.wealth.bad	rule	 財位空虛		Empty Wealth Corner
+rule.wealth.bad_omen	rule	 不順		Discord
+rule.wealth.good	rule	 明財生旺		Flourishing Wealth
+rule.wealth.good_omen	rule	 安穩		Harmony
+rule.wealth.how	rule	 把發財盆栽放到標記的財位格。		Place the fortune plant on the marked corner tile.
+rule.wealth.master	rule	 把發財盆栽放到標記的財位格。		Place the fortune plant on the marked corner tile.
+rule.wealth.ok	rule	 把發財盆栽放到標記的財位格。		Place the fortune plant on the marked corner tile.
+rule.wealth.where	rule	 財位缺少發財盆栽。		Empty Wealth Corner.
+rule.window_block.bad	rule	 雜物堵窗		Cluttered Window
+rule.window_block.bad_omen	rule	 不順		Discord
+rule.window_block.good	rule	 採光通透		Clear Window
+rule.window_block.good_omen	rule	 安穩		Harmony
+rule.window_block.how	rule	 把高櫃移離窗前一格。		Leave the tile in front of each window clear of tall furniture.
+rule.window_block.master	rule	 把高櫃移離窗前一格。		Leave the tile in front of each window clear of tall furniture.
+rule.window_block.ok	rule	 把高櫃移離窗前一格。		Leave the tile in front of each window clear of tall furniture.
+rule.window_block.where	rule	 高櫃擋住窗前。		Cluttered Window.
+settings.display	settings	 視窗模式		Window Mode
+settings.fullscreen	settings	 切換全螢幕		Go Fullscreen
+settings.language	settings	 語言		Language
+settings.music	settings	 音樂音量		Music
+settings.sound	settings	 音效音量		Sound Effects
+settings.textSize	settings	 字體大小		Text Size
+settings.unavailable	settings	 無法切換視窗		Fullscreen unavailable
+settings.window	settings	 切換視窗		Exit Fullscreen
+status.bad	status	 凶		Bad
+status.clear	status	 ✓ 完成		✓ Clear
+status.good	status	 吉		Good
+status.locked	status	 未解鎖		Locked
+status.pending	status	 未放		Unplaced
+ui.back	ui	 ↶ 返回		↶ Back
+ui.cancel	ui	 取消		Cancel
+ui.close	ui	 關閉		Close
+ui.done	ui	 完成		Done
+ui.empty	ui	 家具		Furniture
+ui.none	ui	 無		None
+community.subscribe	community	訂閱		Subscribe
+community.unsubscribe	community	取消訂閱		Unsubscribe
+community.download	community	Steam 正在下載關卡。安裝完成後再點一次開始挑戰。		Steam is downloading this level. Try again once installation finishes.
+community.loading	community	讀取中…		Loading…
+community.error	community	工作坊操作未完成。請確認 Steam 已連線後再試。		Workshop request failed. Check your Steam connection and try again.
+community.invalid	community	這份關卡的資料無法載入。		This level could not be loaded.
+community.details	community	作品詳情		Level Details
+community.available	community	從工作坊探索關卡，或製作你的委託。		Explore Workshop levels or make a commission of your own.
+community.steamPublish	community	發布到 Steam		Publish to Steam
+community.steamUpdate	community	重新發布		Republish
+community.steamHide	community	下架		Unpublish
+community.published	community	已發布		Published
+community.unpublished	community	未公開		Private
+community.agreement	community	請到 Steam 接受工作坊協議。		Accept the Workshop agreement in Steam.
+confirm.unpublish.title	confirm	要下架 Steam 作品嗎？		Unpublish the Steam item?
+confirm.unpublish.body	confirm	按下架並刪除會把公開作品設為私密，再刪除本機草稿。		The published item will become private and the local draft will be deleted.
+confirm.unpublish.action	confirm	下架並刪除		Unpublish and Delete
+level.display	level	顯示選項		Display Options
+level.placeHere	level	放這裡 ✓		Place Here ✓
+level.rotateBlocked	level	原地轉不開，先拿起再旋轉。		There is no room to turn here. Pick it up first.
+level.dropBeforeReview	level	先把手上的家具放下，再送審。		Put down the furniture you are holding before submitting.
+display.grid	display	格線		Grid
+display.names	display	家具名稱		Furniture Names
+display.facing	display	家具朝向		Furniture Directions
+display.fortune	display	財位		Wealth Corner
+display.access	display	可走動線		Walkable Routes
+display.faults	display	犯錯位置		Rule Violations

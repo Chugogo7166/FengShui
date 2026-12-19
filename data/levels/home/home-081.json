@@ -1,0 +1,131 @@
+{
+  "id": "home-081",
+  "version": 1,
+  "title": "level.home-081.title",
+  "drawingNo": "A-81",
+  "floor": "1F",
+  "grid": {
+    "cols": 9,
+    "rows": 7
+  },
+  "north": "up",
+  "rooms": [
+    {
+      "id": "living",
+      "label": "room.living",
+      "cells": [
+        "XXXXXXXXX",
+        "XXXXXXXXX",
+        "XXXXXXXXX",
+        "XXXXXXXXX",
+        "XXXXXXXXX",
+        "XXXXXXXXX",
+        "XXXXXXXXX"
+      ]
+    }
+  ],
+  "blocked": [],
+  "entry": {
+    "x": 3,
+    "y": 0,
+    "side": "N",
+    "len": 1
+  },
+  "doors": [],
+  "windows": [],
+  "beams": [],
+  "wealthSpot": "auto",
+  "fixed": [],
+  "tray": [
+    {
+      "furniture": "stove",
+      "start": {
+        "x": 4,
+        "y": 0,
+        "r": 3
+      }
+    },
+    {
+      "furniture": "sink"
+    },
+    {
+      "furniture": "fridge",
+      "start": {
+        "x": 2,
+        "y": 1,
+        "r": 1
+      }
+    },
+    {
+      "furniture": "prep"
+    }
+  ],
+  "rules": [
+    "stove_entry",
+    "water_fire",
+    "kitchen_bath",
+    "center"
+  ],
+  "checkpoints": [
+    {
+      "id": "stove_entry",
+      "label": "checkpoint.stove_entry",
+      "focus": "stove",
+      "rules": [
+        "stove_entry"
+      ]
+    },
+    {
+      "id": "water_fire",
+      "label": "checkpoint.water_fire",
+      "focus": "stove",
+      "rules": [
+        "water_fire"
+      ]
+    },
+    {
+      "id": "kitchen_bath",
+      "label": "checkpoint.kitchen_bath",
+      "rules": [
+        "kitchen_bath"
+      ]
+    },
+    {
+      "id": "center",
+      "label": "rule.center.bad",
+      "rules": [
+        "center"
+      ]
+    }
+  ],
+  "requireAccess": true,
+  "solution": {
+    "items": [
+      {
+        "x": 6,
+        "y": 6,
+        "r": 2,
+        "furniture": "stove"
+      },
+      {
+        "x": 2,
+        "y": 6,
+        "r": 2,
+        "furniture": "sink"
+      },
+      {
+        "x": 7,
+        "y": 2,
+        "r": 2,
+        "furniture": "fridge"
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "r": 2,
+        "furniture": "prep"
+      }
+    ],
+    "openings": {}
+  }
+}

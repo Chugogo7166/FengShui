@@ -42,16 +42,19 @@
 - 點凶的標籤：自動翻開學徒筆記，顯示該卡關點「目前犯錯的規則」中依資料順序的第一條，並在平面圖標出那條規則的犯錯格子。
 - 點吉的標籤：翻到該卡關點第一條規則的格局頁。
 
-### 第二關卡關點（草案，待確認）
+### 第二關卡關點（以 S04 設計圖為準）
 
 | 卡關點 id | 標籤 | 焦點家具 | 規則（依顯示順序） |
 | --- | --- | --- | --- |
-| `bed` | 床位 | 雙人床 | `bed_window`、`bed_door` |
-| `stove` | 灶位 | 爐灶 | `stove_entry`、`water_fire` |
+| `beam` | 橫樑 | — | `beam` |
+| `water_fire` | 水火 | 爐灶 | `water_fire` |
+| `stove_entry` | 灶位 | 爐灶 | `stove_entry` |
+| `bed_door` | 房門 | 雙人床 | `bed_door` |
 | `sofa` | 沙發 | 沙發 | `sofa` |
-| `dresser` | 梳妝台 | 梳妝台 | `mirror`、`desk_backdoor` |
 | `wealth` | 財位 | 發財盆栽 | `wealth` |
-| `beam` | 橫樑 | （位置，無焦點家具） | `beam` |
+| `bed_window` | 床頭 | 雙人床 | `bed_window` |
+| `mirror` | 鏡子 | 梳妝台 | `mirror` |
+| `desk_backdoor` | 座向 | 梳妝台 | `desk_backdoor` |
 
 - `beam` 同時管床、沙發、梳妝台，所以獨立成一個位置型卡關點，不掛在床上。
 - `desk_backdoor`（背門而坐）在原型裡檢查的是梳妝台（坐在梳妝台前背對門），已確認。

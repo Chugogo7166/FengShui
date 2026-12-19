@@ -1,0 +1,118 @@
+{
+  "id": "home-078",
+  "version": 1,
+  "title": "level.home-078.title",
+  "drawingNo": "A-78",
+  "floor": "1F",
+  "grid": {
+    "cols": 9,
+    "rows": 8
+  },
+  "north": "up",
+  "rooms": [
+    {
+      "id": "living",
+      "label": "room.living",
+      "cells": [
+        "XXXXXXXXX",
+        "XXXXXXXXX",
+        "XXXXXXXXX",
+        "XXXXXXXXX",
+        "XXXXXXXXX",
+        "XXXXXXXXX",
+        "XXXXXXXXX",
+        "XXXXXXXXX"
+      ]
+    }
+  ],
+  "blocked": [],
+  "entry": {
+    "x": 1,
+    "y": 0,
+    "side": "N",
+    "len": 1
+  },
+  "doors": [],
+  "windows": [],
+  "beams": [],
+  "wealthSpot": [
+    8,
+    7
+  ],
+  "fixed": [],
+  "tray": [
+    {
+      "furniture": "sofa",
+      "start": {
+        "x": 2,
+        "y": 4,
+        "r": 2
+      }
+    },
+    {
+      "furniture": "wardrobe"
+    },
+    {
+      "furniture": "plant",
+      "start": {
+        "x": 5,
+        "y": 6,
+        "r": 0
+      }
+    }
+  ],
+  "rules": [
+    "center",
+    "sofa",
+    "wealth"
+  ],
+  "checkpoints": [
+    {
+      "id": "center",
+      "label": "checkpoint.center",
+      "rules": [
+        "center"
+      ]
+    },
+    {
+      "id": "sofa",
+      "label": "checkpoint.sofa",
+      "focus": "sofa",
+      "rules": [
+        "sofa"
+      ]
+    },
+    {
+      "id": "wealth",
+      "label": "checkpoint.wealth",
+      "focus": "plant",
+      "rules": [
+        "wealth"
+      ]
+    }
+  ],
+  "requireAccess": true,
+  "solution": {
+    "items": [
+      {
+        "x": 7,
+        "y": 1,
+        "r": 1,
+        "furniture": "sofa"
+      },
+      {
+        "x": 1,
+        "y": 7,
+        "r": 2,
+        "furniture": "wardrobe"
+      },
+      {
+        "x": 8,
+        "y": 7,
+        "r": 2,
+        "furniture": "plant"
+      }
+    ],
+    "openings": {}
+  }
+}

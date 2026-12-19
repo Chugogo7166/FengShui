@@ -1,0 +1,113 @@
+import titleArt from '../../docs/design/img/S01-title.jpg'
+import mapArt from '../../docs/design/img/S02-category.jpg'
+import { campaigns, levels } from '../data/loader'
+import { t } from '../i18n'
+import { preferences, progress, savePreferences } from '../state/progress'
+import { applyLocale } from '../i18n'
+import { button, buttonText, el, position } from './dom'
+import { confirmation, modal, type Route, type Screen } from './router'
+
+type Navigation = { stage:HTMLElement; go(route:Route):void; category(id:string):void; level(id:string):void; quit():void }
+export function title(nav:Navigation):Screen {
+  return { render(){
+    const root=el('main','title-screen')
+    root.style.backgroundImage='url('+titleArt+')'
+    const heading=position(el('h1','title-ink',[t('game.title'),el('span','seal',[t('game.seal')])]),290,104,710,165)
+    const list=position(el('section','title-list',[
+      el('h2','',[t('menu.book')]),
+      button('menu.start',()=>nav.go('category'),'active'),
+      button('menu.community',()=>nav.go('community')),
+      button('menu.settings',()=>settings(nav.stage)),
+      button('menu.credits',()=>credits(nav.stage)),
+      button('menu.quit',()=>confirmation(nav.stage,'quit',nav.quit)),
+    ]),1438,284,412,556)
+    root.append(heading,list)
+    return root
+  } }
+}
+export function category(nav:Navigation):Screen {
+  return { render(){
+    const root=el('main','map-screen')
+    root.style.backgroundImage='url('+mapArt+')'
+    const boxes:Record<string,[number,number]>={home:[507,970],office:[1271,755],site:[843,419]}
+    const buttons=campaigns.categories.map(cat=>position(button(cat.label,()=>{
+      if(cat.comingSoon)modal(nav.stage,'category.soon',el('p','notice',[t(cat.label),' · ',t('category.soon')]))
+      else nav.category(cat.id)
+    },'map-choice'),...boxes[cat.id],237,92))
+    root.append(position(button('ui.back',()=>nav.go('title'),'map-back'),43,30,220,98),
+      position(el('h1','map-title',[t('category.title'),el('span','seal',[t('game.seal')])]),702,0,521,125),...buttons)
+    return root
+  } }
+}
+export function unlocked(categoryId:string,index:number) {
+  const cat=campaigns.categories.find(c=>c.id===categoryId)
+  return !!cat&&(index===0||Boolean(progress.levels[cat.levels[index-1]]?.cleared))
+}
+export function levelList(nav:Navigation,categoryId:string):Screen {
+  let page=0
+  const root=el('main','list-screen')
+  const cat=campaigns.categories.find(c=>c.id===categoryId)??campaigns.categories[0]
+  const render=()=>{
+    const complete=cat.levels.filter(id=>progress.levels[id]?.cleared).length
+    const tabs=el('nav','list-tabs',Array.from({length:Math.ceil(cat.total/cat.tabSize)},(_,i)=>button('levelList.range',()=>{page=i;render()},'tab '+(i===page?'active':''),{
+      a:String(i*cat.tabSize+1).padStart(2,'0'),b:Math.min(cat.total,(i+1)*cat.tabSize),
+    })))
+    const entries=Array.from({length:Math.min(cat.tabSize,cat.total-page*cat.tabSize)},(_,index)=>{
+      const i=index+page*cat.tabSize,id=cat.levels[i]
+      const level=levels[id],live=Boolean(level)&&unlocked(cat.id,i),cleared=progress.levels[id]?.cleared
+      const control=buttonText(String(i+1).padStart(2,'0')+'　'+t(level?.title??'levelList.pending'),()=>nav.level(id),'level-row '+(live&&!cleared?'active':''))
+      control.append(el('span',cleared?'cleared':'level-icon',[cleared?t('status.clear'):live?'→':'♙']))
+      control.disabled=!live
+      if(!live)control.setAttribute('aria-label',control.textContent+' '+t('status.locked'))
+      return control
+    })
+    const half=Math.ceil(cat.tabSize/2)
+    root.replaceChildren(button('ui.back',()=>nav.go('category'),'map-back'),el('aside','list-heading',[
+      el('h1','',[t('levelList.title',{category:t(cat.label)})]),el('p','',[t('levelList.complete',{n:complete,total:cat.total})]),
+    ]),el('div','level-book',[tabs,el('div','level-pages',[el('section','',[...entries.slice(0,half)]),el('section','',[...entries.slice(half)])])]))
+    return root
+  }
+  return {render}
+}
+
+export function settings(stage:HTMLElement) {
+  const makeRange=(key:'music'|'sound'|'textSize',min:number,max:number)=>{
+    const input=el('input');input.type='range';input.min=String(min);input.max=String(max);input.step='.05';input.value=String(preferences[key])
+    input.addEventListener('input',()=>{preferences[key]=Number(input.value);savePreferences();applyLocale()})
+    return el('label','settings-row',[t('settings.'+key),input])
+  }
+  const langs=el('select')
+  for(const name of ['zh-Hant','zh-Hans','en'] as const){
+    const option=el('option','',[t('language.'+name)]);option.value=name;option.selected=preferences.language===name;langs.append(option)
+  }
+  const view=button(document.fullscreenElement?'settings.window':'settings.fullscreen',async()=>{
+    try { if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen() }
+    catch { view.textContent=t('settings.unavailable');return }
+    view.textContent=t(document.fullscreenElement?'settings.window':'settings.fullscreen')
+  })
+  const dialog=modal(stage,'menu.settings',el('div','settings-form',[
+    makeRange('music',0,1),makeRange('sound',0,1),el('label','settings-row',[t('settings.language'),langs]),
+    makeRange('textSize',1,1.4),el('div','settings-row',[t('settings.display'),view]),
+  ]))
+  langs.onchange=()=>{
+    if(langs.value==='zh-Hant'||langs.value==='zh-Hans'||langs.value==='en'){
+      preferences.language=langs.value
+      savePreferences()
+      applyLocale()
+      dialog.close()
+      stage.dispatchEvent(new Event('locale-changed'))
+      settings(stage)
+    }
+  }
+}
+export function howto(stage:HTMLElement) {
+  modal(stage,'pause.howto',el('ol','howto',Array.from({length:5},(_,i)=>el('li','',[t('howto.step'+(i+1))]))))
+}
+export function credits(stage:HTMLElement) {
+  modal(stage,'menu.credits',el('div','credits',[el('h3','',[t('credits.production')]),
+    el('p','',[t('credits.project')]),el('h3','',[t('credits.fonts')]),el('p','',[t('credits.fontNames')])]))
+}
+export function quit(nav:Navigation) {
+  nav.go('title')
+  modal(nav.stage,'confirm.quit.action',el('p','notice',[t('menu.safeToClose')]))
+}

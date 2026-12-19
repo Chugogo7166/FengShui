@@ -1,0 +1,107 @@
+{
+  "id": "home-043",
+  "version": 1,
+  "title": "level.home-043.title",
+  "drawingNo": "A-43",
+  "floor": "1F",
+  "grid": {
+    "cols": 8,
+    "rows": 9
+  },
+  "north": "up",
+  "rooms": [
+    {
+      "id": "living",
+      "label": "room.living",
+      "cells": [
+        "XXXXXXXX",
+        "XXXXXXXX",
+        "XXXXXXXX",
+        "XXXXXXXX",
+        "XXXXXXXX",
+        "XXXXXXXX",
+        "XXXXXXXX",
+        "XXXXXXXX",
+        "XXXXXXXX"
+      ]
+    }
+  ],
+  "blocked": [],
+  "entry": {
+    "x": 0,
+    "y": 7,
+    "side": "W",
+    "len": 1
+  },
+  "doors": [],
+  "windows": [
+    {
+      "x": 7,
+      "y": 5,
+      "side": "E",
+      "len": 2,
+      "id": "w1",
+      "movable": true
+    }
+  ],
+  "beams": [],
+  "wealthSpot": "auto",
+  "fixed": [],
+  "tray": [
+    {
+      "furniture": "bed_double",
+      "start": {
+        "x": 2,
+        "y": 1,
+        "r": 3
+      }
+    },
+    {
+      "furniture": "wardrobe"
+    }
+  ],
+  "rules": [
+    "bed_window",
+    "window_block"
+  ],
+  "checkpoints": [
+    {
+      "id": "bed_window",
+      "label": "checkpoint.bed_window",
+      "focus": "bed_double",
+      "rules": [
+        "bed_window"
+      ]
+    },
+    {
+      "id": "window_block",
+      "label": "checkpoint.window_block",
+      "rules": [
+        "window_block"
+      ]
+    }
+  ],
+  "requireAccess": true,
+  "solution": {
+    "items": [
+      {
+        "x": 4,
+        "y": 5,
+        "r": 1,
+        "furniture": "bed_double"
+      },
+      {
+        "x": 5,
+        "y": 0,
+        "r": 1,
+        "furniture": "wardrobe"
+      }
+    ],
+    "openings": {
+      "w1": [
+        7,
+        1
+      ]
+    }
+  }
+}
