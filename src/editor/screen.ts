@@ -14,6 +14,10 @@ import { storeDraft, type Draft } from './drafts'
 import { layoutItem } from '../layout/runtime'
 
 export interface CommunityNavigation { stage:HTMLElement; go(route:Route):void; quit():void; preview?:boolean }
+export function editorBatch(stage: HTMLElement) {
+  modal(stage,'editor.batch',el('div','review-scroll',Object.values(levels).map(l=>
+    el('p','',[t(l.title),' · ',t(verifyLevel(l,furniture,rules).length?'editor.batchFail':'editor.batchPass'),' · ',l.rules.map(id=>t(rules[id].bad.name)).join('、')]))))
+}
 let active:Draft|undefined
 export function setDraft(draft:Draft|undefined) { active=draft?structuredClone(draft):undefined }
 const rooms=['living','bedroom','kitchen','bathroom','study','entryway','outside']
@@ -303,8 +307,7 @@ export function editor(nav:CommunityNavigation):Screen {
     root.replaceChildren(el('header','page-bar',[button('ui.back',()=>nav.go('workshop')),el('h1','',[t('editor.title')])]),
       el('div','action-row',[
         template,button('editor.blank',()=>{draft=blank();render()}),button('editor.import',()=>file.click()),file,
-        button('editor.batch',()=>modal(nav.stage,'editor.batch',el('div','review-scroll',Object.values(levels).map(l=>
-          el('p','',[t(l.title),' · ',t(verifyLevel(l,furniture,rules).length?'editor.batchFail':'editor.batchPass'),' · ',l.rules.map(id=>t(rules[id].bad.name)).join('、')]))))),
+        button('editor.batch',()=>editorBatch(nav.stage)),
       ]),el('div','editor-layout',[tools(index),el('section','editor-preview paper',[
         el('div','action-row',[button('editor.test',testLevel,'primary'),button('editor.save',save),button('editor.export',()=>{
           const parsed=levelSchema.safeParse(level());if(parsed.success)download(parsed.data);else{message=t('editor.invalid');render()}

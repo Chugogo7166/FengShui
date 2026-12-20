@@ -3,11 +3,10 @@ import { t } from '../i18n'
 import { languages, preferences } from '../state/progress'
 import { layoutSchema, type Layout, type Placement } from './schema'
 import { anchors, clampOffset, extent, layoutEntries, snapAxis, type Axis, type Bounds } from './editing'
+import { readScenario, scenarios } from './scenarios'
 import defaults from './layout.json'
 import './panel.css'
 
-const scenarios = ['title','category','list','level','openings','failed','complete','completeLast','english','completeEnglish',
-  'notes','notePage','pause','howto','settings','credits','community','browse','detail','workshop','editor']
 const properties = ['x','y','width','height','order'] as const
 const diffProperties = [...properties,'image'] as const
 const samePlacement = (left?:Placement,right?:Placement) =>
@@ -20,7 +19,7 @@ function changesBetween(before:Layout,after:Layout) {
   })
 }
 
-export function mountLayoutPanel(app: HTMLElement) {
+export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
   let layout=layoutSchema.parse(defaults)
   let revision=''
   let assets: Record<string,string> = {}
@@ -62,6 +61,10 @@ export function mountLayoutPanel(app: HTMLElement) {
     const node=el('option','',[label]);node.value=value;return node
   }
   const scene=el('select','',scenarios.map(id=>option(id,t('layout.scenario.'+id))))
+  scene.value=readScenario(params.get('layout-scene'))
+  const context=new URLSearchParams(params)
+  context.delete('layout')
+  context.delete('layout-scene')
   const size=el('select','',[option('wide','1920 × 1080'),option('deck','1280 × 800')])
   const automaticLanguage=option('','')
   const language=el('select','',[automaticLanguage,...languages.map(id=>option(id,t('language.'+id)))])
@@ -371,15 +374,16 @@ export function mountLayoutPanel(app: HTMLElement) {
     const defaultLanguage=scene.value==='english'||scene.value==='completeEnglish'?'en':preferences.language
     automaticLanguage.textContent=t('layout.languageAuto',{language:t('language.'+defaultLanguage)})
     frameObserver?.disconnect()
-    frame.src='?'+new URLSearchParams({
-      'layout-preview':scene.value,
-      'layout-language':language.value||defaultLanguage,
-    })
+    const preview=new URLSearchParams(context)
+    preview.set('layout-preview',scene.value)
+    preview.set('layout-language',language.value||defaultLanguage)
+    frame.src='?'+preview
   }
   scene.onchange=()=>{
     finishDrag()
     clearSelection()
     tree.replaceChildren()
+    for (const key of [...context.keys()]) context.delete(key)
     loadPreview()
   }
   language.onchange=()=>{

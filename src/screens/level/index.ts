@@ -96,6 +96,10 @@ export class LevelScreen implements Screen {
     }
   }
   render() {
+    if(import.meta.env.DEV){
+      this.root.dataset.layoutLevel=this.level.id
+      if(this.actions.solution)this.root.dataset.layoutPractice='1'
+    }
     const paper=position(el('div','draft-paper'),272,118,1354,898)
     const frame=position(el('footer','drawing-title paper',[
       el('span','',[t('level.number',{n:Number(this.level.id.slice(-3))}),el('small','',[this.level.floor])]),
@@ -460,9 +464,9 @@ export class LevelScreen implements Screen {
     update()
     modal(this.stage,'level.display',list)
   }
-  private openNotes(id?:string) {
+  private openNotes(id?:string, tab?:string) {
     if(id)this.mark(id)
-    notebook(this.stage,Object.values(rules),this.level.rules,id,(rule,event)=>this.pin(rule,event),rule=>this.mark(rule))
+    notebook(this.stage,Object.values(rules),this.level.rules,id,(rule,event)=>this.pin(rule,event),rule=>this.mark(rule),tab)
   }
   private mark(id:string) {
     this.markedRule=id
@@ -510,6 +514,7 @@ export class LevelScreen implements Screen {
       point=[Math.max(0,Math.min(1540,point[0]+dx)),Math.max(0,Math.min(774,point[1]+dy))]
       this.session.setMemo(id,point);this.drawMemos()
     }))))
+    if(import.meta.env.DEV)d.dataset.layoutMemo=id
     d.append(button('ui.done',()=>d.close(),'primary'))
   }
   private review() {
@@ -540,13 +545,17 @@ export class LevelScreen implements Screen {
     ])
     const dialog=modal(this.stage,'result.title',content,'result')
   }
-  previewState(state: 'openings'|'review'|'notes'|'notePage'|'pause'|'howto'|'settings') {
+  previewState(state: 'openings'|'review'|'notes'|'notePage'|'pause'|'display'|'moveMemo', detail?:string, tab?:string) {
     if (!this.actions.preview) return
     if (state==='openings') this.toggleOpenings()
     else if(state==='review') this.review()
-    else if(state==='notes'||state==='notePage') this.openNotes(state==='notePage'?this.level.rules[0]:undefined)
+    else if(state==='notes'||state==='notePage') this.openNotes(detail??(state==='notePage'?this.level.rules[0]:undefined),tab)
     else if(state==='pause') this.pause()
-    else this.actions[state]()
+    else if(state==='display') this.viewSettings()
+    else {
+      const memo=this.session.save.memos.find(memo=>memo.id===detail)
+      if(memo)this.moveMemo(memo.id,memo.x,memo.y)
+    }
   }
   private complete() {
     const { next } = this.actions

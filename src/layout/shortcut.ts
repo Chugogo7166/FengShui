@@ -1,11 +1,12 @@
 import { t } from '../i18n'
 import { button } from '../screens/dom'
 
-export function mountLayoutShortcut(stage: HTMLElement) {
+export function mountLayoutShortcut(stage: HTMLElement, entry: () => string) {
   const positionKey = 'fengshui.layoutShortcutPosition'
   let drag: { pointerId: number; x: number; y: number; left: number; top: number } | undefined
   let dragged = false
-  const open = button('layout.open', () => location.assign('?layout'), 'layout-open')
+  const open = button('layout.open', () => location.assign(entry()), 'layout-open')
+  open.popover = 'manual'
 
   open.addEventListener('click', event => {
     if (dragged && event.detail !== 0) event.stopImmediatePropagation()
@@ -43,7 +44,19 @@ export function mountLayoutShortcut(stage: HTMLElement) {
     if (open.style.left) place(open.offsetLeft, open.offsetTop)
   }
 
-  document.body.append(open)
+  function keepOnTop() {
+    // A modal makes everything outside it inert, including other top-layer elements.
+    const host = [...stage.querySelectorAll('dialog[open]')].at(-1) ?? document.body
+    if (open.parentElement === host && open.matches(':popover-open')) return
+    if (open.matches(':popover-open')) open.hidePopover()
+    host.append(open)
+    open.showPopover()
+  }
+  keepOnTop()
+  new MutationObserver(records => {
+    if (records.some(record => record.target === stage || record.target instanceof HTMLDialogElement)) keepOnTop()
+  }).observe(stage, { childList: true, attributes: true, attributeFilter: ['open'], subtree: true })
+  document.addEventListener('fullscreenchange', keepOnTop)
   const savedPosition = sessionStorage.getItem(positionKey)
   if (savedPosition) {
     const [left, top] = savedPosition.split(',').map(Number)

@@ -50,11 +50,11 @@ export function unlocked(categoryId:string,index:number) {
   const cat=campaigns.categories.find(c=>c.id===categoryId)
   return !!cat&&(index===0||Boolean(progress.levels[cat.levels[index-1]]?.cleared))
 }
-export function levelList(nav:Navigation,categoryId:string):Screen {
-  let page=0
+export function levelList(nav:Navigation,categoryId:string,initialPage=0):Screen {
   const root=el('main','list-screen'+(categoryId==='home'?' home-list':''))
   if(categoryId==='home')root.style.backgroundImage='url('+listArt+')'
   const cat=campaigns.categories.find(c=>c.id===categoryId)??campaigns.categories[0]
+  let page=Math.max(0,Math.min(initialPage,Math.ceil(cat.total/cat.tabSize)-1))
   const render=()=>{
     const complete=cat.levels.filter(id=>progress.levels[id]?.cleared).length
     const tabs=el('nav','list-tabs',Array.from({length:Math.ceil(cat.total/cat.tabSize)},(_,i)=>button('levelList.range',()=>{page=i;render()},'tab '+(i===page?'active':''),{

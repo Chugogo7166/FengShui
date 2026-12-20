@@ -9,12 +9,14 @@ import { applyLocale, t } from './i18n'
 import { platform } from './platform'
 import { el } from './screens/dom'
 import { LevelScreen } from './screens/level'
-import { category, howto, levelList, quit, settings, title, unlocked } from './screens/menu'
-import { Router, type Route } from './screens/router'
+import { category, credits, howto, levelList, quit, settings, title, unlocked } from './screens/menu'
+import { confirmation, Router, unpublishConfirmation, type Route } from './screens/router'
 import { communityScreen, editorScreen } from './screens/community'
+import { editorBatch } from './editor/screen'
 import { observeLayout, previewLayout } from './layout/runtime'
 import { mountLayoutShortcut } from './layout/shortcut'
-import { languages, preferences } from './state/progress'
+import { layoutEntry, readScenario, scenarioRoutes } from './layout/scenarios'
+import { languages, preferences, progress } from './state/progress'
 import { Session as PreviewSession } from './state/session'
 import { solutionBoard } from './data/validation'
 import type { Layout } from './layout/schema'
@@ -26,7 +28,14 @@ document.querySelector('#app')!.append(stage)
 mountStage(stage)
 observeLayout(stage)
 const params = new URLSearchParams(location.search)
-const scenario = import.meta.env.DEV ? params.get('layout-preview') : null
+const scenario = import.meta.env.DEV && params.has('layout-preview') ? readScenario(params.get('layout-preview')) : null
+const entryRoute=scenario&&params.has('layout-route')?scenarioRoutes[readScenario(params.get('layout-route'))]:undefined
+const entryLevel=entryRoute==='level'?params.get('layout-level'):null
+const entryCategory=campaigns.categories.find(category=>entryLevel
+  ?category.levels.includes(entryLevel)
+  :category.id===params.get('layout-category'))
+const entryPage=entryRoute==='levelList'?Number(params.get('layout-page')):0
+const practice=Boolean(scenario)&&params.get('layout-practice')==='1'
 const englishScenario = scenario === 'english' || scenario === 'completeEnglish'
 if (englishScenario) {
   preferences.language='en'
@@ -38,8 +47,9 @@ if (scenario) {
   if(previewLanguage)preferences.language=previewLanguage
 }
 applyLocale()
-let categoryId='home'
-let levelId=scenario ? 'home-002' : 'home-001'
+let categoryId=entryRoute?entryCategory?.id??'home':'home'
+let levelId=entryLevel&&entryCategory?entryLevel:scenario?'home-002':'home-001'
+let listPage=Number.isInteger(entryPage)?entryPage:0
 let carry:Session|undefined
 document.addEventListener('pointerdown',enableAudio,{once:true})
 document.addEventListener('keydown',enableAudio,{once:true})
@@ -47,29 +57,31 @@ const nav={
   stage,
   preview: Boolean(scenario),
   go:(route:Route)=>router.go(route),
-  category:(id:string)=>{categoryId=id;router.go('levelList')},
+  category:(id:string)=>{categoryId=id;listPage=0;router.go('levelList')},
   level:(id:string)=>{levelId=id;router.go('level')},
   quit:()=>{if(!scenario)platform.quit();quit(nav)},
 }
 const router:Router=new Router(root,route=>{
   if(route==='title')return title(nav)
   if(route==='category')return category(nav)
-  if(route==='levelList')return levelList(nav,categoryId)
+  if(route==='levelList')return levelList(nav,categoryId,listPage)
   if(route==='level'){
     const cat=campaigns.categories.find(c=>c.id===categoryId)
     const index=cat?.levels.indexOf(levelId)??-1
     const level=levels[levelId]
     if(!level||index<0||(!scenario&&!unlocked(categoryId,index)))return levelList(nav,categoryId)
-    const next=scenario==='completeLast'?undefined:cat?.levels[index+1]
+    const next=scenario==='completeLast'||practice?undefined:cat?.levels[index+1]
     const solved=scenario?.startsWith('complete')
-    const prior=carry??(scenario?new PreviewSession(level,furniture,rules,solved?{
+    const saved=entryLevel===levelId?progress.levels[levelId]:undefined
+    const prior=carry??(scenario?new PreviewSession(level,furniture,rules,saved??(solved?{
       board:solutionBoard(level),cleared:false,memos:[],
-    }:undefined):undefined)
+    }:undefined)):undefined)
     carry=undefined
     return new LevelScreen(stage,level,{
       list:()=>nav.go('levelList'),title:()=>nav.go('title'),quit:nav.quit,
       next:next?()=>nav.level(next):undefined,howto:()=>howto(stage),settings:()=>settings(stage),preview:Boolean(scenario),
       name:englishScenario?t('layout.scenario.longName'):undefined,
+      solution:practice?()=>{}:undefined,
     },prior)
   }
   if(route==='editor')return editorScreen(nav)
@@ -82,20 +94,43 @@ stage.addEventListener('locale-changed',()=>{
   }else router.go(router.route)
 })
 if (scenario) {
-  const routes: Record<string,Route> = {
-    title:'title',category:'category',list:'levelList',level:'level',openings:'level',failed:'level',
-    complete:'level',completeLast:'level',english:'level',completeEnglish:'level',
-    notes:'level',notePage:'level',pause:'level',howto:'level',settings:'level',credits:'title',
-    community:'community',browse:'browse',detail:'ugcDetail',workshop:'workshop',editor:'editor',
+  router.go(entryRoute??scenarioRoutes[scenario])
+  const level=router.current instanceof LevelScreen?router.current:undefined
+  if (scenario==='openings'||params.has('layout-openings')) level?.previewState('openings')
+  const previewDialogs: Partial<Record<typeof scenario,string>> = {
+    failed:'S04.review',complete:'S04.complete',completeLast:'S04.complete',completeEnglish:'S04.complete',
+    notes:'S05',notePage:'S05',pause:'S06',howto:'S07',settings:'S08',credits:'S09',
   }
-  router.go(routes[scenario]??'title')
-  if (router.current instanceof LevelScreen) {
-    if (scenario==='openings') router.current.previewState('openings')
-    if (scenario==='failed'||scenario.startsWith('complete')) router.current.previewState('review')
-    if (scenario==='notes'||scenario==='notePage'||scenario==='pause'||scenario==='howto'||scenario==='settings')
-      router.current.previewState(scenario)
+  const confirmationControls: Record<string,string> = {
+    'confirm.reset.title':'[data-layout-id="S06.restart"], [data-layout-id="result.restart"]',
+    'confirm.title.title':'[data-layout-id="S06.mainMenu"], [data-layout-id="result.mainMenu"]',
+    'confirm.quit.title':'[data-layout-id="S06.quit"], [data-layout-id="S01.quit"]',
   }
-  if (scenario==='credits') stage.querySelector<HTMLButtonElement>('[data-layout-id="S01.credits"]')?.click()
+  const dialogs=params.get('layout-dialogs')??previewDialogs[scenario]??''
+  for (const id of dialogs.split(',')) {
+    if (id==='S04.review'||id==='S04.complete') level?.previewState('review')
+    else if (id==='S05') level?.previewState(scenario==='notePage'?'notePage':'notes',
+      params.get('layout-rule')??undefined,params.get('layout-tab')??undefined)
+    else if (id==='S06') level?.previewState('pause')
+    else if (id==='S07') howto(stage)
+    else if (id==='S08') settings(stage)
+    else if (id==='S09') credits(stage)
+    else if (id==='level.display') level?.previewState('display')
+    else if (id==='notebook.move') level?.previewState('moveMemo',params.get('layout-memo')??undefined)
+    else if (id==='editor.batch') editorBatch(stage)
+    else if (id==='category.soon') stage.querySelector<HTMLButtonElement>('[data-layout-id="S02.site"]')?.click()
+    else if (id==='confirm.quit.action') quit(nav)
+    else if (id==='confirm.unpublish.title') unpublishConfirmation(stage,()=>{},()=>{})
+    else {
+      const type=(['quit','reset','title','delete'] as const).find(type=>id==='confirm.'+type+'.title')
+      if (!type) continue
+      const selector=confirmationControls[id]
+      const top=[...stage.querySelectorAll('dialog[open]')].at(-1)??stage
+      const source=selector?top.querySelector<HTMLButtonElement>(selector):null
+      if (source) source.click()
+      else confirmation(stage,type,()=>{})
+    }
+  }
   window.addEventListener('layout-preview',event=>{
     const {layout,assets}=(event as CustomEvent<{layout:Layout;assets:Record<string,string>}>).detail
     previewLayout(layout,assets)
@@ -104,9 +139,9 @@ if (scenario) {
   if(params.has('layout')) {
     const { mountLayoutPanel } = await import('./layout/panel')
     stage.remove()
-    mountLayoutPanel(document.querySelector('#app')!)
+    mountLayoutPanel(document.querySelector('#app')!, params)
   } else {
     router.go('title')
-    mountLayoutShortcut(stage)
+    mountLayoutShortcut(stage,()=>layoutEntry(stage,router.route,categoryId))
   }
 } else router.go('title')

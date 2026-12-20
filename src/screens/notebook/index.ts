@@ -22,11 +22,10 @@ export function diagram(rule:Rule) {
   return el('div','diagram',[pane(false),el('span','diagram-arrow',['→']),pane(true)])
 }
 export function notebook(stage:HTMLElement, rules:Rule[], current:string[], start:string|undefined,
-  pin:(id:string,event?:PointerEvent)=>void, focus:(id:string)=>void) {
+  pin:(id:string,event?:PointerEvent)=>void, focus:(id:string)=>void, initialTab='all') {
   const order=[...rules].sort((a,b)=>a.notebook.order-b.notebook.order)
   let chosen=start
-  let tab='all'
-  let dialog:HTMLDialogElement
+  let tab=tabs.includes(initialTab)?initialTab:'all'
   const tipArt=stage.querySelector('.tips')?.cloneNode(true) as HTMLElement|undefined
   if(tipArt){
     delete tipArt.dataset.layoutId
@@ -37,6 +36,8 @@ export function notebook(stage:HTMLElement, rules:Rule[], current:string[], star
   const body=el('div','book-content')
   const update = () => {
     const rule=order.find(r=>r.id===chosen)
+    body.dataset.layoutRule=rule?.id??''
+    body.dataset.layoutTab=tab
     const select=(id:string)=>{chosen=id;focus(id);update()}
     const view=tab==='all'?order:order.filter(r=>r.room===tab)
     const side=layoutItem('S05.tabs',el('nav','book-tabs',[button('notebook.index',()=>{tab='all';chosen=undefined;update()},'tab')]))
@@ -81,6 +82,6 @@ export function notebook(stage:HTMLElement, rules:Rule[], current:string[], star
     body.replaceChildren(...(tipArt?[tipArt]:[]),pages,side)
   }
   update()
-  dialog=modal(stage,'notebook.title',body,'notebook-modal')
+  const dialog=modal(stage,'notebook.title',body,'notebook-modal')
   return dialog
 }

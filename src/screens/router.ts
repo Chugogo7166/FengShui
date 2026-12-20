@@ -52,3 +52,13 @@ export function confirmation(stage: HTMLElement, type: 'quit'|'reset'|'title'|'d
   safe.focus()
   return dialog
 }
+
+export function unpublishConfirmation(stage: HTMLElement, removeLocal:()=>void, removePublished:()=>void) {
+  const keep=button('confirm.delete.local',()=>{dialog.close();removeLocal()},'danger')
+  const all=button('confirm.unpublish.action',()=>{dialog.close();removePublished()},'danger')
+  const cancel=button('ui.cancel',()=>dialog.close(),'primary')
+  const content=el('div','',[el('p','',[t('confirm.unpublish.body')]),el('footer','dialog-actions',[keep,all,cancel])])
+  const dialog=modal(stage,'confirm.unpublish.title',content,'confirm')
+  cancel.focus()
+  return dialog
+}

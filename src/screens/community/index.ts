@@ -9,7 +9,7 @@ import { t } from '../../i18n'
 import { button, el } from '../dom'
 import { LevelScreen } from '../level'
 import { howto, settings } from '../menu'
-import { confirmation, modal, screenIds, type Route, type Screen } from '../router'
+import { confirmation, screenIds, unpublishConfirmation, type Route, type Screen } from '../router'
 
 export const editorScreen=editor
 let selected:string|undefined
@@ -84,11 +84,11 @@ export function communityScreen(nav:CommunityNavigation,route:Route):Screen {
           ...(draft.publicCopy?[button('community.unpublish',()=>{storeDraft({...draft,publicCopy:undefined,subscribed:false});render()})]:[])]),
           button('community.delete',()=>confirmation(nav.stage,'delete',()=>{
             if(draft.steamPublished&&draft.steamId){
-              const keep=button('confirm.delete.local',()=>{choice.close();removeDraft(draft.id);render()},'danger')
-              const all=button('confirm.unpublish.action',()=>{choice.close();void hide(draft).then(()=>{if(!drafts().find(d=>d.id===draft.id)?.steamPublished){removeDraft(draft.id);render()}})},'danger')
-              const cancel=button('ui.cancel',()=>choice.close(),'primary')
-              const choice=modal(nav.stage,'confirm.unpublish.title',el('div','',[el('p','',[t('confirm.unpublish.body')]),el('footer','dialog-actions',[keep,all,cancel])]),'confirm')
-              cancel.focus()
+              unpublishConfirmation(nav.stage,()=>{removeDraft(draft.id);render()},()=>{
+                void hide(draft).then(()=>{
+                  if(!drafts().find(d=>d.id===draft.id)?.steamPublished){removeDraft(draft.id);render()}
+                })
+              })
             }
             else {removeDraft(draft.id);render()}
           }),'danger'),
