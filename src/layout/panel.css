@@ -17,3 +17,28 @@
 .layout-status{min-height:2.5em;color:#235f57}
 .layout-coordinates{color:#5d5750;font-variant-numeric:tabular-nums}
 @media(max-width:720px){.layout-body{grid-template-columns:1fr 210px}.layout-bar{gap:8px;padding:8px}.layout-inspector{padding:10px}}
+.layout-stage{position:relative}
+.layout-guides{position:absolute;pointer-events:none;overflow:hidden}
+.layout-grid{position:absolute;inset:0;background-image:linear-gradient(to right,#04635b45 1px,transparent 1px),linear-gradient(to bottom,#04635b45 1px,transparent 1px);background-size:var(--layout-grid-size) var(--layout-grid-size)}
+.layout-guide,.layout-gap{position:absolute;color:#92305c}
+.layout-guide-x{height:100%;border-left:1px solid}
+.layout-guide-y{width:100%;border-top:1px solid}
+.layout-gap{font:600 12px system-ui;text-shadow:0 0 3px white;white-space:nowrap}
+.layout-gap-x{border-top:1px solid;text-align:center}
+.layout-gap-y{border-left:1px solid;display:grid;align-items:center;padding-left:4px}
+.layout-inspector label:has(input[type=checkbox]){display:flex;align-items:center;gap:8px}
+.layout-inspector input[type=checkbox]{width:auto;min-height:auto;margin:0}
+.layout-switches{display:grid;gap:7px}
+.layout-inspector summary{cursor:pointer}
+.layout-tree{max-height:246px;min-height:50px;overflow:auto;border:1px solid #d7d1c6;border-radius:5px;padding:4px}
+.layout-tree ul,.layout-diff ul{margin:0;padding:0 0 0 12px;list-style:none}
+.layout-tree>ul,.layout-diff{padding:0}
+.layout-tree ul:empty{display:none}
+.layout-layer{display:grid;grid-template-columns:24px minmax(0,1fr) 30px;gap:2px;margin-bottom:2px}
+.layout-layer button{width:100%;height:auto;min-height:29px;padding:3px}
+.layout-layer-name{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.layout-layer-name[aria-pressed=true]{background:#c7e8df;border-color:#448c7f}
+.layout-diff{max-height:180px;overflow:auto;overflow-wrap:anywhere;list-style:none;font-size:13px}
+.layout-diff>li+li{margin-top:8px}
+.layout-layer button.icon{font:15px/1 system-ui;padding:2px}
+.layout-inspector>:not(.layout-tree){flex-shrink:0}

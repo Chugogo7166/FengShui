@@ -6,7 +6,7 @@
 
 | 工作 | 指令或做法 |
 | --- | --- |
-| 開發 | `npm run dev`。Vite 更新畫面與資料時會重載。 |
+| 開發 | `npm run dev`。啟動後終端機會列出遊玩模式與介面編輯模式網址；Vite 更新畫面與資料時會重載。 |
 | 引擎測試 | `npm test`。包含六個基礎元件、組合元件、旋轉遮罩、碰撞、門窗、復原及全部官方參考解。 |
 | 語系 | 編輯 `data/source/strings.tsv`；`npm run text:export` 匯出，簡中以 OpenCC 補齊。01–10 後的關名由生成器維護。 |
 | 資產 | 美術原檔放入 `assets/raw/`；`npm run assets:build` 產生圖集、兩套解析度、背景與檢查報告。開發時可並行執行 `npm run assets:watch`。 |

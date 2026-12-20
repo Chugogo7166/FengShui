@@ -508,3 +508,41 @@ layout.scenario.settings	layout	S08 設定		S08 Settings
 layout.scenario.credits	layout	S09 製作誌		S09 Credits
 layout.scenario.detail	layout	S12 作品詳情		S12 Workshop Item
 layout.position	layout	目前位置 {x}, {y} · {w} × {h}		Position {x}, {y} · {w} × {h}
+layout.undo	layout	上一步		Undo
+layout.redo	layout	下一步		Redo
+layout.search	layout	搜尋圖層		Search layers
+layout.multiSelect	layout	多選圖層		Select multiple layers
+layout.layerName	layout	{name}		{name}
+layout.lock	layout	鎖定圖層		Lock layer
+layout.unlock	layout	解鎖圖層		Unlock layer
+layout.collapse	layout	收合群組		Collapse group
+layout.expand	layout	展開群組		Expand group
+layout.grid	layout	顯示編輯格線		Show layout grid
+layout.snapGrid	layout	吸附至格線		Snap to grid
+layout.snapObjects	layout	智慧參考線與吸附		Smart guides and snapping
+layout.gridSize	layout	格線間距		Grid spacing
+layout.left	layout	← 左移 1 px		← Left 1 px
+layout.right	layout	右移 1 px →		Right 1 px →
+layout.up	layout	↑ 上移 1 px		↑ Up 1 px
+layout.down	layout	↓ 下移 1 px		↓ Down 1 px
+layout.align	layout	微調與對齊		Nudge and align
+layout.alignLeft	layout	靠左對齊		Align left
+layout.alignRight	layout	靠右對齊		Align right
+layout.alignTop	layout	靠上對齊		Align top
+layout.alignBottom	layout	靠下對齊		Align bottom
+layout.alignCenterX	layout	水平置中		Align horizontal centers
+layout.alignCenterY	layout	垂直置中		Align vertical centers
+layout.spaceX	layout	水平等距		Distribute horizontal gaps
+layout.spaceY	layout	垂直等距		Distribute vertical gaps
+layout.spacingError	layout	所選圖層太寬或太高，無法在目前範圍內等距排列。		Selected layers need more space for equal gaps.
+layout.boundsError	layout	調整後的位移超出可儲存範圍。		The resulting offsets exceed the supported range.
+layout.absoluteX	layout	畫布位置 X		Canvas X
+layout.absoluteY	layout	畫布位置 Y		Canvas Y
+layout.gap	layout	{distance} px		{distance} px
+layout.art	layout	素材與覆寫		Artwork and overrides
+layout.image	layout	圖片		Image
+layout.diffCount	layout	儲存前檢查（{count} 個已變更圖層）		Review before saving ({count} changed layers)
+layout.diffAdded	layout	新增 {id}		Added {id}
+layout.diffRemoved	layout	移除 {id}		Removed {id}
+layout.diffUpdated	layout	調整 {id}		Updated {id}
+layout.diffValue	layout	{field}　{before} → {after}		{field}  {before} → {after}

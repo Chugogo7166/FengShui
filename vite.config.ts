@@ -1,13 +1,27 @@
 import { spawn } from 'node:child_process'
 import { resolve, sep } from 'node:path'
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 import { layoutServer } from './scripts/layout-server'
+
+function devModeUrls():Plugin{
+  return {
+    name:'dev-mode-urls',
+    configureServer(server){
+      server.httpServer?.once('listening',()=>{
+        const base=server.resolvedUrls?.local[0]
+        if(!base)return
+        server.config.logger.info('\n  遊玩模式:     '+new URL('/',base).href)
+        server.config.logger.info('  介面編輯模式: '+new URL('/?layout',base).href+'\n')
+      })
+    },
+  }
+}
 
 export default defineConfig({
   base:'./',
   build:{target:'es2022'},
   server:{host:'127.0.0.1',watch:{ignored:['**/public/layout-art/**']}},
-  plugins:[layoutServer(),{
+  plugins:[devModeUrls(),layoutServer(),{
     name:'watch-production-art',
     configureServer(server){
       const folders=['assets/raw','assets/reference'].map(folder=>resolve(folder))
