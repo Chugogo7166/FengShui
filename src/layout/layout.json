@@ -2,16 +2,16 @@
   "version": 1,
   "elements": {
     "S01.community": {
-      "x": -85,
+      "x": -92,
       "y": 27
     },
     "S01.start": {
-      "x": -75,
-      "y": 26
+      "x": -135,
+      "y": 23
     },
     "S01.settings": {
-      "x": -134,
-      "y": 16
+      "x": -137,
+      "y": 27
     },
     "S01.commissionBook": {
       "x": -36,

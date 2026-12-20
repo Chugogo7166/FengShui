@@ -14,8 +14,9 @@ const save = z.object({
     memos: z.array(z.object({ id: z.string(), x: z.number(), y: z.number() })).max(4),
   })),
 })
+export const languages = ['zh-Hant','zh-Hans','en'] as const
 const settings = z.object({
-  language: z.enum(['zh-Hant','zh-Hans','en']), textSize: z.number().min(1).max(1.4),
+  language: z.enum(languages), textSize: z.number().min(1).max(1.4),
   drawing:z.object({grid:z.boolean(),names:z.boolean(),facing:z.boolean(),fortune:z.boolean(),access:z.boolean(),faults:z.boolean()}).default({grid:true,names:false,facing:true,fortune:false,access:false,faults:true}),
   music: z.number().min(0).max(1), sound: z.number().min(0).max(1),
 })

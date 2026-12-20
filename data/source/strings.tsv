@@ -465,6 +465,8 @@ layout.exit	layout	返回遊戲		Back to Game
 layout.scenario	layout	預覽情境		Preview Scenario
 layout.preview	layout	遊戲預覽		Game Preview
 layout.resolution	layout	畫面比例		Aspect Ratio
+layout.language	layout	預覽語系		Preview Language
+layout.languageAuto	layout	自動（{language}）		Auto ({language})
 layout.object	layout	元件		Element
 layout.select	layout	選擇元件		Select an Element
 layout.x	layout	水平位移 X		Offset X
@@ -511,6 +513,13 @@ layout.position	layout	目前位置 {x}, {y} · {w} × {h}		Position {x}, {y} ·
 layout.undo	layout	上一步		Undo
 layout.redo	layout	下一步		Redo
 layout.search	layout	搜尋圖層		Search layers
+layout.inspector	layout	編輯面板		Editor panel
+layout.layers	layout	圖層		Layers
+layout.properties	layout	圖層屬性		Layer properties
+layout.canvas	layout	畫布設定		Canvas settings
+layout.selectLayer	layout	選取一個圖層以調整位置、尺寸和層次。		Select a layer to edit its position, size, and stacking order.
+layout.layersSelected	layout	已選取 {count} 個圖層，可一起微調與對齊。		{count} layers selected. Nudge or align them together.
+layout.noLayerMatches	layout	找不到符合搜尋的圖層。		No layers match your search.
 layout.multiSelect	layout	多選圖層		Select multiple layers
 layout.layerName	layout	{name}		{name}
 layout.lock	layout	鎖定圖層		Lock layer

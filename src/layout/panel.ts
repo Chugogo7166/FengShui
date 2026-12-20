@@ -1,5 +1,6 @@
 import { button, el, icon } from '../screens/dom'
 import { t } from '../i18n'
+import { languages, preferences } from '../state/progress'
 import { layoutSchema, type Layout, type Placement } from './schema'
 import { anchors, clampOffset, extent, layoutEntries, snapAxis, type Axis, type Bounds } from './editing'
 import defaults from './layout.json'
@@ -62,6 +63,8 @@ export function mountLayoutPanel(app: HTMLElement) {
   }
   const scene=el('select','',scenarios.map(id=>option(id,t('layout.scenario.'+id))))
   const size=el('select','',[option('wide','1920 × 1080'),option('deck','1280 × 800')])
+  const automaticLanguage=option('','')
+  const language=el('select','',[automaticLanguage,...languages.map(id=>option(id,t('language.'+id)))])
   const search=el('input');search.type='search'
   const tree=el('div','layout-tree')
   const multi=el('input');multi.type='checkbox'
@@ -74,15 +77,20 @@ export function mountLayoutPanel(app: HTMLElement) {
   const canvas=el('div','layout-guides',[el('div','layout-grid')])
   const diffList=el('ul','layout-diff')
   const diffCount=el('summary')
-  const differences=el('details','',[diffCount,diffList])
+  const differences=el('details','layout-review',[diffCount,diffList])
   const frame=el('iframe')
   frame.title=t('layout.preview')
   const stage=el('div','layout-stage',[frame,canvas])
   const coordinates=el('p','layout-coordinates')
+  const selectionHint=el('p','layout-hint')
   const status=el('p','layout-status')
   status.setAttribute('role','status')
   const say=(key:string)=>{status.textContent=t(key)}
-  const label=(key:string,node:HTMLElement)=>{node.setAttribute('aria-label',t(key));return el('label','',[t(key),node])}
+  const label=(key:string,node:HTMLElement)=>{
+    const caption=t(key)
+    node.setAttribute('aria-label',caption)
+    return el('label','',[el('span','',[caption]),node])
+  }
   const doc=()=>frame.contentDocument
   const activeSurface=()=>{
     const surfaces=Array.from(doc()?.querySelectorAll<HTMLElement>('[data-layout-surface]')??[])
@@ -165,12 +173,16 @@ export function mountLayoutPanel(app: HTMLElement) {
         select.setAttribute('aria-pressed',String(selected.has(id)))
         select.title=id
         select.dataset.layoutTreeFocus=id
-        const lock=icon(isLocked(id)?'🔒':'🔓',isLocked(id)?'layout.unlock':'layout.lock',()=>{
+        const layerLocked=isLocked(id)
+        const lock=icon('',layerLocked?'layout.unlock':'layout.lock',()=>{
           const key=lockKey(id)
           if(locked.has(key))locked.delete(key)
           else locked.add(key)
           list()
         })
+        lock.className='layout-layer-icon layout-lock'
+        lock.dataset.locked=String(layerLocked)
+        lock.append(el('span','layout-lock-symbol'))
         lock.dataset.layoutTreeFocus='lock:'+id
         lock.disabled=!editing
         const isClosed=!term&&collapsed.has(id)
@@ -180,12 +192,18 @@ export function mountLayoutPanel(app: HTMLElement) {
           renderTree()
         }):el('span')
         toggle.dataset.layoutTreeFocus='toggle:'+id
-        if(toggle.tagName==='BUTTON')toggle.setAttribute('aria-expanded',String(!isClosed))
+        if(toggle.tagName==='BUTTON'){
+          toggle.className='layout-layer-icon'
+          toggle.setAttribute('aria-expanded',String(!isClosed))
+        }
         rows.append(el('li','',[el('div','layout-layer',[toggle,select,lock]),isClosed?null:child]))
       }
       return rows
     }
-    tree.replaceChildren(branch(''))
+    const rows=branch('')
+    tree.replaceChildren(term&&!rows.childElementCount
+      ?el('p','layout-hint',[t('layout.noLayerMatches')])
+      :rows)
     if(focused)Array.from(tree.querySelectorAll<HTMLElement>('button')).find(node=>node.dataset.layoutTreeFocus===focused)?.focus({preventScroll:true})
   }
   function clearSelection(id='') { selected.clear(); if(id)selected.add(id); selection=id }
@@ -266,6 +284,11 @@ export function mountLayoutPanel(app: HTMLElement) {
       fields[key].disabled=!canEdit
     }
     if(moving)return
+    positionFields.hidden=selected.size!==1
+    selectionHint.hidden=selected.size===1
+    selectionHint.textContent=selected.size>1
+      ?t('layout.layersSelected',{count:selected.size})
+      :t('layout.selectLayer')
     replace.disabled=!canEdit
     reset.disabled=!canEdit||selection.startsWith('@')||!item
     remove.disabled=!canEdit||!selection.startsWith('@')
@@ -339,15 +362,29 @@ export function mountLayoutPanel(app: HTMLElement) {
     finishDrag()
     editing=!editing
     switchMode.textContent=t(editing?'layout.play':'layout.edit')
+    switchMode.classList.toggle('is-playing',!editing)
     drawGuides()
     list()
   })
   search.oninput=()=>renderTree()
+  function loadPreview() {
+    const defaultLanguage=scene.value==='english'||scene.value==='completeEnglish'?'en':preferences.language
+    automaticLanguage.textContent=t('layout.languageAuto',{language:t('language.'+defaultLanguage)})
+    frameObserver?.disconnect()
+    frame.src='?'+new URLSearchParams({
+      'layout-preview':scene.value,
+      'layout-language':language.value||defaultLanguage,
+    })
+  }
   scene.onchange=()=>{
     finishDrag()
     clearSelection()
     tree.replaceChildren()
-    frame.src='?layout-preview='+scene.value
+    loadPreview()
+  }
+  language.onchange=()=>{
+    finishDrag()
+    loadPreview()
   }
   size.onchange=()=>{stage.dataset.size=size.value}
   frame.onload=()=>{
@@ -559,21 +596,47 @@ export function mountLayoutPanel(app: HTMLElement) {
     diffCount.textContent=t('layout.diffCount',{count:changes.length})
     diffList.replaceChildren(...changes)
   }
-  const bar=el('header','layout-bar',[el('h1','',[t('layout.open')]),label('layout.scenario',scene),label('layout.resolution',size),
-    switchMode,button('layout.exit',()=>location.assign(location.pathname))])
+  search.placeholder=t('layout.search')
+  switchMode.classList.add('layout-mode')
+  save.classList.add('layout-save')
+  const heading=(key:string)=>el('h2','layout-section-title',[t(key)])
+  const disclosure=(key:string,content:HTMLElement)=>el('details','layout-disclosure',[
+    el('summary','',[t(key)]),content,
+  ])
+  const positionFields=el('div','layout-position',[
+    coordinates,
+    el('div','layout-fields',[label('layout.absoluteX',absolute.x),label('layout.absoluteY',absolute.y)]),
+    el('div','layout-fields',[...properties.map(key=>label('layout.'+key,fields[key]))]),
+  ])
+  const bar=el('header','layout-bar',[
+    el('h1','',[t('layout.open')]),
+    el('div','layout-preview-options',[
+      label('layout.scenario',scene),label('layout.resolution',size),label('layout.language',language),
+    ]),
+    el('div','layout-bar-actions',[switchMode,button('layout.exit',()=>location.assign(location.pathname))]),
+  ])
   const inspector=el('aside','layout-inspector',[
-    el('div','layout-fields',[undo,redo]),
-    el('div','layout-switches',[label('layout.grid',showGrid),label('layout.snapGrid',snapGrid),
-      label('layout.snapObjects',snapObjects),label('layout.gridSize',spacing)]),
-    label('layout.search',search),label('layout.multiSelect',multi),tree,coordinates,
-    el('div','layout-fields',[label('layout.absoluteX',absolute.x),label('layout.absoluteY',absolute.y),
-      ...properties.map(key=>label('layout.'+key,fields[key]))]),
-    el('details','',[el('summary','',[t('layout.align')]),el('div','layout-fields',[...nudges,...alignControls])]),
-    el('details','',[el('summary','',[t('layout.art')]),el('div','layout-fields',[replace,add,remove,reset])]),
-    file,differences,save,status,
+    el('div','layout-inspector-header',[heading('layout.inspector'),el('div','layout-history',[undo,redo])]),
+    el('div','layout-inspector-scroll',[
+      el('section','layout-section layout-layers',[
+        el('div','layout-section-header',[heading('layout.layers'),label('layout.multiSelect',multi)]),
+        search,tree,
+      ]),
+      el('section','layout-section',[
+        heading('layout.properties'),selectionHint,positionFields,
+        disclosure('layout.align',el('div','layout-fields',[...nudges,...alignControls])),
+        disclosure('layout.art',el('div','layout-fields',[replace,add,remove,reset])),
+      ]),
+      el('section','layout-section',[
+        heading('layout.canvas'),
+        el('div','layout-switches',[label('layout.grid',showGrid),label('layout.snapGrid',snapGrid),
+          label('layout.snapObjects',snapObjects),label('layout.gridSize',spacing)]),
+      ]),
+    ]),
+    el('div','layout-inspector-footer',[file,differences,save,status]),
   ])
   app.replaceChildren(el('main','layout-workspace',[bar,el('div','layout-body',[stage,inspector])]))
-  frame.src='?layout-preview=title'
+  loadPreview()
   fetch('/__layout').then(async response=>{
     if(!response.ok)throw new Error(String(response.status))
     const data=await response.json()

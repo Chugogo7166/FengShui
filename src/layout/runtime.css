@@ -1,3 +1,4 @@
+.layout-open{position:fixed;right:14px;top:14px;z-index:100;font:600 14px system-ui;min-height:36px;padding:5px 10px;touch-action:none;user-select:none}
 .layout-decorations{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:3}
 .layout-decorations>div{position:absolute;top:0;left:0;pointer-events:none}
 .title-clipboard{position:absolute;background-size:100% 100%;background-repeat:no-repeat}

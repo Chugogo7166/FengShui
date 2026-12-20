@@ -13,8 +13,8 @@ import { category, howto, levelList, quit, settings, title, unlocked } from './s
 import { Router, type Route } from './screens/router'
 import { communityScreen, editorScreen } from './screens/community'
 import { observeLayout, previewLayout } from './layout/runtime'
-import { button } from './screens/dom'
-import { preferences } from './state/progress'
+import { mountLayoutShortcut } from './layout/shortcut'
+import { languages, preferences } from './state/progress'
 import { Session as PreviewSession } from './state/session'
 import { solutionBoard } from './data/validation'
 import type { Layout } from './layout/schema'
@@ -27,9 +27,15 @@ mountStage(stage)
 observeLayout(stage)
 const params = new URLSearchParams(location.search)
 const scenario = import.meta.env.DEV ? params.get('layout-preview') : null
-if (scenario === 'english' || scenario === 'completeEnglish') {
+const englishScenario = scenario === 'english' || scenario === 'completeEnglish'
+if (englishScenario) {
   preferences.language='en'
   preferences.textSize=1.4
+}
+if (scenario) {
+  const requestedLanguage=params.get('layout-language')
+  const previewLanguage=languages.find(language=>language===requestedLanguage)
+  if(previewLanguage)preferences.language=previewLanguage
 }
 applyLocale()
 let categoryId='home'
@@ -63,7 +69,7 @@ const router:Router=new Router(root,route=>{
     return new LevelScreen(stage,level,{
       list:()=>nav.go('levelList'),title:()=>nav.go('title'),quit:nav.quit,
       next:next?()=>nav.level(next):undefined,howto:()=>howto(stage),settings:()=>settings(stage),preview:Boolean(scenario),
-      name:scenario==='english'||scenario==='completeEnglish'?t('layout.scenario.longName'):undefined,
+      name:englishScenario?t('layout.scenario.longName'):undefined,
     },prior)
   }
   if(route==='editor')return editorScreen(nav)
@@ -101,8 +107,6 @@ if (scenario) {
     mountLayoutPanel(document.querySelector('#app')!)
   } else {
     router.go('title')
-    const open=button('layout.open',()=>location.assign('?layout'),'layout-open')
-    document.body.append(open)
-    stage.addEventListener('locale-changed',()=>{open.textContent=t('layout.open')})
+    mountLayoutShortcut(stage)
   }
 } else router.go('title')
