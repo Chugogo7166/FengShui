@@ -15,20 +15,21 @@ import { Session } from '../../state/session'
 import { button, buttonText, el, icon, position } from '../dom'
 import { diagram, notebook } from '../notebook'
 import { confirmation, modal, type Screen } from '../router'
+import { layoutItem, layoutSurface } from '../../layout/runtime'
 
 const rotated=(r:Pose['r'])=>((r+1)%4) as Pose['r']
 const symbols:Record<string,string>={bed_double:'▰',sofa:'▤',tv_stand:'▣',dresser:'◒',plant:'♧',stove:'♨',sink:'◉',fridge:'▥',aquarium:'◈',prep:'▧',wardrobe:'▥'}
-export type LevelActions = { list():void; next?:()=>void; title():void; quit():void; howto():void; settings():void; solution?:(session:Session)=>void; name?:string }
+export type LevelActions = { list():void; next?:()=>void; title():void; quit():void; howto():void; settings():void; solution?:(session:Session)=>void; name?:string; preview?:boolean }
 
 export class LevelScreen implements Screen {
-  private root=el('main','level-screen')
+  private root=layoutSurface('S04',el('main','level-screen'))
   private surface=el('div','board-surface')
   private boardLabels=el('div','board-labels')
   private controls=el('div','board-controls')
-  private tray=el('aside','tray')
-  private tips=el('div','tips paper')
-  private tools=el('div','top-tools')
-  private properties=el('aside','properties paper')
+  private tray=layoutItem('S04.tray',el('aside','tray'))
+  private tips=layoutItem('S04.tips',el('div','tips paper'))
+  private tools=layoutItem('S04.tools',el('div','top-tools'))
+  private properties=layoutItem('S04.properties',el('aside','properties paper'))
   private status=el('div','level-status')
   private memoHost=el('div','memos')
   private cell:number
@@ -61,7 +62,7 @@ export class LevelScreen implements Screen {
     position(this.controls,...this.origin,w,h)
     this.painter=new BoardPainter(this.surface,this.cell,()=>{this.drawProperties();this.drawTray()})
     this.unsubscribe=this.session.subscribe(event=>{
-      if(event.type==='changed'&&!actions.solution&&!saveLevel(level.id,this.session.save))this.say('level.saveError')
+      if(event.type==='changed'&&!actions.preview&&!actions.solution&&!saveLevel(level.id,this.session.save))this.say('level.saveError')
       if(event.type==='ruleChanged'&&event.pass && event.id in effects.ruleChanged) {
         const effect=effects.ruleChanged[event.id as keyof typeof effects.ruleChanged]
         this.celebrate(effect.pass)
@@ -69,7 +70,7 @@ export class LevelScreen implements Screen {
       }
       if(event.type==='levelCleared'){
         playEffect(effects.levelCleared)
-        if(!actions.solution)platform.achievement?.('FIRST_COMMISSION')
+        if(!actions.preview&&!actions.solution)platform.achievement?.('FIRST_COMMISSION')
       }
     })
     this.keyboard=event=>{
@@ -103,10 +104,10 @@ export class LevelScreen implements Screen {
       el('span','compass',[t('direction.N'),' ▲']),
     ]),425,908,1068,90)
     this.status.setAttribute('role','status')
-    const cover=button('notebook.title',()=>this.openNotes(),'notebook-cover')
+    const cover=layoutItem('S04.notebook',button('notebook.title',()=>this.openNotes(),'notebook-cover'))
     cover.setAttribute('aria-label',t('notebook.title'))
     cover.replaceChildren(el('span','',[t('notebook.cover')]))
-    const send=button('level.submit',()=>this.review(),'send')
+    const send=layoutItem('S04.submit',button('level.submit',()=>this.review(),'send'))
     send.setAttribute('aria-label',t('level.submit'))
     send.append(el('small','',[t('level.submitCaption')]))
     this.root.append(paper,this.surface,this.boardLabels,this.controls,frame,this.tips,this.tools,this.tray,
@@ -515,6 +516,7 @@ export class LevelScreen implements Screen {
     if(this.held){this.say('level.dropBeforeReview');return}
     const result=this.session.submit()
     if(result.pass)this.actions.solution?.(this.session)
+    if(result.pass&&!this.actions.solution){this.complete();return}
     const groups=this.level.checkpoints.map(cp=>el('section','review-group',[el('h3','',[t(cp.label)]),...cp.rules.map(id=>{
       const rule:Rule=rules[id],pass=this.session.results[id].pass
       const text=t(pass?rule.good.name:rule.bad.name)+'　'+t(pass?'status.good':'status.bad')
@@ -528,23 +530,58 @@ export class LevelScreen implements Screen {
       button(result.missing.length?'result.missing':'result.trayYes',()=>{dialog.close();this.tray.querySelector('button')?.focus()},result.missing.length?'bad':'good',{n:result.missing.length}),
       ...(!result.legal?[el('p','bad',[t('result.illegal')])]:[]),
     ])
-    const leaves=result.pass?[button('result.stay',()=>dialog.close()),button('result.list',()=>{dialog.close();this.actions.list()})]:[button('result.edit',()=>dialog.close(),'primary')]
+    const leaves=result.pass?[button('result.stay',()=>dialog.close()),button('result.list',()=>{dialog.close();this.actions.list()})]:
+      [layoutItem('S04.review.edit',button('result.edit',()=>dialog.close(),'primary'))]
     if(result.pass&&this.actions.next)leaves.push(button('result.next',()=>{dialog.close();this.actions.next?.()},'primary'))
     const failures=Object.values(this.session.results).filter(r=>!r.pass).length+Number(!access)+Number(Boolean(result.missing.length))+Number(!result.legal)
     const content=el('div','result-content',[
       el('h3','',[t(result.pass?'result.pass':'result.fail',{n:failures}),result.pass?el('span','approval',[t('result.approved')]):null]),
-      el('div','review-scroll',[...groups,overall]),el('footer','dialog-actions',leaves),
+      layoutItem('S04.review.checks',el('div','review-scroll',[...groups,overall])),el('footer','dialog-actions',leaves),
     ])
     const dialog=modal(this.stage,'result.title',content,'result')
   }
+  previewState(state: 'openings'|'review'|'notes'|'notePage'|'pause'|'howto'|'settings') {
+    if (!this.actions.preview) return
+    if (state==='openings') this.toggleOpenings()
+    else if(state==='review') this.review()
+    else if(state==='notes'||state==='notePage') this.openNotes(state==='notePage'?this.level.rules[0]:undefined)
+    else if(state==='pause') this.pause()
+    else this.actions[state]()
+  }
+  private complete() {
+    const { next } = this.actions
+    const art=(id:string,name:string)=>{
+      const node=layoutItem('result.'+id,el('div','complete-art complete-'+id))
+      node.style.backgroundImage='url("'+import.meta.env.BASE_URL+'layout-art/complete-'+name+'.png")'
+      return node
+    }
+    const control=(id:string,key:string,action:()=>void,primary=false)=>
+      layoutItem('result.'+id,button(key,action,'complete-button'+(primary?' complete-next':'')))
+    const levelName=this.actions.name??t(this.level.title)
+    const number=this.level.id.match(/-(\d+)$/)?.[1]
+    const caption=number?t('result.levelCaption',{n:String(Number(number)).padStart(2,'0'),name:levelName}):levelName
+    const content=el('div','complete-content',[
+      art('paper','paper'),art('catTop','cat-top'),art('dog','dog'),art('catRight','cat-right'),
+      layoutItem('result.level',el('p','complete-level',[caption])),
+      layoutItem('result.title',el('h2','complete-title',[t('result.complete')])),
+      art('stamp','stamp'),
+      layoutItem('result.summary',el('p','complete-summary',[t('result.pass')])),
+      layoutItem('result.actions',el('footer','complete-actions',[
+        control('mainMenu','pause.titleReturn',()=>confirmation(this.stage,'title',()=>{dialog.close();this.actions.title()})),
+        control('restart','pause.reset',()=>confirmation(this.stage,'reset',()=>{dialog.close();this.session.reset();this.cancel()})),
+        ...(next?[control('next','result.next',()=>{dialog.close();next()},true)]:[]),
+      ])),
+    ])
+    const dialog=modal(this.stage,'result.complete',content,'commission-complete')
+  }
   private pause() {
     const menu=el('div','pause-list',[
-      button('pause.resume',()=>dialog.close(),'active'),
-      button('pause.howto',()=>this.actions.howto()),
-      button('pause.settings',()=>this.actions.settings()),
-      button('pause.reset',()=>confirmation(this.stage,'reset',()=>{dialog.close();this.session.reset();this.cancel()})),
-      button('pause.titleReturn',()=>confirmation(this.stage,'title',()=>this.actions.title())),
-      button('pause.quit',()=>confirmation(this.stage,'quit',()=>this.actions.quit()),'danger'),
+      layoutItem('S06.resume',button('pause.resume',()=>dialog.close(),'active')),
+      layoutItem('S06.howto',button('pause.howto',()=>this.actions.howto())),
+      layoutItem('S06.settings',button('pause.settings',()=>this.actions.settings())),
+      layoutItem('S06.restart',button('pause.reset',()=>confirmation(this.stage,'reset',()=>{dialog.close();this.session.reset();this.cancel()}))),
+      layoutItem('S06.mainMenu',button('pause.titleReturn',()=>confirmation(this.stage,'title',()=>this.actions.title()))),
+      layoutItem('S06.quit',button('pause.quit',()=>confirmation(this.stage,'quit',()=>this.actions.quit()),'danger')),
     ])
     const dialog=modal(this.stage,'pause.title',menu,'pause')
   }

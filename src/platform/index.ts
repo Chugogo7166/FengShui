@@ -20,7 +20,12 @@ export const localPlatform: Platform = {
 }
 
 const bridge=desktop
-export const platform:Platform = bridge ? {
+const preview=import.meta.env.DEV&&typeof window!=='undefined'&&new URLSearchParams(window.location.search).has('layout-preview')
+const memory=new Map<string,string>()
+export const platform:Platform = preview ? {
+  read:key=>memory.get(key)??null,write:(key,value)=>{memory.set(key,value);return true},
+  language:()=>navigator.language,quit:()=>{},
+} : bridge ? {
   read:key=>bridge.read(key), write:(key,value)=>bridge.write(key,value),
   language:()=>desktopLanguage??navigator.language, quit:()=>bridge.quit(),
   achievement:key=>bridge.achievement(key),

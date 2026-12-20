@@ -11,8 +11,9 @@ import { LevelScreen } from '../screens/level'
 import { howto, settings } from '../screens/menu'
 import { modal, type Route, type Screen } from '../screens/router'
 import { storeDraft, type Draft } from './drafts'
+import { layoutItem } from '../layout/runtime'
 
-export interface CommunityNavigation { stage:HTMLElement; go(route:Route):void; quit():void }
+export interface CommunityNavigation { stage:HTMLElement; go(route:Route):void; quit():void; preview?:boolean }
 let active:Draft|undefined
 export function setDraft(draft:Draft|undefined) { active=draft?structuredClone(draft):undefined }
 const rooms=['living','bedroom','kitchen','bathroom','study','entryway','outside']
@@ -310,6 +311,11 @@ export function editor(nav:CommunityNavigation):Screen {
         }),t(level().solution?'editor.solved':'editor.unsolved')]),
         marked,grid,
       ])]))
+    layoutItem('S14.header',root.children[0] as HTMLElement)
+    layoutItem('S14.commands',root.children[1] as HTMLElement)
+    layoutItem('S14.workspace',root.children[2] as HTMLElement)
+    layoutItem('S14.tools',root.querySelector<HTMLElement>('.editor-panel')!)
+    layoutItem('S14.preview',root.querySelector<HTMLElement>('.editor-preview')!)
     return root
   }
   return {render,dispose:()=>play?.dispose()}

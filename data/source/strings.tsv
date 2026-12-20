@@ -458,3 +458,53 @@ display.facing	display	家具朝向		Furniture Directions
 display.fortune	display	財位		Wealth Corner
 display.access	display	可走動線		Walkable Routes
 display.faults	display	犯錯位置		Rule Violations
+result.complete	result	委託完成		Commission Complete
+result.levelCaption	result	委託 {n} ・ {name}		Commission {n} · {name}
+layout.open	layout	調整版面		Edit Layout
+layout.exit	layout	返回遊戲		Back to Game
+layout.scenario	layout	預覽情境		Preview Scenario
+layout.preview	layout	遊戲預覽		Game Preview
+layout.resolution	layout	畫面比例		Aspect Ratio
+layout.object	layout	元件		Element
+layout.select	layout	選擇元件		Select an Element
+layout.x	layout	水平位移 X		Offset X
+layout.y	layout	垂直位移 Y		Offset Y
+layout.width	layout	寬度		Width
+layout.height	layout	高度		Height
+layout.order	layout	層次		Stack Order
+layout.replace	layout	換圖		Replace Image
+layout.add	layout	新增裝飾圖		Add Decoration
+layout.remove	layout	刪除裝飾圖		Remove Decoration
+layout.reset	layout	清除這個元件的覆寫		Reset Element Overrides
+layout.save	layout	儲存至專案		Save to Project
+layout.play	layout	切換至試玩		Switch to Play
+layout.edit	layout	切換至編輯		Switch to Edit
+layout.changed	layout	已更新預覽，請儲存至專案。		Preview updated. Save to apply to the project.
+layout.saved	layout	已儲存，可以在 Git 檢查變更。		Saved. Review the changes in Git.
+layout.conflict	layout	版面檔已被其他人更新，請先記下改動，再重新載入。		The layout changed on disk. Note your changes and reload.
+layout.saveError	layout	無法儲存版面，請確認開發伺服器的訊息。		Unable to save the layout. Check the development server.
+layout.assetError	layout	無法讀取圖片，請使用 8 MB 以下的 PNG、WebP 或 JPEG。		Use a PNG, WebP, or JPEG image no larger than 8 MB.
+layout.decoration	layout	裝飾圖 {id}		Decoration {id}
+layout.scenario.title	layout	S01 主選單		S01 Main Menu
+layout.scenario.category	layout	S02 選擇委託		S02 Categories
+layout.scenario.list	layout	S03 關卡列表		S03 Level List
+layout.scenario.level	layout	S04 第二關初始		S04 Initial Board
+layout.scenario.openings	layout	S04 門窗模式		S04 Door and Window Mode
+layout.scenario.failed	layout	S04 送審未通過		S04 Review Failed
+layout.scenario.complete	layout	S04 通過・有下一關		S04 Passed · Next Available
+layout.scenario.completeLast	layout	S04 通過・無下一關		S04 Passed · Final Level
+layout.scenario.english	layout	S04 長英文・大字級		S04 Long English · Large Text
+layout.scenario.completeEnglish	layout	S04 通過・長英文大字級		S04 Passed · Long English and Large Text
+layout.scenario.community	layout	S10 社群創作		S10 Community
+layout.scenario.browse	layout	S11 探索關卡		S11 Explore
+layout.scenario.workshop	layout	S13 我的工坊		S13 My Workshop
+layout.scenario.editor	layout	S14 關卡編輯器		S14 Level Editor
+layout.scenario.longName	layout	長關名換行測試		A Harmonious Arrangement for the Kitchen and Dining Room
+layout.scenario.notes	layout	S05 學徒筆記目錄		S05 Notebook Index
+layout.scenario.notePage	layout	S05 學徒筆記內頁		S05 Notebook Page
+layout.scenario.pause	layout	S06 遊戲選單		S06 Pause Menu
+layout.scenario.howto	layout	S07 操作說明		S07 How to Play
+layout.scenario.settings	layout	S08 設定		S08 Settings
+layout.scenario.credits	layout	S09 製作誌		S09 Credits
+layout.scenario.detail	layout	S12 作品詳情		S12 Workshop Item
+layout.position	layout	目前位置 {x}, {y} · {w} × {h}		Position {x}, {y} · {w} × {h}

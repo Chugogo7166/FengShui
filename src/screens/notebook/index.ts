@@ -3,6 +3,7 @@ import { t } from '../../i18n'
 import { button, buttonText, el } from '../dom'
 import { modal } from '../router'
 import { pointerDrag } from '../../board/pointer'
+import { layoutItem } from '../../layout/runtime'
 
 const tabs=['entryway','living','bedroom','kitchen','bathroom','study']
 const symbols:Record<string,[string,string]> = {
@@ -28,6 +29,7 @@ export function notebook(stage:HTMLElement, rules:Rule[], current:string[], star
   let dialog:HTMLDialogElement
   const tipArt=stage.querySelector('.tips')?.cloneNode(true) as HTMLElement|undefined
   if(tipArt){
+    delete tipArt.dataset.layoutId
     tipArt.classList.add('book-tip-strip')
     tipArt.setAttribute('aria-hidden','true')
     tipArt.inert=true
@@ -37,17 +39,17 @@ export function notebook(stage:HTMLElement, rules:Rule[], current:string[], star
     const rule=order.find(r=>r.id===chosen)
     const select=(id:string)=>{chosen=id;focus(id);update()}
     const view=tab==='all'?order:order.filter(r=>r.room===tab)
-    const side=el('nav','book-tabs',[button('notebook.index',()=>{tab='all';chosen=undefined;update()},'tab')])
+    const side=layoutItem('S05.tabs',el('nav','book-tabs',[button('notebook.index',()=>{tab='all';chosen=undefined;update()},'tab')]))
     for(const id of tabs){
       const control=button('room.'+id,()=>{tab=id;chosen=undefined;update()},'tab '+(tab===id?'active':''))
       if(order.some(r=>r.room===id&&current.includes(r.id)))control.append(el('i','new-dot'))
       side.append(control)
     }
-    const pages=el('div','book-spread')
+    const pages=layoutItem('S05.pages',el('div','book-spread'))
     if(rule){
       const position=order.indexOf(rule)
       const card=el('div','diagram-card',[el('h3','',[t(rule.bad.name)]),diagram(rule),el('p','',[t(rule.notebook.ok)])])
-      const pinButton=button('notebook.pin',()=>{dialog.close();pin(rule.id)},'primary')
+      const pinButton=layoutItem('S05.pin',button('notebook.pin',()=>{dialog.close();pin(rule.id)},'primary'))
       card.append(pinButton)
       pointerDrag(card,{
         start:()=>{},move:()=>card.classList.add('pin-drag'),

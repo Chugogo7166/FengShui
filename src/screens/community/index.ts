@@ -1,5 +1,7 @@
 import { editor, setDraft, type CommunityNavigation } from '../../editor/screen'
-import { drafts, removeDraft, storeDraft } from '../../editor/drafts'
+import { drafts, removeDraft, storeDraft, type Draft } from '../../editor/drafts'
+import { levels } from '../../data/loader'
+import { layoutItem } from '../../layout/runtime'
 import { steam, type WorkshopItem } from '../../platform/steam'
 import { publish } from '../../platform/steam/workshop'
 import { steamBrowse } from './steam'
@@ -7,14 +9,20 @@ import { t } from '../../i18n'
 import { button, el } from '../dom'
 import { LevelScreen } from '../level'
 import { howto, settings } from '../menu'
-import { confirmation, modal, type Route, type Screen } from '../router'
+import { confirmation, modal, screenIds, type Route, type Screen } from '../router'
 
 export const editorScreen=editor
 let selected:string|undefined
 export function communityScreen(nav:CommunityNavigation,route:Route):Screen {
   if(steam && (route==='browse'||route==='ugcDetail'))return steamBrowse(nav,route==='ugcDetail')
   const root=el('main','app-page')
-  const content=el('section','app-content')
+  const screen=screenIds[route]
+  const content=layoutItem(screen+'.content',el('section','app-content'))
+  const previewLevel=levels['home-002']
+  const previewDraft: Draft|undefined=nav.preview?{
+    id:'layout-preview',title:t(previewLevel.title),author:t('game.title'),description:'',goal:'',
+    level:previewLevel,publicCopy:previewLevel,updated:0,plays:0,subscribed:false,
+  }:undefined
   let query=''
   const notices=el('p','notice')
   let busy=false
@@ -44,7 +52,7 @@ export function communityScreen(nav:CommunityNavigation,route:Route):Screen {
   const open=()=>{setDraft(undefined);nav.go('editor')}
   const render=()=>{
     if(route==='ugcDetail'){
-      const draft=drafts().find(d=>d.id===selected&&d.publicCopy)
+      const draft=previewDraft??drafts().find(d=>d.id===selected&&d.publicCopy)
       if(!draft?.publicCopy)content.replaceChildren(el('p','',[t('community.empty')]))
       else{
         const level=draft.publicCopy
@@ -52,12 +60,13 @@ export function communityScreen(nav:CommunityNavigation,route:Route):Screen {
           el('h2','',[draft.title]),el('p','',[t('community.author'),'　',draft.author||t('ui.none')]),
           el('p','',[t('community.description'),'　',draft.description||t('ui.none')]),el('p','',[t('community.goal'),'　',draft.goal||t('ui.none')]),
           el('div','action-row',[button('community.play',()=>{
-            if(!storeDraft({...draft,plays:draft.plays+1}))return
+            if(!nav.preview&&!storeDraft({...draft,plays:draft.plays+1}))return
             play=new LevelScreen(nav.stage,level,{name:draft.title,list:()=>nav.go('browse'),title:()=>nav.go('title'),quit:nav.quit,
               howto:()=>howto(nav.stage),settings:()=>settings(nav.stage),solution:()=>{}})
             root.replaceChildren(play.render())
           },'primary'),button('community.subscribed',()=>{
-            storeDraft({...draft,subscribed:!draft.subscribed})
+            if(nav.preview)draft.subscribed=!draft.subscribed
+            else storeDraft({...draft,subscribed:!draft.subscribed})
             render()
           },draft.subscribed?'active':'')]),
         ]))
@@ -126,8 +135,9 @@ export function communityScreen(nav:CommunityNavigation,route:Route):Screen {
       content.replaceChildren(...(title?[title]:[]),el('div','action-row',[button('community.browse',()=>nav.go('browse'),route!=='community'?'active':''),button('community.workshop',()=>nav.go('workshop')),button('community.create',open,'primary')]),
         el('div','action-row',[search,ordering,toggle]),cards)
     }
-    root.replaceChildren(el('header','page-bar',[button('ui.back',()=>nav.go(route==='ugcDetail'?'browse':route==='community'?'title':'community')),
-      el('h1','',[t(route==='workshop'?'community.workshop':route==='ugcDetail'?'community.shared':route==='browse'?'community.browse':'community.title')])]),content)
+    root.replaceChildren(layoutItem(screen+'.header',el('header','page-bar',[button('ui.back',()=>nav.go(route==='ugcDetail'?'browse':route==='community'?'title':'community')),
+      el('h1','',[t(route==='workshop'?'community.workshop':route==='ugcDetail'?'community.shared':route==='browse'?'community.browse':'community.title')])])),content)
+    content.querySelectorAll<HTMLElement>(':scope > .action-row').forEach((row,index)=>layoutItem(screen+'.commands'+(index+1),row))
     return root
   }
   return { render,dispose:()=>play?.dispose() }

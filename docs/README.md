@@ -18,6 +18,7 @@
 | Steam 工作坊、社群 | [design/08-community.md](design/08-community.md) | [design/10-rendering-and-art.md](design/10-rendering-and-art.md)（跨平台預留） |
 | 文字、字型、多語系 | [design/09-i18n.md](design/09-i18n.md) | — |
 | 解析度、美術資源、資源管線、觸控 | [design/10-rendering-and-art.md](design/10-rendering-and-art.md) | — |
+| 交付 Figma 改版、在遊戲調整版面 | [design/15-figma-handoff.md](design/15-figma-handoff.md) | [開發與驗收](development.md) |
 
 ## 檔案清單
 

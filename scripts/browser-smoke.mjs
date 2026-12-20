@@ -76,8 +76,8 @@ try{
         await page.getByRole('button',{name:'放在第 '+x+' 欄、第 '+y+' 列',exact:true}).click()
       }
       await page.getByRole('button',{name:'完稿送審'}).click()
-      await page.getByText('合格',{exact:true}).waitFor()
-      await page.getByRole('button',{name:'留在此關'}).click()
+      await page.getByText('全部通過',{exact:true}).waitFor()
+      await page.getByRole('dialog',{name:'委託完成'}).getByRole('button',{name:'關閉',exact:true}).click()
     }
     await page.getByRole('button',{name:'遊戲選單',exact:true}).click()
     const dialog=page.getByRole('dialog',{name:'遊戲選單'})

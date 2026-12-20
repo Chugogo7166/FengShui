@@ -1,8 +1,10 @@
 import { el, icon, button } from './dom'
 import { t } from '../i18n'
+import { layoutItem, layoutSurface } from '../layout/runtime'
 
 export type Route = 'title'|'category'|'levelList'|'level'|'community'|'editor'|'browse'|'workshop'|'ugcDetail'
 export interface Screen { render(): HTMLElement; dispose?(): void }
+export const screenIds: Record<Route,string> = {title:'S01',category:'S02',levelList:'S03',level:'S04',community:'S10',browse:'S11',ugcDetail:'S12',workshop:'S13',editor:'S14'}
 export class Router {
   route: Route = 'title'
   current?: Screen
@@ -12,19 +14,25 @@ export class Router {
     this.current?.dispose?.()
     this.route = route
     this.current = this.build(route)
-    this.root.replaceChildren(this.current.render())
+    this.root.replaceChildren(layoutSurface(screenIds[route],this.current.render()))
   }
 }
 
 export function closeDialogs() {
   document.querySelectorAll('dialog').forEach(dialog => dialog.close())
 }
+const modalIds: Record<string,string> = {
+  'notebook.title':'S05','pause.title':'S06','pause.howto':'S07','menu.howto':'S07',
+  'menu.settings':'S08','menu.credits':'S09','result.title':'S04.review','result.complete':'S04.complete',
+}
 export function modal(stage: HTMLElement, title: string, content: HTMLElement, className = '', close?:()=>void) {
   const active = document.activeElement
-  const dialog = el('dialog','modal '+className)
-  const header = el('header','modal-heading',[el('h2','',[t(title),className==='pause'?el('span','seal',[t('game.seal')]):null]),icon('×','ui.close',()=>dialog.close())])
+  const id = modalIds[title] ?? title
+  const dialog = layoutSurface(id,el('dialog','modal '+className))
+  const closeButton = layoutItem(id+'.close',icon('×','ui.close',()=>dialog.close()))
+  const header = layoutItem(id+'.heading',el('header','modal-heading',[el('h2','',[t(title),className==='pause'?el('span','seal',[t('game.seal')]):null]),closeButton]))
   dialog.setAttribute('aria-label',t(title))
-  dialog.append(header,content)
+  dialog.append(header,layoutItem(content.dataset.layoutId ?? id+'.content',content))
   stage.append(dialog)
   dialog.addEventListener('close',()=>{ dialog.remove(); if (active instanceof HTMLElement && active.isConnected) active.focus(); close?.() },{once:true})
   dialog.addEventListener('click',event=>{

@@ -1,12 +1,13 @@
 import { spawn } from 'node:child_process'
 import { resolve, sep } from 'node:path'
 import { defineConfig } from 'vite'
+import { layoutServer } from './scripts/layout-server'
 
 export default defineConfig({
   base:'./',
   build:{target:'es2022'},
-  server:{host:'127.0.0.1'},
-  plugins:[{
+  server:{host:'127.0.0.1',watch:{ignored:['**/public/layout-art/**']}},
+  plugins:[layoutServer(),{
     name:'watch-production-art',
     configureServer(server){
       const folders=['assets/raw','assets/reference'].map(folder=>resolve(folder))
