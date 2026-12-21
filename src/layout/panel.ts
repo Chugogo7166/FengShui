@@ -2,13 +2,24 @@ import { button, el, icon } from '../screens/dom'
 import { t } from '../i18n'
 import { languages, preferences } from '../state/progress'
 import { layoutSchema, type Layout, type Placement } from './schema'
-import { anchors, clampOffset, extent, layoutEntries, snapAxis, type Axis, type Bounds } from './editing'
+import {
+  anchors, clampOffset, distribute, encloses, extent, fromCorners, isFitted, layoutEntries, normalizeAngle,
+  snapAxis, union, zoomAround, zoomLimits, type Axis, type Bounds, type View,
+} from './editing'
+import { svgIcon, tool } from './icons'
 import { readScenario, scenarios } from './scenarios'
 import defaults from './layout.json'
 import './panel.css'
 
-const properties = ['x','y','width','height','order'] as const
-const diffProperties = [...properties,'image'] as const
+const properties = ['x','y','width','height','rotation','scale','opacity','order'] as const
+type NumberKey = typeof properties[number]
+const ranges:Record<NumberKey,[number,number]> = {
+  x:[-3840,3840],y:[-3840,3840],width:[1,3840],height:[1,3840],
+  rotation:[-360,360],scale:[1,1000],opacity:[0,100],order:[0,999],
+}
+const placeholders:Partial<Record<NumberKey,string>> = {rotation:'0',scale:'100',opacity:'100'}
+const diffProperties = [...properties,'flipX','flipY','image'] as const
+const canvasBox:Bounds = {x:0,y:0,width:1920,height:1080}
 const samePlacement = (left?:Placement,right?:Placement) =>
   Boolean(left)===Boolean(right)&&diffProperties.every(key=>left?.[key]===right?.[key])
 function changesBetween(before:Layout,after:Layout) {
@@ -18,6 +29,8 @@ function changesBetween(before:Layout,after:Layout) {
     return samePlacement(previous,current)?[]:[{id,previous,current}]
   })
 }
+type AlignTarget = 'selection'|'key'|'canvas'
+type Order = 'front'|'forward'|'backward'|'back'
 
 export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
   let layout=layoutSchema.parse(defaults)
@@ -28,8 +41,14 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
   let baseline=structuredClone(layout)
   let loading=true
   let saving=false
+  let alignTarget:AlignTarget='selection'
+  let aspectLocked=false
+  let view:View={zoom:1,x:0,y:0}
+  let spaceHeld=false
+  let solo=''
   const selected=new Set<string>()
   const locked=new Set<string>()
+  const hidden=new Set<string>()
   const collapsed=new Set<string>()
   type Snapshot={layout:Layout; assets:Record<string,string>}
   const snapshot=():Snapshot=>({layout:structuredClone(layout),assets:{...assets}})
@@ -60,6 +79,7 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
   const option=(value:string,label:string)=>{
     const node=el('option','',[label]);node.value=value;return node
   }
+  const checkbox=()=>{const node=el('input');node.type='checkbox';return node}
   const scene=el('select','',scenarios.map(id=>option(id,t('layout.scenario.'+id))))
   scene.value=readScenario(params.get('layout-scene'))
   const context=new URLSearchParams(params)
@@ -70,20 +90,32 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
   const language=el('select','',[automaticLanguage,...languages.map(id=>option(id,t('language.'+id)))])
   const search=el('input');search.type='search'
   const tree=el('div','layout-tree')
-  const multi=el('input');multi.type='checkbox'
+  const multi=checkbox()
   const undo=button('layout.undo',()=>restore(undoStack,redoStack))
   const redo=button('layout.redo',()=>restore(redoStack,undoStack))
-  const showGrid=el('input');showGrid.type='checkbox'
-  const snapGrid=el('input');snapGrid.type='checkbox'
-  const snapObjects=el('input');snapObjects.type='checkbox';snapObjects.checked=true
+  undo.title=t('layout.undo')+' (Ctrl+Z)'
+  redo.title=t('layout.redo')+' (Ctrl+Shift+Z)'
+  const showGrid=checkbox()
+  const snapGrid=checkbox()
+  const snapObjects=checkbox();snapObjects.checked=true
   const spacing=el('select','',[8,16,32].map(value=>option(String(value),String(value)+' px')))
-  const canvas=el('div','layout-guides',[el('div','layout-grid')])
+  const rotateHandle=el('div','layout-rotate')
+  rotateHandle.title=t('layout.rotateHandle')
+  rotateHandle.hidden=true
+  const marqueeBox=el('div','layout-marquee')
+  marqueeBox.hidden=true
+  const canvas=el('div','layout-guides',[el('div','layout-grid'),marqueeBox,rotateHandle])
+  const reference=el('img','layout-reference')
+  reference.alt=''
+  reference.hidden=true
   const diffList=el('ul','layout-diff')
   const diffCount=el('summary')
   const differences=el('details','layout-review',[diffCount,diffList])
   const frame=el('iframe')
   frame.title=t('layout.preview')
-  const stage=el('div','layout-stage',[frame,canvas])
+  const viewport=el('div','layout-viewport',[frame,reference,canvas])
+  const stageHint=el('p','layout-stage-hint',[t('layout.stageHint')])
+  const stage=el('div','layout-stage',[viewport,stageHint])
   const coordinates=el('p','layout-coordinates')
   const selectionHint=el('p','layout-hint')
   const status=el('p','layout-status')
@@ -93,6 +125,17 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
     const caption=t(key)
     node.setAttribute('aria-label',caption)
     return el('label','',[el('span','',[caption]),node])
+  }
+  /** Compact input with a short prefix and unit; the full name is the accessible label and tooltip. */
+  const field=(key:string,prefix:string,node:HTMLInputElement,unit='')=>{
+    const caption=t(key)
+    node.setAttribute('aria-label',caption)
+    const wrapper=el('label','layout-field',[
+      el('span','layout-field-prefix',[prefix]),node,
+      unit?el('span','layout-field-unit',[unit]):null,
+    ])
+    wrapper.title=caption
+    return wrapper
   }
   const doc=()=>frame.contentDocument
   const activeSurface=()=>{
@@ -104,6 +147,12 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
     if(id.startsWith('@'))return layout.decorations[activeSurface()?.dataset.layoutSurface??'']?.find(item=>item.id===id.slice(1))
     if(create)return layout.elements[id]??={x:0,y:0}
     return layout.elements[id]
+  }
+  /** Drops an element entry that a gesture created but left at its defaults. */
+  function prune(id:string,before:Snapshot) {
+    const value=layout.elements[id]
+    if(!id.startsWith('@')&&!before.layout.elements[id]&&value&&Object.keys(value).every(key=>key==='x'||key==='y')&&!value.x&&!value.y)
+      delete layout.elements[id]
   }
   function send() {
     frame.contentWindow?.dispatchEvent(new CustomEvent('layout-preview',{detail:{layout,assets}}))
@@ -128,6 +177,7 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
   }
   const lockKey=(id:string)=>id.startsWith('@')?(activeSurface()?.dataset.layoutSurface??'')+id:id
   const isLocked=(id:string)=>locked.has(lockKey(id))
+  const isHidden=(id:string)=>hidden.has(lockKey(id))
   function canMove(id:string, nodes=layers()) {
     const node=nodes.get(id)
     return !!node&&!isLocked(id)&&![...nodes].some(([other,child])=>other!==id&&isLocked(other)&&node.contains(child))
@@ -136,10 +186,20 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
     const active=[...selected].filter(id=>canMove(id,nodes))
     return active.filter(id=>!active.some(other=>other!==id&&nodes.get(other)!.contains(nodes.get(id)!)))
   }
+  /** The last picked layer, used as the reference for key-object alignment and size matching. */
+  const keyLayer=(nodes=layers())=>selected.size>1&&selected.has(selection)?nodes.get(selection):undefined
   function highlight() {
-    for(const node of doc()?.querySelectorAll<HTMLElement>('[data-layout-highlight]')??[])delete node.dataset.layoutHighlight
+    for(const name of ['data-layout-highlight','data-layout-key','data-layout-hidden','data-layout-shown'])
+      for(const node of doc()?.querySelectorAll<HTMLElement>('['+name+']')??[])node.removeAttribute(name)
     const nodes=layers()
-    if(editing)for(const id of selected)nodes.get(id)?.setAttribute('data-layout-highlight','')
+    if(editing){
+      for(const id of selected)nodes.get(id)?.setAttribute('data-layout-highlight','')
+      keyLayer(nodes)?.setAttribute('data-layout-key','')
+      for(const [id,node] of nodes){
+        if(isHidden(id))node.setAttribute('data-layout-hidden','')
+        if(solo&&lockKey(id)===solo)node.setAttribute('data-layout-shown','')
+      }
+    }
     const node=nodes.get(selection)
     const box=node&&bounds(node)
     coordinates.textContent=box?t('layout.position',{
@@ -153,6 +213,24 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
     renderTree(nodes)
     sync()
     drawGuides()
+  }
+  function toggleHidden(id:string) {
+    const key=lockKey(id)
+    solo=''
+    if(hidden.has(key))hidden.delete(key)
+    else hidden.add(key)
+    list()
+  }
+  function toggleSolo(id:string, nodes=layers()) {
+    const key=lockKey(id)
+    hidden.clear()
+    if(solo===key)solo=''
+    else {
+      solo=key
+      const node=nodes.get(id)!
+      for(const [other,child] of nodes)if(!node.contains(child))hidden.add(lockKey(other))
+    }
+    list()
   }
   function renderTree(nodes=layers()) {
     const focused=(document.activeElement as HTMLElement)?.dataset.layoutTreeFocus
@@ -188,6 +266,18 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
         lock.append(el('span','layout-lock-symbol'))
         lock.dataset.layoutTreeFocus='lock:'+id
         lock.disabled=!editing
+        const layerHidden=isHidden(id)
+        const eye=tool(layerHidden?'layout.show':'layout.hide',layerHidden?'eyeOff':'eye',()=>toggleHidden(id))
+        eye.classList.add('layout-layer-icon','layout-eye')
+        eye.dataset.hidden=String(layerHidden)
+        eye.dataset.layoutTreeFocus='eye:'+id
+        eye.disabled=!editing
+        const soloed=solo===lockKey(id)
+        const only=tool(soloed?'layout.unsolo':'layout.solo','solo',()=>toggleSolo(id))
+        only.classList.add('layout-layer-icon','layout-solo')
+        only.setAttribute('aria-pressed',String(soloed))
+        only.dataset.layoutTreeFocus='solo:'+id
+        only.disabled=!editing
         const isClosed=!term&&collapsed.has(id)
         const toggle=child.childElementCount?icon(isClosed?'▸':'▾',isClosed?'layout.expand':'layout.collapse',()=>{
           if(collapsed.has(id))collapsed.delete(id)
@@ -199,7 +289,9 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
           toggle.className='layout-layer-icon'
           toggle.setAttribute('aria-expanded',String(!isClosed))
         }
-        rows.append(el('li','',[el('div','layout-layer',[toggle,select,lock]),isClosed?null:child]))
+        const row=el('div','layout-layer',[toggle,select,only,eye,lock])
+        row.dataset.hidden=String(layerHidden)
+        rows.append(el('li','',[row,isClosed?null:child]))
       }
       return rows
     }
@@ -238,22 +330,57 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
     return [axis,input]
   })) as Record<Axis,HTMLInputElement>
   const editableSelection=()=>editing&&selected.size===1&&canMove(selection)
+  /** CSS size that gives the node the requested outer size, keeping its padding and border. */
+  function cssSize(node:HTMLElement,key:'width'|'height',outer:number) {
+    const style=node.ownerDocument.defaultView!.getComputedStyle(node)
+    const own=key==='width'?node.offsetWidth:node.offsetHeight
+    const inner=Number.parseFloat(style[key])
+    return Math.max(1,Math.min(3840,Math.round(outer-(own-(Number.isFinite(inner)?inner:own)))))
+  }
   const fields=Object.fromEntries(properties.map(key=>{
     const input=el('input');input.type='number';input.step='1'
-    input.min=key==='x'||key==='y'?'-3840':key==='order'?'0':'1'
-    input.max=key==='order'?'999':'3840'
+    input.min=String(ranges[key][0])
+    input.max=String(ranges[key][1])
+    if(placeholders[key])input.placeholder=placeholders[key]!
     input.onchange=()=>{
       if(!editableSelection())return
+      const node=layers().get(selection)
+      const ratio=node&&node.offsetWidth&&node.offsetHeight?node.offsetHeight/node.offsetWidth:0
       const before=snapshot()
       const item=current(true)
       if(!item)return
       if(input.value===''&&key!=='x'&&key!=='y'&&!(selection.startsWith('@')&&(key==='width'||key==='height')))delete item[key]
-      else item[key]=Math.max(Number(input.min),Math.min(Number(input.max),Math.round(input.valueAsNumber||0)))
+      else item[key]=Math.max(ranges[key][0],Math.min(ranges[key][1],Math.round(input.valueAsNumber||0)))
+      if(aspectLocked&&ratio&&node&&(key==='width'||key==='height')&&item[key]!=null){
+        send()
+        if(key==='width')item.height=cssSize(node,'height',node.offsetWidth*ratio)
+        else item.width=cssSize(node,'width',node.offsetHeight/ratio)
+      }
       send();commit(before);sync()
       input.value=item[key]?.toString()??''
     }
     return [key,input]
-  })) as Record<typeof properties[number],HTMLInputElement>
+  })) as Record<NumberKey,HTMLInputElement>
+  const aspect=tool('layout.aspectLock','unlink',()=>{
+    aspectLocked=!aspectLocked
+    aspect.setAttribute('aria-pressed',String(aspectLocked))
+    aspect.replaceChildren(svgIcon(aspectLocked?'link':'unlink'))
+  })
+  aspect.setAttribute('aria-pressed','false')
+  aspect.classList.add('layout-aspect')
+  const flips=(['flipX','flipY'] as const).map(key=>{
+    const control=tool('layout.'+key,key,()=>{
+      if(!editableSelection())return
+      const before=snapshot()
+      const item=current(true)!
+      if(item[key])delete item[key]
+      else item[key]=true
+      prune(selection,before)
+      send();commit(before);sync()
+    })
+    control.dataset.flip=key
+    return control
+  })
   const file=el('input');file.type='file';file.accept='image/png,image/webp,image/jpeg'
   file.hidden=true
   let useAsDecoration=false
@@ -286,11 +413,20 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
       if(document.activeElement!==fields[key])fields[key].value=item?.[key]?.toString()??(selection&&(key==='x'||key==='y')?'0':'')
       fields[key].disabled=!canEdit
     }
-    if(moving)return
+    const style=node?.ownerDocument.defaultView?.getComputedStyle(node)
+    fields.width.placeholder=node?String(node.offsetWidth):''
+    fields.height.placeholder=node?String(node.offsetHeight):''
+    fields.order.placeholder=style&&/^\d+$/.test(style.zIndex)?style.zIndex:''
+    for(const control of flips){
+      control.setAttribute('aria-pressed',String(Boolean(item?.[control.dataset.flip as 'flipX'|'flipY'])))
+      control.disabled=!canEdit
+    }
+    aspect.disabled=!canEdit
+    if(moving){drawRotateHandle(nodes);return}
     positionFields.hidden=selected.size!==1
     selectionHint.hidden=selected.size===1
     selectionHint.textContent=selected.size>1
-      ?t('layout.layersSelected',{count:selected.size})
+      ?t('layout.layersSelected',{count:selected.size})+' '+t('layout.keyHint')
       :t('layout.selectLayer')
     replace.disabled=!canEdit
     reset.disabled=!canEdit||selection.startsWith('@')||!item
@@ -298,8 +434,8 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
     add.disabled=!editing||!activeSurface()
     undo.disabled=!editing||!undoStack.length
     redo.disabled=!editing||!redoStack.length
-    const targetCount=targets(nodes).length
-    for(const control of [...nudges,...alignControls])control.disabled=!editing||targetCount<Number(control.dataset.minimum)
+    for(const [control,ready] of commands)control.disabled=!editing||!ready(nodes)
+    for(const control of alignTargets)control.setAttribute('aria-pressed',String(control.dataset.target===alignTarget))
     const changes=changesBetween(baseline,layout)
     save.disabled=loading||saving||!changes.length
     updateDiff(changes)
@@ -366,6 +502,7 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
     editing=!editing
     switchMode.textContent=t(editing?'layout.play':'layout.edit')
     switchMode.classList.toggle('is-playing',!editing)
+    stageHint.hidden=!editing
     drawGuides()
     list()
   })
@@ -390,7 +527,95 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
     finishDrag()
     loadPreview()
   }
-  size.onchange=()=>{stage.dataset.size=size.value}
+  size.onchange=()=>{stage.dataset.size=size.value;setView({zoom:1,x:0,y:0})}
+
+  // Zoom and pan of the preview, in the style of a scene view: the wheel zooms around the pointer,
+  // and the middle or right button, Space with the left button, or a drag on the empty backdrop pans.
+  const zoomLabel=el('span','layout-zoom-level')
+  const resetView=button('layout.resetView',()=>setView({zoom:1,x:0,y:0}),'layout-reset-view')
+  resetView.title=t('layout.resetView')+' (Shift+1)'
+  function setView(next:View) {
+    view=next
+    viewport.style.transform=isFitted(view)?'':`translate(${view.x}px,${view.y}px) scale(${view.zoom})`
+    viewport.style.setProperty('--layout-zoom',String(view.zoom))
+    zoomLabel.textContent=t('layout.zoomLevel',{percent:Math.round(view.zoom*100)})
+    resetView.hidden=isFitted(view)
+    zoomOut.disabled=view.zoom<=zoomLimits[0]
+    zoomIn.disabled=view.zoom>=zoomLimits[1]
+  }
+  function zoomAt(factor:number,clientX:number,clientY:number) {
+    const outer=stage.getBoundingClientRect()
+    setView(zoomAround(view,factor,clientX-outer.left-viewport.offsetLeft,clientY-outer.top-viewport.offsetTop))
+  }
+  function zoomCenter(factor:number) {
+    const outer=stage.getBoundingClientRect()
+    zoomAt(factor,outer.left+outer.width/2,outer.top+outer.height/2)
+  }
+  const zoomOut=tool('layout.zoomOut','zoomOut',()=>zoomCenter(1/1.25))
+  const zoomIn=tool('layout.zoomIn','zoomIn',()=>zoomCenter(1.25))
+  const frameSelected=tool('layout.frameSelection','frame',()=>frameSelection(),'F')
+  function frameSelection() {
+    const nodes=layers()
+    const boxes=[...selected].map(id=>nodes.get(id)).flatMap(node=>{const box=node&&bounds(node);return box?[box]:[]})
+    const game=gameBounds()
+    if(!boxes.length||!game?.width){setView({zoom:1,x:0,y:0});return}
+    const box=union(boxes),scale=game.width/1920,outer=stage.getBoundingClientRect()
+    const width=Math.max(box.width*scale,1),height=Math.max(box.height*scale,1)
+    const zoom=Math.max(zoomLimits[0],Math.min(zoomLimits[1],Math.min(outer.width*.6/width,outer.height*.6/height)))
+    setView({
+      zoom,
+      x:outer.width/2-viewport.offsetLeft-zoom*(game.x+(box.x+box.width/2)*scale),
+      y:outer.height/2-viewport.offsetTop-zoom*(game.y+(box.y+box.height/2)*scale),
+    })
+  }
+  const wheelFactor=(event:WheelEvent)=>{
+    const delta=event.deltaY*(event.deltaMode===1?16:event.deltaMode===2?400:1)
+    return Math.exp(-Math.max(-200,Math.min(200,delta))*.0015)
+  }
+  /** Converts a point in the preview document to the editor window. */
+  const fromFrame=(x:number,y:number)=>{
+    const rect=frame.getBoundingClientRect()
+    return {x:rect.left+x*view.zoom,y:rect.top+y*view.zoom}
+  }
+  function startPan(event:PointerEvent,owner:Element,inFrame:boolean) {
+    const point=(source:PointerEvent)=>inFrame?fromFrame(source.clientX,source.clientY):{x:source.clientX,y:source.clientY}
+    let last=point(event)
+    owner.setPointerCapture(event.pointerId)
+    stage.classList.add('is-panning')
+    const move=(next:Event)=>{
+      const pointer=next as PointerEvent
+      if(pointer.pointerId!==event.pointerId)return
+      const position=point(pointer)
+      setView({...view,x:view.x+position.x-last.x,y:view.y+position.y-last.y})
+      last=position
+    }
+    const end=(next:Event)=>{
+      if((next as PointerEvent).pointerId!==event.pointerId)return
+      owner.removeEventListener('pointermove',move)
+      owner.removeEventListener('lostpointercapture',end)
+      stage.classList.remove('is-panning')
+    }
+    owner.addEventListener('pointermove',move)
+    owner.addEventListener('lostpointercapture',end)
+  }
+  stage.addEventListener('wheel',event=>{event.preventDefault();zoomAt(wheelFactor(event),event.clientX,event.clientY)},{passive:false})
+  stage.addEventListener('pointerdown',event=>{
+    if(event.target!==stage&&event.target!==viewport)return
+    if(event.button>2)return
+    event.preventDefault()
+    if(event.button===0&&editing&&!spaceHeld&&!event.shiftKey&&!event.ctrlKey&&!event.metaKey&&selected.size){clearSelection();list()}
+    startPan(event,stage,false)
+  })
+  stage.addEventListener('contextmenu',event=>event.preventDefault())
+  function holdSpace(down:boolean) {
+    if(spaceHeld===down)return
+    spaceHeld=down
+    stage.classList.toggle('is-pan-ready',down)
+    doc()?.documentElement.toggleAttribute('data-layout-pan',down)
+  }
+  window.addEventListener('keyup',event=>{if(event.code==='Space')holdSpace(false)})
+  window.addEventListener('blur',()=>holdSpace(false))
+
   frame.onload=()=>{
     const document=doc()
     if(!document)return
@@ -400,10 +625,17 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
     })
     frameObserver.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open']})
     const shell=document.createElement('style')
-    shell.textContent='[data-layout-highlight]{outline:4px dashed #09a69f!important;outline-offset:3px!important}'
+    shell.textContent=[
+      '[data-layout-highlight]{outline:4px dashed #09a69f!important;outline-offset:3px!important}',
+      '[data-layout-key]{outline-style:solid!important;outline-width:5px!important}',
+      '[data-layout-hidden]{visibility:hidden!important}',
+      '[data-layout-shown]{visibility:visible!important}',
+      'html[data-layout-pan],html[data-layout-pan] *{cursor:grab!important}',
+    ].join('\n')
     document.head.append(shell)
     let drag:{start:Snapshot;x:number;y:number;box:Bounds;scale:number;id:number;
       items:{id:string;x:number;y:number}[]; peers:Bounds[]; moved:boolean; fixed?:Axis}|undefined
+    let marquee:{x:number;y:number;id:number;additive:boolean;hit?:string;moved:boolean}|undefined
     const block=(event:Event)=>{event.preventDefault();event.stopImmediatePropagation()}
     finishDrag=()=>{
       if(!drag)return
@@ -412,8 +644,42 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
       drawGuides()
       commit(before)
     }
+    const logical=(x:number,y:number)=>{
+      const game=gameBounds()!
+      const scale=1920/game.width
+      return {x:(x-game.x)*scale,y:(y-game.y)*scale}
+    }
+    function finishMarquee(event:PointerEvent) {
+      const box=marquee
+      if(!box||box.id!==event.pointerId)return
+      marquee=undefined
+      marqueeBox.hidden=true
+      if(!box.moved){
+        if(box.hit)pick(box.hit,box.additive)
+        else if(!box.additive){clearSelection();list()}
+        return
+      }
+      const start=logical(box.x,box.y),end=logical(event.clientX,event.clientY)
+      const area=fromCorners(start.x,start.y,end.x,end.y)
+      const nodes=layers()
+      const found=[...nodes].filter(([id,node])=>{
+        const rect=bounds(node)
+        return !isLocked(id)&&!isHidden(id)&&rect&&encloses(area,rect)
+      })
+      const outermost=found.filter(([,node])=>!found.some(([,other])=>other!==node&&other.contains(node))).map(([id])=>id)
+      if(!box.additive)selected.clear()
+      for(const id of outermost)selected.add(id)
+      selection=outermost.at(-1)??[...selected].at(-1)??''
+      list()
+    }
     document.addEventListener('pointerdown',event=>{
-      if(!editing||event.button!==0)return
+      if(!editing)return
+      if(event.button===1||event.button===2||(event.button===0&&spaceHeld)){
+        block(event);finishDrag()
+        startPan(event,document.documentElement,true)
+        return
+      }
+      if(event.button!==0)return
       block(event)
       finishDrag()
       const nodes=layers()
@@ -421,7 +687,7 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
       if(!scale)return
       const target=event.target as HTMLElement
       const hit=[...nodes].reverse().find(([id,node])=>{
-        if(!id.startsWith('@'))return false
+        if(!id.startsWith('@')||isHidden(id))return false
         const box=node.getBoundingClientRect()
         return event.clientX>=box.left&&event.clientX<=box.right&&event.clientY>=box.top&&event.clientY<=box.bottom
       })?.[0]
@@ -429,22 +695,39 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
       const id=hit??(element&&nodes.has(element)?element:undefined)
       const additive=event.ctrlKey||event.metaKey||multi.checked
       document.defaultView?.focus()
-      if(!id){if(!additive){clearSelection();list()}return}
+      // Pressing on empty space, a locked layer or an unselected group starts a marquee; a click without dragging still picks it.
+      const group=id?[...nodes.values()].some(node=>node!==nodes.get(id)&&nodes.get(id)!.contains(node)):false
+      if(!id||isLocked(id)||(group&&!selected.has(id))){
+        marquee={x:event.clientX,y:event.clientY,id:event.pointerId,additive,hit:id,moved:false}
+        document.documentElement.setPointerCapture(event.pointerId)
+        return
+      }
       if(additive||!selected.has(id))pick(id,additive)
-      if(!selected.has(id)||isLocked(id))return
+      if(!selected.has(id))return
       const items=targets(nodes).map(id=>({id,x:current(false,id)?.x??0,y:current(false,id)?.y??0}))
       const boxes=items.map(({id})=>bounds(nodes.get(id)!)!)
       if(!boxes.length)return
       const box=union(boxes)
-      const peers=[...nodes.values()].filter(node=>items.every(({id})=>{
+      const peers=[...nodes].filter(([other,node])=>!isHidden(other)&&items.every(({id})=>{
         const moving=nodes.get(id)!
         return !node.contains(moving)&&!moving.contains(node)
-      })).map(node=>bounds(node)!).filter(Boolean)
+      })).map(([,node])=>bounds(node)!).filter(Boolean)
       drag={start:snapshot(),x:event.clientX,y:event.clientY,box,scale,id:event.pointerId,items,peers,moved:false}
       target.setPointerCapture(event.pointerId)
     },true)
     document.addEventListener('pointermove',event=>{
-      if(!editing||!drag||drag.id!==event.pointerId)return
+      if(!editing)return
+      if(marquee&&marquee.id===event.pointerId){
+        if(!marquee.moved&&Math.hypot(event.clientX-marquee.x,event.clientY-marquee.y)<4)return
+        marquee.moved=true
+        const game=gameBounds()
+        if(!game)return
+        const area=fromCorners(marquee.x-game.x,marquee.y-game.y,event.clientX-game.x,event.clientY-game.y)
+        Object.assign(marqueeBox.style,{left:area.x+'px',top:area.y+'px',width:area.width+'px',height:area.height+'px'})
+        marqueeBox.hidden=false
+        return
+      }
+      if(!drag||drag.id!==event.pointerId)return
       const dx=(event.clientX-drag.x)/drag.scale,dy=(event.clientY-drag.y)/drag.scale
       if(!drag.moved&&Math.hypot(dx,dy)*drag.scale<2)return
       drag.moved=true
@@ -460,26 +743,33 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
         if(delta===Math.round(adjustment.delta)&&adjustment.guide!==undefined)guides[axis]=adjustment.guide
         for(const item of drag.items) {
           updatePosition(item.id,axis,item[axis]+delta)
-          const original=drag.start.layout.elements[item.id]
-          const value=layout.elements[item.id]
-          if(!original&&value?.x===0&&value.y===0)delete layout.elements[item.id]
+          prune(item.id,drag.start)
         }
       }
       send();sync(true);drawGuides(guides)
     },true)
     for(const type of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(type,event=>{
-      if(drag?.id===(event as PointerEvent).pointerId)finishDrag()
+      const pointer=event as PointerEvent
+      if(marquee?.id===pointer.pointerId){
+        if(type==='pointercancel'){marquee=undefined;marqueeBox.hidden=true}
+        else finishMarquee(pointer)
+      }
+      if(drag?.id===pointer.pointerId)finishDrag()
     },true)
-    for(const type of ['click','contextmenu','wheel'])document.addEventListener(type,event=>{if(editing)block(event)},{capture:true,passive:false})
+    document.addEventListener('wheel',event=>{
+      if(!editing)return
+      block(event)
+      const point=fromFrame(event.clientX,event.clientY)
+      zoomAt(wheelFactor(event),point.x,point.y)
+    },{capture:true,passive:false})
+    for(const type of ['click','contextmenu','auxclick'])document.addEventListener(type,event=>{if(editing)block(event)},{capture:true,passive:false})
     document.addEventListener('keydown',event=>{if(editing){shortcut(event);block(event)}},true)
+    document.addEventListener('keyup',event=>{if(event.code==='Space')holdSpace(false)},true)
+    document.defaultView?.addEventListener('blur',()=>holdSpace(false))
     document.defaultView?.addEventListener('resize',()=>{drawGuides();sync()})
     send();list()
   }
 
-  function union(boxes:Bounds[]):Bounds {
-    const x=Math.min(...boxes.map(box=>box.x)),y=Math.min(...boxes.map(box=>box.y))
-    return {x,y,width:Math.max(...boxes.map(box=>box.x+box.width))-x,height:Math.max(...boxes.map(box=>box.y+box.height))-y}
-  }
   function limitDelta(delta:number,items:Pick<Placement,'x'|'y'>[],axis:Axis) {
     return Math.max(-3840-Math.min(...items.map(item=>item[axis])),
       Math.min(3840-Math.max(...items.map(item=>item[axis])),Math.round(delta)))
@@ -493,72 +783,246 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
     for(const item of items)updatePosition(item.id,axis,item[axis]+distance)
     send();commit(before);drawGuides()
   }
-  const directions=[['left','x',-1],['right','x',1],['up','y',-1],['down','y',1]] as const
-  const nudges=directions.map(([name,axis,sign])=>{
-    const control=button('layout.'+name,()=>nudge(axis,sign))
-    control.dataset.minimum='1'
-    return control
-  })
+  /** Moves each layer so that its box starts at the given logical coordinate. */
+  function place(values:{id:string;box:Bounds;start:number}[],axis:Axis) {
+    const offsets=values.map(({id,box,start})=>({id,value:(current(false,id)?.[axis]??0)+start-box[axis]}))
+    if(offsets.some(({value})=>Math.abs(Math.round(value))>3840)){say('layout.boundsError');return false}
+    for(const {id,value} of offsets)updatePosition(id,axis,value)
+    return true
+  }
+  function align(axis:Axis,edge:0|1|2) {
+    finishDrag()
+    const nodes=layers()
+    const key=alignTarget==='key'?keyLayer(nodes):undefined
+    const reference=alignTarget==='canvas'?canvasBox:key?bounds(key):undefined
+    const entries=targets(nodes).filter(id=>!key||nodes.get(id)!==key).map(id=>({id,box:bounds(nodes.get(id)!)!}))
+    if(!editing||entries.length<(reference?1:2))return
+    const box=reference??union(entries.map(entry=>entry.box))
+    const before=snapshot()
+    const anchor=anchors(box,axis)[edge]
+    if(place(entries.map(({id,box})=>({id,box,start:box[axis]+anchor-anchors(box,axis)[edge]})),axis))send()
+    commit(before);drawGuides()
+  }
+  const fixedGap=()=>gapInput.value===''||!Number.isFinite(gapInput.valueAsNumber)?undefined:Math.max(0,Math.round(gapInput.valueAsNumber))
+  function spread(axis:Axis) {
+    finishDrag()
+    const nodes=layers()
+    const entries=targets(nodes).map(id=>({id,box:bounds(nodes.get(id)!)!})).sort((a,b)=>a.box[axis]-b.box[axis])
+    const gap=fixedGap()
+    if(!editing||entries.length<(gap===undefined?3:2))return
+    const span=union(entries.map(entry=>entry.box))
+    if(gap===undefined&&extent(span,axis)<entries.reduce((sum,item)=>sum+extent(item.box,axis),0)){say('layout.spacingError');return}
+    const starts=distribute(entries.map(entry=>entry.box),axis,gap)
+    const before=snapshot()
+    if(place(entries.map((entry,index)=>({...entry,start:starts[index]})),axis))send()
+    commit(before);drawGuides()
+  }
+  function matchSize(keys:('width'|'height')[]) {
+    finishDrag()
+    const nodes=layers()
+    const key=keyLayer(nodes)
+    const others=targets(nodes).filter(id=>nodes.get(id)!==key)
+    if(!editing||!key||!others.length)return
+    const before=snapshot()
+    for(const id of others){
+      const node=nodes.get(id)!,item=current(true,id)!
+      for(const name of keys)item[name]=cssSize(node,name,name==='width'?key.offsetWidth:key.offsetHeight)
+    }
+    send();commit(before);drawGuides()
+  }
+  const imageUrl=(name:string)=>assets[name]??new URL(import.meta.env.BASE_URL+'layout-art/'+name,location.href).href
+  async function fitImageRatio() {
+    finishDrag()
+    const nodes=layers()
+    const items=targets(nodes).flatMap(id=>{const image=current(false,id)?.image;return image?[{id,image}]:[]})
+    if(!editing||!items.length)return
+    const ratios=await Promise.all(items.map(async({image})=>{
+      const picture=new Image()
+      picture.src=imageUrl(image)
+      try {await picture.decode();return picture.naturalHeight/picture.naturalWidth}
+      catch {return 0}
+    }))
+    const before=snapshot()
+    items.forEach(({id},index)=>{
+      const node=layers().get(id)
+      if(!node||!ratios[index])return
+      current(true,id)!.height=cssSize(node,'height',node.offsetWidth*ratios[index])
+    })
+    send();commit(before);drawGuides()
+  }
+  function arrange(kind:Order) {
+    finishDrag()
+    const nodes=layers()
+    const ids=targets(nodes)
+    if(!editing||!ids.length)return
+    const level=(id:string)=>{
+      const node=nodes.get(id)!
+      return current(false,id)?.order??(Number.parseInt(node.ownerDocument.defaultView!.getComputedStyle(node).zIndex)||0)
+    }
+    const top=Math.max(0,...[...nodes.keys()].map(level))
+    const before=snapshot()
+    for(const id of ids){
+      const value=kind==='front'?top+1:kind==='back'?0:level(id)+(kind==='forward'?1:-1)
+      current(true,id)!.order=Math.max(0,Math.min(999,value))
+    }
+    send();commit(before)
+  }
   function shortcut(event:KeyboardEvent) {
     if(!editing||event.defaultPrevented)return
-    const tag=(event.target as HTMLElement|null)?.tagName
+    const target=event.target as HTMLElement|null
+    const tag=target?.tagName
     if(['INPUT','SELECT','TEXTAREA'].includes(tag??''))return
-    if((event.ctrlKey||event.metaKey)&&!event.altKey&&event.key.toLowerCase()==='z') {
+    const command=event.ctrlKey||event.metaKey
+    if(command&&!event.altKey&&event.key.toLowerCase()==='z') {
       event.preventDefault()
       if(event.shiftKey)restore(redoStack,undoStack)
       else restore(undoStack,redoStack)
       return
     }
+    if(command&&!event.altKey&&(event.code==='BracketRight'||event.code==='BracketLeft')) {
+      event.preventDefault()
+      const up=event.code==='BracketRight'
+      arrange(event.shiftKey?(up?'front':'back'):(up?'forward':'backward'))
+      return
+    }
+    if(event.altKey&&!command) {
+      const action:Record<string,()=>void>={
+        KeyA:()=>align('x',0),KeyD:()=>align('x',2),KeyW:()=>align('y',0),KeyS:()=>align('y',2),
+        KeyH:()=>event.shiftKey?spread('x'):align('x',1),KeyV:()=>event.shiftKey?spread('y'):align('y',1),
+      }
+      if(action[event.code]){event.preventDefault();action[event.code]();return}
+    }
+    if(command||event.altKey)return
+    if(event.code==='Space'&&!['BUTTON','SUMMARY','A'].includes(tag??'')){event.preventDefault();holdSpace(true);return}
+    if(event.code==='KeyF'&&!event.shiftKey){event.preventDefault();frameSelection();return}
+    if(event.code==='Digit1'&&event.shiftKey){event.preventDefault();setView({zoom:1,x:0,y:0});return}
     const direction=directions.find(([name])=>event.key==='Arrow'+name[0].toUpperCase()+name.slice(1))
-    if(!direction||event.ctrlKey||event.metaKey||event.altKey)return
+    if(!direction)return
     event.preventDefault()
     nudge(direction[1],direction[2]*(event.shiftKey?10:1))
   }
   window.addEventListener('keydown',shortcut)
-  function align(axis:Axis,edge:0|1|2|'space') {
-    finishDrag()
-    const nodes=layers()
-    const entries=targets(nodes).map(id=>({id,box:bounds(nodes.get(id)!)!}))
-      .sort((a,b)=>a.box[axis]-b.box[axis])
-    if(entries.length<(edge==='space'?3:2))return
-    const before=snapshot()
-    const box=union(entries.map(entry=>entry.box))
-    if(edge==='space') {
-      const gap=(extent(box,axis)-entries.reduce((sum,item)=>sum+extent(item.box,axis),0))/(entries.length-1)
-      if(gap<0){say('layout.spacingError');return}
-      let start=box[axis]
-      const values=entries.map(({id,box})=>{
-        const value=(current(false,id)?.[axis]??0)+start-box[axis]
-        start+=extent(box,axis)+gap
-        return {id,value}
-      })
-      if(values.some(({value})=>Math.abs(Math.round(value))>3840)){say('layout.boundsError');return}
-      for(const {id,value} of values)updatePosition(id,axis,value)
-    }else {
-      const anchor=anchors(box,axis)[edge]
-      const values=entries.map(({id,box})=>({id,value:(current(false,id)?.[axis]??0)+anchor-anchors(box,axis)[edge]}))
-      if(values.some(({value})=>Math.abs(Math.round(value))>3840)){say('layout.boundsError');return}
-      for(const {id,value} of values)updatePosition(id,axis,value)
-    }
-    send();commit(before);drawGuides()
+
+  // Commands with the condition that enables them.
+  type Ready=(nodes:Map<string,HTMLElement>)=>boolean
+  const commands:[HTMLButtonElement,Ready][]=[]
+  const command=(control:HTMLButtonElement,ready:Ready)=>{commands.push([control,ready]);return control}
+  const count=(nodes:Map<string,HTMLElement>)=>targets(nodes).length
+  const othersThanKey=(nodes:Map<string,HTMLElement>)=>{
+    const key=keyLayer(nodes)
+    return key?targets(nodes).filter(id=>nodes.get(id)!==key).length:0
   }
-  const alignControls=([
-    ['alignLeft','x',0],['alignCenterX','x',1],['alignRight','x',2],['spaceX','x','space'],
-    ['alignTop','y',0],['alignCenterY','y',1],['alignBottom','y',2],['spaceY','y','space'],
-  ] as const).map(([name,axis,edge])=>{
-    const control=button('layout.'+name,()=>align(axis,edge))
-    control.dataset.minimum=edge==='space'?'3':'2'
+  const alignReady:Ready=nodes=>alignTarget==='canvas'?count(nodes)>=1:alignTarget==='key'?othersThanKey(nodes)>=1:count(nodes)>=2
+  const directions=[['left','x',-1],['right','x',1],['up','y',-1],['down','y',1]] as const
+  const nudges=directions.map(([name,axis,sign])=>command(tool('layout.'+name,name,()=>nudge(axis,sign)),nodes=>count(nodes)>=1))
+  const alignTools=([
+    ['alignLeft','x',0,'Alt+A'],['alignCenterX','x',1,'Alt+H'],['alignRight','x',2,'Alt+D'],
+    ['alignTop','y',0,'Alt+W'],['alignCenterY','y',1,'Alt+V'],['alignBottom','y',2,'Alt+S'],
+  ] as const).map(([name,axis,edge,keys])=>command(tool('layout.'+name,name,()=>align(axis,edge),keys),alignReady))
+  const spreadTools=([['spaceX','x','Alt+Shift+H'],['spaceY','y','Alt+Shift+V']] as const)
+    .map(([name,axis,keys])=>command(tool('layout.'+name,name,()=>spread(axis),keys),nodes=>count(nodes)>=(fixedGap()===undefined?3:2)))
+  const gapInput=el('input');gapInput.type='number';gapInput.min='0';gapInput.max='3840';gapInput.step='1'
+  gapInput.placeholder=t('layout.auto')
+  gapInput.oninput=()=>sync()
+  const matchTools=([['matchWidth',['width']],['matchHeight',['height']],['matchSize',['width','height']]] as const)
+    .map(([name,keys])=>command(tool('layout.'+name,name,()=>matchSize([...keys])),nodes=>othersThanKey(nodes)>=1))
+  const ratioTool=command(tool('layout.imageRatio','imageRatio',()=>void fitImageRatio()),
+    nodes=>targets(nodes).some(id=>Boolean(current(false,id)?.image)))
+  const orderTools=([
+    ['bringFront','front','Ctrl+Shift+]'],['bringForward','forward','Ctrl+]'],
+    ['sendBackward','backward','Ctrl+['],['sendBack','back','Ctrl+Shift+['],
+  ] as const).map(([name,kind,keys])=>command(tool('layout.'+name,name,()=>arrange(kind),keys),nodes=>count(nodes)>=1))
+  const alignTargets=(['selection','key','canvas'] as const).map(target=>{
+    const control=button('layout.alignTo.'+target,()=>{alignTarget=target;sync()},'layout-segment')
+    control.dataset.target=target
     return control
   })
+
+  // Rotation handle above a single selected layer. Shift snaps to 15°.
+  let rotating=false
+  function drawRotateHandle(nodes=layers()) {
+    const ids=targets(nodes)
+    const node=ids.length===1&&selected.size===1?nodes.get(ids[0]):undefined
+    const box=node&&bounds(node)
+    const game=gameBounds()
+    rotateHandle.hidden=!editing||!box||!game
+    if(!box||!game)return
+    const scale=game.width/1920
+    rotateHandle.style.left=(box.x+box.width/2)*scale+'px'
+    rotateHandle.style.top=box.y*scale+'px'
+    rotateHandle.dataset.id=ids[0]
+  }
+  rotateHandle.addEventListener('pointerdown',event=>{
+    if(event.button!==0||!editing)return
+    event.preventDefault();event.stopPropagation()
+    finishDrag()
+    const id=rotateHandle.dataset.id
+    const node=id?layers().get(id):undefined
+    const box=node&&bounds(node)
+    if(!id||!box)return
+    const rect=canvas.getBoundingClientRect()
+    const center={x:rect.left+(box.x+box.width/2)/1920*rect.width,y:rect.top+(box.y+box.height/2)/1080*rect.height}
+    const angle=(pointer:PointerEvent)=>Math.atan2(pointer.clientY-center.y,pointer.clientX-center.x)*180/Math.PI
+    const start=angle(event),initial=current(false,id)?.rotation??0,before=snapshot()
+    rotating=true
+    rotateHandle.setPointerCapture(event.pointerId)
+    const move=(pointer:PointerEvent)=>{
+      const value=normalizeAngle(initial+angle(pointer)-start,pointer.shiftKey?15:0)
+      const item=current(true,id)!
+      if(value)item.rotation=value
+      else delete item.rotation
+      prune(id,before)
+      send();sync(true)
+    }
+    const end=()=>{
+      rotateHandle.removeEventListener('pointermove',move)
+      rotateHandle.removeEventListener('lostpointercapture',end)
+      rotating=false
+      commit(before);drawGuides()
+    }
+    rotateHandle.addEventListener('pointermove',move)
+    rotateHandle.addEventListener('lostpointercapture',end)
+  })
+
+  // Design overlay: a local image laid over the preview for checking against the mock-up. It is never saved.
+  let referenceUrl=''
+  const referenceFile=el('input');referenceFile.type='file';referenceFile.accept='image/*';referenceFile.hidden=true
+  const chooseReference=button('layout.referenceChoose',()=>referenceFile.click())
+  const showReference=checkbox()
+  const referenceOpacity=el('input');referenceOpacity.type='range';referenceOpacity.min='0';referenceOpacity.max='100';referenceOpacity.value='50'
+  const referenceBlend=el('select','',[option('normal',t('layout.referenceBlend.normal')),option('difference',t('layout.referenceBlend.difference'))])
+  const removeReference=button('layout.referenceRemove',()=>{
+    if(referenceUrl)URL.revokeObjectURL(referenceUrl)
+    referenceUrl=''
+    reference.removeAttribute('src')
+    updateReference()
+  })
+  referenceFile.onchange=()=>{
+    const chosen=referenceFile.files?.[0]
+    referenceFile.value=''
+    if(!chosen)return
+    if(referenceUrl)URL.revokeObjectURL(referenceUrl)
+    referenceUrl=URL.createObjectURL(chosen)
+    reference.src=referenceUrl
+    showReference.checked=true
+    updateReference()
+  }
+  function updateReference() {
+    reference.hidden=!referenceUrl||!showReference.checked
+    reference.style.opacity=String(Number(referenceOpacity.value)/100)
+    reference.style.mixBlendMode=referenceBlend.value
+    for(const control of [showReference,referenceOpacity,referenceBlend,removeReference])control.disabled=!referenceUrl
+    chooseReference.textContent=t(referenceUrl?'layout.referenceReplace':'layout.referenceChoose')
+  }
+  showReference.onchange=referenceOpacity.oninput=referenceBlend.onchange=updateReference
+
   function drawGuides(guides:Partial<Record<Axis,number>>={}) {
     const game=gameBounds()
+    for(const layer of [canvas,reference])Object.assign(layer.style,game?.width?{
+      left:game.x+'px',top:game.y+'px',width:game.width+'px',height:game.height+'px',
+    }:{})
     canvas.hidden=!editing||!game?.width
     if(!editing||!game?.width)return
-    const outer=stage.getBoundingClientRect(),preview=frame.getBoundingClientRect()
-    Object.assign(canvas.style,{
-      left:preview.left-outer.left+game.x+'px',top:preview.top-outer.top+game.y+'px',
-      width:game.width+'px',height:game.height+'px',
-    })
     const scale=game.width/1920
     canvas.style.setProperty('--layout-grid-size',Number(spacing.value)*scale+'px')
     canvas.firstElementChild?.toggleAttribute('hidden',!showGrid.checked)
@@ -571,6 +1035,7 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
       canvas.append(line)
     }
     const nodes=layers()
+    if(!rotating)drawRotateHandle(nodes)
     const boxes=targets(nodes).map(id=>bounds(nodes.get(id)!)!).filter(Boolean)
     if(boxes.length!==2)return
     for(const axis of ['x','y'] as const) {
@@ -592,7 +1057,7 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
   function updateDiff(entries:ReturnType<typeof changesBetween>) {
     const changes=entries.map(({id,previous,current})=>{
       const lines=diffProperties.flatMap(key=>previous?.[key]===current?.[key]?[]:[
-        t('layout.diffValue',{field:t('layout.'+key),before:previous?.[key]??'—',after:current?.[key]??'—'}),
+        t('layout.diffValue',{field:t('layout.'+key),before:String(previous?.[key]??'—'),after:String(current?.[key]??'—')}),
       ])
       const statusKey=previous?(current?'layout.diffUpdated':'layout.diffRemoved'):'layout.diffAdded'
       return el('li','',[el('strong','',[t(statusKey,{id})]),el('ul','',lines.map(line=>el('li','',[line])))])
@@ -600,23 +1065,63 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
     diffCount.textContent=t('layout.diffCount',{count:changes.length})
     diffList.replaceChildren(...changes)
   }
+
+  // Panel layout.
   search.placeholder=t('layout.search')
   switchMode.classList.add('layout-mode')
   save.classList.add('layout-save')
   const heading=(key:string)=>el('h2','layout-section-title',[t(key)])
+  const caption=(key:string)=>el('h3','layout-group-title',[t(key)])
   const disclosure=(key:string,content:HTMLElement)=>el('details','layout-disclosure',[
     el('summary','',[t(key)]),content,
   ])
+  const toolbar=(controls:HTMLElement[],key?:string)=>{
+    const node=el('div','layout-toolbar',controls)
+    node.setAttribute('role','group')
+    if(key)node.setAttribute('aria-label',t(key))
+    return node
+  }
+  const row=(key:string,content:HTMLElement[])=>el('div','layout-row',[el('span','layout-row-label',[t(key)]),...content])
+  const segmented=toolbar(alignTargets,'layout.alignTo')
+  segmented.classList.add('layout-segmented')
   const positionFields=el('div','layout-position',[
     coordinates,
-    el('div','layout-fields',[label('layout.absoluteX',absolute.x),label('layout.absoluteY',absolute.y)]),
-    el('div','layout-fields',[...properties.map(key=>label('layout.'+key,fields[key]))]),
+    el('div','layout-group',[caption('layout.groupPosition'),el('div','layout-fields',[
+      field('layout.absoluteX','X',absolute.x),field('layout.absoluteY','Y',absolute.y),
+      field('layout.x','ΔX',fields.x),field('layout.y','ΔY',fields.y),
+    ])]),
+    el('div','layout-group',[caption('layout.groupSize'),el('div','layout-fields layout-fields-linked',[
+      field('layout.width','W',fields.width),aspect,field('layout.height','H',fields.height),
+    ])]),
+    el('div','layout-group',[caption('layout.groupTransform'),el('div','layout-fields',[
+      field('layout.rotation','↻',fields.rotation,'°'),field('layout.scale','⤢',fields.scale,'%'),
+      field('layout.opacity','◐',fields.opacity,'%'),field('layout.order','Z',fields.order),
+    ]),row('layout.groupFlip',[toolbar(flips,'layout.groupFlip')])]),
   ])
+  const gapField=field('layout.fixedGap','↔',gapInput,'px')
+  gapField.classList.add('layout-gap-field')
+  const referenceControls=el('div','layout-reference-controls',[
+    el('div','layout-fields',[chooseReference,removeReference]),
+    el('div','layout-switches',[
+      label('layout.referenceShow',showReference),label('layout.referenceOpacity',referenceOpacity),
+      label('layout.referenceBlend',referenceBlend),
+    ]),
+    el('p','layout-hint',[t('layout.referenceHint')]),
+  ])
+  const shortcutList=el('dl','layout-shortcuts',([
+    ['F','layout.frameSelection'],['Shift+1','layout.resetView'],['layout.keysPan','layout.pan'],['layout.keysZoom','layout.zoom'],
+    ['layout.keysMarquee','layout.marquee'],['Alt+A / D / W / S','layout.keysAlignEdges'],['Alt+H / V','layout.keysAlignCenters'],
+    ['Alt+Shift+H / V','layout.keysSpread'],['Ctrl+] / [','layout.keysOrder'],['Shift','layout.keysRotate'],['↑ ↓ ← →','layout.keysNudge'],
+  ] as const).flatMap(([keys,action])=>[el('dt','',[keys.startsWith('layout.')?t(keys):keys]),el('dd','',[t(action)])]))
+  const viewControls=el('div','layout-view',[zoomOut,zoomLabel,zoomIn,frameSelected,resetView])
+  viewControls.setAttribute('role','group')
+  viewControls.setAttribute('aria-label',t('layout.view'))
   const bar=el('header','layout-bar',[
     el('h1','',[t('layout.open')]),
     el('div','layout-preview-options',[
       label('layout.scenario',scene),label('layout.resolution',size),label('layout.language',language),
     ]),
+    viewControls,
     el('div','layout-bar-actions',[switchMode,button('layout.exit',()=>location.assign(location.pathname))]),
   ])
   const inspector=el('aside','layout-inspector',[
@@ -626,20 +1131,32 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
         el('div','layout-section-header',[heading('layout.layers'),label('layout.multiSelect',multi)]),
         search,tree,
       ]),
+      el('section','layout-section layout-arrange',[
+        heading('layout.arrange'),
+        row('layout.alignTo',[segmented]),
+        row('layout.alignRow',[toolbar(alignTools.slice(0,3)),toolbar(alignTools.slice(3))]),
+        row('layout.distribute',[toolbar(spreadTools),gapField]),
+        row('layout.matchSizes',[toolbar([...matchTools,ratioTool])]),
+        row('layout.stacking',[toolbar(orderTools)]),
+        row('layout.nudge',[toolbar(nudges)]),
+      ]),
       el('section','layout-section',[
         heading('layout.properties'),selectionHint,positionFields,
-        disclosure('layout.align',el('div','layout-fields',[...nudges,...alignControls])),
         disclosure('layout.art',el('div','layout-fields',[replace,add,remove,reset])),
       ]),
       el('section','layout-section',[
         heading('layout.canvas'),
         el('div','layout-switches',[label('layout.grid',showGrid),label('layout.snapGrid',snapGrid),
           label('layout.snapObjects',snapObjects),label('layout.gridSize',spacing)]),
+        disclosure('layout.reference',referenceControls),
+        disclosure('layout.shortcuts',shortcutList),
       ]),
     ]),
-    el('div','layout-inspector-footer',[file,differences,save,status]),
+    el('div','layout-inspector-footer',[file,referenceFile,differences,save,status]),
   ])
   app.replaceChildren(el('main','layout-workspace',[bar,el('div','layout-body',[stage,inspector])]))
+  setView(view)
+  updateReference()
   loadPreview()
   fetch('/__layout').then(async response=>{
     if(!response.ok)throw new Error(String(response.status))

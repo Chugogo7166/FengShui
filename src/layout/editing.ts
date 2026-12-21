@@ -21,3 +21,40 @@ export function layoutEntries(layout:Layout) {
     for(const item of items)entries.set(surface+' / @'+item.id,item)
   return entries
 }
+
+export const union = (boxes:Bounds[]):Bounds => {
+  const x=Math.min(...boxes.map(box=>box.x)),y=Math.min(...boxes.map(box=>box.y))
+  return {x,y,width:Math.max(...boxes.map(box=>box.x+box.width))-x,height:Math.max(...boxes.map(box=>box.y+box.height))-y}
+}
+
+/** Start position of each box along the axis, in the given order, so that the gaps between them are equal. */
+export function distribute(boxes:Bounds[], axis:Axis, gap?:number) {
+  if(!boxes.length)return []
+  const span=union(boxes)
+  const spacing=gap??(extent(span,axis)-boxes.reduce((sum,box)=>sum+extent(box,axis),0))/Math.max(1,boxes.length-1)
+  let start=span[axis]
+  return boxes.map(box=>{const value=start;start+=extent(box,axis)+spacing;return value})
+}
+
+export const encloses = (outer:Bounds, inner:Bounds) =>
+  inner.x>=outer.x&&inner.y>=outer.y&&inner.x+inner.width<=outer.x+outer.width&&inner.y+inner.height<=outer.y+outer.height
+
+export const fromCorners = (ax:number, ay:number, bx:number, by:number):Bounds =>
+  ({x:Math.min(ax,bx),y:Math.min(ay,by),width:Math.abs(bx-ax),height:Math.abs(by-ay)})
+
+export type View = { zoom:number; x:number; y:number }
+export const zoomLimits = [0.25, 8] as const
+export const isFitted = (view:View) => Math.abs(view.zoom-1)<1e-3&&Math.abs(view.x)<0.5&&Math.abs(view.y)<0.5
+
+/** Zooms by factor while the point (px, py), in the viewport's untransformed coordinates, stays under the pointer. */
+export function zoomAround(view:View, factor:number, px:number, py:number):View {
+  const zoom=Math.min(zoomLimits[1],Math.max(zoomLimits[0],view.zoom*factor))
+  const ratio=zoom/view.zoom
+  return {zoom,x:px-(px-view.x)*ratio,y:py-(py-view.y)*ratio}
+}
+
+/** Angle in whole degrees, kept within -180..180 and optionally snapped to a step. */
+export function normalizeAngle(degrees:number, step=0) {
+  const snapped=step?Math.round(degrees/step)*step:Math.round(degrees)
+  return ((snapped%360)+540)%360-180
+}
