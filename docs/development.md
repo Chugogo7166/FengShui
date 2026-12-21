@@ -9,7 +9,7 @@
 | 開發 | `npm run dev`。啟動後終端機會列出遊玩模式與介面編輯模式網址；Vite 更新畫面與資料時會重載。 |
 | 引擎測試 | `npm test`。包含六個基礎元件、組合元件、旋轉遮罩、碰撞、門窗、復原及全部官方參考解。 |
 | 語系 | 編輯 `data/source/strings.tsv`；`npm run text:export` 匯出，簡中以 OpenCC 補齊。01–10 後的關名由生成器維護。 |
-| 資產 | 美術原檔放入 `assets/raw/`；`npm run assets:build` 產生圖集、兩套解析度、背景與檢查報告。開發時可並行執行 `npm run assets:watch`。 |
+| 資產 | 美術原檔放入 `assets/raw/`；`npm run assets:build` 產生圖集、背景與檢查報告（統一成 1 倍）。開發時可並行執行 `npm run assets:watch`。 |
 | 字型 | `python -m pip install fonttools brotli`，再執行 `npm run text:export` 與 `npm run fonts:subset`。正式名稱以 OFL 來源為準，衍生子集名稱為 Apprentice Hand Subset。 |
 | 資料維護 | `npm run schemas:export` 產生 JSON Schema，`npm run catalog:export` 匯出試算表可開啟的 TSV。 |
 | 居家量產 | `npm run levels:generate` 從 01–10 生成 11–100 並逐關驗證。調整題庫或難度時，先改生成器與基礎關，再重跑。 |

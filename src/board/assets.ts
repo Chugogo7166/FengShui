@@ -12,7 +12,8 @@ export function boardAssets(scale:number) {
         const source=await fetch(prefix+'manifest.json')
         if(!source.ok)return {}
         const manifest:Manifest=await source.json()
-        const variant=manifest.scales[String(resolution)]
+        // Art ships at 1× only; a sharper set, if one is ever built, is used above 1080p.
+        const variant=manifest.scales[String(resolution)]??manifest.scales['1']
         if(!variant)return {}
         if(variant.backgrounds.bg_desk)
           document.documentElement.style.setProperty('--desk-art','url("'+prefix+variant.backgrounds.bg_desk+'")')
