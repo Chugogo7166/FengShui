@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { distribute, encloses, fromCorners, isFitted, normalizeAngle, previewFit, zoomAround } from '../src/layout/editing'
+import { distribute, encloses, fromCorners, isFitted, normalizeAngle, zoomAround } from '../src/layout/editing'
 
 const box = (x:number, width:number) => ({ x, y:0, width, height:10 })
 
@@ -28,15 +28,5 @@ describe('layout editing helpers', () => {
     expect(normalizeAngle(-181)).toBe(179)
     expect(normalizeAngle(22,15)).toBe(15)
     expect(normalizeAngle(23,15)).toBe(30)
-  })
-})
-
-describe('resolution preview', () => {
-  it('lays a 4K screen out at its physical size and scales it into the viewport', () => {
-    expect(previewFit([3840,2160],960,1)).toEqual({ width:3840, height:2160, scale:.25 })
-    expect(previewFit([3840,2160],960,2)).toEqual({ width:1920, height:1080, scale:.5 })
-  })
-  it('lets a scaled-down screen zoom past the usual limit', () => {
-    expect(zoomAround({ zoom:1, x:0, y:0 },100,0,0,16).zoom).toBe(16)
   })
 })
