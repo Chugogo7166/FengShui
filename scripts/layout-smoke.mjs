@@ -260,13 +260,22 @@ try {
   await scenario.selectOption('completeLast')
   await frame.getByRole('heading',{name:'委託完成',exact:true}).last().waitFor()
   assert.equal(await frame.getByRole('button',{name:'下一關',exact:true}).count(),0)
-  await page.getByLabel('畫面比例').selectOption('deck')
+  await page.getByLabel('解析度').selectOption('deck')
   await scenario.selectOption('completeEnglish')
   await frame.getByText('Commission Complete',{exact:true}).last().waitFor()
   assert.equal(await frame.locator('html').evaluate(node=>node.style.getPropertyValue('--type-scale')),'1.4')
   const stage=frame.locator('.stage')
   assert.ok((await stage.boundingBox()).width>600)
   await page.screenshot({path:output+'/S04-panel-deck.png'})
+  // 2K and 4K render the preview at the real screen size; Actual pixels shows it at 1:1.
+  for(const [value,width] of [['qhd',2560],['uhd',3840]]){
+    await page.getByLabel('解析度').selectOption(value)
+    await page.waitForFunction(width=>document.querySelector('.layout-viewport iframe').contentWindow.innerWidth*devicePixelRatio===width,width)
+    await page.getByRole('button',{name:'實際像素',exact:true}).click()
+    assert.equal(await page.locator('.layout-zoom-level').textContent(),'100%')
+    await page.getByRole('button',{name:'重置畫面',exact:true}).click()
+  }
+  await page.getByLabel('解析度').selectOption('wide')
   for(const [scene,id] of [['category','S02'],['list','S03'],['notes','S05'],['notePage','S05'],
     ['pause','S06'],['howto','S07'],['settings','S08'],['credits','S09'],['community','S10'],
     ['browse','S11'],['detail','S12'],['workshop','S13'],['editor','S14']]){

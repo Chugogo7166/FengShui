@@ -3,7 +3,7 @@ import { t } from '../i18n'
 import { languages, preferences } from '../state/progress'
 import { layoutSchema, type Layout, type Placement } from './schema'
 import {
-  anchors, clampOffset, distribute, encloses, extent, fromCorners, isFitted, layoutEntries, normalizeAngle,
+  anchors, clampOffset, distribute, encloses, extent, fromCorners, isFitted, layoutEntries, normalizeAngle, previewFit, previewSizes,
   snapAxis, union, zoomAround, zoomLimits, type Axis, type Bounds, type View,
 } from './editing'
 import { svgIcon, tool } from './icons'
@@ -85,7 +85,7 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
   const context=new URLSearchParams(params)
   context.delete('layout')
   context.delete('layout-scene')
-  const size=el('select','',[option('wide','1920 × 1080'),option('deck','1280 × 800')])
+  const size=el('select','',[option('wide','1920 × 1080'),option('deck','1280 × 800'),option('qhd','2560 × 1440 (2K)'),option('uhd','3840 × 2160 (4K)')])
   const automaticLanguage=option('','')
   const language=el('select','',[automaticLanguage,...languages.map(id=>option(id,t('language.'+id)))])
   const search=el('input');search.type='search'
@@ -113,7 +113,10 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
   const differences=el('details','layout-review',[diffCount,diffList])
   const frame=el('iframe')
   frame.title=t('layout.preview')
-  const viewport=el('div','layout-viewport',[frame,reference,canvas])
+  // The screen holds the preview document and its overlays. For the 2K and 4K sizes it is laid out at
+  // the real screen size and scaled down to fit, so the game renders every pixel of that screen.
+  const screen=el('div','layout-screen',[frame,reference,canvas])
+  const viewport=el('div','layout-viewport',[screen])
   const stageHint=el('p','layout-stage-hint',[t('layout.stageHint')])
   const stage=el('div','layout-stage',[viewport,stageHint])
   const coordinates=el('p','layout-coordinates')
@@ -527,7 +530,23 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
     finishDrag()
     loadPreview()
   }
-  size.onchange=()=>{stage.dataset.size=size.value;setView({zoom:1,x:0,y:0})}
+  /** Scale from the preview document to the fitted viewport: 1 unless a 2K or 4K screen is previewed. */
+  let screenScale=1
+  function fitScreen() {
+    const physical=previewSizes[size.value as keyof typeof previewSizes]
+    if(!physical){
+      screenScale=1
+      Object.assign(screen.style,{width:'',height:'',transform:''})
+    }else{
+      const fit=previewFit(physical,viewport.offsetWidth,devicePixelRatio||1)
+      screenScale=fit.scale
+      Object.assign(screen.style,{width:fit.width+'px',height:fit.height+'px',transform:`scale(${fit.scale})`})
+    }
+    actualPixels.hidden=!physical
+    setView(view)
+  }
+  size.onchange=()=>{stage.dataset.size=size.value;view={zoom:1,x:0,y:0};fitScreen()}
+  new ResizeObserver(fitScreen).observe(viewport)
 
   // Zoom and pan of the preview, in the style of a scene view: the wheel zooms around the pointer,
   // and the middle or right button, Space with the left button, or a drag on the empty backdrop pans.
@@ -537,15 +556,17 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
   function setView(next:View) {
     view=next
     viewport.style.transform=isFitted(view)?'':`translate(${view.x}px,${view.y}px) scale(${view.zoom})`
-    viewport.style.setProperty('--layout-zoom',String(view.zoom))
-    zoomLabel.textContent=t('layout.zoomLevel',{percent:Math.round(view.zoom*100)})
+    viewport.style.setProperty('--layout-zoom',String(view.zoom*screenScale))
+    zoomLabel.textContent=t('layout.zoomLevel',{percent:Math.round(view.zoom*screenScale*100)})
     resetView.hidden=isFitted(view)
     zoomOut.disabled=view.zoom<=zoomLimits[0]
-    zoomIn.disabled=view.zoom>=zoomLimits[1]
+    zoomIn.disabled=view.zoom>=maxZoom()
   }
+  /** Zoom limit of the view; a scaled-down 2K or 4K screen may still be enlarged to twice its real pixels. */
+  const maxZoom=()=>Math.max(zoomLimits[1],2/screenScale)
   function zoomAt(factor:number,clientX:number,clientY:number) {
     const outer=stage.getBoundingClientRect()
-    setView(zoomAround(view,factor,clientX-outer.left-viewport.offsetLeft,clientY-outer.top-viewport.offsetTop))
+    setView(zoomAround(view,factor,clientX-outer.left-viewport.offsetLeft,clientY-outer.top-viewport.offsetTop,maxZoom()))
   }
   function zoomCenter(factor:number) {
     const outer=stage.getBoundingClientRect()
@@ -554,6 +575,13 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
   const zoomOut=tool('layout.zoomOut','zoomOut',()=>zoomCenter(1/1.25))
   const zoomIn=tool('layout.zoomIn','zoomIn',()=>zoomCenter(1.25))
   const frameSelected=tool('layout.frameSelection','frame',()=>frameSelection(),'F')
+  // Shows the 2K or 4K screen at its real pixels, one preview pixel per screen pixel, around the view's center.
+  const actualPixels=button('layout.actualPixels',()=>{
+    const outer=stage.getBoundingClientRect()
+    zoomAt(1/screenScale/view.zoom,outer.left+outer.width/2,outer.top+outer.height/2)
+  },'layout-actual-pixels')
+  actualPixels.title=t('layout.actualPixelsHint')
+  actualPixels.hidden=true
   function frameSelection() {
     const nodes=layers()
     const boxes=[...selected].map(id=>nodes.get(id)).flatMap(node=>{const box=node&&bounds(node);return box?[box]:[]})
@@ -561,11 +589,12 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
     if(!boxes.length||!game?.width){setView({zoom:1,x:0,y:0});return}
     const box=union(boxes),scale=game.width/1920,outer=stage.getBoundingClientRect()
     const width=Math.max(box.width*scale,1),height=Math.max(box.height*scale,1)
-    const zoom=Math.max(zoomLimits[0],Math.min(zoomLimits[1],Math.min(outer.width*.6/width,outer.height*.6/height)))
+    const zoom=Math.max(zoomLimits[0],Math.min(maxZoom(),Math.min(outer.width*.6/width,outer.height*.6/height)/screenScale))
+    const factor=zoom*screenScale
     setView({
       zoom,
-      x:outer.width/2-viewport.offsetLeft-zoom*(game.x+(box.x+box.width/2)*scale),
-      y:outer.height/2-viewport.offsetTop-zoom*(game.y+(box.y+box.height/2)*scale),
+      x:outer.width/2-viewport.offsetLeft-factor*(game.x+(box.x+box.width/2)*scale),
+      y:outer.height/2-viewport.offsetTop-factor*(game.y+(box.y+box.height/2)*scale),
     })
   }
   const wheelFactor=(event:WheelEvent)=>{
@@ -575,7 +604,7 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
   /** Converts a point in the preview document to the editor window. */
   const fromFrame=(x:number,y:number)=>{
     const rect=frame.getBoundingClientRect()
-    return {x:rect.left+x*view.zoom,y:rect.top+y*view.zoom}
+    return {x:rect.left+x*view.zoom*screenScale,y:rect.top+y*view.zoom*screenScale}
   }
   function startPan(event:PointerEvent,owner:Element,inFrame:boolean) {
     const point=(source:PointerEvent)=>inFrame?fromFrame(source.clientX,source.clientY):{x:source.clientX,y:source.clientY}
@@ -600,7 +629,7 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
   }
   stage.addEventListener('wheel',event=>{event.preventDefault();zoomAt(wheelFactor(event),event.clientX,event.clientY)},{passive:false})
   stage.addEventListener('pointerdown',event=>{
-    if(event.target!==stage&&event.target!==viewport)return
+    if(event.target!==stage&&event.target!==viewport&&event.target!==screen)return
     if(event.button>2)return
     event.preventDefault()
     if(event.button===0&&editing&&!spaceHeld&&!event.shiftKey&&!event.ctrlKey&&!event.metaKey&&selected.size){clearSelection();list()}
@@ -1113,7 +1142,7 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
     ['layout.keysMarquee','layout.marquee'],['Alt+A / D / W / S','layout.keysAlignEdges'],['Alt+H / V','layout.keysAlignCenters'],
     ['Alt+Shift+H / V','layout.keysSpread'],['Ctrl+] / [','layout.keysOrder'],['Shift','layout.keysRotate'],['↑ ↓ ← →','layout.keysNudge'],
   ] as const).flatMap(([keys,action])=>[el('dt','',[keys.startsWith('layout.')?t(keys):keys]),el('dd','',[t(action)])]))
-  const viewControls=el('div','layout-view',[zoomOut,zoomLabel,zoomIn,frameSelected,resetView])
+  const viewControls=el('div','layout-view',[zoomOut,zoomLabel,zoomIn,frameSelected,actualPixels,resetView])
   viewControls.setAttribute('role','group')
   viewControls.setAttribute('aria-label',t('layout.view'))
   const bar=el('header','layout-bar',[

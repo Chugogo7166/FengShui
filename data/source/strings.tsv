@@ -464,7 +464,7 @@ layout.open	layout	調整版面		Edit Layout
 layout.exit	layout	返回遊戲		Back to Game
 layout.scenario	layout	預覽情境		Preview Scenario
 layout.preview	layout	遊戲預覽		Game Preview
-layout.resolution	layout	畫面比例		Aspect Ratio
+layout.resolution	layout	解析度	分辨率	Resolution
 layout.language	layout	預覽語系		Preview Language
 layout.languageAuto	layout	自動（{language}）		Auto ({language})
 layout.object	layout	元件		Element
@@ -595,6 +595,8 @@ layout.view	layout	檢視		View
 layout.zoomIn	layout	放大		Zoom in
 layout.zoomOut	layout	縮小		Zoom out
 layout.zoomLevel	layout	{percent}%		{percent}%
+layout.actualPixels	layout	實際像素		Actual pixels
+layout.actualPixelsHint	layout	以一比一顯示 2K、4K 螢幕的每個像素，用來檢查素材會不會糊	以一比一显示 2K、4K 屏幕的每个像素，用来检查素材会不会糊	Show every pixel of the 2K or 4K screen at 1:1 to check whether art looks blurry
 layout.resetView	layout	重置畫面		Reset view
 layout.frameSelection	layout	對準選取的圖層		Frame selection
 layout.stageHint	layout	滾輪縮放 · 中鍵、右鍵或按住空白鍵拖曳平移 · F 對準選取		Scroll to zoom · Drag with the middle or right button, or hold Space, to pan · F frames the selection

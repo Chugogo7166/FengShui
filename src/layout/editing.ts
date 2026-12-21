@@ -44,11 +44,21 @@ export const fromCorners = (ax:number, ay:number, bx:number, by:number):Bounds =
 
 export type View = { zoom:number; x:number; y:number }
 export const zoomLimits = [0.25, 8] as const
+/** Screen sizes the editor can preview at their real pixel count, in physical pixels. */
+export const previewSizes = { qhd:[2560,1440], uhd:[3840,2160] } as const satisfies Record<string,readonly [number,number]>
+/**
+ * Scale that fits a preview screen of the given physical size into a box of fitWidth CSS pixels,
+ * and the CSS size the preview document must have so that it covers that many physical pixels.
+ */
+export function previewFit(physical:readonly [number,number], fitWidth:number, pixelRatio:number) {
+  const width=physical[0]/pixelRatio,height=physical[1]/pixelRatio
+  return {width,height,scale:fitWidth>0?fitWidth/width:1}
+}
 export const isFitted = (view:View) => Math.abs(view.zoom-1)<1e-3&&Math.abs(view.x)<0.5&&Math.abs(view.y)<0.5
 
 /** Zooms by factor while the point (px, py), in the viewport's untransformed coordinates, stays under the pointer. */
-export function zoomAround(view:View, factor:number, px:number, py:number):View {
-  const zoom=Math.min(zoomLimits[1],Math.max(zoomLimits[0],view.zoom*factor))
+export function zoomAround(view:View, factor:number, px:number, py:number, max:number=zoomLimits[1]):View {
+  const zoom=Math.min(max,Math.max(zoomLimits[0],view.zoom*factor))
   const ratio=zoom/view.zoom
   return {zoom,x:px-(px-view.x)*ratio,y:py-(py-view.y)*ratio}
 }
