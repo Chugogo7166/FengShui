@@ -3,7 +3,10 @@ export const HEIGHT = 1080
 export const CELL = 68
 export function mountStage(stage: HTMLElement) {
   const update = () => {
-    const scale = Math.min(window.innerWidth/WIDTH,window.innerHeight/HEIGHT)
+    // The root's client size is the screen the page actually gets. On phones, innerWidth grows to
+    // whatever the page overflows to, which would scale the stage past the screen's edges.
+    const root = document.documentElement
+    const scale = Math.min(root.clientWidth/WIDTH,root.clientHeight/HEIGHT)
     stage.style.setProperty('--scale',String(scale))
     stage.dispatchEvent(new Event('stage-resize'))
   }

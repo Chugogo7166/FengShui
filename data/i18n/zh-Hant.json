@@ -555,6 +555,8 @@
   "layout.scenario": "預覽情境",
   "layout.preview": "遊戲預覽",
   "layout.resolution": "畫面比例",
+  "layout.sizePhone": "手機 2400 × 1080（20:9）",
+  "layout.phoneInsets": "紅色斜線是手機瀏海、動態島與 Home 指示條會遮住的範圍，不要放按鈕或重要文字",
   "layout.language": "預覽語系",
   "layout.languageAuto": "自動（{language}）",
   "layout.object": "元件",

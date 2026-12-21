@@ -465,6 +465,8 @@ layout.exit	layout	返回遊戲		Back to Game
 layout.scenario	layout	預覽情境		Preview Scenario
 layout.preview	layout	遊戲預覽		Game Preview
 layout.resolution	layout	畫面比例		Aspect Ratio
+layout.sizePhone	layout	手機 2400 × 1080（20:9）		Phone 2400 × 1080 (20:9)
+layout.phoneInsets	layout	紅色斜線是手機瀏海、動態島與 Home 指示條會遮住的範圍，不要放按鈕或重要文字	红色斜线是手机刘海、灵动岛与 Home 指示条会遮住的范围，不要放按钮或重要文字	Red hatching marks where the notch, camera island and Home indicator cover a phone screen; keep buttons and key text out of it
 layout.language	layout	預覽語系		Preview Language
 layout.languageAuto	layout	自動（{language}）		Auto ({language})
 layout.object	layout	元件		Element

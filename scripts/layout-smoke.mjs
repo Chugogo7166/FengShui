@@ -267,6 +267,14 @@ try {
   const stage=frame.locator('.stage')
   assert.ok((await stage.boundingBox()).width>600)
   await page.screenshot({path:output+'/S04-panel-deck.png'})
+  // The phone preview is 20:9 and marks the notch, camera island and Home indicator.
+  await page.getByLabel('畫面比例').selectOption('phone')
+  await page.locator('.layout-device-island').waitFor()
+  const phone=await page.locator('.layout-viewport').boundingBox()
+  assert.ok(Math.abs(phone.width/phone.height-20/9)<.02)
+  await page.screenshot({path:output+'/S04-panel-phone.png'})
+  await page.getByLabel('畫面比例').selectOption('deck')
+  assert.equal(await page.locator('.layout-device-island').isVisible(),false)
   for(const [scene,id] of [['category','S02'],['list','S03'],['notes','S05'],['notePage','S05'],
     ['pause','S06'],['howto','S07'],['settings','S08'],['credits','S09'],['community','S10'],
     ['browse','S11'],['detail','S12'],['workshop','S13'],['editor','S14']]){

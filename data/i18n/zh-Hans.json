@@ -555,6 +555,8 @@
   "layout.scenario": "预览情境",
   "layout.preview": "游戏预览",
   "layout.resolution": "画面比例",
+  "layout.sizePhone": "手机 2400 × 1080（20:9）",
+  "layout.phoneInsets": "红色斜线是手机刘海、灵动岛与 Home 指示条会遮住的范围，不要放按钮或重要文字",
   "layout.language": "预览语系",
   "layout.languageAuto": "自动（{language}）",
   "layout.object": "元件",
