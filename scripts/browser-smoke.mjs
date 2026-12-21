@@ -99,4 +99,14 @@ try{
     console.log(width+'x'+height+' OK')
     await page.close()
   }
+  // A landscape phone: the 16:9 stage must fit the screen, not the page's overflow.
+  const phone=await browser.newContext({viewport:{width:844,height:390},deviceScaleFactor:3,isMobile:true,hasTouch:true,locale:'zh-TW'})
+  const page=await phone.newPage()
+  await page.goto(server)
+  await page.getByRole('button',{name:'開始遊戲'}).waitFor()
+  const box=await page.locator('.stage').boundingBox()
+  assert.ok(box.x>=-1&&box.y>=-1&&box.x+box.width<=845&&box.y+box.height<=391,'stage fits the phone: '+JSON.stringify(box))
+  await page.screenshot({path:'dist/smoke/phone-844x390.png'})
+  console.log('phone 844x390 OK')
+  await phone.close()
 } finally { await browser.close() }

@@ -85,7 +85,7 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
   const context=new URLSearchParams(params)
   context.delete('layout')
   context.delete('layout-scene')
-  const size=el('select','',[option('wide','1920 × 1080'),option('deck','1280 × 800')])
+  const size=el('select','',[option('wide','1920 × 1080'),option('deck','1280 × 800'),option('phone',t('layout.sizePhone'))])
   const automaticLanguage=option('','')
   const language=el('select','',[automaticLanguage,...languages.map(id=>option(id,t('language.'+id)))])
   const search=el('input');search.type='search'
@@ -113,9 +113,15 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
   const differences=el('details','layout-review',[diffCount,diffList])
   const frame=el('iframe')
   frame.title=t('layout.preview')
-  const viewport=el('div','layout-viewport',[frame,reference,canvas])
+  // Phone preview: what a landscape phone covers, in units of the screen height (iPhone insets on a
+  // 393 pt tall screen: 59 pt each side, 21 pt for the Home indicator, and the camera island on one side).
+  const device=el('div','layout-device',[
+    el('div','layout-device-inset layout-device-left'),el('div','layout-device-inset layout-device-right'),
+    el('div','layout-device-inset layout-device-bottom'),el('div','layout-device-island'),el('div','layout-device-home'),
+  ])
+  const viewport=el('div','layout-viewport',[frame,reference,canvas,device])
   const stageHint=el('p','layout-stage-hint',[t('layout.stageHint')])
-  const stage=el('div','layout-stage',[viewport,stageHint])
+  const stage=el('div','layout-stage',[viewport,stageHint,el('p','layout-device-legend',[t('layout.phoneInsets')])])
   const coordinates=el('p','layout-coordinates')
   const selectionHint=el('p','layout-hint')
   const status=el('p','layout-status')

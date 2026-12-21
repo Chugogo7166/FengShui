@@ -555,6 +555,8 @@
   "layout.scenario": "Preview Scenario",
   "layout.preview": "Game Preview",
   "layout.resolution": "Aspect Ratio",
+  "layout.sizePhone": "Phone 2400 × 1080 (20:9)",
+  "layout.phoneInsets": "Red hatching marks where the notch, camera island and Home indicator cover a phone screen; keep buttons and key text out of it",
   "layout.language": "Preview Language",
   "layout.languageAuto": "Auto ({language})",
   "layout.object": "Element",
