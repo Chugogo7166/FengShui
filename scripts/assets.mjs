@@ -7,7 +7,8 @@ const output = 'assets/build'
 const raw = 'assets/raw'
 const reference = 'assets/reference'
 const publicTarget = 'public/art'
-const tile = 136
+// Art is drawn at 1× (1920×1080 screen, 68 px a cell). Art delivered at 2× is scaled down to 1×.
+const tile = 68
 const parse = async path=>JSON.parse((await readFile(path,'utf8')).replace(/^\uFEFF/,''))
 const furniture = (await Promise.all((await readdir('data/furniture')).filter(f=>f.endsWith('.json')).map(f=>parse(join('data/furniture',f)))))
 const valid = /^[a-z][a-z0-9_]*(?:_r[0-3])?$/
@@ -26,29 +27,32 @@ async function build() {
     const meta=await sharp(file).metadata()
     if(!meta.width||!meta.height){notes.push(id+': missing dimensions');continue}
     if(id.startsWith('bg_')){
-      backgrounds.push({id,file,width:meta.width,height:meta.height})
-      if(id==='bg_desk'&&(meta.width!==5200||meta.height!==2880))notes.push(id+': expected 5200 × 2880')
+      const double=id==='bg_desk'&&meta.width===5200&&meta.height===2880
+      backgrounds.push({id,file,width:meta.width,height:meta.height,ratio:double?.5:1})
+      if(id==='bg_desk'&&!double&&(meta.width!==2600||meta.height!==1440))notes.push(id+': expected 2600 × 1440')
       continue
     }
     const def=furniture.find(def=>def.sprite===id.replace(/_r[0-3]$/,''))
     if(!def&&!/^(board|note|ui)_/.test(id))notes.push(id+': no matching asset id')
+    let ratio=1
     if(def){
       if(provisional.includes(filename))notes.push(id+': using a provisional design crop')
       const rotated=/_r[13]$/.test(id), width=def.cells[0].length,height=def.cells.length
-      if(meta.width!==(rotated?height:width)*tile||meta.height!==(rotated?width:height)*tile)
-        notes.push(id+': furniture outside its expected footprint')
+      const expected=[(rotated?height:width)*tile,(rotated?width:height)*tile]
+      const factor=[1,2].find(k=>meta.width===expected[0]*k&&meta.height===expected[1]*k)
+      if(!factor)notes.push(id+': furniture outside its expected footprint')
+      else ratio=1/factor
       names.add(def.sprite)
     }
     if(!meta.hasAlpha)notes.push(id+': missing transparency')
     else if((await sharp(file).stats()).isOpaque)notes.push(id+': alpha channel contains no transparent pixels')
-    sprites.push({id,file,width:meta.width,height:meta.height})
+    sprites.push({id,file,width:meta.width,height:meta.height,ratio})
   }
   for(const def of furniture)if(!names.has(def.sprite))notes.push(def.sprite+': no production sprite')
   await mkdir(output,{recursive:true})
   await mkdir(publicTarget,{recursive:true})
   const manifest={warnings:notes,scales:{}}
-  for(const scale of [1,2]){
-    const ratio=scale/2
+  for(const scale of [1]){
     const atlases=[]
     const max=4096,padding=2
     let width=0,height=0,x=0,y=0,rowHeight=0,frames={},layers=[]
@@ -62,7 +66,7 @@ async function build() {
       width=height=x=y=rowHeight=0;frames={};layers=[]
     }
     for(const sprite of sprites){
-      const fullW=Math.round(sprite.width*ratio),fullH=Math.round(sprite.height*ratio)
+      const fullW=Math.round(sprite.width*sprite.ratio),fullH=Math.round(sprite.height*sprite.ratio)
       if(fullW+padding*2>max||fullH+padding*2>max){
         notes.push(sprite.id+': exceeds atlas size at @'+scale+'x');continue
       }
@@ -86,7 +90,7 @@ async function build() {
     const pictures={}
     for(const art of backgrounds){
       const filename=art.id+'@'+scale+'x.webp'
-      await sharp(art.file).resize(Math.round(art.width*ratio),Math.round(art.height*ratio),{kernel:'lanczos3'}).webp({quality:91}).toFile(join(output,filename))
+      await sharp(art.file).resize(Math.round(art.width*art.ratio),Math.round(art.height*art.ratio),{kernel:'lanczos3'}).webp({quality:91}).toFile(join(output,filename))
       pictures[art.id]=filename
     }
     manifest.scales[scale]={atlases,backgrounds:pictures}
