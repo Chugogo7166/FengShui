@@ -517,7 +517,7 @@ layout.inspector	layout	編輯面板		Editor panel
 layout.layers	layout	圖層		Layers
 layout.properties	layout	圖層屬性		Layer properties
 layout.canvas	layout	畫布設定		Canvas settings
-layout.selectLayer	layout	選取一個圖層以調整位置、尺寸和層次。		Select a layer to edit its position, size, and stacking order.
+layout.selectLayer	layout	在畫布上點選或拖曳框選圖層，也可以從圖層清單選取。		Click or drag a marquee on the canvas, or pick from the layer list.
 layout.layersSelected	layout	已選取 {count} 個圖層，可一起微調與對齊。		{count} layers selected. Nudge or align them together.
 layout.noLayerMatches	layout	找不到符合搜尋的圖層。		No layers match your search.
 layout.multiSelect	layout	多選圖層		Select multiple layers
@@ -555,3 +555,69 @@ layout.diffAdded	layout	新增 {id}		Added {id}
 layout.diffRemoved	layout	移除 {id}		Removed {id}
 layout.diffUpdated	layout	調整 {id}		Updated {id}
 layout.diffValue	layout	{field}　{before} → {after}		{field}  {before} → {after}
+layout.arrange	layout	對齊與排列		Align and arrange
+layout.alignRow	layout	對齊		Align
+layout.alignTo	layout	對齊基準		Align to
+layout.alignTo.selection	layout	選取範圍		Selection
+layout.alignTo.key	layout	關鍵物件		Key object
+layout.alignTo.canvas	layout	畫布		Canvas
+layout.keyHint	layout	實線框是關鍵物件（最後點選的圖層），對齊與統一尺寸會以它為準。		The solid outline marks the key object (the layer picked last). Alignment and size matching follow it.
+layout.distribute	layout	等距		Distribute
+layout.fixedGap	layout	固定間距（留空為自動）		Fixed gap (leave empty for automatic)
+layout.auto	layout	自動		Auto
+layout.matchSizes	layout	尺寸		Size
+layout.matchWidth	layout	與關鍵物件同寬		Match key object width
+layout.matchHeight	layout	與關鍵物件同高		Match key object height
+layout.matchSize	layout	與關鍵物件同尺寸		Match key object size
+layout.imageRatio	layout	依圖片原比例調整高度		Fit height to image proportions
+layout.stacking	layout	層級		Stacking
+layout.bringFront	layout	移到最上層		Bring to front
+layout.bringForward	layout	上移一層		Bring forward
+layout.sendBackward	layout	下移一層		Send backward
+layout.sendBack	layout	移到最下層		Send to back
+layout.nudge	layout	微調		Nudge
+layout.groupPosition	layout	位置		Position
+layout.groupSize	layout	尺寸		Size
+layout.groupTransform	layout	變形		Transform
+layout.groupFlip	layout	翻轉		Flip
+layout.aspectLock	layout	鎖定長寬比		Lock aspect ratio
+layout.rotation	layout	旋轉（度）		Rotation (degrees)
+layout.scale	layout	縮放（%）		Scale (%)
+layout.opacity	layout	不透明度（%）		Opacity (%)
+layout.flipX	layout	水平翻轉		Flip horizontally
+layout.flipY	layout	垂直翻轉		Flip vertically
+layout.rotateHandle	layout	拖曳旋轉，按住 Shift 每 15° 一格		Drag to rotate. Hold Shift to snap to 15°.
+layout.hide	layout	隱藏圖層		Hide layer
+layout.show	layout	顯示圖層		Show layer
+layout.solo	layout	只顯示這個圖層		Show only this layer
+layout.unsolo	layout	顯示全部圖層		Show all layers
+layout.view	layout	檢視		View
+layout.zoomIn	layout	放大		Zoom in
+layout.zoomOut	layout	縮小		Zoom out
+layout.zoomLevel	layout	{percent}%		{percent}%
+layout.resetView	layout	重置畫面		Reset view
+layout.frameSelection	layout	對準選取的圖層		Frame selection
+layout.stageHint	layout	滾輪縮放 · 中鍵、右鍵或按住空白鍵拖曳平移 · F 對準選取		Scroll to zoom · Drag with the middle or right button, or hold Space, to pan · F frames the selection
+layout.reference	layout	設計稿疊圖		Design overlay
+layout.referenceChoose	layout	選擇設計稿		Choose design image
+layout.referenceReplace	layout	更換設計稿		Replace design image
+layout.referenceRemove	layout	移除設計稿		Remove design image
+layout.referenceShow	layout	顯示設計稿		Show design overlay
+layout.referenceOpacity	layout	疊圖不透明度		Overlay opacity
+layout.referenceBlend	layout	混合模式		Blend mode
+layout.referenceBlend.normal	layout	一般		Normal
+layout.referenceBlend.difference	layout	差異（重疊處變黑）		Difference (matches turn black)
+layout.referenceHint	layout	請用 1920×1080 的設計稿。疊圖只在這個分頁顯示，不會存進專案。		Use a 1920×1080 design image. The overlay stays in this tab and is not saved to the project.
+layout.shortcuts	layout	快捷鍵		Keyboard shortcuts
+layout.pan	layout	平移畫面		Pan the view
+layout.zoom	layout	以游標為中心縮放		Zoom around the pointer
+layout.marquee	layout	框選圖層		Select layers with a marquee
+layout.keysPan	layout	中鍵／右鍵／空白鍵＋拖曳		Middle or right drag, or Space + drag
+layout.keysZoom	layout	滾輪		Scroll wheel
+layout.keysMarquee	layout	在空白處或未選取的群組上拖曳		Drag from empty space or an unselected group
+layout.keysAlignEdges	layout	靠左、靠右、靠上、靠下對齊		Align left, right, top, bottom
+layout.keysAlignCenters	layout	水平置中、垂直置中		Align horizontal or vertical centers
+layout.keysSpread	layout	水平等距、垂直等距		Distribute horizontally or vertically
+layout.keysOrder	layout	上移、下移一層；加 Shift 移到最上或最下層		Forward or backward; add Shift for front or back
+layout.keysRotate	layout	拖曳旋轉把手時每 15° 一格		Snap the rotation handle to 15°
+layout.keysNudge	layout	移動 1 px；加 Shift 移動 10 px		Move 1 px; add Shift for 10 px

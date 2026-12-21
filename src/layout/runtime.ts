@@ -3,7 +3,7 @@ import { layoutSchema, type Layout, type Placement } from './schema'
 
 let layout = layoutSchema.parse(defaults)
 let drafts: Record<string, string> = {}
-const editedProperties = ['translate','width','height','z-index','background-image','background-size','background-repeat']
+const editedProperties = ['translate','rotate','scale','opacity','width','height','z-index','background-image','background-size','background-repeat']
 const original = new WeakMap<HTMLElement, Array<{name:string;value:string;priority:string}>>()
 const pendingAssets = new Set<string>()
 let root: HTMLElement
@@ -27,6 +27,11 @@ function place(node: HTMLElement, value: Placement) {
   if (value.width != null) node.style.width = value.width + 'px'
   if (value.height != null) node.style.height = value.height + 'px'
   if (value.order != null) node.style.zIndex = String(value.order)
+  if (value.rotation) node.style.rotate = value.rotation + 'deg'
+  const scale = (value.scale ?? 100) / 100
+  if (value.scale != null || value.flipX || value.flipY)
+    node.style.scale = `${value.flipX ? -scale : scale} ${value.flipY ? -scale : scale}`
+  if (value.opacity != null) node.style.opacity = String(value.opacity / 100)
   if (value.image) {
     node.style.setProperty('background-image', `url("${assetUrl(value.image)}")`, 'important')
     node.style.setProperty('background-size', '100% 100%', 'important')

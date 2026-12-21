@@ -7,6 +7,10 @@ const size = z.number().int().min(1).max(3840)
 const placement = z.object({
   x: offset, y: offset, width: size.optional(), height: size.optional(),
   image: asset.optional(), order: z.number().int().min(0).max(999).optional(),
+  rotation: z.number().int().min(-360).max(360).optional(),
+  scale: z.number().int().min(1).max(1000).optional(),
+  opacity: z.number().int().min(0).max(100).optional(),
+  flipX: z.boolean().optional(), flipY: z.boolean().optional(),
 }).strict()
 export const layoutSchema = z.object({
   version: z.literal(1),
