@@ -1,21 +1,50 @@
 import { el, icon, button } from './dom'
 import { t } from '../i18n'
 import { layoutItem, layoutSurface } from '../layout/runtime'
+import { settled } from './preload'
 
 export type Route = 'title'|'category'|'levelList'|'level'|'community'|'editor'|'browse'|'workshop'|'ugcDetail'
-export interface Screen { render(): HTMLElement; dispose?(): void }
+export interface Screen { render(): HTMLElement; dispose?(): void; ready?: Promise<unknown> }
 export const screenIds: Record<Route,string> = {title:'S01',category:'S02',levelList:'S03',level:'S04',community:'S10',browse:'S11',ugcDetail:'S12',workshop:'S13',editor:'S14'}
 export class Router {
   route: Route = 'title'
   current?: Screen
-  constructor(readonly root: HTMLElement, private build: (route: Route) => Screen) {}
+  private shown?: { screen: Screen; node: HTMLElement }
+  private entering?: HTMLElement
+  constructor(readonly root: HTMLElement, private build: (route: Route) => Screen) {
+    // While a screen is on its way in, neither it nor the one leaving may react to shortcuts.
+    window.addEventListener('keydown',event=>{
+      if(this.entering&&!document.querySelector('dialog[open]'))event.stopImmediatePropagation()
+    },true)
+  }
+  /** Builds the next screen under the current one, and swaps them once its pictures are ready. */
   go(route: Route) {
     closeDialogs()
-    this.current?.dispose?.()
+    if (this.entering) this.current?.dispose?.()
     this.route = route
-    this.current = this.build(route)
-    this.root.replaceChildren(layoutSurface(screenIds[route],this.current.render()))
+    const screen = this.current = this.build(route)
+    const node = this.entering = layoutSurface(screenIds[route],screen.render())
+    node.classList.add('screen-entering')
+    node.inert = true
+    if (this.shown) { this.shown.node.classList.add('screen-leaving'); this.shown.node.inert = true }
+    this.root.replaceChildren(node,...(this.shown ? [this.shown.node] : []),loadingIcon())
+    void settled(node,()=>screen.ready).then(()=>{
+      if (this.entering !== node) return
+      this.entering = undefined
+      this.shown?.screen.dispose?.()
+      this.shown = { screen, node }
+      node.classList.remove('screen-entering')
+      node.inert = false
+      this.root.replaceChildren(node)
+    })
   }
+}
+
+function loadingIcon() {
+  const node = el('div','screen-loading')
+  node.setAttribute('role','status')
+  node.setAttribute('aria-label',t('ui.loading'))
+  return node
 }
 
 export function closeDialogs() {
@@ -40,7 +69,9 @@ export function modal(stage: HTMLElement, title: string, content: HTMLElement, c
     const bounds=dialog.getBoundingClientRect()
     if(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom)dialog.close()
   })
+  dialog.classList.add('screen-entering')
   dialog.showModal()
+  void settled(dialog).then(()=>dialog.classList.remove('screen-entering'))
   return dialog
 }
 export function confirmation(stage: HTMLElement, type: 'quit'|'reset'|'title'|'delete'|'unpublish', action: ()=>void) {

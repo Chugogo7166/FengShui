@@ -22,6 +22,9 @@ function assetUrl(name: string) {
   return drafts[name] ?? new URL(import.meta.env.BASE_URL + 'layout-art/' + name, document.baseURI).href
 }
 
+export const layoutImages = () => [...Object.values(layout.elements), ...Object.values(layout.decorations).flat()]
+  .flatMap(value => value.image ? [assetUrl(value.image)] : [])
+
 function place(node: HTMLElement, value: Placement) {
   node.style.translate = `${value.x}px ${value.y}px`
   if (value.width != null) node.style.width = value.width + 'px'

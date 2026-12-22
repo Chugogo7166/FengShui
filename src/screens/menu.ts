@@ -11,6 +11,7 @@ import { confirmation, modal, type Route, type Screen } from './router'
 import { layoutItem } from '../layout/runtime'
 
 type Navigation = { stage:HTMLElement; go(route:Route):void; category(id:string):void; level(id:string):void; quit():void; preview?:boolean }
+export const menuImages=[titleArt,clipboardArt,mapArt,listArt]
 export function title(nav:Navigation):Screen {
   return { render(){
     const root=layoutItem('S01.background',el('main','title-screen'))
@@ -48,7 +49,9 @@ export function category(nav:Navigation):Screen {
 }
 export function unlocked(categoryId:string,index:number) {
   const cat=campaigns.categories.find(c=>c.id===categoryId)
-  return !!cat&&(index===0||Boolean(progress.levels[cat.levels[index-1]]?.cleared))
+  // A level whose data was rejected cannot be cleared, so it must not lock the ones after it.
+  const previous=cat?.levels.slice(0,index).filter(id=>levels[id]).at(-1)
+  return !!cat&&(!previous||Boolean(progress.levels[previous]?.cleared))
 }
 export function levelList(nav:Navigation,categoryId:string,initialPage=0):Screen {
   const root=el('main','list-screen'+(categoryId==='home'?' home-list':''))

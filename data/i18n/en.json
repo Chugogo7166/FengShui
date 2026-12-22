@@ -520,6 +520,7 @@
   "ui.close": "Close",
   "ui.done": "Done",
   "ui.empty": "Furniture",
+  "ui.loading": "Loading…",
   "ui.none": "None",
   "community.subscribe": "Subscribe",
   "community.unsubscribe": "Unsubscribe",

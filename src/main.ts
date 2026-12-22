@@ -8,12 +8,15 @@ import { campaigns, furniture, levels, rules } from './data/loader'
 import { applyLocale, t } from './i18n'
 import { platform } from './platform'
 import { el } from './screens/dom'
-import { LevelScreen } from './screens/level'
-import { category, credits, howto, levelList, quit, settings, title, unlocked } from './screens/menu'
+import { completeImages, LevelScreen } from './screens/level'
+import { category, credits, howto, levelList, menuImages, quit, settings, title, unlocked } from './screens/menu'
 import { confirmation, Router, unpublishConfirmation, type Route } from './screens/router'
 import { communityScreen, editorScreen } from './screens/community'
 import { editorBatch } from './editor/screen'
-import { observeLayout, previewLayout } from './layout/runtime'
+import { boardAssets } from './board/assets'
+import { preload } from './screens/preload'
+import { splash } from './screens/splash'
+import { layoutImages, observeLayout, previewLayout } from './layout/runtime'
 import { mountLayoutShortcut } from './layout/shortcut'
 import { layoutEntry, readScenario, scenarioRoutes } from './layout/scenarios'
 import { languages, preferences, progress } from './state/progress'
@@ -70,7 +73,7 @@ const router:Router=new Router(root,route=>{
     const index=cat?.levels.indexOf(levelId)??-1
     const level=levels[levelId]
     if(!level||index<0||(!scenario&&!unlocked(categoryId,index)))return levelList(nav,categoryId)
-    const next=scenario==='completeLast'||practice?undefined:cat?.levels[index+1]
+    const next=scenario==='completeLast'||practice?undefined:cat?.levels.slice(index+1).find(id=>levels[id])
     const solved=scenario?.startsWith('complete')
     const saved=entryLevel===levelId?progress.levels[levelId]:undefined
     const prior=carry??(scenario?new PreviewSession(level,furniture,rules,saved??(solved?{
@@ -93,6 +96,12 @@ stage.addEventListener('locale-changed',()=>{
     router.go('level')
   }else router.go(router.route)
 })
+async function start() {
+  const opening=splash()
+  root.append(opening.node)
+  await preload([...menuImages,...completeImages,...layoutImages()],[boardAssets(devicePixelRatio||1)],opening.progress)
+  router.go('title')
+}
 if (scenario) {
   router.go(entryRoute??scenarioRoutes[scenario])
   const level=router.current instanceof LevelScreen?router.current:undefined
@@ -141,7 +150,7 @@ if (scenario) {
     stage.remove()
     mountLayoutPanel(document.querySelector('#app')!, params)
   } else {
-    router.go('title')
+    void start()
     mountLayoutShortcut(stage,()=>layoutEntry(stage,router.route,categoryId))
   }
-} else router.go('title')
+} else void start()

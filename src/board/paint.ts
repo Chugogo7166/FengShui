@@ -158,7 +158,7 @@ export class BoardPainter {
     const app = new Application()
     const bounds=this.host.getBoundingClientRect()
     await app.init({width:Math.max(1,bounds.width),height:Math.max(1,bounds.height),resolution:devicePixelRatio||1,antialias:true,backgroundAlpha:0,autoStart:false,preference:'webgl'})
-    if(this.disposed){app.destroy(true,{children:true});return}
+    if(this.disposed){app.destroy({removeView:true},{children:true});return}
     this.app=app
     this.art=new Container()
     app.stage.addChild(this.art)
@@ -170,7 +170,7 @@ export class BoardPainter {
       this.art?.scale.set(box.width/this.host.clientWidth,box.height/this.host.clientHeight)
       if(this.view)this.paint(...this.view)
     }
-    void boardAssets(bounds.width/this.host.clientWidth*(devicePixelRatio||1)).then(textures=>{
+    const art=boardAssets(bounds.width/this.host.clientWidth*(devicePixelRatio||1)).then(textures=>{
       if(this.disposed)return
       this.textures=textures
       if(this.view)this.paint(...this.view)
@@ -180,6 +180,7 @@ export class BoardPainter {
     this.observer.observe(document.documentElement)
     update()
     this.ready()
+    await art
   }
   thumbnail(def:Furniture,r:Pose['r']):Node|undefined {
     if(!this.app)return
@@ -257,6 +258,7 @@ export class BoardPainter {
     for(const [x,y] of view.highlights)if(index.inBounds([x,y]))hatch(overlay,x*c,y*c,c,0xb63d2e,.85)
     this.app.render()
   }
-  dispose(){this.disposed=true;this.observer?.disconnect();this.app?.destroy(true,{children:true})}
+  // Shared Pixi resources stay: the next level's renderer may already be running.
+  dispose(){this.disposed=true;this.observer?.disconnect();this.app?.destroy({removeView:true},{children:true})}
 }
 export const cellSize=(cols:number,rows:number)=>Math.min(CELL,Math.floor(884/cols),Math.floor(612/rows))
