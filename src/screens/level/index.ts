@@ -21,6 +21,9 @@ const rotated=(r:Pose['r'])=>((r+1)%4) as Pose['r']
 const symbols:Record<string,string>={bed_double:'▰',sofa:'▤',tv_stand:'▣',dresser:'◒',plant:'♧',stove:'♨',sink:'◉',fridge:'▥',aquarium:'◈',prep:'▧',wardrobe:'▥'}
 export type LevelActions = { list():void; next?:()=>void; title():void; quit():void; howto():void; settings():void; solution?:(session:Session)=>void; name?:string; preview?:boolean }
 
+const completeArt=(name:string)=>import.meta.env.BASE_URL+'layout-art/complete-'+name+'.png'
+export const completeImages=['paper','cat-top','dog','cat-right','stamp'].map(completeArt)
+
 export class LevelScreen implements Screen {
   private root=layoutSurface('S04',el('main','level-screen'))
   private surface=el('div','board-surface')
@@ -50,6 +53,7 @@ export class LevelScreen implements Screen {
   private toast?:number
   private markedRule?:string
   readonly session:Session
+  ready?:Promise<unknown>
 
   constructor(private stage:HTMLElement,readonly level:Level,private actions:LevelActions, session?:Session) {
     this.session=session??new Session(level,furniture,rules,actions.solution?undefined:progress.levels[level.id])
@@ -131,7 +135,7 @@ export class LevelScreen implements Screen {
       if(this.held && event.pointerType==='mouse' && !event.buttons)this.previewAt(this.cellAt(event))
     })
     this.refresh()
-    queueMicrotask(()=>{if(this.root.isConnected)void this.painter.start().catch(()=>this.say('level.renderer'))})
+    this.ready=Promise.resolve().then(()=>this.root.isConnected?this.painter.start():undefined).catch(()=>this.say('level.renderer'))
     return this.root
   }
   dispose() {
@@ -561,7 +565,7 @@ export class LevelScreen implements Screen {
     const { next } = this.actions
     const art=(id:string,name:string)=>{
       const node=layoutItem('result.'+id,el('div','complete-art complete-'+id))
-      node.style.backgroundImage='url("'+import.meta.env.BASE_URL+'layout-art/complete-'+name+'.png")'
+      node.style.backgroundImage='url("'+completeArt(name)+'")'
       return node
     }
     const control=(id:string,key:string,action:()=>void,primary=false)=>

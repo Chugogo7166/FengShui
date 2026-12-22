@@ -3,16 +3,21 @@ import { coordinate, rotation } from '../data/schemas'
 import { platform } from '../platform'
 import type { LevelSave } from './session'
 
-const save = z.object({
+const levelSave = z.object({
+  cleared: z.boolean(),
+  board: z.object({
+    items: z.record(z.string(),z.object({ x: z.number().int().nonnegative(), y: z.number().int().nonnegative(), r: rotation })),
+    openings: z.record(z.string(), coordinate),
+  }),
+  memos: z.array(z.object({ id: z.string(), x: z.number(), y: z.number() })).max(4),
+})
+/** One unreadable level must not cost the player the rest of their progress. */
+export const progressSchema = z.object({
   version: z.literal(1),
-  levels: z.record(z.string(),z.object({
-    cleared: z.boolean(),
-    board: z.object({
-      items: z.record(z.string(),z.object({ x: z.number().int().nonnegative(), y: z.number().int().nonnegative(), r: rotation })),
-      openings: z.record(z.string(), coordinate),
-    }),
-    memos: z.array(z.object({ id: z.string(), x: z.number(), y: z.number() })).max(4),
-  })),
+  levels: z.record(z.string(),z.unknown()).transform(levels => Object.fromEntries(Object.entries(levels).flatMap(([id,value]) => {
+    const result = levelSave.safeParse(value)
+    return result.success ? [[id,result.data as LevelSave]] : []
+  }))),
 })
 export const languages = ['zh-Hant','zh-Hans','en'] as const
 const settings = z.object({
@@ -26,7 +31,7 @@ function read<T>(schema: z.ZodType<T>, key: string): T | undefined {
     if (result.success) return result.data
   } catch { /* Unreadable saves start fresh. */ }
 }
-export const progress = read(save,'progress') ?? { version: 1 as const, levels: {} }
+export const progress = read(progressSchema,'progress') ?? { version: 1 as const, levels: {} }
 export function saveLevel(id: string, value: LevelSave) {
   progress.levels[id] = value
   return platform.write('progress',JSON.stringify(progress))

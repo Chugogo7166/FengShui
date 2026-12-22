@@ -430,6 +430,7 @@ ui.cancel	ui	 取消		Cancel
 ui.close	ui	 關閉		Close
 ui.done	ui	 完成		Done
 ui.empty	ui	 家具		Furniture
+ui.loading	ui	 載入中……		Loading…
 ui.none	ui	 無		None
 community.subscribe	community	訂閱		Subscribe
 community.unsubscribe	community	取消訂閱		Unsubscribe

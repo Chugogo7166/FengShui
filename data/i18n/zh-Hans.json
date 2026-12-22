@@ -520,6 +520,7 @@
   "ui.close": "关闭",
   "ui.done": "完成",
   "ui.empty": "家具",
+  "ui.loading": "载入中……",
   "ui.none": "无",
   "community.subscribe": "订阅",
   "community.unsubscribe": "取消订阅",

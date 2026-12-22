@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'vitest'
-import { campaigns, furniture, levels, rules } from '../src/data/loader'
+import { campaigns, furniture, levels, parseRecords, rejected, rules } from '../src/data/loader'
+import { furnitureSchema } from '../src/data/schemas'
+import { progressSchema } from '../src/state/progress'
 import { verifyLevel } from '../src/data/validation'
 import messages from '../data/i18n/zh-Hant.json'
 import simplified from '../data/i18n/zh-Hans.json'
@@ -7,7 +9,20 @@ import english from '../data/i18n/en.json'
 import { readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
+describe('damaged data',()=>{
+  test('a bad record is reported and skipped, the rest still load',()=>{
+    const errors:string[]=[]
+    expect(Object.keys(parseRecords({'a.json':{id:'a'},'plant.json':furniture.plant},furnitureSchema,errors))).toEqual(['plant'])
+    expect(errors).toHaveLength(1)
+    expect(errors[0]).toContain('a.json')
+  })
+  test('a bad level save does not discard the others',()=>{
+    const good={cleared:true,board:{items:{},openings:{}},memos:[]}
+    expect(progressSchema.parse({version:1,levels:{'home-001':good,'home-002':{cleared:'yes'}}}).levels).toEqual({'home-001':good})
+  })
+})
 describe('official data',()=>{
+  test('every record is accepted',()=>expect(rejected).toEqual([]))
   for(const level of Object.values(levels))test(level.id,()=>expect(verifyLevel(level,furniture,rules)).toEqual([]))
   test('campaign level ids and dictionary coverage',()=>{
     const ids=campaigns.categories.flatMap(c=>c.levels)
