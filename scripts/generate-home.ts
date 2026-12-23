@@ -47,7 +47,7 @@ function rotateLevel(base:Level,r:Pose['r']):Level {
     const [x,y]=min(rect(value.x,value.y,value.r%2?h:w,value.r%2?w:h).map(point))
     return {x,y,r:((value.r+r)%4) as Pose['r']}
   }
-  next.rooms=next.rooms.map(room=>({...room,cells:region(room.cells)}))
+  next.rooms=next.rooms.map(({labelAt:_,...room})=>({...room,cells:region(room.cells)}))
   next.blocked=region(next.blocked)
   next.entry=aperture(next.entry)
   next.doors=next.doors.map(aperture)

@@ -14,6 +14,7 @@ import { confirmation, Router, unpublishConfirmation, type Route } from './scree
 import { communityScreen, editorScreen } from './screens/community'
 import { editorBatch } from './editor/screen'
 import { boardAssets } from './board/assets'
+import { spriteImages } from './board/sprites'
 import { preload } from './screens/preload'
 import { splash } from './screens/splash'
 import { layoutImages, observeLayout, previewLayout } from './layout/runtime'
@@ -99,7 +100,7 @@ stage.addEventListener('locale-changed',()=>{
 async function start() {
   const opening=splash()
   root.append(opening.node)
-  await preload([...menuImages,...completeImages,...layoutImages()],[boardAssets(devicePixelRatio||1)],opening.progress)
+  await preload([...menuImages,...completeImages,...layoutImages(),...spriteImages],[boardAssets(devicePixelRatio||1)],opening.progress)
   router.go('title')
 }
 if (scenario) {

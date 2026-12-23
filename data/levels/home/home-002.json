@@ -9,7 +9,7 @@
   "rooms": [
     {
       "id": "living",
-      "label": "room.living",
+      "label": "room.living_kitchen",
       "cells": [
         [
           0,
@@ -17,6 +17,10 @@
           6,
           9
         ]
+      ],
+      "labelAt": [
+        3.4,
+        5.55
       ]
     },
     {
@@ -29,6 +33,10 @@
           7,
           6
         ]
+      ],
+      "labelAt": [
+        8.4,
+        0.52
       ]
     }
   ],
@@ -130,7 +138,7 @@
       "start": {
         "x": 1,
         "y": 2,
-        "r": 3
+        "r": 1
       }
     },
     {
@@ -172,8 +180,7 @@
       "furniture": "aquarium"
     },
     {
-      "furniture": "prep",
-      "instance": "prep_2"
+      "furniture": "dining_table"
     }
   ],
   "rules": [
@@ -329,7 +336,7 @@
         "r": 0
       },
       {
-        "furniture": "prep_2",
+        "furniture": "dining_table",
         "x": 3,
         "y": 3,
         "r": 0

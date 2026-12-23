@@ -2,30 +2,38 @@ import titleArt from '../../assets/ui/title-background.webp'
 import clipboardArt from '../../assets/ui/title-clipboard.png'
 import mapArt from '../../assets/ui/category.webp'
 import listArt from '../../assets/ui/level-list.webp'
+import seal from '../../assets/ui/seal.png'
 import { campaigns, levels } from '../data/loader'
 import { t } from '../i18n'
 import { preferences, progress, savePreferences } from '../state/progress'
 import { applyLocale } from '../i18n'
-import { button, buttonText, el, position } from './dom'
+import { button, buttonText, el, glyph, position } from './dom'
+import { coinsOf, maxCoins } from '../state/session'
 import { confirmation, modal, type Route, type Screen } from './router'
 import { layoutItem } from '../layout/runtime'
 
 type Navigation = { stage:HTMLElement; go(route:Route):void; category(id:string):void; level(id:string):void; quit():void; preview?:boolean }
-export const menuImages=[titleArt,clipboardArt,mapArt,listArt]
+export const menuImages=[titleArt,clipboardArt,mapArt,listArt,seal]
+const sealArt=()=>el('i','seal-art')
+const back=(action:()=>void)=>{
+  const node=buttonText('',action,'map-back')
+  node.append(el('i'),t('ui.back'))
+  return node
+}
 export function title(nav:Navigation):Screen {
   return { render(){
     const root=layoutItem('S01.background',el('main','title-screen'))
     root.style.backgroundImage='url('+titleArt+')'
-    const heading=layoutItem('S01.title',position(el('h1','title-ink',[t('game.title'),el('span','seal',[t('game.seal')])]),327,98,675,167))
+    const heading=layoutItem('S01.title',position(el('h1','title-ink',[t('game.title'),sealArt()]),327,110,660,150))
     const list=position(el('section','title-list',[
       el('h2','',[t('menu.book')]),
-      button('menu.start',()=>nav.go('category'),'active'),
+      button('menu.start',()=>nav.go('category')),
       button('menu.community',()=>nav.go('community')),
       button('menu.settings',()=>settings(nav.stage)),
       button('menu.credits',()=>credits(nav.stage)),
       button('menu.quit',()=>confirmation(nav.stage,'quit',nav.quit)),
-    ]),103,110,381,560)
-    const clipboard=layoutItem('S01.commissionBook',position(el('div','title-clipboard',[list]),1348,170,551,826))
+    ]),92,118,430,570)
+    const clipboard=layoutItem('S01.commissionBook',position(el('div','title-clipboard',[list]),1335,165,560,855))
     clipboard.style.backgroundImage='url('+clipboardArt+')'
     for (const [index, id] of ['start','community','settings','credits','quit'].entries())
       layoutItem('S01.'+id,list.querySelectorAll('button')[index])
@@ -42,8 +50,8 @@ export function category(nav:Navigation):Screen {
       if(cat.comingSoon)modal(nav.stage,'category.soon',el('p','notice',[t(cat.label),' · ',t('category.soon')]))
       else nav.category(cat.id)
     },'map-choice'),...boxes[cat.id])))
-    root.append(layoutItem('S02.back',position(button('ui.back',()=>nav.go('title'),'map-back'),72,46,173,70)),
-      layoutItem('S02.title',position(el('h1','map-title',[t('category.title'),el('span','seal',[t('game.seal')])]),725,7,484,112)),...buttons)
+    root.append(layoutItem('S02.back',position(back(()=>nav.go('title')),66,48,190,74)),
+      layoutItem('S02.title',position(el('h1','map-title',[t('category.title'),sealArt()]),730,8,480,116)),...buttons)
     return root
   } }
 }
@@ -66,18 +74,19 @@ export function levelList(nav:Navigation,categoryId:string,initialPage=0):Screen
     const entries=Array.from({length:Math.min(cat.tabSize,cat.total-page*cat.tabSize)},(_,index)=>{
       const i=index+page*cat.tabSize,id=cat.levels[i]
       const level=levels[id],live=Boolean(level)&&(nav.preview||unlocked(cat.id,i)),cleared=progress.levels[id]?.cleared
+      const coins=coinsOf(progress.levels[id])
       const no=String(i+1).padStart(2,'0'), name=t(level?.title??'levelList.pending')
-      const control=buttonText('',()=>nav.level(id),'level-row '+(live&&!cleared?'active':''))
-      control.setAttribute('aria-label',no+' '+name+(cleared?' '+t('status.clear'):live?'':' '+t('status.locked')))
-      const mark=el('span',cleared?'cleared':live?'level-icon':'level-lock',[cleared?'✓':live?'→':''])
+      const control=buttonText('',()=>nav.level(id),'level-row '+(live&&!cleared?'current':''))
+      control.setAttribute('aria-label',no+' '+name+(cleared?' '+t('status.clear')+' '+t('levelList.coins',{n:coins}):live?'':' '+t('status.locked')))
+      const mark=el('span',cleared?'level-coins':live?'level-go':'level-lock',cleared?Array.from({length:maxCoins},(_,n)=>el('i',n<coins?'coin':'coin empty')):live?[glyph('next')]:[])
       mark.setAttribute('aria-hidden','true')
       control.append(el('span','level-row-number',[no]),el('span','level-row-name',[name]),mark)
       control.disabled=!live
       return control
     })
     const half=Math.ceil(cat.tabSize/2)
-    root.replaceChildren(layoutItem('S03.back',button('ui.back',()=>nav.go('category'),'map-back')),layoutItem('S03.heading',el('aside','list-heading',[
-      el('h1','',[t('levelList.title',{category:t(cat.label)}),el('span','seal',[t('game.seal')])]),el('p','',[t('levelList.complete',{n:complete,total:cat.total})]),
+    root.replaceChildren(layoutItem('S03.back',back(()=>nav.go('category'))),layoutItem('S03.heading',el('aside','list-heading',[
+      el('h1','',[t('levelList.title',{category:t(cat.label)}),sealArt()]),el('p','',[t('levelList.complete'),el('b','',[String(complete)]),el('span','',['/ '+cat.total])]),
     ])),layoutItem('S03.book',el('div','level-book',[layoutItem('S03.tabs',tabs),el('div','level-pages',[el('section','',[...entries.slice(0,half)]),el('section','',[...entries.slice(half)])])])))
     return root
   }
@@ -101,7 +110,7 @@ export function settings(stage:HTMLElement) {
   })
   const dialog=modal(stage,'menu.settings',el('div','settings-form',[
     makeRange('music',0,1),makeRange('sound',0,1),el('label','settings-row',[t('settings.language'),langs]),
-    makeRange('textSize',1,1.4),el('div','settings-row',[t('settings.display'),view]),
+    makeRange('textSize',1,1.4),button('level.display',()=>displayOptions(stage)),el('div','settings-row',[t('settings.display'),view]),
   ]))
   langs.onchange=()=>{
     if(langs.value==='zh-Hant'||langs.value==='zh-Hans'||langs.value==='en'){
@@ -113,6 +122,20 @@ export function settings(stage:HTMLElement) {
       settings(stage)
     }
   }
+}
+/** What the floor plan shows. The level listens for `drawing-changed`. */
+export function displayOptions(stage:HTMLElement) {
+  const list=el('div','settings-form')
+  const update=()=>list.replaceChildren(...(Object.keys(preferences.drawing) as Array<keyof typeof preferences.drawing>).map(key=>{
+    const control=button('display.'+key,()=>{
+      preferences.drawing[key]=!preferences.drawing[key]
+      savePreferences();stage.dispatchEvent(new Event('drawing-changed'));update()
+    },preferences.drawing[key]?'active':'')
+    control.setAttribute('aria-pressed',String(preferences.drawing[key]))
+    return control
+  }))
+  update()
+  modal(stage,'level.display',list)
 }
 export function howto(stage:HTMLElement) {
   modal(stage,'pause.howto',el('ol','howto',Array.from({length:5},(_,i)=>el('li','',[t('howto.step'+(i+1))]))))

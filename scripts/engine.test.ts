@@ -5,7 +5,7 @@ import { solutionBoard } from '../src/data/validation'
 import { BoardIndex, initialBoard } from '../src/engine/board'
 import { evaluateCheck, submit } from '../src/engine/checks'
 import { footprint } from '../src/engine/geometry'
-import { Session } from '../src/state/session'
+import { coinsOf, Session } from '../src/state/session'
 
 const second=levels['home-002']
 const solved=solutionBoard(second)
@@ -108,8 +108,40 @@ describe('board and state',()=>{
     session.undo()
     expect(session.save.board.openings.w1).toBeUndefined()
   })
+  test('furniture put aside leaves the plan, can be undone, and still counts as missing',()=>{
+    const session=new Session(second,furniture,rules,{board:solved,memos:[],cleared:false})
+    session.putAside('stove',{x:300,y:900,r:1})
+    expect(session.save.board.items.stove).toBeUndefined()
+    expect(session.index.items.some(item=>item.id==='stove')).toBe(false)
+    expect(submit(session.index,session.results).pass).toBe(false)
+    session.undo()
+    expect(session.save.board.items.stove).toEqual(solved.items.stove)
+    expect(session.save.board.loose?.stove).toBeUndefined()
+    session.redo()
+    session.place('stove',solved.items.stove)
+    expect(session.save.board.loose?.stove).toBeUndefined()
+  })
+  test('coins drop with each rejected plan, the best result stays, and old saves survive',()=>{
+    const {stove,...rest}=solved.items
+    const session=new Session(second,furniture,rules,{board:{...solved,items:{...rest,prep_2:stove}},memos:[],cleared:false})
+    expect(session.save.board.items.prep_2).toBeUndefined()
+    session.submit();session.submit()
+    expect(session.save.fails).toBe(2)
+    session.place('stove',stove)
+    session.submit()
+    expect(session.save.coins).toBe(1)
+    session.returnToTray('stove');session.submit()
+    session.place('stove',stove);session.submit()
+    expect(session.save.coins).toBe(1)
+    session.reset()
+    expect(session.save).toMatchObject({cleared:true,coins:1,fails:0})
+    expect(coinsOf({cleared:true,board:solved,memos:[]})).toBe(3)
+    const old=new Session(second,furniture,rules,{board:solved,memos:[],cleared:true,fails:2})
+    old.submit()
+    expect(old.save.coins).toBe(3)
+  })
   test('a required missing piece blocks review even when rules pass',()=>{
-    const {prep_2:_,...items}=solved.items
+    const {dining_table:_,...items}=solved.items
     expect(submit(new BoardIndex(second,{...solved,items},furniture),Object.fromEntries(second.rules.map(id=>[id,{pass:true,cells:[],culprits:[]}]))).pass).toBe(false)
   })
 })

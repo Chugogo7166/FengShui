@@ -1,85 +1,141 @@
 import type { Rule } from '../../data/schemas'
 import { t } from '../../i18n'
-import { button, buttonText, el } from '../dom'
+import { button, buttonText, el, glyph, highlighted, position, stamp } from '../dom'
 import { modal } from '../router'
 import { pointerDrag } from '../../board/pointer'
+import { toLogical } from '../../board/stage'
+import type { Velocity } from '../../board/toss'
 import { layoutItem } from '../../layout/runtime'
+import { preferences, savePreferences } from '../../state/progress'
+import { diagramStyle, drawPane } from './diagrams'
 
 const tabs=['entryway','living','bedroom','kitchen','bathroom','study']
-const symbols:Record<string,[string,string]> = {
-  beam:['▨','▰'],water_fire:['♨','◈'],stove_entry:['▱','♨'],bed_door:['▱','▰'],sofa:['▥','▰'],
-  wealth:['◈','♧'],bed_window:['▥','▰'],mirror:['◒','▰'],desk_backdoor:['▱','▣'],draft:['▱','▥'],
-  door_door:['▱','▱'],center:['▦','▣'],kitchen_bath:['♨','◈'],bath_center:['▦','◈'],
-  window_block:['▥','▣'],shoe_entry:['▱','▣'],bed_noise:['▰','▣'],one_side:['▥','▣'],
-}
-export function diagram(rule:Rule) {
-  const [left,right] = symbols[rule.id]??['▦','▣']
-  const illustrated=rule.id==='water_fire'||rule.id==='beam'
-  const pane = (good:boolean) => el('div',good?'example good':'example bad',[
-    el('div','example-grid'+(illustrated?' illustrated '+rule.id:''),illustrated?[]:[el('b','example-symbol first',[left]),el('b','example-symbol second',[right])]),
-    el('strong','stamp',[t(good?'status.good':'status.bad')]),t(good?rule.good.name:rule.bad.name),
+const pictures:Record<string,string>={water_fire:'water-fire'}
+/** The yellow note: the same card on the notebook page and on the desk. */
+export function noteCard(rule:Rule) {
+  const pane=(good:boolean)=>el('figure','note-pane',[
+    drawPane(rule.id,good),
+    el('figcaption',good?'good':'bad',[stamp(good),el('span','',[t('rule.'+rule.id+(good?'.good_caption':'.bad_caption'))])]),
   ])
-  return el('div','diagram',[pane(false),el('span','diagram-arrow',['→']),pane(true)])
+  const arrow=el('span','note-arrow',[glyph('next')])
+  return el('article','note-card '+diagramStyle(rule.id),[
+    el('header','note-title',[pictures[rule.id]?el('i','note-picture '+pictures[rule.id]):null,el('h3','',[t(rule.bad.name)])]),
+    el('div','note-panes',[pane(false),arrow,pane(true)]),
+    el('p','note-tip',highlighted(t('rule.'+rule.id+'.tip'))),
+  ])
 }
+export type PinPlace={ x:number; y:number; velocity:Velocity }
 export function notebook(stage:HTMLElement, rules:Rule[], current:string[], start:string|undefined,
-  pin:(id:string,event?:PointerEvent)=>void, focus:(id:string)=>void, initialTab='all') {
+  pin:(id:string,place?:PinPlace)=>void, focus:(id?:string)=>void, tips:string[]=[], initialTab='all') {
   const order=[...rules].sort((a,b)=>a.notebook.order-b.notebook.order)
   let chosen=start
   let tab=tabs.includes(initialTab)?initialTab:'all'
-  const tipArt=stage.querySelector('.tips')?.cloneNode(true) as HTMLElement|undefined
-  if(tipArt){
-    delete tipArt.dataset.layoutId
-    tipArt.classList.add('book-tip-strip')
-    tipArt.setAttribute('aria-hidden','true')
-    tipArt.inert=true
-  }
   const body=el('div','book-content')
+  const select=(id?:string)=>{chosen=id;focus(id);update()}
+  // The tip strip stays lit above the book; its copy turns the pages.
+  const tipStrip=()=>{
+    const strip=stage.querySelector('.level-screen .tips')?.cloneNode(true)
+    if(!(strip instanceof HTMLElement))return
+    delete strip.dataset.layoutId
+    strip.removeAttribute('style')
+    strip.classList.add('book-tip-strip')
+    strip.querySelectorAll('button').forEach((control,i)=>{
+      control.classList.toggle('marked',Boolean(chosen)&&tips[i]===chosen)
+      control.onclick=()=>select(tips[i])
+    })
+    return strip
+  }
+  const lines=(key:string)=>t(key).split('|').map(text=>el('p','',[text]))
+  const turner=(next:boolean,action:()=>void)=>{
+    const control=buttonText('',action,'page-nav '+(next?'next':'prev'))
+    control.append(...(next?[t('notebook.next'),glyph('next')]:[glyph('prev'),t('notebook.prev')]))
+    return control
+  }
   const update = () => {
     const rule=order.find(r=>r.id===chosen)
+    if(rule&&!preferences.seen.includes(rule.id)){preferences.seen.push(rule.id);savePreferences()}
     body.dataset.layoutRule=rule?.id??''
     body.dataset.layoutTab=tab
-    const select=(id:string)=>{chosen=id;focus(id);update()}
     const view=tab==='all'?order:order.filter(r=>r.room===tab)
-    const side=layoutItem('S05.tabs',el('nav','book-tabs',[button('notebook.index',()=>{tab='all';chosen=undefined;update()},'tab')]))
+    const side=layoutItem('S05.tabs',el('nav','book-tabs',[button('notebook.index',()=>{tab='all';select()},'tab '+(tab==='all'&&!rule?'active':''))]))
     for(const id of tabs){
-      const control=button('room.'+id,()=>{tab=id;chosen=undefined;update()},'tab '+(tab===id?'active':''))
-      if(order.some(r=>r.room===id&&current.includes(r.id)))control.append(el('i','new-dot'))
+      const control=button(id==='living'?'notebook.room.living':'room.'+id,()=>{tab=id;select()},'tab '+(id===(rule?.room??tab)?'active':''))
+      if(order.some(r=>r.room===id&&current.includes(r.id)&&!preferences.seen.includes(r.id)))control.append(el('i','new-dot'))
       side.append(control)
     }
     const pages=layoutItem('S05.pages',el('div','book-spread'))
     if(rule){
-      const position=order.indexOf(rule)
-      const card=el('div','diagram-card',[el('h3','',[t(rule.bad.name)]),diagram(rule),el('p','',[t(rule.notebook.ok)])])
-      const pinButton=layoutItem('S05.pin',button('notebook.pin',()=>{dialog.close();pin(rule.id)},'primary'))
-      card.append(pinButton)
-      pointerDrag(card,{
-        start:()=>{},move:()=>card.classList.add('pin-drag'),
-        end:(event,moved)=>{card.classList.remove('pin-drag');if(moved){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom){dialog.close();pin(rule.id,event)}}},
-        cancel:()=>card.classList.remove('pin-drag'),
-      })
-      const prev=button('notebook.prev',()=>select(order[position-1].id),'page-nav')
-      const next=button('notebook.next',()=>select(order[position+1].id),'page-nav')
-      prev.disabled=position===0
-      next.disabled=position===order.length-1
-      pages.append(el('section','book-page',[el('h3','',[t('notebook.title'),el('span','seal',[t('game.seal')])]),card,prev]),
-        el('section','book-page',[el('h3','',[t('notebook.omen')]),el('div','omens',[
-          el('span','bad',[el('strong','stamp',[t('status.bad')]),t(rule.bad.omen),el('small','',[t(rule.bad.name)])]),
-          el('b','',['→']),el('span','good',[el('strong','stamp',[t('status.good')]),t(rule.good.omen),el('small','',[t(rule.good.name)])]),
-        ]),
-          ...(['where','how','ok'] as const).flatMap(key=>[el('h4','',[t('notebook.'+key)]),el('p','',[t(rule.notebook[key])])]),
-          el('p','master',[t('notebook.master'),'　',t(rule.notebook.master)]),next]))
+      const place=order.indexOf(rule)
+      const holder=el('div','page-note',[noteCard(rule)])
+      const peel=layoutItem('S05.pin',button('notebook.pin',()=>{dialog.close();pin(rule.id)},'note-peel'))
+      peel.title=t('notebook.dragOut')
+      holder.append(peel)
+      dragOut(holder,rule)
+      const prev=turner(false,()=>select(order[place-1].id)),next=turner(true,()=>select(order[place+1].id))
+      prev.disabled=place===0
+      next.disabled=place===order.length-1
+      pages.append(
+        el('section','book-page note-page',[el('h3','',[t('notebook.title'),el('i','seal-art')]),holder,prev]),
+        el('section','book-page lesson',[
+          el('h3','',[el('span','',[t('notebook.omen')])]),
+          el('div','omens',[
+            el('span','bad',[el('b','pen',[stamp(false),el('span','',[t(rule.bad.omen)])]),el('small','',[t(rule.bad.name)])]),
+            glyph('next'),
+            el('span','good',[el('b','pen',[stamp(true),el('span','',[t(rule.good.omen)])]),el('small','',[t(rule.good.name)])]),
+          ]),
+          ...(['where','how','ok'] as const).map((key,i)=>el('div','question '+key,[
+            el('h4','',[el('i','',[String(i+1)]),el('span','pen',[t('notebook.'+key)])]),...lines(rule.notebook[key]),
+          ])),
+          el('p','master pen',[el('b','',[t('notebook.master')]),el('span','',[t(rule.notebook.master)])]),
+          next,
+        ]))
     } else {
-      const split=Math.ceil(view.length/2)
+      const split=tab==='all'?Math.ceil(view.length/2):9
       const list=(part:Rule[])=>part.map(r=>{
-        const row=buttonText('',()=>select(r.id),'index-row '+(current.includes(r.id)?'in-play':''))
-        row.append(el('span','index-number',[String(r.notebook.order).padStart(2,'0')]),el('span','index-bad'+(t(r.bad.name).length>=10?' long':''),[t(r.bad.name)]),el('span','',['→']),el('span','index-good',[t(r.good.name)]))
+        const row=buttonText('',()=>select(r.id),'index-row')
+        row.append(el('span','index-number',[String(r.notebook.order).padStart(2,'0')]),el('span','index-bad',[t(r.bad.name)]),glyph('next'),el('span','index-good',[t(r.good.name)]))
         return row
       })
-      const heads=()=>el('div','notebook-index-head',[el('strong','stamp bad',[t('status.bad')]),el('strong','stamp good',[t('status.good')])])
-      pages.append(el('section','book-page index-left',[el('h3','',[t(tab==='all'?'notebook.contents':'room.'+tab)]),heads(),...list(view.slice(0,split))]),
-        el('section','book-page index-right',[heads(),...list(view.slice(split)),view[0]?button('notebook.next',()=>select(view[0].id),'page-nav'):el('p','',[t('notebook.empty')])]))
+      const heads=()=>el('div','index-head',[stamp(false),stamp(true)])
+      pages.append(el('section','book-page index',[el('h3','',[t(tab==='all'?'notebook.contents':tab==='living'?'notebook.room.living':'room.'+tab)]),heads(),...list(view.slice(0,split))]),
+        el('section','book-page index',[el('h3'),...(view.length>split?[heads(),...list(view.slice(split))]:[]),
+          ...(view[0]?[turner(true,()=>select(view[0].id))]:[el('p','',[t('notebook.empty')])])]))
     }
-    body.replaceChildren(...(tipArt?[tipArt]:[]),pages,side)
+    const strip=tipStrip()
+    body.replaceChildren(...(strip?[strip]:[]),pages,side)
+  }
+  /** Lifts the note off the page: the book fades so the whole desk is there to drop it on. */
+  function dragOut(holder:HTMLElement,rule:Rule) {
+    let ghost:HTMLElement|undefined,grab:[number,number]=[0,0],home:DOMRect|undefined
+    const put=(event:PointerEvent)=>{
+      const [x,y]=toLogical(stage,event),box=dialog.getBoundingClientRect(),origin=stage.getBoundingClientRect(),scale=origin.width/1920
+      if(ghost)position(ghost,x-grab[0]-(box.left-origin.left)/scale,y-grab[1]-(box.top-origin.top)/scale)
+      return [x-grab[0],y-grab[1]] as const
+    }
+    const stop=()=>{ghost?.remove();ghost=undefined;dialog.classList.remove('peeking')}
+    pointerDrag(holder,{
+      start:event=>{
+        home=holder.getBoundingClientRect()
+        // The note on the desk is three quarters of its size on the page.
+        const scale=stage.getBoundingClientRect().width/1920
+        grab=[(event.clientX-home.left)/scale*.75,(event.clientY-home.top)/scale*.75]
+      },
+      move:event=>{
+        if(!ghost){ghost=el('div','memo lifted',[noteCard(rule)]);dialog.append(ghost);dialog.classList.add('peeking')}
+        put(event)
+      },
+      end:(event,moved,velocity)=>{
+        if(!moved||!ghost)return
+        const [x,y]=put(event)
+        stop()
+        const moveAway=home&&(event.clientX<home.left||event.clientX>home.right||event.clientY<home.top||event.clientY>home.bottom)
+        if(!moveAway)return
+        const scale=stage.getBoundingClientRect().width/1920
+        dialog.close()
+        pin(rule.id,{x,y,velocity:[velocity[0]/scale,velocity[1]/scale]})
+      },
+      cancel:stop,
+    })
   }
   update()
   const dialog=modal(stage,'notebook.title',body,'notebook-modal')

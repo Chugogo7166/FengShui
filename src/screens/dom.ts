@@ -26,3 +26,28 @@ export function position(node: HTMLElement, x: number, y: number, w?:number, h?:
   Object.assign(node.style,{ left: x+'px', top: y+'px', ...(w == null ? {} : { width:w+'px' }), ...(h == null ? {} : {height:h+'px'}) })
   return node
 }
+
+const glyphs = {
+  close: 'M5 6Q16 17 28 28M28 5Q17 17 5 28',
+  next: 'M2 17Q20 15.500 39 17M29 8L40 17L28 26',
+  prev: 'M41 17Q22 15.500 4 17M14 8L3 17L15 26',
+  check: 'M5 18L14 28Q22 14 33 5',
+}
+/** Small hand-drawn marks, coloured by the text around them. */
+export function glyph(name: keyof typeof glyphs) {
+  const node = document.createElementNS('http://www.w3.org/2000/svg','svg')
+  node.setAttribute('viewBox',name === 'close' || name === 'check' ? '0 0 34 34' : '0 0 44 34')
+  node.setAttribute('class','glyph glyph-' + name)
+  node.setAttribute('aria-hidden','true')
+  const path = document.createElementNS('http://www.w3.org/2000/svg','path')
+  path.setAttribute('d',glyphs[name])
+  node.append(path)
+  return node
+}
+/** Text where [square brackets] mark the words painted over with a highlighter. */
+export function highlighted(text: string) {
+  return text.split(/(\[[^\]]*\])/).filter(Boolean).map(part => part.startsWith('[') ? el('mark','pen',[part.slice(1,-1)]) : part)
+}
+export function stamp(good: boolean, className = '') {
+  return el('strong','stamp ' + (good ? 'good ' : 'bad ') + className,[t(good ? 'status.good' : 'status.bad')])
+}

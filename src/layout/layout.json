@@ -1,30 +1,5 @@
 {
   "version": 1,
-  "elements": {
-    "S01.community": {
-      "x": -92,
-      "y": 27
-    },
-    "S01.start": {
-      "x": -135,
-      "y": 23
-    },
-    "S01.settings": {
-      "x": -137,
-      "y": 27
-    },
-    "S01.commissionBook": {
-      "x": -36,
-      "y": 0
-    },
-    "S01.credits": {
-      "x": -102,
-      "y": 23
-    },
-    "S01.quit": {
-      "x": -102,
-      "y": 25
-    }
-  },
+  "elements": {},
   "decorations": {}
 }

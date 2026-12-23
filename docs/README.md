@@ -10,8 +10,8 @@
 | 開始任何實作前 | [design/01-overview.md](design/01-overview.md)、[design/11-decisions.md](design/11-decisions.md) | [tech-stack.md](tech-stack.md) |
 | 挑下一個任務 | [TODO.md](TODO.md) | 任務列出的參考檔 |
 | 建專案骨架、資料夾結構 | [design/04-architecture.md](design/04-architecture.md) | [tech-stack.md](tech-stack.md) |
-| 做畫面（S01–S14） | [design/02-screens.md](design/02-screens.md)、對應的 [design/img/](design/img/) 設計圖 | [design/12-pending-ui.md](design/12-pending-ui.md)（草稿介面）、[design/03-gameplay.md](design/03-gameplay.md)、[design/09-i18n.md](design/09-i18n.md) |
-| 做關卡內操作（拖曳、上一步、送審、筆記、小抄） | [design/03-gameplay.md](design/03-gameplay.md)、[design/13-prototype-interactions.md](design/13-prototype-interactions.md) | [design/02-screens.md](design/02-screens.md) |
+| 做畫面（S01–S14） | [design/02-screens.md](design/02-screens.md)、對應的 [design/img/](design/img/) 設計圖 | [design/16-ui-decisions.md](design/16-ui-decisions.md)、[design/12-pending-ui.md](design/12-pending-ui.md)（草稿介面）、[design/03-gameplay.md](design/03-gameplay.md)、[design/09-i18n.md](design/09-i18n.md) |
+| 做關卡內操作（拖曳、上一步、送審、筆記、小抄） | [design/03-gameplay.md](design/03-gameplay.md)、[design/16-ui-decisions.md](design/16-ui-decisions.md) | [design/13-prototype-interactions.md](design/13-prototype-interactions.md)、[design/02-screens.md](design/02-screens.md) |
 | 定義或修改 JSON 資料、schema | [design/05-data-schema.md](design/05-data-schema.md) | [design/06-rules-engine.md](design/06-rules-engine.md) |
 | 寫或擴充風水判定 | [design/06-rules-engine.md](design/06-rules-engine.md) | [game-architecture.md](game-architecture.md)（原型的 9 條規則判定細節） |
 | 關卡編輯器 | [design/07-level-editor.md](design/07-level-editor.md) | [design/05-data-schema.md](design/05-data-schema.md) |
@@ -38,6 +38,7 @@
 | [design/img/](design/img/) | 介面設計圖與流程圖（縮小版），清單見 `02` |
 | [design/12-pending-ui.md](design/12-pending-ui.md) | 設計圖沒畫的介面草稿：旋轉、門窗模式、送審結果、確認彈窗 |
 | [design/13-prototype-interactions.md](design/13-prototype-interactions.md) | 原型的操作手感：拿放家具、旋轉、犯錯標示、門窗拖曳、小抄、講課、快捷鍵 |
+| [design/16-ui-decisions.md](design/16-ui-decisions.md) | 設計圖沒寫的介面與操作決定：屋外家具、扔出畫面、屬性卡、便條、銅錢 |
 | [TODO.md](TODO.md) | 依里程碑排序的待完成清單，每項附參考檔 |
 | [tech-stack.md](tech-stack.md) | 正式版技術清單 |
 | [game-architecture.md](game-architecture.md) | 第二關原型（`index.html`）的架構萃取，作為判定邏輯的參考 |
@@ -45,7 +46,7 @@
 ## 規則
 
 - **實作依據**：以介面設計圖為準，文件補足圖上未定義的細節。已確認的機制記在 `design/11-decisions.md`；原型資料只補判定，圖文都有空缺時採當次實作決策。
-  - 例：原型有星等評價、上一步 80 步、屋外暫存區；正式版改為只判通過、上一步 40 步、左側家具卡。
+  - 例：原型有星等評價、上一步 80 步、屋外暫存區；正式版改為只判通過、上一步 40 步、家具扔出畫面才收成小卡。
 - **文字不一致**：不影響機制的文字差異直接擇一，以設計圖為主；設計圖與已實作內容不符時，以已實作的為主。
 - **新決定**寫進 `design/11-decisions.md`，再更新受影響的檔案。
 - 文件使用繁體中文；程式識別名稱、檔名、資料 id 使用英文。

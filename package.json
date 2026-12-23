@@ -22,6 +22,7 @@
     "assets:reference": "node scripts/reference-art.mjs",
     "predev": "npm run assets:build",
     "prebuild": "npm run assets:build",
+    "test:play": "node scripts/play-smoke.mjs",
     "test:editor": "node scripts/editor-roundtrip.mjs"
   },
   "repository": {

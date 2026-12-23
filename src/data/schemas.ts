@@ -50,7 +50,7 @@ export const ruleSchema = z.object({
 export const levelSchema = z.object({
   id, version: z.literal(1), title: key, drawingNo: z.string(), floor: z.string(),
   grid: z.object({ cols: positive.max(40), rows: positive.max(30) }), north: z.literal('up'),
-  rooms: z.array(z.object({ id, label: key, cells: region })), blocked: region,
+  rooms: z.array(z.object({ id, label: key, cells: region, labelAt: z.tuple([z.number(), z.number()]).optional() })), blocked: region,
   entry: opening, doors: z.array(movable.extend({ swing: z.enum(['in', 'out']) })),
   windows: z.array(movable),
   beams: z.array(z.object({ x: natural, y: natural, w: positive, h: positive })),

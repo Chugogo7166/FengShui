@@ -1,4 +1,4 @@
-import { el, icon, button } from './dom'
+import { el, glyph, icon, button } from './dom'
 import { t } from '../i18n'
 import { layoutItem, layoutSurface } from '../layout/runtime'
 import { settled } from './preload'
@@ -58,8 +58,9 @@ export function modal(stage: HTMLElement, title: string, content: HTMLElement, c
   const active = document.activeElement
   const id = modalIds[title] ?? title
   const dialog = layoutSurface(id,el('dialog','modal '+className))
-  const closeButton = layoutItem(id+'.close',icon('×','ui.close',()=>dialog.close()))
-  const header = layoutItem(id+'.heading',el('header','modal-heading',[el('h2','',[t(title),className==='pause'?el('span','seal',[t('game.seal')]):null]),closeButton]))
+  const closeButton = layoutItem(id+'.close',icon('','ui.close',()=>dialog.close()))
+  closeButton.append(glyph('close'))
+  const header = layoutItem(id+'.heading',el('header','modal-heading',[el('h2','',[t(title),className==='pause'?el('i','seal-art'):null]),closeButton]))
   dialog.setAttribute('aria-label',t(title))
   dialog.append(header,layoutItem(content.dataset.layoutId ?? id+'.content',content))
   stage.append(dialog)

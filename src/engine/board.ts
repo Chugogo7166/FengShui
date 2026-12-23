@@ -1,7 +1,8 @@
 import type { Edge, Furniture, Level, Opening, Point, Pose } from '../data/schemas'
 import { edgeKey, footprint, openingEdges, opposite, pointKey, rect, regionCells, same, sides, step, turn } from './geometry'
 
-export type Board = { items: Record<string, Pose>; openings: Record<string, Point> }
+/** `loose` is furniture lying on the desk outside the plan, in screen units. It takes no part in any rule. */
+export type Board = { items: Record<string, Pose>; openings: Record<string, Point>; loose?: Record<string, Pose> }
 export type Catalog = Record<string, Furniture>
 export type Item = { id: string; def: Furniture; pose: Pose; cells: Point[] }
 export type Aperture = Opening & { id: string; kind: 'entry' | 'door' | 'window'; movable: boolean; swing?: 'in' | 'out' }

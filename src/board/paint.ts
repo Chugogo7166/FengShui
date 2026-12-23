@@ -1,4 +1,4 @@
-import { Application, Container, Graphics, Rectangle, Sprite, type Texture } from 'pixi.js'
+import { Application, Container, Graphics, Sprite, type Texture } from 'pixi.js'
 import type { Edge, Furniture, Point, Pose } from '../data/schemas'
 import type { BoardIndex, Aperture } from '../engine/board'
 import { footprint, openingEdges, opposite, pointKey, rect, sides, step, transform } from '../engine/geometry'
@@ -6,11 +6,14 @@ import { boardAssets } from './assets'
 import { CELL } from './stage'
 
 const ink = 0x3b3025
-const wall = 0x40362b
+const wall = 0x2f2822
+const teal = 0x14746f
 const colors: Record<string,number> = {
   bed_double: 0x71c8bc, sofa: 0xeb9b7b, fridge: 0x82c5c1, television: 0x775748,
   dresser: 0xe8a576, sink: 0x92d4ca, aquarium: 0x84cfcf, plant: 0x83ad6d,
 }
+/** Room around the board for wall outlines and handles. */
+const PAD = 14
 export function edgeLine([x,y,side]: Edge, size: number): [number,number,number,number] {
   const l=x*size,t=y*size,r=l+size,b=t+size
   return side==='N'?[l,t,r,t]:side==='S'?[l,b,r,b]:side==='W'?[l,t,l,b]:[r,t,r,b]
@@ -18,9 +21,25 @@ export function edgeLine([x,y,side]: Edge, size: number): [number,number,number,
 function line(g: Graphics,x:number,y:number,x1:number,y1:number,color:number,width=2,alpha=1) {
   g.moveTo(x,y).lineTo(x1,y1).stroke({color,width,alpha,cap:'round'})
 }
-function hatch(g: Graphics,x:number,y:number,c:number,color:number,alpha:number) {
-  g.rect(x,y,c,c).fill({color,alpha:alpha*.15})
-  for(let i=8;i<c*2;i+=9)line(g,x+Math.max(0,i-c),y+Math.min(i,c),x+Math.min(i,c),y+Math.max(0,i-c),color,1.3,alpha)
+/** Pen hatching that runs on across neighbouring cells. */
+function hatch(g: Graphics,x:number,y:number,c:number,color:number,alpha:number,gap=12,fill=.1) {
+  g.rect(x,y,c,c).fill({color,alpha:fill})
+  const first=Math.ceil((x+y)/gap)*gap
+  for(let sum=first;sum<x+y+2*c;sum+=gap){
+    const i=sum-x-y
+    line(g,x+Math.max(0,i-c),y+Math.min(i,c),x+Math.min(i,c),y+Math.max(0,i-c),color,1.1,alpha)
+  }
+}
+const jitter=(n:number)=>{const v=Math.sin(n*127.1)*43758.5453;return v-Math.floor(v)-.5}
+/** A wall drawn by hand: thick, dark, with an edge that wavers a little. */
+function penWall(g:Graphics,x:number,y:number,x1:number,y1:number) {
+  const length=Math.hypot(x1-x,y1-y),steps=Math.max(2,Math.round(length/17)),flat=y===y1
+  line(g,x,y,x1,y1,wall,7)
+  for(let i=0;i<steps;i++){
+    const a=i/steps,b=(i+1)/steps,off=jitter(x*3.1+y*7.7+i)*1.8
+    const [ox,oy]=flat?[0,off]:[off,0]
+    line(g,x+(x1-x)*a+ox,y+(y1-y)*a+oy,x+(x1-x)*b+ox,y+(y1-y)*b+oy,wall,7.4+jitter(i+x+y)*1.6)
+  }
 }
 function tile(g:Graphics,x:number,y:number,w:number,h:number,color:number,r=8) {
   g.roundRect(x,y,w,h,r).fill(color).stroke({color:ink,width:2})
@@ -96,8 +115,8 @@ export function furnitureArt(g: Graphics, item: Furniture, pose: Pose, c: number
   const variant=textures[item.sprite+'_r'+pose.r]
   if(variant){
     const sprite=new Sprite(variant)
-    sprite.position.set(pose.x*c+3,pose.y*c+3)
-    sprite.width=(pose.r%2?h:w)*c-6;sprite.height=(pose.r%2?w:h)*c-6
+    sprite.position.set(pose.x*c,pose.y*c)
+    sprite.width=(pose.r%2?h:w)*c;sprite.height=(pose.r%2?w:h)*c
     sprite.alpha=ghost?.64:1;g.addChild(sprite);return
   }
   const [x,y]=transform([0,0],pose,w,h)
@@ -107,11 +126,10 @@ export function furnitureArt(g: Graphics, item: Furniture, pose: Pose, c: number
   shape.position.set((x+corners[pose.r][0])*c,(y+corners[pose.r][1])*c)
   shape.rotation=radians
   const pad=new Graphics()
-  pad.position.set(4,4)
   const texture=textures[item.sprite]??textures[item.sprite+'_r0']
   if(texture){
-    const sprite=new Sprite(texture);sprite.width=w*c-8;sprite.height=h*c-8;pad.addChild(sprite)
-  }else drawUnit(pad,item.id,w*c-8,h*c-8)
+    const sprite=new Sprite(texture);sprite.width=w*c;sprite.height=h*c;pad.addChild(sprite)
+  }else {pad.position.set(4,4);drawUnit(pad,item.id,w*c-8,h*c-8)}
   shape.addChild(pad)
   shape.alpha=ghost?.64:1
   g.addChild(shape)
@@ -121,8 +139,11 @@ function aperture(g:Graphics,a:Aperture,c:number,active:boolean,preview=false) {
   const edges=openingEdges(a),first=edges[0],last=edges[edges.length-1]
   const [x,y]=edgeLine(first,c),[, , x2,y2]=edgeLine(last,c)
   if(a.kind==='window'){
-    line(g,x,y,x2,y2,0x4f938c,9)
-    line(g,x,y,x2,y2,0xc7eae4,4)
+    const flat=y===y2,w=flat?x2-x:9,h=flat?9:y2-y,left=flat?x:x-4.5,top=flat?y-4.5:y
+    g.rect(left,top,w,h).fill(0xfff9ef).rect(left,top,w,h).fill({color:0x63cfcb,alpha:.85}).stroke({color:0x1c6f73,width:1.6})
+    if(flat)line(g,x,y,x2,y2,0x2f8f92,1.2);else line(g,x,y,x2,y2,0x2f8f92,1.2)
+    const [mx,my]=[(x+x2)/2,(y+y2)/2]
+    if(flat)line(g,mx,my-5,mx,my+5,0x1c6f73,1.6);else line(g,mx-5,my,mx+5,my,0x1c6f73,1.6)
   } else {
     const direction=a.kind==='entry'||a.swing!=='out'?opposite(a.side):a.side
     const [dx,dy]=step([0,0],direction)
@@ -134,14 +155,18 @@ function aperture(g:Graphics,a:Aperture,c:number,active:boolean,preview=false) {
     let sweep=end-angle
     while(sweep>Math.PI)sweep-=2*Math.PI
     while(sweep<-Math.PI)sweep+=2*Math.PI
+    line(g,x,y,x2,y2,0xfffaf1,10)
     g.moveTo(startX,startY).lineTo(endX,endY)
     for(let i=1;i<=24;i++)g.lineTo(startX+Math.cos(angle+sweep*i/24)*r,startY+Math.sin(angle+sweep*i/24)*r)
-    g.lineTo(startX,startY).fill({color:0xe8a36e,alpha:.21})
-    for(let i=0;i<24;i+=2){
-      const a1=angle+sweep*i/24,a2=angle+sweep*(i+1)/24
+    g.lineTo(startX,startY).fill({color:0xf6b988,alpha:.36})
+    const dashes=Math.max(8,Math.round(r/7))
+    for(let i=0;i<dashes;i++){
+      const a1=angle+sweep*(i+.1)/dashes,a2=angle+sweep*(i+.68)/dashes
       line(g,startX+Math.cos(a1)*r,startY+Math.sin(a1)*r,startX+Math.cos(a2)*r,startY+Math.sin(a2)*r,ink,1.5)
     }
-    line(g,startX,startY,startX+dx*r,startY+dy*r,0x97623c,6)
+    line(g,startX,startY,startX+dx*r,startY+dy*r,0x7c4a30,8)
+    line(g,startX,startY,startX+dx*r,startY+dy*r,0xf4a878,5)
+    g.circle(startX,startY,3).fill(0xf4a878).stroke({color:0x7c4a30,width:1.4})
   }
   if((active && a.movable)||preview)line(g,x,y,x2,y2,0x3387b7,preview?10:7,.8)
 }
@@ -163,11 +188,14 @@ export class BoardPainter {
     this.art=new Container()
     app.stage.addChild(this.art)
     this.host.append(app.canvas)
+    Object.assign(app.canvas.style,{position:'absolute',left:-PAD+'px',top:-PAD+'px',width:this.host.clientWidth+PAD*2+'px',height:this.host.clientHeight+PAD*2+'px'})
     const update=()=>{
       const box=this.host.getBoundingClientRect()
       if(!box.width||!box.height)return
-      app.renderer.resize(Math.ceil(box.width),Math.ceil(box.height),devicePixelRatio||1)
-      this.art?.scale.set(box.width/this.host.clientWidth,box.height/this.host.clientHeight)
+      const scale=box.width/this.host.clientWidth
+      app.renderer.resize(Math.ceil(box.width+PAD*2*scale),Math.ceil(box.height+PAD*2*scale),devicePixelRatio||1)
+      this.art?.scale.set(scale)
+      this.art?.position.set(PAD*scale,PAD*scale)
       if(this.view)this.paint(...this.view)
     }
     const art=boardAssets(bounds.width/this.host.clientWidth*(devicePixelRatio||1)).then(textures=>{
@@ -182,36 +210,38 @@ export class BoardPainter {
     this.ready()
     await art
   }
-  thumbnail(def:Furniture,r:Pose['r']):Node|undefined {
-    if(!this.app)return
-    const width=def.cells[0].length,height=def.cells.length
-    const unit=Math.min(47,Math.floor(150/Math.max(width,height)))
-    const art=new Graphics()
-    furnitureArt(art,def,{x:0,y:0,r},unit,false,this.textures)
-    try {
-      const image=this.app.renderer.extract.canvas({target:art,frame:new Rectangle(0,0,(r%2?height:width)*unit,(r%2?width:height)*unit),resolution:2})
-      return image instanceof Node?image:undefined
-    } finally { art.destroy({children:true}) }
-  }
   draw(index:BoardIndex,view:View){this.view=[index,view];this.paint(index,view)}
   private paint(index:BoardIndex,view:View){
     if(!this.app||!this.art)return
     this.art.removeChildren().forEach(child=>child.destroy({children:true}))
     const {cols,rows}=index.level.grid,c=this.size
-    const ground=new Graphics(),items=new Graphics(),overlay=new Graphics()
-    this.art.addChild(ground,items,overlay)
+    const ground=new Graphics(),items=new Graphics(),above=new Graphics(),overlay=new Graphics()
+    this.art.addChild(ground,items,above,overlay)
+    const beams:Point[]=[]
     for(const [x,y] of rect(0,0,cols,rows)){
-      const cell:Point=[x,y]
-      const room=index.room(cell)
-      ground.rect(x*c,y*c,c,c).fill(room?(room==='bedroom'?0xfff4e1:0xfff9eb):0xece1ce)
-      if(view.grid!==false)ground.rect(x*c,y*c,c,c).stroke({color:0x9d8972,width:.75,alpha:.55})
-      if(view.access&&index.reachable.has(pointKey(cell)))ground.rect(x*c+1,y*c+1,c-2,c-2).fill({color:0x7fb68a,alpha:.25})
-      if(!room)hatch(ground,x*c,y*c,c,0x967f67,.26)
-      else if(index.beams.has(pointKey(cell)))hatch(ground,x*c,y*c,c,0xb05748,.65)
-      if(room)for(const side of sides){
-        const edge:Edge=[x,y,side]
-        if(index.solid(edge))line(ground,...edgeLine(edge,c),wall,6)
+      const cell:Point=[x,y],room=index.room(cell)
+      if(!room){
+        if(index.level.blocked.length)hatch(ground,x*c,y*c,c,0x8f7a62,.28,13,.035)
+        continue
       }
+      ground.rect(x*c,y*c,c,c).fill(0xfffefa)
+      if(view.grid!==false)ground.rect(x*c,y*c,c,c).stroke({color:0xa89a7c,width:.8,alpha:.6})
+      if(view.access&&index.reachable.has(pointKey(cell)))ground.rect(x*c+1,y*c+1,c-2,c-2).fill({color:0x7fb68a,alpha:.25})
+      if(index.beams.has(pointKey(cell)))beams.push(cell)
+    }
+    // The beam hangs over the furniture, so it is drawn on top of it.
+    for(const [x,y] of beams){
+      hatch(above,x*c,y*c,c,0xb8433c,.62,11,.13)
+      for(const side of sides){
+        const next=step([x,y],side)
+        if(index.beams.has(pointKey(next))||!index.room(next))continue
+        const [a,b,a2,b2]=edgeLine([x,y,side],c)
+        for(let i=0;i<8;i++)line(above,a+(a2-a)*(i+.1)/8,b+(b2-b)*(i+.1)/8,a+(a2-a)*(i+.6)/8,b+(b2-b)*(i+.6)/8,0xb8433c,1.4,.85)
+      }
+    }
+    for(const [x,y] of rect(0,0,cols,rows))if(index.room([x,y]))for(const side of sides){
+      const edge:Edge=[x,y,side]
+      if(index.solid(edge))penWall(ground,...edgeLine(edge,c))
     }
     for(const a of index.apertures)aperture(ground,a,c,view.apertureMode)
     if(view.fortune&&index.wealth){
@@ -221,21 +251,21 @@ export class BoardPainter {
     items.alpha=view.apertureMode?.4:1
     for(const item of index.items){
       if(view.dragging&&view.selected===item.id){
-        for(const [x,y] of item.cells)overlay.rect(x*c+2,y*c+2,c-4,c-4).stroke({color:0x377b77,width:2,alpha:.42})
+        for(const [x,y] of item.cells)overlay.rect(x*c+3,y*c+3,c-6,c-6).stroke({color:teal,width:1.6,alpha:.3})
         continue
       }
       furnitureArt(items,item.def,item.pose,c,false,this.textures)
       if(view.selected===item.id&&!view.apertureMode){
         const shape=new Set(item.cells.map(pointKey))
         for(const [x,y] of item.cells)for(const side of sides){
-          if(!shape.has(pointKey(step([x,y],side))))line(overlay,...edgeLine([x,y,side],c),0x358a83,3,.90)
+          if(!shape.has(pointKey(step([x,y],side))))line(overlay,...edgeLine([x,y,side],c),teal,3,.95)
         }
         const left=Math.min(...item.cells.map(([x])=>x))*c
         const right=(Math.max(...item.cells.map(([x])=>x))+1)*c
         const top=Math.min(...item.cells.map(([,y])=>y))*c
         const bottom=(Math.max(...item.cells.map(([,y])=>y))+1)*c
         for(const [x,y] of [[left,top],[right,top],[left,bottom],[right,bottom]]){
-          overlay.roundRect(x-5,y-5,10,10,2).fill(0xfff9eb).stroke({color:0x358a83,width:2})
+          overlay.rect(x-5.5,y-5.5,11,11).fill(0xfffdf6).stroke({color:teal,width:2.2})
         }
       }
     }
@@ -246,8 +276,8 @@ export class BoardPainter {
     if(view.opening)aperture(overlay,view.opening,c,true,true)
     if(view.preview){
       const {def,pose,valid}=view.preview
-      furnitureArt(overlay,def,pose,c,true,this.textures)
-      for(const [x,y] of footprint(def,pose))overlay.rect(x*c,y*c,c,c).stroke({color:valid?0x388770:0xbb4434,width:3})
+      const color=valid?0x2f8f7c:0xbb4434
+      for(const [x,y] of footprint(def,pose))if(index.inBounds([x,y]))overlay.rect(x*c+2,y*c+2,c-4,c-4).fill({color,alpha:valid?.2:.16}).stroke({color,width:2.4})
     }
     for(const item of index.items){
       if(!view.faultIds?.includes(item.id))continue

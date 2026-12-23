@@ -8,8 +8,11 @@ const levelSave = z.object({
   board: z.object({
     items: z.record(z.string(),z.object({ x: z.number().int().nonnegative(), y: z.number().int().nonnegative(), r: rotation })),
     openings: z.record(z.string(), coordinate),
+    loose: z.record(z.string(),z.object({ x: z.number(), y: z.number(), r: rotation })).optional(),
   }),
   memos: z.array(z.object({ id: z.string(), x: z.number(), y: z.number() })).max(4),
+  coins: z.number().int().min(0).max(3).optional(),
+  fails: z.number().int().nonnegative().optional(),
 })
 /** One unreadable level must not cost the player the rest of their progress. */
 export const progressSchema = z.object({
@@ -22,7 +25,8 @@ export const progressSchema = z.object({
 export const languages = ['zh-Hant','zh-Hans','en'] as const
 const settings = z.object({
   language: z.enum(languages), textSize: z.number().min(1).max(1.4),
-  drawing:z.object({grid:z.boolean(),names:z.boolean(),facing:z.boolean(),fortune:z.boolean(),access:z.boolean(),faults:z.boolean()}).default({grid:true,names:false,facing:true,fortune:false,access:false,faults:true}),
+  drawing:z.object({grid:z.boolean(),names:z.boolean(),facing:z.boolean(),fortune:z.boolean(),access:z.boolean(),faults:z.boolean()}).default({grid:true,names:false,facing:false,fortune:false,access:false,faults:true}),
+  seen: z.array(z.string()).default([]),
   music: z.number().min(0).max(1), sound: z.number().min(0).max(1),
 })
 function read<T>(schema: z.ZodType<T>, key: string): T | undefined {
@@ -38,6 +42,6 @@ export function saveLevel(id: string, value: LevelSave) {
 }
 export const preferences = read(settings,'settings') ?? {
   language: (/^en/i.test(platform.language()) ? 'en' : /^zh-(CN|SG|Hans)/i.test(platform.language()) ? 'zh-Hans' : 'zh-Hant') as 'en' | 'zh-Hans' | 'zh-Hant',
-  textSize: 1, drawing:{grid:true,names:false,facing:true,fortune:false,access:false,faults:true}, music: 0.5, sound: 0.7,
+  textSize: 1, seen: [] as string[], drawing:{grid:true,names:false,facing:false,fortune:false,access:false,faults:true}, music: 0.5, sound: 0.7,
 }
 export function savePreferences() { platform.write('settings',JSON.stringify(preferences)) }

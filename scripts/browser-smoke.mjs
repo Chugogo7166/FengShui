@@ -21,7 +21,7 @@ try{
       await page.getByRole('button',{name:/01.*一室好風水/}).click()
       await page.locator('.board-surface canvas').waitFor()
       await page.getByRole('button',{name:/發財盆栽/}).first().click()
-      await page.getByRole('button',{name:'放在第 1 欄、第 1 列',exact:true}).click()
+      await page.getByRole('button',{name:'放在第 1 欄、第 1 列',exact:true}).press('Enter')
       await page.getByRole('button',{name:'上一步',exact:true}).click()
       await page.getByRole('button',{name:'下一步',exact:true}).click()
       await page.getByRole('button',{name:'完稿送審'}).click()
@@ -47,33 +47,31 @@ try{
     assert.ok(Math.abs(raster.w-raster.css)<=2)
     await page.evaluate(()=>document.fonts.ready)
     await page.screenshot({path:'dist/smoke/'+width+'x'+height+'.jpg',type:'jpeg',quality:83})
-    await page.getByRole('button',{name:'門窗模式',exact:true}).click()
+    await page.waitForFunction(()=>!document.querySelector('.screen-entering'))
+    await page.keyboard.press('d')
     await page.getByRole('button',{name:'窗戶',exact:true}).first().click()
-    const prev=page.getByRole('button',{name:'← 前一格'})
+    const prev=page.getByRole('button',{name:/前一格/})
     if(await prev.isEnabled())await prev.click()
-    await page.getByRole('button',{name:'完成門窗調整'}).click()
+    await page.getByRole('button',{name:'完成',exact:true}).click()
     if(width===1920){
       const placed=page.locator('.furniture-target[tabindex="0"]')
       while(await placed.count()){
-        await placed.first().click()
-        await page.locator('.property-actions').getByRole('button',{name:'放回',exact:true}).click()
+        await placed.first().press('Enter')
+        await page.locator('.floating-tools').getByRole('button',{name:'收成小卡',exact:true}).click()
       }
-      await page.getByRole('button',{name:'門窗模式',exact:true}).click()
+      await page.waitForFunction(()=>!document.querySelector('.screen-entering'))
+    await page.keyboard.press('d')
       await page.getByRole('button',{name:'房門',exact:true}).click()
-      const nudge=page.getByRole('button',{name:'← 前一格'})
+      const nudge=page.getByRole('button',{name:/前一格/})
       for(let i=0;i<3;i++)await nudge.click()
-      await page.getByRole('button',{name:'完成門窗調整'}).click()
-      const names={plant:'發財盆栽',stove:'爐灶',prep:'備餐櫃',sink:'水槽',fridge:'冰箱',dresser:'梳妝台',bed_double:'雙人床',sofa:'雙人沙發',tv_stand:'電視櫃',wardrobe:'衣櫃',aquarium:'魚缸',prep_2:'備餐櫃'}
+      await page.getByRole('button',{name:'完成',exact:true}).click()
+      const names={plant:'發財盆栽',stove:'爐灶',prep:'備餐檯',sink:'水槽',fridge:'冰箱',dresser:'梳妝台',bed_double:'雙人床',sofa:'雙人沙發',tv_stand:'電視櫃',wardrobe:'衣櫃',aquarium:'魚缸',dining_table:'餐桌'}
       for(const item of second.solution.items){
-        await page.locator('.tray-card').filter({hasText:names[item.furniture]}).first().click()
-        const card=page.locator('.property-actions')
+        await page.locator('.tray-card').filter({hasText:names[item.furniture]}).first().press('Enter')
+        const card=page.locator('.hand-tools')
         for(let i=0;i<item.r;i++)await card.getByRole('button',{name:'↻ 旋轉',exact:true}).click()
-        const properties=await page.locator('.property-grid dd').nth(1).innerText()
-        const dimensions=properties.match(/(\d+)×(\d+)/)
-        assert.ok(dimensions,properties)
-        const offset=item.r?[Math.floor(Number(dimensions[1])/2),Math.floor(Number(dimensions[2])/2)]:[0,0]
-        const x=item.x+offset[0]+1,y=item.y+offset[1]+1
-        await page.getByRole('button',{name:'放在第 '+x+' 欄、第 '+y+' 列',exact:true}).click()
+        const x=item.x+1,y=item.y+1
+        await page.getByRole('button',{name:'放在第 '+x+' 欄、第 '+y+' 列',exact:true}).press('Enter')
       }
       await page.getByRole('button',{name:'完稿送審'}).click()
       await page.getByText('全部通過',{exact:true}).waitFor()

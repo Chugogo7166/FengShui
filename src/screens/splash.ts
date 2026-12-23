@@ -7,7 +7,7 @@ export function splash() {
   bar.value=0
   bar.setAttribute('aria-label',t('ui.loading'))
   return {
-    node:el('main','splash',[el('h1','title-ink',[t('game.title'),el('span','seal',[t('game.seal')])]),bar]),
+    node:el('main','splash',[el('h1','title-ink',[t('game.title'),el('i','seal-art')]),bar]),
     progress:(done:number)=>{bar.value=done},
   }
 }
