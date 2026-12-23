@@ -11,6 +11,7 @@
 | 挑下一個任務 | [TODO.md](TODO.md) | 任務列出的參考檔 |
 | 建專案骨架、資料夾結構 | [design/04-architecture.md](design/04-architecture.md) | [tech-stack.md](tech-stack.md) |
 | 做畫面（S01–S14） | [design/02-screens.md](design/02-screens.md)、對應的 [design/img/](design/img/) 設計圖 | [design/16-ui-decisions.md](design/16-ui-decisions.md)、[design/12-pending-ui.md](design/12-pending-ui.md)（草稿介面）、[design/03-gameplay.md](design/03-gameplay.md)、[design/09-i18n.md](design/09-i18n.md) |
+| [design/17-figma-guide.md](design/17-figma-guide.md) | Figma 到遊戲的操作手冊：使用時機、Figma 設定、編輯器步驟、MCP 與 agent |
 | 做關卡內操作（拖曳、上一步、送審、筆記、小抄） | [design/03-gameplay.md](design/03-gameplay.md)、[design/16-ui-decisions.md](design/16-ui-decisions.md) | [design/13-prototype-interactions.md](design/13-prototype-interactions.md)、[design/02-screens.md](design/02-screens.md) |
 | 定義或修改 JSON 資料、schema | [design/05-data-schema.md](design/05-data-schema.md) | [design/06-rules-engine.md](design/06-rules-engine.md) |
 | 寫或擴充風水判定 | [design/06-rules-engine.md](design/06-rules-engine.md) | [game-architecture.md](game-architecture.md)（原型的 9 條規則判定細節） |
@@ -19,6 +20,7 @@
 | 文字、字型、多語系 | [design/09-i18n.md](design/09-i18n.md) | — |
 | 解析度、美術資源、資源管線、觸控 | [design/10-rendering-and-art.md](design/10-rendering-and-art.md) | — |
 | 交付 Figma 改版、在遊戲調整版面 | [design/15-figma-handoff.md](design/15-figma-handoff.md) | [開發與驗收](development.md) |
+| 第一次用 Figma 或「調整版面」，需要逐步教學 | [design/17-figma-guide.md](design/17-figma-guide.md) | [design/15-figma-handoff.md](design/15-figma-handoff.md) |
 
 ## 檔案清單
 
