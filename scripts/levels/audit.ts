@@ -4,7 +4,7 @@ import { solutionBoard, verifyLevel } from '../../src/data/validation'
 import { BoardIndex, initialBoard } from '../../src/engine/board'
 import { evaluate, tips } from '../../src/engine/checks'
 import { chapters } from './commissions'
-import { arrange, astray, blockage, failing, oddness, randomizer } from './furnish'
+import { arrange, astray, blockage, failing, lost, oddness, randomizer } from './furnish'
 
 /** Answers the level questions of docs/design/18-lens-checklist.md. Exits with an error when one fails. */
 const part = process.argv.find(arg => /^\d+\/\d+$/.test(arg))?.split('/').map(Number) ?? [1,1]
@@ -29,8 +29,8 @@ for (const [i,id] of ids.entries()) {
   if (silent.length) problems.push('L9 '+id+' complains of what is fine: '+silent)
   if (!bad.length || fresh.some(rule => !bad.includes(rule))) problems.push('L1 '+id+' starts without its lesson broken: '+fresh.filter(rule => !bad.includes(rule)))
   for (const error of verifyLevel(level,furniture,rules)) problems.push('L2 '+id+' '+error)
-  const lost = [...astray(start).filter(name => !blamed.has(name)),...astray(new BoardIndex(level,solutionBoard(level),furniture))]
-  if (lost.length) problems.push('L8 '+id+' has pieces in the wrong room: '+lost)
+  const misplaced = [...lost(start,blamed),...astray(new BoardIndex(level,solutionBoard(level),furniture))]
+  if (misplaced.length) problems.push('L8 '+id+' has pieces in the wrong room: '+misplaced)
   if (fresh.length > 2) problems.push('L3 '+id+' teaches '+fresh.length+' rules')
   // The fewest pieces a quick search has to move from the opening, starting with everything on the plan.
   const solution = solutionBoard(level), random = randomizer(i+7)

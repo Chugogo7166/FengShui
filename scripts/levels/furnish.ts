@@ -31,6 +31,9 @@ export function home(def: Furniture, level: Level) {
 /** Pieces standing in a room they have no business in. */
 export const astray = (board: BoardIndex) => board.items
   .filter(item => !item.def.tags.includes('spike') && !home(item.def,board.level).includes(board.room(item.cells[0]) ?? '')).map(item => item.id)
+/** Pieces nobody can explain. What a broken rule points at may stand in the wrong room, but plumbing stays where the pipes are. */
+export const lost = (board: BoardIndex, blamed: Set<string>) => astray(board)
+  .filter(id => !blamed.has(id) || board.items.some(item => item.id === id && item.def.tags.some(tag => ['wet','basin','laundry'].includes(tag))))
 const has = (item: Item, tag: string) => item.def.tags.includes(tag)
 const centre = ({ cells }: Item): Point => [cells.reduce((sum,[x]) => sum+x,0)/cells.length,cells.reduce((sum,[,y]) => sum+y,0)/cells.length]
 const apart = (a: Item, b: Item) => Math.min(...a.cells.flatMap(([x,y]) => b.cells.map(([u,v]) => Math.abs(x-u)+Math.abs(y-v))))
@@ -57,7 +60,7 @@ export function oddness(board: BoardIndex) {
       cost += share(front.map(([x,y,side]) => step([x,y],side)),cell => !board.room(cell) || board.occupancy.has(pointKey(cell)))
     }
     // Chairs along the long sides need room to pull out.
-    if (has(item,'table') && has(item,'large')) cost += 2.5*['left','right'].filter(name => furnitureEdges(item.def,item.pose,name as 'left').some(edge => board.solid(edge))).length
+    if (has(item,'table') && has(item,'large')) cost += 2.5*['left','right'].filter(name => furnitureEdges(item.def,item.pose,name as 'left').some(edge => board.solid(edge) || board.occupancy.get(pointKey(step([edge[0],edge[1]],edge[2])))?.some(other => other.def.layer === 'floor'))).length
     const near = (tag: string, weight: number, reach = 1) => {
       const others = board.items.filter(other => other !== item && has(other,tag))
       if (others.length) cost += weight*Math.max(0,Math.min(...others.map(other => apart(item,other)))-reach)

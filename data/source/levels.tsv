@@ -91,7 +91,7 @@ level.home-030.client	委託人，12 字內	師父的老朋友		An old friend of
 level.home-030.brief	委託內容，兩行	我這客廳誰都坐不久，|頭頂那盞燈，照得像在審犯人。		No one ever stays long in my living room.|With that lamp overhead, it feels like an interrogation.
 level.home-031.title	關卡名，6 字內	灶後有牆		A Wall Behind the Stove
 level.home-031.client	委託人，12 字內	租屋的大學生		A student renting a room
-level.home-031.brief	委託內容，兩行	爐子後面就是窗，|風一來火就歪，泡麵都煮不熟。		There's a window right behind my stove.|The wind bends the flame. Even instant noodles stay raw.
+level.home-031.brief	委託內容，兩行	爐子背後總覺得不牢靠，|泡麵煮到一半就開始分心。		Something behind my stove feels shaky.|I lose my nerve halfway through my instant noodles.
 level.home-032.title	關卡名，6 字內	吊櫃別壓灶		Clear Above the Stove
 level.home-032.client	委託人，12 字內	省空間的小倩		Xiao Qian, short on space
 level.home-032.brief	委託內容，兩行	吊櫃就裝在爐灶上頭，|拿碗的時候，手都會被燙到。		My wall cabinet hangs over the stove.|I burn my hand just reaching for a bowl.
@@ -109,7 +109,7 @@ level.home-036.client	委託人，12 字內	剛頂下小店的夫妻		A couple w
 level.home-036.brief	委託內容，兩行	廚房門一開就是廁所門，|誰先出來，誰先尷尬。		I open the kitchen door and face the bathroom door.|First one out gets first dibs on feeling awkward.
 level.home-037.title	關卡名，6 字內	小廚大事		Busy Little Kitchen
 level.home-037.client	委託人，12 字內	做便當的媽媽		A mum who packs lunches
-level.home-037.brief	委託內容，兩行	每天要做五個便當，|洗菜的水，老是濺進鍋裡。		I pack five lunchboxes every day.|Water from the sink keeps splashing into my pans.
+level.home-037.brief	委託內容，兩行	每天要做五個便當，|爐子邊水火擠成一團。		I pack five lunchboxes every day.|Fire and water are crammed together at my stove.
 level.home-038.title	關卡名，6 字內	老灶新家		Old Stove, New Home
 level.home-038.client	委託人，12 字內	懷念柴火的阿伯		An uncle who misses wood fires
 level.home-038.brief	委託內容，兩行	我的灶搬了三次家，|現在大門一開，頭一個看到的就是它。		My stove has moved house three times.|Now it's the first thing you see when the front door opens.
@@ -154,16 +154,16 @@ level.home-051.client	委託人，12 字內	買到怪格局的小夫妻		Newlywe
 level.home-051.brief	委託內容，兩行	浴室蓋在屋子正中央，|馬桶就像坐在寶座上。		Our bathroom's smack in the middle of the house.|Our toilet looks like it's holding court.
 level.home-052.title	關卡名，6 字內	馬桶靠邊站		A Throne out of View
 level.home-052.client	委託人，12 字內	不好意思的阿賢		A-Xian, feeling a little awkward
-level.home-052.brief	委託內容，兩行	浴室門忘了關，|整條走道都看得到。		I left the bathroom door open.|Now my toilet's giving the whole hall a show.
+level.home-052.brief	委託內容，兩行	浴室門忘了關，|一眼就看到我家馬桶。		I left the bathroom door open.|My toilet was the first thing anyone saw.
 level.home-053.title	關卡名，6 字內	濕區不靠灶		Keep the Stove Dry
 level.home-053.client	委託人，12 字內	潮濕公寓的屋主		An owner of a damp flat
-level.home-053.brief	委託內容，兩行	淋浴間隔壁就是爐灶，|牆壁一年要刷三次。		My shower is right next to the stove.|I have to paint that wall three times a year.
+level.home-053.brief	委託內容，兩行	廚房和浴室只隔一道牆，|爐子後面一年要刷三次漆。		One wall splits my kitchen from my bathroom.|I repaint behind the stove three times a year.
 level.home-054.title	關卡名，6 字內	浴室門前空		A Clear Way to the Bath
 level.home-054.client	委託人，12 字內	東西捨不得丟的姑姑		An aunt who keeps everything
-level.home-054.brief	委託內容，兩行	紙箱越堆越高，堆到浴室門口了，|晚上起來都用跳的。		The boxes have piled up all the way to the bathroom door.|At night I have to hop.
+level.home-054.brief	委託內容，兩行	箱子捨不得丟，擱在浴室門口，|晚上起來都用跳的。		I can't throw anything out, so a box sits by the bathroom door.|At night I have to hop.
 level.home-055.title	關卡名，6 字內	洗手台轉個身		A Turn for the Sink
 level.home-055.client	委託人，12 字內	雙薪家庭的早晨		A couple who both work
-level.home-055.brief	委託內容，兩行	兩個人搶一個洗手台，|前面還塞不下一個人。		We both race for the same bathroom sink every morning.|There's barely room for one of us to stand there.
+level.home-055.brief	委託內容，兩行	早上兩個人搶洗手台，|一轉身就撞到東西。		We both race for the bathroom sink every morning.|Turn around and you bump into something.
 level.home-056.title	關卡名，6 字內	一牆之隔		One Wall Between Us
 level.home-056.client	委託人，12 字內	愛泡澡的爺爺		Grandpa, who loves a soak
 level.home-056.brief	委託內容，兩行	我泡澡，老伴煮湯，|中間那道牆又濕又熱。		I take a bath while my wife makes soup.|The wall between us gets hot and damp.

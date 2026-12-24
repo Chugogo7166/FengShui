@@ -10,7 +10,7 @@ import byHand from '../../data/drawn.json'
 import { chapters, samples, type Commission } from './commissions'
 import { beamed, corners, pieces, swaps } from './furniture'
 import { tidy } from './tidy'
-import { arrange, astray, blockage, failing, oddness, randomizer, scatter, type Random } from './furnish'
+import { arrange, astray, blockage, failing, lost, oddness, randomizer, scatter, type Random } from './furnish'
 import { flip, plans, shell } from '../../src/data/plans'
 
 const sampling = process.argv.includes('samples'), all = sampling ? samples : chapters.flat()
@@ -123,8 +123,8 @@ function attempt(n: number, commission: Commission, seed: number) {
   const bad = tips(opening,rules,results).filter(tip => tip.status === 'bad').map(tip => tip.rule)
   const lesson = about.filter(rule => !bad.includes(rule))
   if (lesson.length) return { why: 'not broken '+lesson.join(' ') }
-  const blamed = new Set(bad.flatMap(rule => results[rule].culprits)), lost = astray(opening).filter(id => !blamed.has(id))
-  if (lost.length) return { why: 'astray start '+lost }
+  const misplaced = lost(opening,new Set(bad.flatMap(rule => results[rule].culprits)))
+  if (misplaced.length) return { why: 'astray start '+misplaced }
   if (blockage(opening)) return { why: 'blocked start' }
   const easy = n > 3 && broken.length > 1 && oneMove(finished,initialBoard(finished))
   const score = oddness(solved.index)+oddness(opening)*.7+Math.abs(bad.length-broken.length)*4+(easy ? 12 : 0)
