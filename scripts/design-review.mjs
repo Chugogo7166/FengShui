@@ -33,6 +33,15 @@ const flows={
   },
   async S06(page,shot){await level(page,/02.*廚居有序/);await text(page,'遊戲選單').click();await text(page,'回到遊戲').hover();await shot('S06')},
 }
+flows.S10=async(page,shot)=>{
+  await text(page,'社群創作').click();await shot('S10')
+  await text(page,'製作委託').click();await shot('S14-rooms')
+  await page.locator('.editor-steps .tip').nth(1).click();await shot('S14-openings')
+  await page.locator('.editor-steps .tip').nth(2).click();await shot('S14-furniture')
+  await page.locator('.editor-steps .tip').nth(3).click();await page.locator('.rule-row').first().hover();await shot('S14-rules')
+  await page.locator('.editor-steps .tip').nth(4).click();await shot('S14-publish')
+}
+flows.letter=async(page,shot)=>{await level(page,/01.*一室好風水/);await page.waitForTimeout(700);await shot('S04-letter')}
 const browser=await chromium.launch({executablePath:path,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']})
 try {
   await fs.mkdir(out,{recursive:true})
@@ -41,7 +50,7 @@ try {
     const page=await context.newPage(),errors=[]
     page.setDefaultTimeout(30000)
     page.on('pageerror',e=>errors.push(key+': '+e.message))
-    await page.addInitScript(saved=>localStorage.setItem('fengshui:progress',saved),cleared(['S02','S03'].includes(key)?4:1))
+    await page.addInitScript(saved=>localStorage.setItem('fengshui:progress',saved),cleared(['S02','S03'].includes(key)?4:key==='letter'?0:1))
     const shot=async file=>{
       await page.waitForFunction(()=>!document.querySelector('.screen-entering,.splash'))
       await page.addStyleTag({content:'.layout-open{display:none!important}'})

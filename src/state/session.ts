@@ -71,8 +71,7 @@ export class Session {
     if (issue) return issue
     const board = this.save.board
     const prior = board.items[id]
-    if (!prior || prior.x !== pose.x || prior.y !== pose.y || prior.r !== pose.r)
-{
+    if (!prior || prior.x !== pose.x || prior.y !== pose.y || prior.r !== pose.r) {
       const own = rivals(this.level,id)
       const others = (poses: Record<string,Pose> = {}) => Object.fromEntries(Object.entries(poses).filter(([other]) => !own.includes(other)))
       this.commit({ ...board, items: { ...others(board.items), [id]: pose }, loose: others(board.loose) },{ type: rotation ? 'rotated' : 'placed', id })

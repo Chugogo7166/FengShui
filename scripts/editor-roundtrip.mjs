@@ -1,93 +1,130 @@
+// Draws a home from nothing, clears it, hands it over as a code, and lets another player clear it for coins.
 import assert from 'node:assert/strict'
-import { access, readFile } from 'node:fs/promises'
+import { access, mkdir } from 'node:fs/promises'
 import { chromium } from 'playwright-core'
 
-const reference=JSON.parse(await readFile('data/levels/home/home-002.json','utf8'))
 const chrome='C:/Program Files/Google/Chrome/Application/chrome.exe'
 const executablePath=process.env.FENGSHUI_CHROME??(await access(chrome).then(()=>chrome,()=>undefined))
 const browser=await chromium.launch({executablePath,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']})
-try{
-  const page=await browser.newPage({locale:'zh-TW',viewport:{width:1920,height:1080}})
-  page.setDefaultTimeout(12000)
+const cell=68,sheet=[518,252]
+async function player(){
+  const page=await browser.newPage({locale:'zh-TW',viewport:{width:1920,height:1080}}),errors=[]
+  page.setDefaultTimeout(6000)
+  page.on('pageerror',error=>errors.push(String(error)))
   await page.goto(process.env.FENGSHUI_TEST_URL??'http://127.0.0.1:5173')
-  const button=name=>page.getByRole('button',{name,exact:true})
+  const drag=async(from,to)=>{
+    await page.mouse.move(...from);await page.mouse.down()
+    await page.mouse.move((from[0]+to[0])/2,(from[1]+to[1])/2,{steps:3});await page.mouse.move(...to,{steps:3})
+    // A quick release is a throw, so hold still first.
+    await page.waitForTimeout(110);await page.mouse.up()
+  }
+  const middle=async locator=>{const box=await locator.boundingBox();return [box.x+box.width/2,box.y+box.height/2]}
+  const board=async()=>{const box=await page.locator('.trial .board-surface').boundingBox();return [box.x,box.y]}
+  return {
+    page,errors,drag,middle,
+    button:(name,exact=true)=>page.getByRole('button',{name,exact}),
+    at:([left,top],x,y)=>[left+x*cell,top+y*cell],
+    stored:key=>page.evaluate(key=>JSON.parse(localStorage.getItem('fengshui:'+key)??'null'),key),
+    // The sofa starts away from every wall; pushing it to the north wall clears the level.
+    async clear(){
+      const from=await board(),sofa=page.locator('.trial .furniture-target[aria-label="雙人沙發"]')
+      const [first,last]=[await sofa.first().boundingBox(),await sofa.last().boundingBox()]
+      await drag([(first.x+last.x+cell)/2,(first.y+last.y+cell)/2],[from[0]+2*cell,from[1]+cell])
+      await drag(await middle(page.locator('.trial .furniture-photo, .trial .tray button').first()),[from[0]+2*cell,from[1]+4.5*cell])
+      await page.screenshot({path:'reports/editor/cleared.png'})
+      await page.locator('.trial .send').click()
+    },
+  }
+}
+try{
+  const maker=await player(),{page,button,drag,middle}=maker,on=(x,y)=>maker.at(sheet,x,y)
+  const draft=async()=>(await maker.stored('drafts'))[0]
+  const step=n=>page.locator('.editor-steps .tip').nth(n-1).click()
   await button('社群創作').click()
-  await button('＋ 製作關卡').click()
-  await page.getByLabel('欄數',{exact:true}).fill(String(reference.grid.cols))
-  await page.getByLabel('列數',{exact:true}).fill(String(reference.grid.rows))
-  await button('套用').click()
-  function cells(region){
-    return region.flatMap(row=>typeof row==='string'?[]:Array.from({length:row[2]*row[3]},(_,i)=>[row[0]+i%row[2],row[1]+Math.floor(i/row[2])]))
-  }
-  async function tiles(points){
-    await page.evaluate(points=>{
-      for(const [x,y] of points){
-        const tile=document.querySelector('.editor-grid [data-tile="'+x+','+y+'"]')
-        if(!(tile instanceof HTMLButtonElement))throw new Error('Missing editor tile')
-        tile.click()
-      }
-    },points)
-  }
-  for(const zone of reference.rooms){
-    await page.getByLabel('塗格',{exact:true}).selectOption(zone.id)
-    await tiles(cells(zone.cells))
-  }
-  await page.getByLabel('塗格',{exact:true}).selectOption('outside')
-  await tiles(cells(reference.blocked))
-  await page.getByLabel('塗格',{exact:true}).selectOption('wealth')
-  await tiles([reference.wealthSpot])
+  assert.equal(await page.locator('.pin-card').count(),6)
+  await button('製作委託').click()
 
-  await button('門窗與樑').click()
-  for(const [kind,openings] of [['entry',[reference.entry]],['door',reference.doors],['window',reference.windows]]){
-    await page.getByLabel('工具',{exact:true}).selectOption(kind)
-    for(const a of openings){
-      await page.getByLabel('牆邊',{exact:true}).selectOption(a.side)
-      const input=page.getByLabel('長度',{exact:true})
-      await input.fill(String(a.len))
-      await input.press('Tab')
-      await tiles([[a.x,a.y]])
-    }
-  }
-  await page.getByLabel('工具',{exact:true}).selectOption('beam')
-  await tiles(cells(reference.beams.map(b=>[b.x,b.y,b.w,b.h])))
+  // Rooms: a fresh sheet, one room by hand, then undo and redo.
+  await button('製圖選單').click();await button('換張白紙').click();await page.locator('dialog[open]').last().getByRole('button',{name:'換張白紙'}).click()
+  await page.locator('.paint-pot').first().click()
+  await drag(on(1.5,1.5),on(8.5,7.5))
+  assert.deepEqual((await draft()).level.grid,{cols:8,rows:7})
+  await button('臥室',false).first().click()
+  await drag(on(9.5,1.5),on(11.5,4.5))
+  assert.equal((await draft()).level.rooms.length,2)
+  await button('上一步').click();assert.equal((await draft()).level.rooms.length,1)
+  await button('下一步').click();assert.equal((await draft()).level.rooms.length,2)
 
-  await button('家具').click()
-  for(const item of reference.tray){
-    await page.getByLabel('家具',{exact:true}).selectOption(item.furniture)
-    await page.getByLabel('工具',{exact:true}).selectOption(item.start?'start':'tray')
-    if(item.start){
-      await page.getByLabel('旋轉角度',{exact:true}).selectOption(String(item.start.r))
-      await tiles([[item.start.x,item.start.y]])
-    }else await button('套用').click()
-  }
-  await button('規則').click()
-  const ruleNames={
-    beam:'橫樑壓頂',water_fire:'水火相沖',stove_entry:'開門見灶',bed_door:'門沖床',sofa:'沙發無靠',
-    wealth:'財位空虛',bed_window:'床頭無靠',mirror:'鏡子對床或門',desk_backdoor:'背門而坐',
-  }
-  for(const rule of reference.rules)await page.getByLabel(ruleNames[rule],{exact:true}).check()
-  const exporting=page.waitForEvent('download')
-  await button('匯出 JSON').click()
-  const file=await exporting
-  const bytes=await readFile(await file.path(),'utf8')
-  const recreated=JSON.parse(bytes)
-  const coords=region=>cells(region).map(pair=>pair.join(',')).sort()
-  const openings=values=>values.map(({id:_,...value})=>value)
-  const inventory=items=>items.map(({instance:_,optional=false,...item})=>({...item,optional}))
-  assert.deepEqual(recreated.grid,reference.grid)
-  assert.deepEqual(recreated.blocked&&coords(recreated.blocked),coords(reference.blocked))
-  assert.deepEqual(recreated.rooms.map(r=>[r.id,coords(r.cells)]).sort(),reference.rooms.map(r=>[r.id,coords(r.cells)]).sort())
-  assert.deepEqual(recreated.entry,reference.entry)
-  assert.deepEqual(openings(recreated.doors),openings(reference.doors))
-  assert.deepEqual(openings(recreated.windows),openings(reference.windows))
-  assert.deepEqual(coords(recreated.beams.map(b=>[b.x,b.y,b.w,b.h])),coords(reference.beams.map(b=>[b.x,b.y,b.w,b.h])))
-  assert.deepEqual(recreated.wealthSpot,reference.wealthSpot)
-  assert.deepEqual(inventory(recreated.tray),inventory(reference.tray))
-  assert.deepEqual(recreated.rules,reference.rules)
-  assert.equal(recreated.solution,undefined)
-  await button('試玩').click()
-  await page.locator('.board-surface canvas').waitFor()
-  assert.match(await page.locator('.tip-count').innerText(),/5\s*\/\s*9/)
-  console.log('Second level rebuilt in the editor: layout, openings, furniture, and rules match')
+  // Doors and windows snap to the walls; a chosen one can be widened, dragged and removed.
+  await step(2)
+  await button('大門').first().click();await page.mouse.click(...on(5,7.9))
+  await page.locator('.opening-tool.door').click();await page.mouse.click(...on(9,2.6))
+  await page.locator('.opening-tool.window').click();await page.mouse.click(...on(7,1.1))
+  let level=(await draft()).level
+  assert.deepEqual([level.entry.side,level.doors.length,level.windows.length],['S',1,1])
+  const wide=level.windows[0].len
+  await button('加寬').click();assert.equal((await draft()).level.windows[0].len,wide+1)
+  await drag(await middle(page.locator('.opening-target[aria-label="窗戶"]')),on(11,1.1))
+  assert.notEqual((await draft()).level.windows[0].x,level.windows[0].x)
+  await button('拿掉').click();assert.equal((await draft()).level.windows.length,0)
+  await button('上一步').click()
+  await page.locator('.opening-tool.beam').click();await drag(on(1.5,6.5),on(3.5,6.5))
+  assert.deepEqual((await draft()).level.beams.map(beam=>[beam.w,beam.h]),[[3,1]])
+
+  // Furniture: dragged onto the plan, put on the shelf, turned, thrown away.
+  await step(3)
+  await drag(await middle(button('雙人沙發').or(button('三人沙發')).first()),on(4.5,4.5))
+  await button('茶几').first().click()
+  await drag(await middle(button('單人沙發').first()),on(7.5,3.5))
+  level=(await draft()).level
+  assert.deepEqual(level.tray.map(item=>Boolean(item.start)),[true,false,true])
+  await button('↻ 旋轉').click()
+  assert.equal((await draft()).level.tray[2].start.r,1)
+  await drag(on(7.5,3.5),[1700,700])
+  assert.equal((await draft()).level.tray.length,2)
+
+  // Tips: the sofa rule is broken at the start, which is the point of the level.
+  await step(4)
+  await page.locator('.rule-row').first().click()
+  assert.equal((await draft()).level.rules.length,1)
+
+  await step(5)
+  await page.getByLabel('關卡名稱').fill('考官的客廳');await page.getByLabel('委託人',{exact:true}).fill('測試員')
+  await page.getByLabel('家裡的煩惱').fill('沙發浮在半空中，\n坐著不踏實。');await page.getByLabel('作者').fill('阿測');await page.getByLabel('作者').blur()
+  assert.equal(await page.locator('.chore-list .done').count(),5)
+  await button('試玩看看',false).click()
+  await maker.clear()
+  await page.locator('dialog[open]').getByRole('button',{name:'回製圖桌'}).click()
+  assert.equal(await page.locator('.chore-list .done').count(),6)
+  await button('發布委託',false).click()
+  await page.waitForFunction(()=>document.querySelector('.level-code')?.value.startsWith('FS1-'))
+  const code=await page.locator('.level-code').inputValue()
+
+  // Another player.
+  const guest=await player()
+  await guest.button('社群創作').click();await guest.button('輸入關卡碼').click()
+  await guest.page.getByLabel('關卡碼',{exact:true}).fill('FS1-broken');await guest.button('貼上佈告欄').click()
+  await guest.page.getByText('這份關卡讀不出來',{exact:false}).waitFor()
+  await guest.page.getByLabel('關卡碼',{exact:true}).fill(code);await guest.button('貼上佈告欄').click()
+  await guest.page.getByText('阿測 出題',{exact:false}).last().waitFor()
+  await guest.button('接下委託').click()
+  await guest.page.locator('.letter').getByText('坐著不踏實',{exact:false}).waitFor()
+  await guest.clear()
+  await guest.page.locator('.commission-complete').waitFor()
+  const purse=await guest.stored('progress')
+  assert.equal(purse.coins,100)
+  assert.equal(Object.values(purse.levels).filter(save=>save.cleared&&!save.community).length>0,true)
+
+  // The maker gets nothing for their own level.
+  await page.keyboard.press('Escape');await button('製圖選單').click();await button('存檔離開').click()
+  await button('輸入關卡碼').click();await page.getByLabel('關卡碼',{exact:true}).fill(code);await button('貼上佈告欄').click()
+  await button('接下委託').click();await maker.clear();await page.locator('.commission-complete').waitFor()
+  assert.equal((await maker.stored('progress'))?.coins??0,0)
+  assert.deepEqual([...maker.errors,...guest.errors],[])
+  console.log('A home was drawn, cleared, shared as a code and cleared by another player for 100 coins.')
+}catch(error){
+  await mkdir('reports/editor',{recursive:true})
+  const pages=browser.contexts().flatMap(context=>context.pages())
+  await Promise.all(pages.map((page,i)=>page.screenshot({path:'reports/editor/failed-'+(i+1)+'.png'})))
+  throw error
 }finally{await browser.close()}
-

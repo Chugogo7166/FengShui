@@ -14,13 +14,13 @@ import { layoutItem } from '../layout/runtime'
 type Navigation = { stage:HTMLElement; go(route:Route):void; category(id:string):void; level(id:string):void; quit():void; preview?:boolean }
 export const menuImages=[titleArt,clipboardArt,mapArt,listArt,seal]
 const sealArt=()=>el('i','seal-art')
-const back=(action:()=>void)=>{
+export const back=(action:()=>void)=>{
   const node=buttonText('',action,'map-back')
   node.append(el('i'),t('ui.back'))
   return node
 }
 /** What the player has earned so far: a charm for each commission, coins from other players' homes. */
-const purse=(id:string)=>{
+export const purse=(id:string)=>{
   const count=(kind:'charm'|'coins',n:number)=>{
     const node=el('span','purse-'+kind,[el('i'),String(n)])
     node.title=t('result.'+kind)+' '+n

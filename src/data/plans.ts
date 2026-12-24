@@ -1,4 +1,4 @@
-import type { Direction, Level, Opening } from '../../src/data/schemas'
+import type { Direction, Level, Opening } from './schemas'
 
 /** Rooms are drawn as letters; `.` lies outside the home. */
 const rooms = { L: ['living','room.living'], P: ['living','room.parlor'], C: ['living','room.living_kitchen'], U: ['living','room.studio'],

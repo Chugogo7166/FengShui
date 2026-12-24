@@ -6,15 +6,15 @@ import { solutionBoard, verifyLevel } from '../../src/data/validation'
 import { BoardIndex, initialBoard, instanceId, type Board } from '../../src/engine/board'
 import { evaluate, submit, tips } from '../../src/engine/checks'
 import { opposite, pointKey, rect, same, sides, step } from '../../src/engine/geometry'
-import { chapters, type Commission } from './commissions'
+import { chapters, samples, type Commission } from './commissions'
 import { beamed, corners, pieces, swaps } from './furniture'
 import { arrange, blockage, failing, oddness, randomizer, scatter, type Random } from './furnish'
-import { flip, plans, shell } from './plans'
+import { flip, plans, shell } from '../../src/data/plans'
 
-const all = chapters.flat()
-export const levelId = (n: number) => 'home-'+String(n).padStart(3,'0')
+const sampling = process.argv.includes('samples'), all = sampling ? samples : chapters.flat()
+export const levelId = (n: number) => (sampling ? 'sample-' : 'home-')+String(n).padStart(3,'0')
 /** Level 2 is drawn in the design, so its plan is kept by hand. */
-const drawn = new Set([2])
+const drawn = new Set(sampling ? [] : [2])
 
 /** A corner that juts from a wall into open floor, away from the openings. */
 function jut(level: Level, room: string, random: Random) {
@@ -136,7 +136,8 @@ const tidy = (value: unknown) => {
 
 const [from = 1,to = all.length] = (process.argv.find(arg => /^\d+-\d+$/.test(arg)) ?? '').split('-').filter(Boolean).map(Number)
 const budget = Number(process.argv.find(arg => arg.startsWith('seconds='))?.slice(8) ?? 25)*1000
-await mkdir('data/levels/home',{ recursive: true })
+const folder = sampling ? 'data/community/' : 'data/levels/home/'
+await mkdir(folder,{ recursive: true })
 for (let n = from; n <= to; n++) {
   if (drawn.has(n)) continue
   const commission = all[n-1], reasons = new Map<string,number>()
@@ -148,7 +149,8 @@ for (let n = from; n <= to; n++) {
     if (!best || result.score < best.score) best = result
   }
   if (!best) { console.log(levelId(n)+' FAILED '+commission.title+' '+tries+' tries '+JSON.stringify([...reasons].sort((a,b) => b[1]-a[1]).slice(0,4))); continue }
-  await writeFile('data/levels/home/'+levelId(n)+'.json',tidy(levelSchema.parse(best.level)))
+  const level = levelSchema.parse(best.level)
+  await writeFile(folder+levelId(n)+'.json',tidy(sampling ? { id: level.id, title: level.title, author: 'community.staff', description: '', level } : level))
   console.log(levelId(n)+' '+commission.title+' '+found+'/'+tries+' score '+best.score.toFixed(1)+' odd '+best.odd.map(value => value.toFixed(1))+' bad '+best.bad.length+'/'+best.level.rules.length+(best.easy ? ' EASY' : ''))
 }
 void solutionBoard

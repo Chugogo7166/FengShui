@@ -1,0 +1,127 @@
+/* S14: the drawing table of S04 with the maker's tools on it. */
+.editor-steps .tip{font-size:33px;letter-spacing:0;gap:9px}
+.editor-steps .stamp{font-size:20px}
+.editor-steps .stamp.good .glyph{width:20px;height:20px;stroke-width:4.4}
+.editor-steps .stamp.pending{padding:0 7px;font-size:18px}
+.editor-steps .tip-count{font-size:28px}
+.toolbox{position:absolute;left:14px;top:36px;width:276px;height:698px;display:flex;flex-direction:column;padding:26px 15px 14px;background:linear-gradient(174deg,#fffaf0,#fdf1dc);border:1.6px solid #6f5642;border-radius:9px 13px 10px 15px;box-shadow:4px 6px 0 #c8895f45;color:#33291f}
+.toolbox::before{content:'';position:absolute;left:50%;top:-17px;width:104px;height:38px;translate:-50% 0;rotate:-2deg;background:url('../../assets/ui/tape.png') center / 100% 100% no-repeat}
+.toolbox-head{display:flex;align-items:baseline;justify-content:center;gap:14px;padding-bottom:7px;margin-bottom:10px;border-bottom:1.5px solid #a18c70}
+.toolbox-head h2{font-size:36px;line-height:1.1;letter-spacing:1px}
+.toolbox button{min-height:0;border-radius:8px 11px 9px 12px}
+.toolbox-tip,.card-tip{margin-top:auto;padding-top:10px;font-size:calc(21px * var(--read));line-height:1.3;color:#6d5641;text-align:center}
+.editor-scroll{overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#cdb392 transparent;touch-action:pan-y}
+.editor-wide{width:100%;margin-top:9px;min-height:46px!important;font-size:25px;padding:3px 8px;flex:none}
+
+.paint-pots{display:grid;gap:6px}
+.paint-pot{position:relative;display:grid;grid-template-columns:50px 1fr auto;align-items:center;gap:10px;height:62px;padding:0 10px 0 6px;border:0;background:none;box-shadow:none;text-align:left;font-size:29px;isolation:isolate}
+.paint-pot i{width:46px;height:42px;background:var(--paint);border:2px solid #4a392c;border-radius:49% 51% 46% 54% / 58% 55% 45% 42%;transition:scale .14s}
+.paint-pot small{font-size:19px;color:#7d6a52}
+.paint-pot::before,.opening-tool::before{content:'';position:absolute;z-index:-1;inset:3px -4px;background:#58cdc4;mask:url('../../assets/ui/marker-pen.png') center / 100% 100% no-repeat;clip-path:inset(0 100% 0 0);transition:clip-path .2s ease-out}
+:is(.paint-pot,.opening-tool):is(.chosen,:hover,:focus-visible)::before{clip-path:inset(0)}
+:is(.paint-pot,.opening-tool):not(.chosen):is(:hover,:focus-visible)::before{opacity:.42}
+:is(.paint-pot,.opening-tool):is(:hover,.chosen) i{scale:1.09}
+.toolbox :is(.paint-pot,.opening-tool):hover:not(:disabled){background:none;box-shadow:none}
+
+.opening-tools{display:grid;gap:8px}
+.opening-tool{position:relative;display:grid;grid-template-columns:96px 1fr;align-items:center;gap:16px;height:98px;padding:0 10px;border:0;background:none;box-shadow:none;text-align:left;font-size:32px;isolation:isolate}
+.opening-tool i{position:relative;width:88px;height:62px;transition:scale .14s}
+.opening-tool i::before,.opening-tool i::after{content:'';position:absolute}
+.opening-tool:is(.entry,.door) i::before{left:12px;bottom:7px;width:52px;height:50px;border:2px dashed #6b5140;border-width:2px 2px 0 0;border-radius:0 100% 0 0;background:#f6b98866}
+.opening-tool:is(.entry,.door) i::after{left:9px;bottom:5px;width:6px;height:53px;background:#f4a878;border:1.6px solid #7c4a30;border-radius:3px}
+.opening-tool.entry i{border-bottom:5px solid #b3402f}
+.opening-tool.door i{border-bottom:5px solid #33291f}
+.opening-tool.window i::before{left:4px;right:4px;top:23px;height:15px;background:#7ad4d0;border:2.4px solid #1c6f73}
+.opening-tool.window i::after{left:50%;top:23px;height:15px;border-left:2.4px solid #1c6f73}
+.opening-tool.beam i::before{left:4px;right:4px;top:18px;height:26px;border:1.8px dashed #b8433c;background:repeating-linear-gradient(135deg,#c6473d22 0 6px,#b8433c66 6px 7.6px)}
+
+.shelf-tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px;flex:none}
+.shelf-tabs button{flex:1 0 58px;padding:4px 2px 3px;border:1.5px solid #8d745a;border-radius:7px 9px 0 0;background:var(--paint);box-shadow:none;font-size:20px;line-height:1.15;white-space:nowrap}
+.shelf-tabs button.active{border-color:#33291f;box-shadow:inset 0 -4px 0 #2b8583}
+.shelf-list{flex:1;display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:8px;padding:3px 3px 8px}
+.shelf-item{display:grid;grid-template-rows:86px auto;justify-items:center;align-items:center;gap:2px;height:120px;padding:4px 2px;border:1.4px solid #d8c3a3;background:#fffdf6;box-shadow:1px 2px 0 #c8895f2e;cursor:grab;touch-action:none}
+.shelf-item:hover:not(:disabled){background:#eefaf5;border-color:#2b8583}
+.shelf-item .photo{transition:transform .14s}.shelf-item:hover .photo{transform:rotate(-3deg) scale(1.07)}
+.shelf-item small{font-size:21px;line-height:1;white-space:nowrap}
+.desk-shelf{flex:none;margin:8px -4px 0;padding:6px 8px 8px;border:1.6px dashed #a18c70;border-radius:9px;background:#fbe6c94d}
+.desk-shelf h3{font-size:21px;line-height:1.1;color:#6d5641;text-align:center}
+.desk-shelf>div{display:flex;flex-wrap:wrap;gap:4px;min-height:52px;max-height:108px;overflow-y:auto;margin-top:4px}
+.desk-item{display:grid;place-items:center;width:52px;height:50px;padding:0;border:1.2px solid #d8c3a3;background:#fffdf4;box-shadow:none;cursor:grab;touch-action:none}
+.desk-item.chosen{outline:3px solid #2b8583}
+.holding .desk-shelf{border-color:#2b8583;background:#dff3ee}
+
+.rule-count{font:400 26px/1 Patrick,Chen,serif;color:#157a70}
+.rule-list{flex:1;display:grid;align-content:start;gap:3px;padding-right:3px}
+.rule-row{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:8px;min-height:47px!important;padding:3px 5px;border:0;border-bottom:1.2px solid #dcc9a9;border-radius:0!important;background:none;box-shadow:none;text-align:left;font-size:23px;line-height:1.08}
+.rule-row:hover:not(:disabled),.rule-row:focus-visible{background:#f9e3a87a;box-shadow:none}
+.rule-row .stamp{font-size:17px}.rule-row .stamp.pending{font-size:16px}
+.rule-row.idle{color:#8f8172}
+.rule-box{display:grid;place-items:center;width:25px;height:25px;border:1.8px solid #6d5641;border-radius:6px 7px 5px 8px;background:#fffdf6}
+.rule-box .glyph{width:22px;height:22px;color:#157a70;stroke-width:4.4}
+.rule-row.chosen .rule-box,.done .rule-box{background:#dcefe2;border-color:#1f6f5f}
+.chore-list{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.chore-list button{display:grid;grid-template-columns:28px 1fr;align-items:center;gap:10px;width:100%;min-height:50px;padding:4px 6px;border:0;background:none;box-shadow:none;text-align:left;font-size:24px;line-height:1.12}
+.chore-list .done{color:#1f6f5f}
+.bench{margin-top:auto;padding-top:8px;border-top:1.5px dashed #a18c70;font-size:20px}
+.bench h3{font-size:20px;color:#7d6a52}
+.bench-row{display:grid;grid-template-columns:1fr auto auto;gap:4px;margin-top:4px}
+.bench input{min-width:0;padding:2px 6px;border:1.4px solid #a18c70;border-radius:6px;background:#fffdf6;font:19px Patrick,serif}
+.bench button{min-height:38px!important;padding:2px 7px;font-size:19px}
+
+/* The clipboard */
+.editor-card{cursor:default;display:flex;flex-direction:column;padding-bottom:58px}
+.editor-card h2{flex:none}
+.editor-card .property-figure{height:130px;margin-top:8px}
+.editor-card h3{font-size:38px;margin-bottom:12px}
+.piece-facts{font-size:23px!important;margin:0!important;color:#6d5641}
+.card-choices{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px -16px 0}
+.card-choices button,.stepper button{min-height:48px;padding:3px 5px;font-size:24px;border-radius:9px 12px 10px 13px;white-space:nowrap}
+.card-choices button.active{background:#bfe8dc;box-shadow:inset 0 0 0 1.5px #2b8583}
+.stepper{display:grid;grid-template-columns:54px 1fr 54px;align-items:center;margin-top:4px}
+.stepper b{font-weight:400;font-size:30px}
+.card-tip{margin-top:12px}
+.template-list{flex:1;display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:8px;margin:10px -20px 0;padding:3px}
+.template{height:98px;min-height:0;padding:2px;border:1.4px solid #d8c3a3;background:#fffdf6;box-shadow:none}
+.template canvas{display:block;width:100%;height:100%;object-fit:contain}
+.template:hover:not(:disabled){background:#eefaf5}
+.template.chosen{border-color:#2b8583;box-shadow:0 0 0 2px #2b8583}
+.rule-note{margin:42px -34px 0;font-size:15.6px;rotate:.6deg}
+.rule-note .note-card .note-title h3{font-size:1.75em}
+.letter-form{flex:1;display:grid;align-content:start;gap:9px;margin:10px -18px 0;padding:0 4px;text-align:left}
+.letter-field{display:grid;gap:1px}
+.letter-field span{font-size:21px;line-height:1.1;color:#6d5641}
+.letter-field :is(input,textarea){width:100%;padding:4px 10px;border:1.5px solid #b59d7c;border-radius:7px 9px 6px 10px;background:#fffdf6;font-size:25px;line-height:1.25;resize:none}
+.letter-field textarea{height:74px}
+.title-input{width:100%;height:100%;border:0;background:none;text-align:center;font:inherit;color:inherit}
+.title-input:hover{background:#f9e3a85c}.title-input::placeholder{color:#a99a86}
+.editor-screen>.drawing-title .scale{font-size:23px;gap:0;color:#6d5641}
+.editor-screen>.drawing-title .floor{font-family:inherit;font-size:21px;color:#6d5641}
+
+/* The sheet */
+.editor-controls{touch-action:none}
+.editor-controls .grid-target{cursor:crosshair}
+.brush-wash{--paint:#fff;pointer-events:none;display:grid;place-items:center;background:color-mix(in srgb,var(--paint) 78%,transparent);border:3px dashed #2b8583;border-radius:6px;z-index:2}
+.brush-wash.eraser{background:#fffaf0c9;border-color:#a5402f}
+.brush-wash.beam{background:#c6473d2b;border-color:#b8433c}
+.brush-wash b{padding:0 10px;border-radius:8px;background:#fffaf0e0;font:400 26px/1.3 Patrick,Chen,serif}
+.beam-target{border-radius:4px}
+.sheet-hint{position:absolute;text-align:center;font-size:40px;color:#a08b72}
+
+/* A trial run on top of the desk */
+.trial{position:absolute;inset:0;z-index:20}
+.trial-back{position:absolute;left:425px;top:1017px;z-index:21;padding:6px 22px;font-size:29px;background:#fffaf0;border:2px solid #4a392c;border-radius:12px 15px 11px 16px;box-shadow:3px 4px 0 #a6785480}
+
+/* Handing a level over */
+.publish.modal,.post.modal{width:1060px}
+.publish-sheet,.post-sheet{display:grid;grid-template-columns:420px 1fr;gap:34px;align-items:start}
+.publish-picture{margin:0;padding:12px;background:#fffdf6;border:1.5px solid #cdb392;box-shadow:3px 5px 6px #7a53313d;rotate:-1.2deg}
+.publish-picture :is(canvas,img){display:block;width:100%;height:auto}
+:is(.publish-sheet,.post-sheet) h3{width:max-content;max-width:100%;margin:2px 0 14px 16px;font-size:44px;line-height:1.05;--pen:#58cdc4}
+:is(.publish-sheet,.post-sheet) p{font-size:25px;line-height:1.4}
+.publish-about{margin-top:14px;color:#6d5641}
+.level-code{display:block;width:100%;height:92px;margin:8px 0;padding:8px 10px;border:1.5px solid #b59d7c;border-radius:8px;background:#fffdf6;font:17px/1.35 ui-monospace,Consolas,monospace;word-break:break-all;resize:none}
+.publish-status{min-height:1.4em;margin-top:8px;color:#8a3f30}
+:lang(en) .editor-steps .tip{font-size:22px}:lang(en) .paint-pot,:lang(en) .opening-tool{font-size:24px}
+:lang(en) .shelf-tabs button{font-size:16px}:lang(en) .shelf-item small{font-size:16px;white-space:normal;text-align:center}
+:lang(en) .rule-row,:lang(en) .chore-list button{font-size:18px}:lang(en) .card-choices button{font-size:18px}
+:lang(en) .editor-screen>.drawing-title .scale{font-size:17px;white-space:normal}

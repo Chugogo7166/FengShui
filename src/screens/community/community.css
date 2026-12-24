@@ -1,0 +1,49 @@
+/* S10: the village notice board. */
+.board-screen{position:absolute;inset:0;background:#fff2e2 center / 100% 100% no-repeat;color:#2f251e}
+.board-title{position:absolute;left:58px;top:128px;width:540px;display:flex;align-items:flex-start;justify-content:center;font-size:88px;letter-spacing:12px;line-height:1.1;white-space:nowrap}
+.board-title .seal-art{font-size:58px;margin:6px 0 0 -4px}
+.board-menu{position:absolute;left:92px;top:262px;width:450px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px 6px}
+.board-menu button{border:0;background:none;box-shadow:none;white-space:nowrap}
+.board-tab{position:relative;isolation:isolate;height:62px;padding:0;font-size:33px}
+.board-tab::before,.board-code::before{content:'';position:absolute;z-index:-1;inset:4px -4px;background:#58cdc4;mask:url('../../../assets/ui/marker-pen.png') center / 100% 100% no-repeat;clip-path:inset(0 100% 0 0);transition:clip-path .2s ease-out}
+:is(.board-tab,.board-code):is(.active,:hover,:focus-visible)::before{clip-path:inset(0)}
+:is(.board-tab,.board-code):not(.active):is(:hover,:focus-visible)::before{opacity:.45}
+.board-menu button:hover:not(:disabled){background:none;box-shadow:none}
+.board-menu .board-create,.board-menu .board-create:hover:not(:disabled){grid-column:1 / 4;height:118px;font-size:50px;letter-spacing:5px;color:#fffaf0;background:url('/layout-art/complete-button-primary.png') center / 100% 100% no-repeat}
+.board-create{transition:translate .12s}.board-create:hover{translate:0 -4px}.board-create:active{translate:0 2px}
+.board-code{position:relative;isolation:isolate;grid-column:1 / 4;justify-self:center;width:260px;height:54px;padding:0;font-size:30px;color:#5a4736}
+.pin-board{position:absolute;left:641px;top:132px;width:1232px;height:810px;background:radial-gradient(#d9a86a2b 1.3px,transparent 1.7px) 0 0 / 13px 11px,radial-gradient(#b9783f24 1.2px,transparent 1.6px) 5px 4px / 17px 15px,#f7e2c2;box-shadow:inset 6px 8px 18px #b9783f45}
+.board-filters{position:absolute;left:34px;right:34px;top:16px;display:flex;align-items:center;gap:8px}
+.board-filters input{flex:1;max-width:460px;margin-right:auto;height:50px;padding:2px 18px;border:1.8px solid #6f5642;border-radius:26px 24px 27px 23px;background:#fffaf0;font-size:27px}
+.board-filters button{min-height:46px;padding:2px 20px;border:0;background:none;box-shadow:none;font-size:28px;border-bottom:3px solid transparent;border-radius:0}
+.board-filters button.active{border-color:#a5402f}
+.board-filters button:hover:not(:disabled){background:#fffaf080;box-shadow:none}
+.pin-cards{position:absolute;inset:82px 34px 60px;display:grid;grid-template-columns:repeat(3,364px);grid-template-rows:repeat(2,318px);justify-content:space-between;align-content:space-between}
+.pin-cards.own{top:46px}
+.pin-card{position:relative;display:grid;grid-template-rows:204px auto auto;align-content:start;justify-items:center;gap:3px;height:314px;padding:20px 16px 8px;border:1.4px solid #cdb392;border-radius:4px;background:linear-gradient(172deg,#fffdf6,#fff5e2);box-shadow:3px 6px 7px #7a533147;text-align:center;transform-origin:50% 8px;transition:rotate .2s,scale .2s,box-shadow .2s;animation:pin-up .42s cubic-bezier(.2,.8,.3,1.25) backwards;animation-delay:calc(var(--n,0) * 55ms)}
+.pin-card:nth-child(1){rotate:-1.1deg}.pin-card:nth-child(2){rotate:.7deg;--n:1}.pin-card:nth-child(3){rotate:-.5deg;--n:2}.pin-card:nth-child(4){rotate:.9deg;--n:3}.pin-card:nth-child(5){rotate:-.8deg;--n:4}.pin-card:nth-child(6){rotate:.5deg;--n:5}
+.pin-card:is(button):is(:hover,:focus-visible):not(:disabled){rotate:0deg;scale:1.03;background:linear-gradient(172deg,#fffdf6,#fff5e2);box-shadow:5px 11px 13px #7a533152;z-index:2}
+.pin{position:absolute;left:50%;top:-9px;width:25px;height:25px;translate:-50% 0;border:2px solid #33291f;border-radius:50%;background:radial-gradient(circle at 36% 32%,#ffd9cc 0 16%,#e5533d 24%);box-shadow:2px 5px 3px #7a533159}
+.pin-card:nth-child(even) .pin{background:radial-gradient(circle at 36% 32%,#e5fffa 0 16%,#3db9ad 24%)}
+.pin-picture{display:grid;place-items:center;width:320px;height:190px;overflow:hidden}
+.pin-picture :is(canvas,img){width:100%;height:100%;object-fit:contain}
+.pin-card strong{font-weight:400;font-size:33px;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pin-card small{font-size:21px;color:#7d6a52;white-space:nowrap}
+.pin-coins{position:absolute;right:-9px;top:12px;display:flex;align-items:center;gap:3px;padding:3px 11px 3px 5px;border:1.6px solid #6f5642;border-radius:17px;background:#fff3c9;font:400 25px/1 Patrick,Chen,serif;color:#9a4a10;rotate:4deg}
+.pin-coins i{width:28px;height:31px;background:url('/layout-art/complete-coins.png') center / contain no-repeat}
+.pin-coins.paid{background:#f1e8d8;color:#85725e;font-family:inherit;font-size:21px}.pin-coins.paid i{filter:grayscale(1);opacity:.6}
+.empty-note{grid-area:1 / 2;height:auto;min-height:220px;grid-template-rows:none;gap:20px;align-content:center;padding:30px 24px}
+.empty-note p{font-size:29px;line-height:1.45;color:#6d5641}
+.board-pages{position:absolute;left:0;right:0;bottom:7px;display:flex;align-items:center;justify-content:center;gap:22px;font:28px/1 Patrick,Chen,serif}
+.board-turn{min-height:44px;padding:2px 16px;border:0;background:none;box-shadow:none}
+.board-turn:disabled{opacity:.25}
+.board-status{position:absolute;left:92px;top:532px;width:450px;text-align:center;font-size:25px;line-height:1.35;color:#8a3f30}
+.post-sheet blockquote{margin:10px 0;padding:12px 18px;border-left:4px solid #e2b04a;background:#fff3c98c;font-size:27px;line-height:1.4}
+.post-sheet cite{display:block;margin-top:4px;text-align:right;font-style:normal;font-size:23px;color:#7d6a52}
+.post-author,.post-size{color:#7d6a52}
+.post-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.post-actions button{padding:5px 20px;font-size:27px}
+.code-modal.modal{width:820px}.code-entry p{font-size:26px;line-height:1.45}.code-entry .level-code{height:170px}
+@keyframes pin-up{from{translate:0 -26px;opacity:0;rotate:-7deg}}
+@media(prefers-reduced-motion:reduce){.pin-card{animation:none}}
+:lang(en) .board-title{font-size:52px;letter-spacing:0}:lang(en) .board-tab{font-size:22px}:lang(en) .board-create{font-size:34px;letter-spacing:0}:lang(en) .pin-card strong{font-size:26px}

@@ -46,6 +46,8 @@ export function glyph(name: keyof typeof glyphs) {
   return node
 }
 /** Text where [square brackets] mark the words painted over with a highlighter. */
+/** A letter is stored in lines; on paper it runs on, with spaces only where the words need them. */
+export const letterText = (key: string) => t(key).replace(/([\w.,!?'’])\|/g,'$1 ').replaceAll('|','')
 export function highlighted(text: string) {
   return text.split(/(\[[^\]]*\])/).filter(Boolean).map(part => part.startsWith('[') ? el('mark','pen',[part.slice(1,-1)]) : part)
 }

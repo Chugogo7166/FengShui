@@ -1,4 +1,4 @@
-export type WorkshopItem = { id:string; title:string; description:string; author:string; plays:number; thumb?:string; subscribed:boolean }
+export type WorkshopItem = { id:string; title:string; description:string; author:string; mine:boolean; plays:number; thumb?:string; subscribed:boolean }
 export type WorkshopList = { items:WorkshopItem[]; total:number }
 export type Publication = { id:string; agreement:boolean; published:boolean }
 export interface DesktopBridge {

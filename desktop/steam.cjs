@@ -19,10 +19,11 @@ function connect(appId) {
   let tracker
   try { tracker = tracking() } catch (error) { console.error('Steam playtime binding:',error.message) }
   const { workshop } = client
+  const self = String(client.localplayer.getSteamId().steamId64)
   const normalize = item => ({
     id: String(item.publishedFileId), title:item.title, description:item.description,
     author:String(item.owner?.steamId64 ?? ''), plays:Number(item.statistics?.numPlaytimeSessions ?? 0n),
-    thumb:item.previewUrl, subscribed:Boolean(workshop.state(item.publishedFileId)&1),
+    mine:String(item.owner?.steamId64 ?? '')===self, thumb:item.previewUrl, subscribed:Boolean(workshop.state(item.publishedFileId)&1),
   })
   const queryConfig = { includeLongDescription: true }
   const items = list => list.filter(item => item && !item.banned).map(normalize)
@@ -71,7 +72,7 @@ function connect(appId) {
         try {
           const content = path.join(staging,'content'), preview = path.join(staging,'preview.png')
           await fs.mkdir(content)
-          await fs.writeFile(path.join(content,'level.json'),JSON.stringify({level:data.level,goal:String(data.goal??'').slice(0,500)}))
+          await fs.writeFile(path.join(content,'level.json'),JSON.stringify({level:data.level,author:String(data.author??'').slice(0,30)}))
           await fs.writeFile(preview,Buffer.from(data.preview,'base64'))
           const item = data.id ? { itemId:idFrom(data.id) } : await workshop.createItem(appId)
           try {

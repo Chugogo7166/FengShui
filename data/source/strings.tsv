@@ -5,29 +5,19 @@ category.site	category	 選址		Site
 category.soon	category	 即將開放		Coming soon
 category.title	category	 選擇委託		Choose a Commission
 community.author	community	 作者		Author
-community.browse	community	 探索關卡		Explore Levels
-community.create	community	 ＋ 製作關卡		＋ Create Level
+community.create	community	製作委託		Make a Home
 community.delete	community	 刪除草稿		Delete Draft
 community.description	community	 說明		Description
-community.drafts	community	 本機草稿		Local Drafts
-community.empty	community	 目前沒有關卡。		No levels yet.
-community.goal	community	 目標		Goal
+community.empty	community	佈告欄還空著。貼一張關卡碼，或自己出一題。		The board is empty. Enter a code, or make a home of your own.
 community.newest	community	 最新		Newest
-community.noSolved	community	 請先試玩並通過這份關卡。		Play and clear this level first.
-community.offline	community	 此版本可在本機製作和試玩關卡。Steam 工作坊需從 Steam 啟動並連線。		Create and play local levels here. Launch through Steam to connect to Workshop.
-community.open	community	 開啟草稿		Open Draft
-community.play	community	 開始挑戰		Play
+community.open	community	繼續製作		Keep Drawing
+community.play	community	接下委託		Take It
 community.plays	community	 遊玩次數		Times Played
 community.popular	community	 熱門		Popular
-community.publish	community	 公開本機預覽		Make Local Preview
-community.republish	community	 更新本機預覽		Update Local Preview
-community.search	community	 搜尋關卡		Search Levels
-community.shared	community	 本機公開預覽		Local Preview
+community.search	community	找委託或出題人		Find a home or maker
+community.shared	community	已分享		Shared
 community.steam	community	 在 Steam 查看		View on Steam
-community.subscribed	community	 已訂閱		Subscribed
 community.title	community	 社群創作		Community Creations
-community.unpublish	community	 移除本機預覽		Remove Local Preview
-community.workshop	community	 我的工坊		My Workshop
 confirm.continue	confirm	 繼續遊玩		Keep Playing
 confirm.delete.action	confirm	 刪除草稿		Delete Draft
 confirm.delete.local	confirm	只刪除本機草稿		Delete Local Draft Only
@@ -50,50 +40,25 @@ direction.E	direction	 東		East
 direction.N	direction	 北		North
 direction.S	direction	 南		South
 direction.W	direction	 西		West
-editor.access	editor	 必須檢查動線		Require Access
-editor.apply	editor	 套用		Apply
-editor.batch	editor	 檢查官方關卡		Check Official Levels
+editor.batch	editor	檢查正式關卡		Check Official Levels
 editor.batchFail	editor	 參考解未通過		Solution fails
 editor.batchPass	editor	 參考解通過		Solution passes
-editor.beam	editor	 橫樑		Beam
-editor.blank	editor	 新建空白關卡		New Blank Level
-editor.done	editor	 已記錄參考解。		Reference solution recorded.
-editor.erase	editor	 移除		Remove
-editor.export	editor	 匯出 JSON		Export JSON
-editor.fixed	editor	 固定		Fixed
-editor.furniture	editor	 家具		Furniture
-editor.grid	editor	 格局		Layout
-editor.height	editor	 列數		Rows
-editor.import	editor	 匯入 JSON		Import JSON
-editor.in	editor	 向內		Inward
+editor.done	editor	完成		Done
+editor.fixed	editor	固定住		Fixed
+editor.furniture	editor	家具架		Furniture
 editor.invalid	editor	 關卡資料不符格式，請檢查格局、門窗和家具。		Check the layout, openings, and furniture data.
-editor.length	editor	 長度		Length
 editor.levelName	editor	 關卡名稱		Level Name
-editor.movable	editor	 可移動		Movable
-editor.openings	editor	 門窗與樑		Doors, Windows & Beams
-editor.openingsInvalid	editor	 開口必須位於正確的牆段並避開其他開口。		Openings must sit on valid walls and avoid other openings.
-editor.optional	editor	 可選		Optional
-editor.out	editor	 向外		Outward
-editor.outside	editor	 屋外		Outdoors
-editor.paint	editor	 塗格		Paint Tiles
-editor.rotation	editor	 旋轉角度		Rotation
-editor.rules	editor	 規則		Rules
-editor.save	editor	 保存草稿		Save Draft
+editor.movable	editor	玩家可移		Movable
+editor.openings	editor	門窗與樑		Doors & Beams
+editor.optional	editor	可以不放		Optional
+editor.rules	editor	老師提點		Teacher's Tips
 editor.saveFailed	editor	 無法保存草稿。		Could not save the draft.
-editor.saved	editor	 草稿已保存。		Draft saved.
-editor.side	editor	 牆邊		Wall Side
-editor.solved	editor	 有參考解		Solution recorded
-editor.start	editor	 開局在圖上		Start on Board
-editor.swing	editor	 開門方向		Door Swing
-editor.template	editor	 載入官方關卡		Load Official Level
-editor.test	editor	 試玩		Playtest
-editor.title	editor	 關卡編輯器		Level Editor
-editor.tool	editor	 工具		Tool
-editor.tray	editor	 放在家具卡		Start in Tray
-editor.unsolved	editor	 尚無參考解		No solution
+editor.swing	editor	內外開		In / Out
+editor.template	editor	格局 {n}		Plan {n}
+editor.test	editor	試玩看看		Playtest
+editor.title	editor	製圖進度		Progress
+editor.tray	editor	開局放在桌上		Starts in the tray
 editor.untitled	editor	 未命名關卡		Untitled Level
-editor.wealthAuto	editor	自動財位		Automatic Wealth Corner
-editor.width	editor	 欄數		Columns
 element.earth	element	 土		Earth
 element.fire	element	 火		Fire
 element.metal	element	 金		Metal
@@ -256,14 +221,11 @@ ui.done	ui	 完成		Done
 ui.empty	ui	 家具		Furniture
 ui.loading	ui	 載入中……		Loading…
 ui.none	ui	 無		None
-community.subscribe	community	訂閱		Subscribe
-community.unsubscribe	community	取消訂閱		Unsubscribe
 community.download	community	Steam 正在下載關卡。安裝完成後再點一次開始挑戰。		Steam is downloading this level. Try again once installation finishes.
 community.loading	community	讀取中…		Loading…
 community.error	community	工作坊操作未完成。請確認 Steam 已連線後再試。		Workshop request failed. Check your Steam connection and try again.
-community.invalid	community	這份關卡的資料無法載入。		This level could not be loaded.
-community.details	community	作品詳情		Level Details
-community.available	community	從工作坊探索關卡，或製作你的委託。		Explore Workshop levels or make a commission of your own.
+community.invalid	community	這份關卡讀不出來，請確認關卡碼是否完整。		This level could not be read. Check that the code is complete.
+community.details	community	委託單		Commission
 community.steamPublish	community	發布到 Steam		Publish to Steam
 community.steamUpdate	community	重新發布		Republish
 community.steamHide	community	下架		Unpublish
@@ -549,3 +511,110 @@ furniture.washing_machine	furniture，6 字內	洗衣機		Washing Machine
 hint.washing_machine	hint，18 字內	靠牆放，前面留空好拿衣服。		By a wall, with room to unload the washing.
 furniture.floor_lamp	furniture，6 字內	立燈		Floor Lamp
 hint.floor_lamp	hint，18 字內	照亮暗角，坐著看書剛好。		Lights a dark corner, just right for reading.
+editor.step.rooms	editor	格局		Rooms
+editor.step.openings	editor	門窗		Doors
+editor.step.furniture	editor	家具		Furniture
+editor.step.rules	editor	提點		Tips
+editor.step.publish	editor	發布		Publish
+editor.todo	editor	待辦		To do
+editor.badge	editor	玩家委託		Player's Home
+editor.size	editor	大小		Size
+editor.autosaved	editor	自動存檔		Autosaved
+editor.menu	editor	製圖選單		Drawing Menu
+editor.rooms	editor	塗房間		Paint Rooms
+editor.eraser	editor	橡皮擦		Eraser
+editor.roomsTip	editor	選一種顏色，在圖紙上拉出方塊。牆會自己長出來。		Pick a colour and drag across the sheet. Walls grow by themselves.
+editor.openingsTip	editor	選一種放上牆。已經放好的可以直接拖。		Pick one and set it on a wall. Drag the ones already there.
+editor.placeTip	editor	虛線都能放，點一下牆就裝好。		Any dashed wall will do. Click to set it.
+editor.beamTip	editor	在房間上拉一條線，就是橫樑。		Drag a line across a room to hang a beam.
+editor.decor	editor	擺飾		Decor
+editor.suggest	editor	幫我挑幾條		Suggest Tips
+editor.unused	editor	用不到		Idle
+editor.checklist	editor	發布前檢查		Checklist
+editor.templates	editor	現成格局		Floor Plans
+editor.templatesTip	editor	再點一次同一張會翻面。		Click the same plan again to flip it.
+editor.beamAbout	editor	樑下的床、書桌和餐桌會犯忌。		Beds, desks and tables under it break a rule.
+editor.pickOpening	editor	點圖上的門窗，就能改寬度和開門方向。		Click a door or window to change its width or swing.
+editor.pickPiece	editor	從左邊拖家具到圖上，或點一件來調整。		Drag furniture onto the plan, or click a piece to adjust it.
+editor.pickRule	editor	指著左邊的提點，看它在說什麼。		Point at a tip on the left to see what it says.
+editor.letter	editor	委託信		Client's Letter
+editor.client	editor	委託人		Client
+editor.clientHint	editor	剛搬家的小葉		Xiao Ye, who just moved in
+editor.brief	editor	家裡的煩惱		The Trouble
+editor.briefHint	editor	家裡哪裡怪怪的？		What feels off at home?
+editor.someone	editor	一位街坊		A neighbour
+community.authorHint	community	你的筆名		Your pen name
+community.descriptionHint	community	給玩家的一句話		A line for players
+editor.wider	editor	加寬		Wider
+editor.narrower	editor	縮窄		Narrower
+editor.hinge	editor	換邊開		Swap Hinge
+editor.remove	editor	拿掉		Remove
+editor.entryAbout	editor	大門一定要有，玩家不能移。		Every home needs one. Players cannot move it.
+editor.movableAbout	editor	玩家可以沿著牆移動它。		Players can slide it along its wall.
+editor.fixedAbout	editor	玩家不能移動它。		Players cannot move it.
+editor.toDesk	editor	放到桌上		To Tray
+editor.toPlan	editor	放到圖上		To Plan
+editor.choice	editor	換件組 {group}		Swap Set {group}
+editor.group.none	editor	無		–
+editor.group.a	editor	甲		A
+editor.group.b	editor	乙		B
+editor.noRoom	editor	圖上沒有空位了。		There is no room left on the plan.
+editor.rulesFull	editor	一關最多 {n} 條提點。		A level holds up to {n} tips.
+editor.nothingToSuggest	editor	目前沒有更多合適的提點。先多放幾件家具。		No more tips fit yet. Add some furniture first.
+editor.answerGone	editor	改動後原本的解法不能用了，要再試玩一次。		That change broke your solution. Play it again.
+editor.emptySheet	editor	選一個現成格局，或直接在這裡畫房間。		Pick a floor plan, or start painting rooms here.
+editor.chore.rooms	editor	畫好房間和大門		Draw rooms and a front door
+editor.chore.connected	editor	每間房都走得到		Connect every room
+editor.chore.furniture	editor	放幾件家具		Add furniture
+editor.chore.rules	editor	挑至少一條提點		Choose at least one tip
+editor.chore.fault	editor	開局留一個問題		Leave something to fix
+editor.chore.solved	editor	自己試玩過關		Clear it yourself
+editor.stepHint.rooms	editor	先畫出房間，或挑一個現成格局。		Paint the rooms, or pick a floor plan.
+editor.stepHint.openings	editor	裝上大門、房門、窗，也可以加橫樑。		Set the doors and windows. Beams are optional.
+editor.stepHint.furniture	editor	放家具，故意留點問題給人解。		Place furniture and leave some trouble behind.
+editor.stepHint.rules	editor	挑老師要檢查的提點。		Choose what the teacher will check.
+editor.stepHint.publish	editor	寫委託信，自己過關後就能發布。		Write the letter. Clear it once to publish.
+editor.testCaption	editor	自己先解一次		Solve it yourself
+editor.publish	editor	發布委託		Publish
+editor.publishCaption	editor	貼上佈告欄		Pin it up
+editor.publishTitle	editor	發布委託		Publish
+editor.code	editor	關卡碼		Level Code
+editor.codeAbout	editor	把關卡碼傳給朋友，貼進佈告欄就能玩。		Send this code to a friend. They paste it on their board to play.
+editor.copyCode	editor	複製關卡碼		Copy Code
+editor.copied	editor	已複製，可以傳給朋友了。		Copied. Send it to a friend.
+editor.backToDrawing	editor	回製圖桌		Back to Drawing
+editor.resume	editor	繼續製圖		Keep Drawing
+editor.restart	editor	換張白紙		Fresh Sheet
+editor.leave	editor	存檔離開		Save & Leave
+editor.bench	editor	開發工具		Developer
+editor.levelId	editor	關卡編號		Level id
+editor.loadLevel	editor	載入		Load
+editor.storeLevel	editor	存入		Store
+editor.stored	editor	已存進 data/levels。		Stored in data/levels.
+editor.noLevel	editor	找不到這個編號。		No level has that id.
+community.view.all	community	大家的		Everyone's
+community.view.saved	community	收藏		Saved
+community.view.mine	community	我的作品		Mine
+community.enterCode	community	輸入關卡碼		Enter a Code
+community.by	community	{name} 出題		By {name}
+community.playCount	community	{n} 人玩過		{n} plays
+community.got	community	已領		Got it
+community.save	community	收藏		Save
+community.unsave	community	取消收藏		Unsave
+community.takeDown	community	從佈告欄取下		Take Down
+community.size	community	{pieces} 件家具，{rules} 條提點		{pieces} pieces, {rules} tips
+community.noSaved	community	還沒有收藏的委託。		Nothing saved yet.
+community.noDrafts	community	你還沒有出過題。		You have not made a home yet.
+community.ready	community	可以發布		Ready to publish
+community.unfinished	community	製作中		In progress
+community.player	community	玩家 {n}		Player {n}
+community.codeHint	community	FS1-…		FS1-…
+community.codeAbout	community	貼上朋友給的關卡碼，或選一個關卡檔。解開別人的委託可以拿到銅錢。		Paste a friend's level code, or choose a level file. Clearing it earns coins.
+community.fromFile	community	選檔案		Choose File
+community.pinUp	community	貼上佈告欄		Pin It Up
+level.letter	level	委託信		Letter
+result.own	result	自己的作品不發銅錢		No coins for your own home
+community.staff	示範作品的作者	製作組		The Makers
+confirm.sheet.title	confirm	要換一張白紙嗎？		Start a fresh sheet?
+confirm.sheet.body	confirm	房間、門窗、家具和提點都會清掉。反悔可以按上一步。		Rooms, doors, furniture and tips are cleared. Undo brings them back.
+confirm.sheet.action	confirm	換張白紙		Fresh Sheet

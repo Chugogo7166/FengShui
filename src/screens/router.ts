@@ -3,9 +3,9 @@ import { t } from '../i18n'
 import { layoutItem, layoutSurface } from '../layout/runtime'
 import { settled } from './preload'
 
-export type Route = 'title'|'category'|'levelList'|'level'|'community'|'editor'|'browse'|'workshop'|'ugcDetail'
+export type Route = 'title'|'category'|'levelList'|'level'|'community'|'editor'
 export interface Screen { render(): HTMLElement; dispose?(): void; ready?: Promise<unknown> }
-export const screenIds: Record<Route,string> = {title:'S01',category:'S02',levelList:'S03',level:'S04',community:'S10',browse:'S11',ugcDetail:'S12',workshop:'S13',editor:'S14'}
+export const screenIds: Record<Route,string> = {title:'S01',category:'S02',levelList:'S03',level:'S04',community:'S10',editor:'S14'}
 export class Router {
   route: Route = 'title'
   current?: Screen
@@ -75,7 +75,7 @@ export function modal(stage: HTMLElement, title: string, content: HTMLElement, c
   void settled(dialog).then(()=>dialog.classList.remove('screen-entering'))
   return dialog
 }
-export function confirmation(stage: HTMLElement, type: 'quit'|'reset'|'title'|'delete'|'unpublish', action: ()=>void) {
+export function confirmation(stage: HTMLElement, type: 'quit'|'reset'|'title'|'delete'|'sheet', action: ()=>void) {
   const safe = button(type==='quit'?'confirm.continue':'ui.cancel',()=>dialog.close(),'primary')
   safe.autofocus = true
   const accept = button('confirm.'+type+'.action',()=>{dialog.close(); action()},'danger')

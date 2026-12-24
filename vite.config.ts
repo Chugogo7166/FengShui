@@ -2,6 +2,7 @@ import { spawn } from 'node:child_process'
 import { resolve, sep } from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
 import { layoutServer } from './scripts/layout-server'
+import { levelServer } from './scripts/level-server'
 
 function devModeUrls():Plugin{
   return {
@@ -21,7 +22,7 @@ export default defineConfig({
   base:'./',
   build:{target:'es2022'},
   server:{host:'127.0.0.1',watch:{ignored:['**/public/layout-art/**']}},
-  plugins:[devModeUrls(),layoutServer(),{
+  plugins:[devModeUrls(),layoutServer(),levelServer(),{
     name:'watch-production-art',
     configureServer(server){
       const folders=['assets/raw','assets/reference'].map(folder=>resolve(folder))

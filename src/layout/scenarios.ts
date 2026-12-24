@@ -4,13 +4,12 @@ export const scenarioRoutes = {
   title:'title',category:'category',list:'levelList',level:'level',openings:'level',failed:'level',
   complete:'level',completeCoins:'level',completeAgain:'level',completeLast:'level',english:'level',completeEnglish:'level',
   notes:'level',notePage:'level',pause:'level',howto:'level',settings:'level',credits:'title',
-  community:'community',browse:'browse',detail:'ugcDetail',workshop:'workshop',editor:'editor',
+  community:'community',editor:'editor',
 } as const satisfies Record<string,Route>
 export type Scenario = keyof typeof scenarioRoutes
 export const scenarios = Object.keys(scenarioRoutes) as Scenario[]
 export const routeScenarios = {
-  title:'title',category:'category',levelList:'list',level:'level',community:'community',
-  browse:'browse',ugcDetail:'detail',workshop:'workshop',editor:'editor',
+  title:'title',category:'category',levelList:'list',level:'level',community:'community',editor:'editor',
 } as const satisfies Record<Route,Scenario>
 
 export function readScenario(value: string | null): Scenario {

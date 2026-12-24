@@ -3,6 +3,7 @@ import type { Edge, Furniture, Point, Pose } from '../data/schemas'
 import type { BoardIndex, Aperture } from '../engine/board'
 import { edgeLine, footprint, openingEdges, opposite, pointKey, rect, sides, step, transform } from '../engine/geometry'
 import { boardAssets } from './assets'
+import { roomTints } from './picture'
 import { CELL } from './stage'
 
 const ink = 0x3b3025
@@ -166,7 +167,7 @@ function aperture(g:Graphics,a:Aperture,c:number,active:boolean,preview=false) {
   }
   if((active && a.movable)||preview)line(g,x,y,x2,y2,0x3387b7,preview?10:7,.8)
 }
-export type View = { selected?:string; highlights:Point[]; apertureMode:boolean; preview?:{def:Furniture;pose:Pose;valid:boolean}; opening?:Aperture; openings?:Aperture[]; fortune?:boolean; grid?:boolean; access?:boolean; faultIds?:string[]; dragging?:boolean }
+export type View = { selected?:string; highlights:Point[]; apertureMode:boolean; preview?:{def:Furniture;pose:Pose;valid:boolean}; opening?:Aperture; openings?:Aperture[]; fortune?:boolean; grid?:boolean; access?:boolean; faultIds?:string[]; dragging?:boolean; tint?:boolean }
 export class BoardPainter {
   private app?: Application
   private art?: Container
@@ -217,10 +218,10 @@ export class BoardPainter {
     for(const [x,y] of rect(0,0,cols,rows)){
       const cell:Point=[x,y],room=index.room(cell)
       if(!room){
-        if(index.level.blocked.length)hatch(ground,x*c,y*c,c,0x8f7a62,.28,13,.035)
+        if(index.level.blocked.length&&!view.tint)hatch(ground,x*c,y*c,c,0x8f7a62,.28,13,.035)
         continue
       }
-      ground.rect(x*c,y*c,c,c).fill(0xfffefa)
+      ground.rect(x*c,y*c,c,c).fill(view.tint?roomTints[room]??0xfffefa:0xfffefa)
       if(view.grid!==false)ground.rect(x*c,y*c,c,c).stroke({color:0xa89a7c,width:.8,alpha:.6})
       if(view.access&&index.reachable.has(pointKey(cell)))ground.rect(x*c+1,y*c+1,c-2,c-2).fill({color:0x7fb68a,alpha:.25})
       if(index.beams.has(pointKey(cell)))beams.push(cell)

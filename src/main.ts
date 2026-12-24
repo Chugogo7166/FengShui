@@ -1,5 +1,6 @@
 import { enableAudio } from './effects/audio'
 import type { Session } from './state/session'
+import './fonts.css'
 import './style.css'
 import './design-skin.css'
 import './layout/runtime.css'
@@ -11,7 +12,7 @@ import { el } from './screens/dom'
 import { completeImages, LevelScreen } from './screens/level'
 import { category, credits, howto, levelList, menuImages, quit, settings, title, unlocked } from './screens/menu'
 import { confirmation, Router, unpublishConfirmation, type Route } from './screens/router'
-import { communityScreen, editorScreen } from './screens/community'
+import { communityImages, communityScreen, editorScreen } from './screens/community'
 import { editorBatch } from './editor/screen'
 import { boardAssets } from './board/assets'
 import { spriteImages } from './board/sprites'
@@ -85,13 +86,13 @@ const router:Router=new Router(root,route=>{
       list:()=>nav.go('levelList'),title:()=>nav.go('title'),quit:nav.quit,
       next:next?()=>nav.level(next):undefined,howto:()=>howto(stage),settings:()=>settings(stage),preview:Boolean(scenario),
       completePreview:scenario?{again:scenario==='completeAgain'}:undefined,
-      community:scenario==='completeCoins'?'layout-preview':undefined,
+      community:scenario==='completeCoins'?{id:'layout-preview',author:'',paid:true}:undefined,
       name:englishScenario?t('layout.scenario.longName'):undefined,
       solution:practice?()=>{}:undefined,
     },prior)
   }
   if(route==='editor')return editorScreen(nav)
-  return communityScreen(nav,route)
+  return communityScreen(nav)
 })
 stage.addEventListener('locale-changed',()=>{
   if(router.route==='level'&&router.current instanceof LevelScreen){
@@ -102,7 +103,7 @@ stage.addEventListener('locale-changed',()=>{
 async function start() {
   const opening=splash()
   root.append(opening.node)
-  await preload([...menuImages,...completeImages,...layoutImages(),...spriteImages],[boardAssets(devicePixelRatio||1)],opening.progress)
+  await preload([...menuImages,...communityImages,...completeImages,...layoutImages(),...spriteImages],[boardAssets(devicePixelRatio||1)],opening.progress)
   router.go('title')
 }
 if (scenario) {

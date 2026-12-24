@@ -1,0 +1,163 @@
+{
+  "id": "sample-006",
+  "title": "level.sample-006.title",
+  "author": "community.staff",
+  "description": "",
+  "level": {
+    "id": "sample-006",
+    "version": 1,
+    "title": "level.sample-006.title",
+    "brief": {"client": "level.sample-006.client", "text": "level.sample-006.brief"},
+    "drawingNo": "A-06",
+    "floor": "1F",
+    "grid": {"cols": 13, "rows": 9},
+    "north": "up",
+    "rooms": [
+      {
+        "id": "living",
+        "label": "room.living",
+        "cells": [
+          "XXXXXXXXXXXXX",
+          "XXXXXXXXXXXXX",
+          "XXXXXXXXXXXXX",
+          "XXXXXXXXXXXXX",
+          ".............",
+          ".............",
+          ".............",
+          ".............",
+          "............."
+        ]
+      },
+      {
+        "id": "kitchen",
+        "label": "room.kitchen",
+        "cells": [
+          ".............",
+          ".............",
+          ".............",
+          ".............",
+          "XXXXX........",
+          "XXXXX........",
+          "XXXXX........",
+          "XXXXX........",
+          "XXXXX........"
+        ]
+      },
+      {
+        "id": "bedroom",
+        "label": "room.bedroom",
+        "cells": [
+          ".............",
+          ".............",
+          ".............",
+          ".............",
+          "........XXXXX",
+          "........XXXXX",
+          "........XXXXX",
+          "........XXXXX",
+          "........XXXXX"
+        ]
+      }
+    ],
+    "blocked": [
+      ".............",
+      ".............",
+      ".............",
+      ".............",
+      ".....XXX.....",
+      ".....XXX.....",
+      ".....XXX.....",
+      ".....XXX.....",
+      ".....XXX....."
+    ],
+    "entry": {"x": 4, "y": 0, "side": "N", "len": 2},
+    "doors": [
+      {
+        "x": 4,
+        "y": 4,
+        "side": "N",
+        "len": 1,
+        "id": "d1",
+        "movable": true,
+        "swing": "in"
+      },
+      {
+        "x": 9,
+        "y": 4,
+        "side": "N",
+        "len": 1,
+        "id": "d2",
+        "movable": true,
+        "swing": "in"
+      }
+    ],
+    "windows": [
+      {"x": 3, "y": 8, "side": "S", "len": 2, "id": "w1", "movable": true},
+      {"x": 8, "y": 8, "side": "S", "len": 2, "id": "w2", "movable": true},
+      {"x": 6, "y": 3, "side": "S", "len": 2, "id": "w3", "movable": true},
+      {"x": 0, "y": 1, "side": "W", "len": 2, "id": "w4", "movable": true},
+      {"x": 12, "y": 3, "side": "E", "len": 2, "id": "w5", "movable": true},
+      {"x": 4, "y": 5, "side": "E", "len": 2, "id": "w6", "movable": true}
+    ],
+    "beams": [],
+    "wealthSpot": "auto",
+    "fixed": [],
+    "tray": [
+      {
+        "furniture": "wardrobe",
+        "start": {"x": 12, "y": 5, "r": 1}
+      },
+      {
+        "furniture": "tv_stand",
+        "start": {"x": 8, "y": 4, "r": 3}
+      },
+      {
+        "furniture": "stove",
+        "start": {"x": 0, "y": 6, "r": 3}
+      },
+      {
+        "furniture": "sink",
+        "start": {"x": 0, "y": 4, "r": 3}
+      },
+      {
+        "furniture": "hanging_cabinet",
+        "start": {"x": 4, "y": 7, "r": 1}
+      },
+      {
+        "furniture": "range_hood",
+        "start": {"x": 0, "y": 7, "r": 3}
+      },
+      {
+        "furniture": "bed_single",
+        "start": {"x": 9, "y": 5, "r": 2}
+      },
+      {
+        "furniture": "sofa",
+        "start": {"x": 0, "y": 0, "r": 0}
+      },
+      {"furniture": "bookshelf"}
+    ],
+    "rules": ["ent-01", "kit-01", "kit-04", "bed-01", "bed-02", "liv-05"],
+    "requireAccess": true,
+    "solution": {
+      "items": [
+        {"x": 10, "y": 4, "r": 0, "furniture": "bed_single"},
+        {"x": 7, "y": 0, "r": 0, "furniture": "sofa"},
+        {"x": 8, "y": 4, "r": 3, "furniture": "wardrobe"},
+        {"x": 0, "y": 0, "r": 3, "furniture": "tv_stand"},
+        {"x": 8, "y": 3, "r": 2, "furniture": "bookshelf"},
+        {"x": 2, "y": 4, "r": 0, "furniture": "stove"},
+        {"x": 0, "y": 5, "r": 3, "furniture": "sink"},
+        {"x": 4, "y": 7, "r": 1, "furniture": "hanging_cabinet"},
+        {"x": 2, "y": 4, "r": 0, "furniture": "range_hood"}
+      ],
+      "openings": {
+        "d2": [12, 4],
+        "w1": [0, 8],
+        "w4": [0, 3],
+        "w5": [12, 2],
+        "w6": [4, 4]
+      }
+    }
+  }
+}

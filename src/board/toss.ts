@@ -18,7 +18,7 @@ export function toss(box:Box,[vx,vy]:Velocity) {
   const cx=end.x+end.w/2,cy=end.y+end.h/2
   return {x:end.x,y:end.y,thrown,gone:cx<0||cy<0||cx>WIDTH||cy>HEIGHT||visible(end)<.35}
 }
-const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches
+export const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches
 /** Plays the slide from where it was let go to where the node now stands. */
 export function slide(node:HTMLElement,dx:number,dy:number) {
   if(calm()||Math.hypot(dx,dy)<2)return

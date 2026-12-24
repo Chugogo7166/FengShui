@@ -1,144 +1,193 @@
-import { editor, setDraft, type CommunityNavigation } from '../../editor/screen'
+import './community.css'
+import boardArt from '../../../assets/ui/community.webp'
+import { levelPicture } from '../../board/picture'
 import { drafts, removeDraft, storeDraft, type Draft } from '../../editor/drafts'
-import { levels } from '../../data/loader'
-import { layoutItem } from '../../layout/runtime'
-import { steam, type WorkshopItem } from '../../platform/steam'
-import { publish } from '../../platform/steam/workshop'
-import { steamBrowse } from './steam'
+import { publishDialog } from '../../editor/publish'
+import { editor, setDraft, type CommunityNavigation } from '../../editor/screen'
+import type { Level } from '../../data/schemas'
 import { t } from '../../i18n'
-import { button, el } from '../dom'
+import { layoutItem } from '../../layout/runtime'
+import { steam } from '../../platform/steam'
+import { coinPrize } from '../../state/progress'
+import { button, buttonText, el, glyph, letterText, position } from '../dom'
 import { LevelScreen } from '../level'
-import { howto, settings } from '../menu'
-import { confirmation, screenIds, unpublishConfirmation, type Route, type Screen } from '../router'
+import { back, howto, purse, settings } from '../menu'
+import { confirmation, modal, unpublishConfirmation, type Screen } from '../router'
+import { bringIn, paid, source, type Post, type Sort } from './source'
 
-export const editorScreen=editor
-let selected:string|undefined
-export function communityScreen(nav:CommunityNavigation,route:Route):Screen {
-  if(steam && (route==='browse'||route==='ugcDetail'))return steamBrowse(nav,route==='ugcDetail')
-  const root=el('main','app-page')
-  const screen=screenIds[route]
-  const content=layoutItem(screen+'.content',el('section','app-content'))
-  const previewLevel=levels['home-002']
-  const previewDraft: Draft|undefined=nav.preview?{
-    id:'layout-preview',title:t(previewLevel.title),author:t('game.title'),description:'',goal:'',
-    level:previewLevel,publicCopy:previewLevel,updated:0,plays:0,subscribed:false,
-  }:undefined
-  let query=''
-  const notices=el('p','notice')
-  let busy=false
-  const upload=async(draft:ReturnType<typeof drafts>[number])=>{
-    if(busy)return
-    if(!draft.level.solution){notices.textContent=t('community.noSolved');return}
-    busy=true
-    notices.textContent=t('community.loading')
-    try{
-      const result=await publish(draft)
-      if(result){
-        storeDraft({...draft,steamId:result.id,steamPublished:result.published||draft.steamPublished})
-        notices.textContent=t(result.agreement?'community.agreement':result.published?'community.published':'community.error')
-        if(result.agreement)await steam?.('open',{id:result.id})
-      }
-    }catch{notices.textContent=t('community.error')}finally{busy=false;render()}
+export const editorScreen = editor
+export const communityImages = [boardArt]
+const views = ['all','saved','mine'] as const
+type View = typeof views[number]
+const cardsPerBoard = 6
+/** Where the player left the board; coming back from a level returns there. */
+const place: { view: View; sort: Sort; text: string; page: number } = { view: 'all', sort: 'newest', text: '', page: 0 }
+
+export function communityScreen(nav: CommunityNavigation): Screen {
+  const root = layoutItem('S10.background',el('main','board-screen'))
+  root.style.backgroundImage = 'url(' + boardArt + ')'
+  const wall = layoutItem('S10.board',el('section','pin-board')), menu = layoutItem('S10.menu',el('nav','board-menu'))
+  const status = el('p','board-status')
+  status.setAttribute('role','status')
+  const say = (key: string) => { status.textContent = key && t(key) }
+  let game: LevelScreen | undefined, serial = 0, gone = false
+  let leave = () => {}
+
+  const picture = (level: Level, width: number, height: number) => levelPicture(level,{ width: width * 2, height: height * 2, pad: 16 }).canvas
+  function show(view: View) { place.view = view; place.page = 0; refresh() }
+  function refresh() {
+    menu.replaceChildren(...views.map(view => {
+      const tab = button('community.view.' + view,() => show(view),'board-tab' + (view === place.view ? ' active' : ''))
+      if (view === place.view) tab.setAttribute('aria-current','page')
+      return tab
+    }),button('community.create',() => { setDraft(undefined); nav.go('editor') },'board-create'),button('community.enterCode',enterCode,'board-code'))
+    void fill()
   }
-  const hide=async(draft:ReturnType<typeof drafts>[number])=>{
-    if(!draft.steamId||busy)return
-    busy=true
-    try{await steam?.('unpublish',{id:draft.steamId});storeDraft({...draft,steamPublished:false});notices.textContent=t('community.unpublished')}
-    catch{notices.textContent=t('community.error')}finally{busy=false;render()}
-  }
-  let sort='newest'
-  let subscribed=false
-  let play:LevelScreen|undefined
-  const open=()=>{setDraft(undefined);nav.go('editor')}
-  const render=()=>{
-    if(route==='ugcDetail'){
-      const draft=previewDraft??drafts().find(d=>d.id===selected&&d.publicCopy)
-      if(!draft?.publicCopy)content.replaceChildren(el('p','',[t('community.empty')]))
-      else{
-        const level=draft.publicCopy
-        content.replaceChildren(el('article','community-card paper',[
-          el('h2','',[draft.title]),el('p','',[t('community.author'),'　',draft.author||t('ui.none')]),
-          el('p','',[t('community.description'),'　',draft.description||t('ui.none')]),el('p','',[t('community.goal'),'　',draft.goal||t('ui.none')]),
-          el('div','action-row',[button('community.play',()=>{
-            if(!nav.preview&&!storeDraft({...draft,plays:draft.plays+1}))return
-            play=new LevelScreen(nav.stage,level,{name:draft.title,list:()=>nav.go('browse'),title:()=>nav.go('title'),quit:nav.quit,
-              howto:()=>howto(nav.stage),settings:()=>settings(nav.stage),solution:()=>{}})
-            root.replaceChildren(play.render())
-          },'primary'),button('community.subscribed',()=>{
-            if(nav.preview)draft.subscribed=!draft.subscribed
-            else storeDraft({...draft,subscribed:!draft.subscribed})
-            render()
-          },draft.subscribed?'active':'')]),
-        ]))
+  async function fill() {
+    const request = ++serial, own = place.view === 'mine'
+    say('community.loading')
+    let cards: HTMLElement[] = [], total = 0
+    try {
+      if (own) {
+        const list = drafts()
+        total = list.length
+        cards = list.slice(place.page * cardsPerBoard,(place.page + 1) * cardsPerBoard).map(draftCard)
+      } else {
+        // The Workshop answers fifty at a time; the board shows six of them.
+        const first = place.page * cardsPerBoard, page = Math.floor(first / source.perPage)
+        const parts = await Promise.all([page,...((first + cardsPerBoard - 1) / source.perPage >= page + 1 ? [page + 1] : [])]
+          .map(page => source.list({ text: place.text, sort: place.sort, saved: place.view === 'saved', page: page + 1 })))
+        total = parts[0].total
+        cards = parts.flatMap(part => part.posts).slice(first - page * source.perPage,first - page * source.perPage + cardsPerBoard).map(postCard)
       }
-    }else if(route==='workshop'){
-      const cards=drafts().sort((a,b)=>b.updated-a.updated).map(draft=>el('article','community-card paper',[
-        el('h2','',[draft.title]),el('p','',[t(draft.publicCopy?'community.shared':'community.drafts'),' · ',t('community.plays'),' ',String(draft.plays)]),
-        el('div','action-row',[
-          button('community.open',()=>{setDraft(draft);nav.go('editor')}),
-          ...(steam?[button(draft.steamPublished?'community.steamUpdate':'community.steamPublish',()=>void upload(draft)),
-            ...(draft.steamPublished?[button('community.steamHide',()=>void hide(draft))]:[])]:[button(draft.publicCopy?'community.republish':'community.publish',()=>{
-            if(!draft.level.solution)return
-            storeDraft({...draft,publicCopy:draft.level});render()
-          }),
-          ...(draft.publicCopy?[button('community.unpublish',()=>{storeDraft({...draft,publicCopy:undefined,subscribed:false});render()})]:[])]),
-          button('community.delete',()=>confirmation(nav.stage,'delete',()=>{
-            if(draft.steamPublished&&draft.steamId){
-              unpublishConfirmation(nav.stage,()=>{removeDraft(draft.id);render()},()=>{
-                void hide(draft).then(()=>{
-                  if(!drafts().find(d=>d.id===draft.id)?.steamPublished){removeDraft(draft.id);render()}
-                })
-              })
-            }
-            else {removeDraft(draft.id);render()}
-          }),'danger'),
-        ]),
-      ]))
-      content.replaceChildren(el('p','',[t(steam?'community.workshop':'community.offline')]),notices,button('community.create',open,'primary'),...cards)
-      if(steam)for(const draft of drafts())if(draft.steamId)void steam<WorkshopItem>('detail',{id:draft.steamId}).then(item=>{
-        const i=drafts().sort((a,b)=>b.updated-a.updated).findIndex(d=>d.id===draft.id)
-        const p=cards[i]?.querySelector('p')
-        if(p&&item)p.textContent=t(draft.steamPublished?'community.published':'community.unpublished')+' · '+t('community.plays')+' '+item.plays
-      }).catch(()=>{})
-    }else{
-      const title=route==='community'?el('p','',[t(steam?'community.available':'community.offline')]):null
-      const search=el('input')
-      search.placeholder=t('community.search')
-      search.setAttribute('aria-label',search.placeholder)
-      search.value=query
-      const ordering=el('select')
-      ordering.setAttribute('aria-label',t('community.newest'))
-      for(const mode of ['newest','popular','plays']){
-        const option=el('option','',[t('community.'+mode)])
-        option.value=mode;option.selected=sort===mode;ordering.append(option)
-      }
-      const cards=el('div','app-content')
-      const filter=()=>{
-        const filtered=drafts().filter(d=>d.publicCopy&&(!subscribed||d.subscribed)&&
-          (d.title+' '+d.author).toLocaleLowerCase().includes(query.toLocaleLowerCase())).sort((a,b)=>
-          sort==='plays'?b.plays-a.plays:sort==='popular'?Number(b.subscribed)-Number(a.subscribed)||b.plays-a.plays:b.updated-a.updated)
-        cards.replaceChildren(...(filtered.length?filtered.map(d=>el('article','community-card paper',[
-          el('h2','',[d.title]),el('p','',[d.author||t('ui.none'),' · ',t('community.plays'),' ',String(d.plays)]),
-          button('community.play',()=>{selected=d.id;nav.go('ugcDetail')}),
-        ])):[el('p','',[t('community.empty')])]))
-      }
-      search.oninput=()=>{query=search.value;filter()}
-      ordering.onchange=()=>{sort=ordering.value;filter()}
-      filter()
-      const toggle=button('community.subscribed',()=>{
-        subscribed=!subscribed
-        toggle.classList.toggle('active',subscribed)
-        toggle.setAttribute('aria-pressed',String(subscribed))
-        filter()
-      },subscribed?'active':'')
-      toggle.setAttribute('aria-pressed',String(subscribed))
-      content.replaceChildren(...(title?[title]:[]),el('div','action-row',[button('community.browse',()=>nav.go('browse'),route!=='community'?'active':''),button('community.workshop',()=>nav.go('workshop')),button('community.create',open,'primary')]),
-        el('div','action-row',[search,ordering,toggle]),cards)
+      if (request !== serial || gone) return
+      say('')
+    } catch {
+      if (request !== serial || gone) return
+      say('community.error')
     }
-    root.replaceChildren(layoutItem(screen+'.header',el('header','page-bar',[button('ui.back',()=>nav.go(route==='ugcDetail'?'browse':route==='community'?'title':'community')),
-      el('h1','',[t(route==='workshop'?'community.workshop':route==='ugcDetail'?'community.shared':route==='browse'?'community.browse':'community.title')])])),content)
-    content.querySelectorAll<HTMLElement>(':scope > .action-row').forEach((row,index)=>layoutItem(screen+'.commands'+(index+1),row))
-    return root
+    const pages = Math.max(1,Math.ceil(total / cardsPerBoard))
+    if (place.page >= pages) { place.page = pages - 1; void fill(); return }
+    const turn = (step: number, key: string) => {
+      const control = buttonText('',() => { place.page += step; void fill() },'board-turn')
+      control.setAttribute('aria-label',t(key)); control.append(glyph(step > 0 ? 'next' : 'prev'))
+      control.disabled = place.page + step < 0 || place.page + step >= pages
+      return control
+    }
+    wall.replaceChildren(...(own ? [] : [filters()]),
+      el('div','pin-cards' + (own ? ' own' : ''),cards.length ? cards : [emptyNote()]),
+      ...(pages > 1 ? [el('footer','board-pages',[turn(-1,'notebook.prev'),el('span','',[place.page + 1 + ' / ' + pages]),turn(1,'notebook.next')])] : []))
   }
-  return { render,dispose:()=>play?.dispose() }
+  function emptyNote() {
+    const own = place.view === 'mine'
+    return el('article','pin-card empty-note',[el('p','',[t(own ? 'community.noDrafts' : place.view === 'saved' ? 'community.noSaved' : 'community.empty')]),
+      ...(own ? [button('community.create',() => { setDraft(undefined); nav.go('editor') },'primary')] : [])])
+  }
+  function filters() {
+    const search = el('input')
+    search.type = 'search'; search.value = place.text; search.placeholder = t('community.search')
+    search.setAttribute('aria-label',search.placeholder)
+    search.onchange = () => { place.text = search.value.trim(); place.page = 0; void fill() }
+    return el('header','board-filters',[search,...(['newest','popular','plays'] as const).map(sort => {
+      const control = button('community.' + sort,() => { place.sort = sort; place.page = 0; void fill() },sort === place.sort ? 'active' : '')
+      control.setAttribute('aria-pressed',String(sort === place.sort))
+      return control
+    })])
+  }
+  function pinned(title: string, note: string, open: () => void, face: Node, ...marks: Node[]) {
+    const card = buttonText('',open,'pin-card')
+    card.append(el('i','pin'),el('span','pin-picture',[face]),el('strong','',[title]),el('small','',[note]),...marks)
+    card.setAttribute('aria-label',title + ' ' + note)
+    return card
+  }
+  function face(post: Post) {
+    if (post.level) return picture(post.level,320,190)
+    const image = el('img')
+    if (post.thumb && /^https:\/\/\S+$/i.test(post.thumb)) image.src = post.thumb
+    image.alt = ''
+    return image
+  }
+  const postCard = (post: Post) => pinned(post.title,t('community.by',{ name: post.author || t('editor.someone') }) + ' · ' + t('community.playCount',{ n: post.plays }),() => details(post),face(post),
+    ...(post.mine ? [] : [el('b','pin-coins' + (paid(post) ? ' paid' : ''),[el('i'),paid(post) ? t('community.got') : '+' + coinPrize])]))
+  const draftCard = (draft: Draft) => pinned(draft.title,t(draft.steamPublished ? 'community.published' : draft.published ? 'community.shared' : draft.level.solution ? 'community.ready' : 'community.unfinished'),
+    () => draftDetails(draft),picture(draft.level,320,190))
+
+  function sheet(title: string, author: string, level: Level | undefined, about: string, art: Node, actions: Node[]) {
+    const brief = level?.brief
+    return modal(nav.stage,'community.details',el('div','post-sheet',[
+      el('figure','publish-picture',[art]),
+      el('section','',[el('h3','marker pen',[title]),el('p','post-author',[t('community.by',{ name: author || t('editor.someone') })]),
+        ...(brief ? [el('blockquote','',[letterText(brief.text),el('cite','',['— ' + t(brief.client)])])] : []),
+        about ? el('p','post-about',[about]) : null,
+        level ? el('p','post-size',[t('community.size',{ pieces: level.tray.length, rules: level.rules.length })]) : null,
+        el('footer','post-actions',actions)]),
+    ]),'post')
+  }
+  function details(post: Post) {
+    const dialog = sheet(post.title,post.author,post.level,post.description,post.level ? picture(post.level,310,230) : face(post),[
+      button('community.play',() => { dialog.close(); void play(post) },'primary'),
+      button(post.saved ? 'community.unsave' : 'community.save',() => { dialog.close(); void source.save(post,!post.saved).catch(() => say('community.error')).then(fill) }),
+      ...(source.visit ? [button('community.steam',() => { void source.visit?.(post).catch(() => say('community.error')) })] : []),
+      ...(post.removable && source.remove ? [button('community.takeDown',() => { dialog.close(); source.remove?.(post); void fill() },'danger')] : []),
+    ])
+  }
+  function draftDetails(draft: Draft) {
+    const change = (next: Draft) => { storeDraft(next); void fill() }
+    const hide = async () => {
+      if (!draft.steamId) return
+      try { await steam?.('unpublish',{ id: draft.steamId }); draft = { ...draft, steamPublished: false }; change(draft); say('community.unpublished') }
+      catch { say('community.error') }
+    }
+    const forget = () => { removeDraft(draft.id); void fill() }
+    const dialog = sheet(draft.title,draft.author,draft.level,draft.description,picture(draft.level,310,230),[
+      button('community.open',() => { dialog.close(); setDraft(draft); nav.go('editor') },'primary'),
+      ...(draft.level.solution ? [button(draft.published ? 'community.steamUpdate' : 'editor.publish',() => { dialog.close(); publishDialog(nav,draft,change) })] : []),
+      ...(draft.steamPublished ? [button('community.steamHide',() => { dialog.close(); void hide() })] : []),
+      button('community.delete',() => confirmation(nav.stage,'delete',() => {
+        dialog.close()
+        if (draft.steamPublished) unpublishConfirmation(nav.stage,forget,() => { void hide().then(() => { if (!draft.steamPublished) forget() }) })
+        else forget()
+      }),'danger'),
+    ])
+  }
+  async function play(post: Post) {
+    say('community.loading')
+    try {
+      const level = await source.fetch(post)
+      if (gone) return
+      if (!level) { say('community.download'); return }
+      say('')
+      source.started(post)
+      leave = () => { source.left(post); leave = () => {} }
+      const exit = () => nav.go('community')
+      game = new LevelScreen(nav.stage,level,{ name: post.title, list: exit, title: () => nav.go('title'), quit: nav.quit,
+        howto: () => howto(nav.stage), settings: () => settings(nav.stage), community: { id: post.id, author: post.author, paid: !post.mine } })
+      root.replaceChildren(el('div','trial',[game.render()]))
+    } catch { say('community.invalid') }
+  }
+  function enterCode() {
+    const input = el('textarea','level-code'), problem = el('p','publish-status')
+    input.setAttribute('aria-label',t('editor.code')); input.placeholder = t('community.codeHint')
+    problem.setAttribute('role','status')
+    const file = el('input')
+    file.type = 'file'; file.accept = '.json,.txt'; file.hidden = true
+    file.onchange = async () => { input.value = await file.files?.[0]?.text() ?? '' }
+    const dialog = modal(nav.stage,'community.enterCode',el('div','code-entry',[el('p','',[t('community.codeAbout')]),input,file,problem,el('footer','dialog-actions',[
+      button('community.fromFile',() => file.click()),
+      button('community.pinUp',async () => {
+        try { const post = await bringIn(input.value); dialog.close(); show('all'); details(post) }
+        catch { problem.textContent = t('community.invalid') }
+      },'primary'),
+    ])]),'code-modal')
+    input.focus()
+  }
+  return {
+    render() {
+      root.append(layoutItem('S10.back',position(back(() => nav.go('title')),66,48,190,74)),position(purse('S10.purse'),277,45),
+        layoutItem('S10.heading',el('h1','board-title',[t('community.title'),el('i','seal-art')])),menu,wall,status)
+      refresh()
+      return root
+    },
+    dispose() { gone = true; game?.dispose(); leave() },
+  }
 }

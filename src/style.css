@@ -1,4 +1,3 @@
-@font-face{font-family:Chen;src:url('/fonts/ApprenticeHand.woff2') format('woff2');font-display:swap}
 @font-face{font-family:Patrick;src:url('/fonts/PatrickHand.ttf') format('truetype');font-display:swap}
 :root{--ink:#372c24;--paper:#fff2db;--light:#fff8e9;--line:#796047;--teal:#235f57;--red:#a83d2d;--type-scale:1;--hand:Chen,serif;color:var(--ink);background:#eac7a9}
 *{box-sizing:border-box}

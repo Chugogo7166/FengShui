@@ -1,4 +1,4 @@
-import type { PlanId } from './plans'
+import type { PlanId } from '../../src/data/plans'
 
 /**
  * The hundred home commissions, ten to a chapter. The first rules of a row are new to the player; the rest review.
@@ -142,4 +142,14 @@ export const chapters: Commission[][] = [
     c(0,'師父的家','師父','我自己家的風水，|從來沒人敢說話。你說說看。','mansion','','liv-01 liv-04 dec-05 kit-03a kit-10 bed-01 bed-09b stu-04 plt-01',7,1),
     c(0,'出師','你自己','師父把鑰匙交給你。|這一次，是你的家。','courtyard','','ent-01 liv-05 liv-06 plt-01 kit-01 kit-04 bed-01 bed-02 bed-04',7,2,'wardrobe tv_stand'),
   ],
+]
+
+/** Homes the makers pinned on the community board as examples, so it is not empty without the Workshop. */
+export const samples: Commission[] = [
+  c(0,'鋼琴搬來了','學琴的小雨','外婆把鋼琴送給我，|搬進來以後，哪裡都卡卡的。','scholar','y','liv-01 liv-02 plt-01 stu-01',3,1,'piano tv_stand'),
+  c(0,'貓說了算','三隻貓的室友','貓跳台不能動，|剩下的你看著辦。','loft','xy','ent-01 liv-01 plt-01 din-01',3,1,'cat_tree tv_stand coffee_table'),
+  c(0,'夜貓子的房間','凌晨才睡的編劇','半夜寫完稿回頭一看，|鏡子裡有個人，嚇死我。','twin','y','bed-04 bed-05 bed-08a liv-01',3,1,'floor_mirror wardrobe tv_stand'),
+  c(0,'小廚房大野心','想開甜點店的室友','烤箱、流理台、冰箱，|每一樣都想站在正中間。','open','x','kit-08 kit-10 kit-01 kit-07 liv-01',4,1,'tv_stand'),
+  c(0,'鞋子比人多','收藏球鞋的阿翔','我知道玄關很擠，|可是每一雙我都有在穿。','foyer','y','ent-04 ent-03 ent-05 ent-02 liv-01',4,1,'tv_stand'),
+  c(0,'一個人的豪宅','中了發票的鄰居','房間太多，家具太少，|晚上起床會迷路。','courtyard','y','ent-01 kit-01 kit-04 bed-01 bed-02 liv-05',5,1,'wardrobe tv_stand'),
 ]

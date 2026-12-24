@@ -1,12 +1,15 @@
+/** Presses a drag has already taken, so a handle inside another handle keeps its own. */
+const taken = new WeakSet<Event>()
 export function pointerDrag(
   handle: HTMLElement,
   handlers: { start(event: PointerEvent): void; move(event: PointerEvent): void; end(event: PointerEvent, moved: boolean, velocity: [number,number]): void; cancel(): void },
   allowControls=false,
 ) {
   handle.addEventListener('pointerdown', down => {
-    if (!down.isPrimary || down.button !== 0) return
+    if (!down.isPrimary || down.button !== 0 || taken.has(down)) return
     const control = down.target instanceof Element ? down.target.closest('button,input,select,textarea') : null
     if (!allowControls && control && control !== handle) return
+    taken.add(down)
     const target = handle
     const id = down.pointerId
     let moved = false
