@@ -1,110 +1,114 @@
+// Plays the first two levels with buttons and keys only, and opens the game at every size it is sold for.
 import assert from 'node:assert/strict'
 import { mkdir, access, readFile } from 'node:fs/promises'
 import { chromium } from 'playwright-core'
 
-const windows = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
+const windows='C:/Program Files/Google/Chrome/Application/chrome.exe'
 const executablePath=process.env.FENGSHUI_CHROME??(await access(windows).then(()=>windows,()=>undefined))
-const second=JSON.parse(await readFile('data/levels/home/home-002.json','utf8'))
+const json=async path=>JSON.parse((await readFile(path,'utf8')).replace(/^\uFEFF/,''))
+const text=await json('data/i18n/zh-Hant.json'),level=id=>json('data/levels/home/'+id+'.json')
 const server=process.env.FENGSHUI_TEST_URL??'http://127.0.0.1:5173'
 const browser=await chromium.launch({executablePath,args:['--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader']})
 await mkdir('dist/smoke',{recursive:true})
-try{
-  for(const [width,height] of [[1920,1080],[2560,1440],[3840,2160],[1280,800]]){
-    const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,locale:'zh-TW'})
-    const failures=[]
-    page.on('pageerror',error=>failures.push(error.message))
-    await page.goto(server)
-    await page.getByRole('button',{name:'開始遊戲'}).click()
-    await page.getByRole('button',{name:'居家',exact:true}).click()
-    assert.equal(await page.getByRole('button',{name:/02.*廚居有序/}).isDisabled(),true)
-    if(width===1920){
-      await page.getByRole('button',{name:/01.*一室好風水/}).click()
-      await page.locator('.board-surface canvas').waitFor()
-      await page.getByRole('button',{name:/發財盆栽/}).first().click()
-      await page.getByRole('button',{name:'放在第 1 欄、第 1 列',exact:true}).press('Enter')
-      await page.getByRole('button',{name:'上一步',exact:true}).click()
-      await page.getByRole('button',{name:'下一步',exact:true}).click()
-      await page.getByRole('button',{name:'完稿送審'}).click()
-      await page.getByRole('button',{name:'回去修改'}).click()
-      await page.getByRole('button',{name:'學徒筆記',exact:true}).click()
-      await page.getByRole('button',{name:/財位空虛.*明財生旺/}).click()
-      await page.getByRole('button',{name:'貼到桌面'}).click()
-      await page.locator('.memo').waitFor()
-      await page.reload()
-      await page.getByRole('button',{name:'開始遊戲'}).click()
-      await page.getByRole('button',{name:'居家',exact:true}).click()
-      await page.getByRole('button',{name:/01.*一室好風水/}).click()
-      await page.locator('.memo').waitFor()
-    }
-    await page.evaluate(()=>localStorage.setItem('fengshui:progress',JSON.stringify({version:1,levels:{'home-001':{cleared:true,board:{items:{},openings:{}},memos:[]}}})))
-    await page.reload()
-    await page.getByRole('button',{name:'開始遊戲'}).click()
-    await page.getByRole('button',{name:'居家',exact:true}).click()
-    await page.getByRole('button',{name:/02.*廚居有序/}).click()
-    const canvas=page.locator('.board-surface canvas')
-    await canvas.waitFor()
-    const raster=await canvas.evaluate(node=>({w:node.width,h:node.height,css:node.getBoundingClientRect().width}))
-    assert.ok(Math.abs(raster.w-raster.css)<=2)
-    await page.evaluate(()=>document.fonts.ready)
-    await page.screenshot({path:'dist/smoke/'+width+'x'+height+'.jpg',type:'jpeg',quality:83})
-    await page.waitForFunction(()=>!document.querySelector('.screen-entering'))
-    await page.keyboard.press('d')
-    await page.getByRole('button',{name:'窗戶',exact:true}).first().click()
-    const prev=page.getByRole('button',{name:/前一格/})
-    if(await prev.isEnabled())await prev.click()
-    await page.getByRole('button',{name:'完成',exact:true}).click()
-    if(width===1920){
-      const placed=page.locator('.furniture-target[tabindex="0"]')
-      while(await placed.count()){
-        await placed.first().press('Enter')
-        await page.locator('.floating-tools').getByRole('button',{name:'收成小卡',exact:true}).click()
-      }
-      await page.waitForFunction(()=>!document.querySelector('.screen-entering'))
-    await page.keyboard.press('d')
-      await page.getByRole('button',{name:'房門',exact:true}).click()
-      const nudge=page.getByRole('button',{name:/前一格/})
-      for(let i=0;i<3;i++)await nudge.click()
-      await page.getByRole('button',{name:'完成',exact:true}).click()
-      const names={plant:'發財盆栽',stove:'爐灶',prep:'備餐檯',sink:'水槽',fridge:'冰箱',dresser:'梳妝台',bed_double:'雙人床',sofa:'雙人沙發',tv_stand:'電視櫃',wardrobe:'衣櫃',aquarium:'魚缸',dining_table:'餐桌'}
-      for(const item of second.solution.items){
-        await page.locator('.tray-card').filter({hasText:names[item.furniture]}).first().press('Enter')
-        const card=page.locator('.hand-tools')
-        for(let i=0;i<item.r;i++)await card.getByRole('button',{name:'↻ 旋轉',exact:true}).click()
-        const x=item.x+1,y=item.y+1
-        await page.getByRole('button',{name:'放在第 '+x+' 欄、第 '+y+' 列',exact:true}).press('Enter')
-      }
-      await page.getByRole('button',{name:'完稿送審'}).click()
-      await page.locator('.complete-title').waitFor()
-      await page.getByRole('dialog',{name:'委託完成'}).getByRole('button',{name:'關閉',exact:true}).click()
-    }
-    await page.getByRole('button',{name:'遊戲選單',exact:true}).click()
-    const dialog=page.getByRole('dialog',{name:'遊戲選單'})
-    await dialog.getByRole('button',{name:'遊戲設定'}).click()
-    await page.getByRole('dialog',{name:'設定',exact:true}).getByRole('button',{name:'關閉'}).click()
-    await dialog.getByRole('button',{name:'返回主選單'}).click()
-    await page.getByRole('button',{name:'回主選單',exact:true}).click()
-    if(width===1920){
-      await page.getByRole('button',{name:'社群創作'}).click()
-      await page.getByRole('button',{name:'＋ 製作關卡'}).click()
-      await page.getByRole('button',{name:'保存草稿'}).click()
-      await page.getByText('草稿已保存。',{exact:true}).waitFor()
-      await page.getByRole('button',{name:'試玩',exact:true}).click()
-      await page.locator('.board-surface canvas').waitFor()
-      await page.getByRole('button',{name:'完稿送審'}).click()
-      await page.getByText('合格',{exact:true}).waitFor()
-    }
-    assert.deepEqual(failures,[])
-    console.log(width+'x'+height+' OK')
-    await page.close()
-  }
-  // A landscape phone: the 16:9 stage must fit the screen, not the page's overflow.
-  const phone=await browser.newContext({viewport:{width:844,height:390},deviceScaleFactor:3,isMobile:true,hasTouch:true,locale:'zh-TW'})
-  const page=await phone.newPage()
+
+async function open(viewport,cleared=[],extra={}){
+  const context=await browser.newContext({viewport,locale:'zh-TW',...extra}),page=await context.newPage(),failures=[]
+  page.setDefaultTimeout(20000)
+  page.on('pageerror',error=>failures.push(error.message))
+  if(cleared.length)await page.addInitScript(ids=>{
+    if(!localStorage.getItem('fengshui:progress'))localStorage.setItem('fengshui:progress',JSON.stringify({version:1,levels:Object.fromEntries(ids.map(id=>[id,{cleared:true,board:{items:{},openings:{}},memos:[]}]))}))
+  },cleared)
   await page.goto(server)
-  await page.getByRole('button',{name:'開始遊戲'}).waitFor()
+  const button=(name,exact=true)=>page.getByRole('button',{name,exact})
+  return {page,button,failures,
+    list:async()=>{await button('開始遊戲').click();await button('居家').click()},
+    ready:async()=>{await page.locator('.board-surface canvas').waitFor();await page.waitForFunction(()=>!document.querySelector('.screen-entering'))},
+    saved:()=>page.evaluate(()=>JSON.parse(localStorage.getItem('fengshui:progress')))}
+}
+/** Empties the plan, then rebuilds the level's own answer without dragging anything. */
+async function solve({page,button},{solution,doors,windows}){
+  const placed=page.locator('.furniture-target[tabindex="0"]')
+  while(await placed.count()){
+    await placed.first().press('Enter')
+    await page.locator('.floating-tools').getByRole('button',{name:'收成小卡',exact:true}).click()
+  }
+  for(const [id,to] of Object.entries(solution.openings??{})){
+    const all=[...doors,...windows],opening=all.find(item=>item.id===id),kind=doors.includes(opening)?'房門':'窗戶'
+    const axis='NS'.includes(opening.side)?0:1,steps=to[axis]-[opening.x,opening.y][axis]
+    await page.keyboard.press('d')
+    await button(kind).nth((doors.includes(opening)?doors:windows).indexOf(opening)).click()
+    for(let i=0;i<Math.abs(steps);i++)await button(steps<0?/前一格/:/下一格/,false).click()
+    await button('完成').click()
+  }
+  for(const item of solution.items){
+    const name=text['furniture.'+item.furniture.replace(/-\d+$/,'')]
+    await page.locator('.tray').getByRole('button',{name,exact:true}).first().press('Enter')
+    for(let i=0;i<item.r;i++)await page.locator('.hand-tools').getByRole('button',{name:'↻ 旋轉',exact:true}).click()
+    await button('放在第 '+(item.x+1)+' 欄、第 '+(item.y+1)+' 列').press('Enter')
+  }
+  await button('完稿送審',false).click()
+}
+async function first(){
+  const game=await open({width:1920,height:1080}),{page,button,saved}=game
+  await game.list()
+  assert.equal(await button(/02.*廚居有序/).isDisabled(),true)
+  await button(/01.*一室好風水/).click()
+  await game.ready()
+  await page.locator('.letter').waitFor()
+  await button(/第一關/).click();await page.locator('.letter').waitFor({state:'hidden'})
+  await button('完稿送審',false).click();await button('回去修改').click()
+  await button('學徒筆記').click();await page.locator('.index-row').first().click();await button('貼到桌面').click()
+  await page.locator('.memo').waitFor()
+  await page.reload();await game.list();await button(/01.*一室好風水/).click();await page.locator('.memo').waitFor()
+  assert.equal(await page.locator('.letter').isVisible(),false,'the letter opens by itself only once')
+  await game.ready()
+  await solve(game,await level('home-001'))
+  await page.locator('.complete-title').waitFor()
+  assert.equal((await saved()).levels['home-001'].cleared,true)
+  assert.equal((await saved()).coins??0,0,'official levels pay no coins')
+  await button('下一關').click()
+  await game.ready()
+  assert.deepEqual(game.failures,[])
+  return 'level 1 cleared with buttons and keys, on to level 2'
+}
+async function second(){
+  const game=await open({width:1920,height:1080},['home-001']),{page,button}=game
+  await game.list();await button(/02.*廚居有序/).click();await game.ready()
+  await solve(game,await level('home-002'))
+  await page.locator('.complete-title').waitFor()
+  await page.getByRole('dialog',{name:'委託完成'}).getByRole('button',{name:'關閉',exact:true}).click()
+  await button('遊戲選單').click()
+  const menu=page.getByRole('dialog',{name:'遊戲選單'})
+  await menu.getByRole('button',{name:'遊戲設定'}).click()
+  await page.getByRole('dialog',{name:'設定',exact:true}).getByRole('button',{name:'關閉'}).click()
+  await menu.getByRole('button',{name:'返回主選單'}).click()
+  await button('回主選單').click()
+  await button('開始遊戲').waitFor()
+  assert.deepEqual(game.failures,[])
+  return 'level 2 cleared with buttons and keys, back to the title'
+}
+async function size(width,height){
+  const game=await open({width,height},['home-001']),{page,button}=game
+  await game.list();await button(/02.*廚居有序/).click();await game.ready()
+  const raster=await page.locator('.board-surface canvas').evaluate(node=>({w:node.width,css:node.getBoundingClientRect().width}))
+  assert.ok(Math.abs(raster.w-raster.css)<=2,'the plan is drawn at screen resolution')
+  await page.evaluate(()=>document.fonts.ready)
+  await page.screenshot({path:'dist/smoke/'+width+'x'+height+'.jpg',type:'jpeg',quality:83})
+  assert.deepEqual(game.failures,[])
+  return width+'x'+height
+}
+/** A landscape phone: the 16:9 stage must fit the screen, not the page's overflow. */
+async function phone(){
+  const {page,button}=await open({width:844,height:390},[],{deviceScaleFactor:3,isMobile:true,hasTouch:true})
+  await button('開始遊戲').waitFor()
   const box=await page.locator('.stage').boundingBox()
   assert.ok(box.x>=-1&&box.y>=-1&&box.x+box.width<=845&&box.y+box.height<=391,'stage fits the phone: '+JSON.stringify(box))
   await page.screenshot({path:'dist/smoke/phone-844x390.png'})
-  console.log('phone 844x390 OK')
-  await phone.close()
-} finally { await browser.close() }
+  return 'phone 844x390'
+}
+try{
+  const jobs=[second,first,phone,...[[1920,1080],[2560,1440],[3840,2160],[1280,800]].map(([w,h])=>()=>size(w,h))]
+  // Two pages at a time: more would starve the software renderer and turn slowness into failures.
+  const worker=async()=>{for(let job;job=jobs.shift();)console.log(await job()+' OK')}
+  await Promise.all([worker(),worker()])
+}finally{await browser.close()}

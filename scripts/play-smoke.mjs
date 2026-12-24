@@ -142,7 +142,7 @@ try{
 
   const memo=page.locator('.memos .memo')
   await button('學徒筆記').click()
-  await page.getByRole('button',{name:/水火相沖.*水火相濟/}).click()
+  await page.locator('.index-row').filter({hasText:'水火相沖'}).click()
   await page.waitForTimeout(100)
   await drag([600,600],[1690,420],{hold:true})
   assert.equal(await page.locator('.notebook-modal.peeking').count(),1)

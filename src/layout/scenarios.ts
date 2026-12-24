@@ -20,7 +20,7 @@ export function layoutEntry(stage: HTMLElement, route: Route, category: string) 
   const dialogs = [...stage.querySelectorAll<HTMLDialogElement>('dialog[open][data-layout-surface]')]
   const notebook = dialogs.find(dialog=>dialog.dataset.layoutSurface==='S05')
     ?.querySelector<HTMLElement>('[data-layout-rule]')
-  const playing = stage.querySelector<HTMLElement>('.level-screen')
+  const playing = stage.querySelector<HTMLElement>('.level-screen:not(.editor-screen)')
   const base = playing ? 'level' : routeScenarios[route]
   const openings = Boolean(stage.querySelector('.opening-mode[aria-pressed="true"]'))
   const next = Boolean(stage.querySelector('[data-layout-id="result.next"]'))

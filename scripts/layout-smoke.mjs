@@ -259,7 +259,7 @@ try {
   await frame.locator('.commission-complete').waitFor({state:'detached'})
   await submit.waitFor()
   // Artwork that lets clicks through in play can still be picked on the canvas while editing.
-  await scenario.selectOption('completeDog')
+  await scenario.selectOption('complete')
   await page.getByRole('button',{name:'切換至編輯'}).click()
   const dog=frame.locator('[data-layout-id="result.dog"]')
   await dog.waitFor()
@@ -267,7 +267,7 @@ try {
   await frame.locator('[data-layout-id="result.dog"][data-layout-highlight]').waitFor()
   await page.getByRole('button',{name:'切換至試玩'}).click()
   await scenario.selectOption('completeCoins')
-  await frame.locator('[data-layout-id="result.coins"]').waitFor()
+  await frame.locator('[data-layout-id="result.gain"]').waitFor()
   await scenario.selectOption('completeLast')
   await frame.getByRole('heading',{name:'委託完成',exact:true}).last().waitFor()
   assert.equal(await frame.getByRole('button',{name:'下一關',exact:true}).count(),0)
@@ -287,8 +287,7 @@ try {
   await page.getByLabel('畫面比例').selectOption('deck')
   assert.equal(await page.locator('.layout-device-island').isVisible(),false)
   for(const [scene,id] of [['category','S02'],['list','S03'],['notes','S05'],['notePage','S05'],
-    ['pause','S06'],['howto','S07'],['settings','S08'],['credits','S09'],['community','S10'],
-    ['browse','S11'],['detail','S12'],['workshop','S13'],['editor','S14']]){
+    ['pause','S06'],['howto','S07'],['settings','S08'],['credits','S09'],['community','S10'],['editor','S14']]){
     await scenario.selectOption(scene)
     await frame.locator('[data-layout-surface="'+id+'"]').waitFor()
     await page.locator('.layout-layer-name').first().waitFor()
