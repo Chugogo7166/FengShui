@@ -550,7 +550,7 @@
   "display.access": "可走动线",
   "display.faults": "犯错位置",
   "result.complete": "委托完成",
-  "result.levelCaption": "委托 {n} ・ {name}",
+  "result.levelCaption": "{category}委托 {n} · {name}",
   "layout.open": "调整版面",
   "layout.exit": "返回游戏",
   "layout.scenario": "预览情境",
@@ -587,6 +587,10 @@
   "layout.scenario.openings": "S04 门窗模式",
   "layout.scenario.failed": "S04 送审未通过",
   "layout.scenario.complete": "S04 通过・有下一关",
+  "layout.scenario.completeCoins": "S04 通过・有铜钱",
+  "layout.scenario.completeDog": "S04 通过・小狗",
+  "layout.scenario.completeCatRight": "S04 通过・花猫",
+  "layout.scenario.completeAgain": "S04 通过・再次通关",
   "layout.scenario.completeLast": "S04 通过・无下一关",
   "layout.scenario.english": "S04 长英文・大字级",
   "layout.scenario.completeEnglish": "S04 通过・长英文大字级",
@@ -785,6 +789,10 @@
   "notebook.returned": "小抄收回笔记本了。",
   "notebook.pinned": "贴到桌上了。拖出桌面就会收回笔记本。",
   "notebook.dragOut": "拖到桌面贴上",
-  "levelList.coins": "铜钱 {n} / 3",
-  "result.coins": "师父赏铜钱 {n} 枚"
+  "result.coins": "铜钱",
+  "result.charm": "平安屋吊饰",
+  "result.rewardFirst": "首次通关奖励",
+  "result.rewardAgain": "再次通关",
+  "result.gain": "+{n}",
+  "result.held": "持有 {from} → {to}"
 }

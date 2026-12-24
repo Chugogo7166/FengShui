@@ -74,9 +74,7 @@
 .level-row-number{font-family:Patrick,Chen,serif;font-size:41px;text-align:left;padding-left:7px;border-right:2px solid #c3b196;line-height:.86}
 .level-row-name{font-size:44px;letter-spacing:4px;white-space:nowrap;text-align:center}
 .level-row-name:first-child{margin:0}
-.level-coins{display:flex;gap:7px;justify-content:flex-end}
-.coin{display:block;width:42px;height:42px;background:url('../assets/ui/coin.png') center / contain no-repeat}
-.coin.empty{background-image:url('../assets/ui/coin-empty.png')}
+.level-charm{justify-self:end;width:44px;height:56px;background:url('/layout-art/complete-charm.png') center / contain no-repeat}
 .level-go{justify-self:center;margin-left:-2px;height:34px}
 .level-lock{justify-self:center;width:46px;height:54px;background:url('../assets/ui/lock.png') center / contain no-repeat;opacity:.8}
 .list-tabs .tab{position:absolute;left:var(--x);top:var(--y);width:90px;height:66px;min-height:0;border:0;border-radius:3px;padding:0 0 4px;background:url('../assets/ui/tab-yellow.png') center / 100% 100% no-repeat;font-family:Patrick,Chen,serif;font-size:30px;color:#3b2e24;white-space:nowrap}
@@ -400,6 +398,4 @@ button:is(:hover,:focus-visible)>.menu-art{scale:1.06}
 .menu-art.home{--art:url('../assets/ui/menu-home.png')}
 .menu-art.quit{--art:url('../assets/ui/menu-quit.png');height:86px}
 :lang(en) .pause .modal-heading h2,:lang(en) .pause-list button{font-size:35px}
-.complete-coins{left:610px;top:662px;width:700px;display:flex;justify-content:center;gap:16px}
-.complete-coins .coin{width:64px;height:64px}
 

@@ -550,7 +550,7 @@
   "display.access": "Walkable Routes",
   "display.faults": "Rule Violations",
   "result.complete": "Commission Complete",
-  "result.levelCaption": "Commission {n} · {name}",
+  "result.levelCaption": "{category} Commission {n} · {name}",
   "layout.open": "Edit Layout",
   "layout.exit": "Back to Game",
   "layout.scenario": "Preview Scenario",
@@ -587,6 +587,10 @@
   "layout.scenario.openings": "S04 Door and Window Mode",
   "layout.scenario.failed": "S04 Review Failed",
   "layout.scenario.complete": "S04 Passed · Next Available",
+  "layout.scenario.completeCoins": "S04 Passed · With Coins",
+  "layout.scenario.completeDog": "S04 Passed · Dog",
+  "layout.scenario.completeCatRight": "S04 Passed · Calico Cat",
+  "layout.scenario.completeAgain": "S04 Passed · Cleared Again",
   "layout.scenario.completeLast": "S04 Passed · Final Level",
   "layout.scenario.english": "S04 Long English · Large Text",
   "layout.scenario.completeEnglish": "S04 Passed · Long English and Large Text",
@@ -785,6 +789,10 @@
   "notebook.returned": "The note is back in your notebook.",
   "notebook.pinned": "Pinned. Drag it off the desk to put it back.",
   "notebook.dragOut": "Drag to the desk to pin",
-  "levelList.coins": "Coins {n} / 3",
-  "result.coins": "{n} of 3 coins awarded"
+  "result.coins": "Coins",
+  "result.charm": "House charm",
+  "result.rewardFirst": "First-Clear Reward",
+  "result.rewardAgain": "Cleared Again",
+  "result.gain": "+{n}",
+  "result.held": "Held {from} → {to}"
 }

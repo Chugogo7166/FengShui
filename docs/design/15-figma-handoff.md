@@ -4,7 +4,7 @@
 
 1. 以 S01–S14 畫面編號命名 Figma 畫框，使用 1920×1080 邏輯尺寸。交付連到畫框的網址，並附上預覽調整後的遊戲截圖，方便核對已進 Git 的修改。
 2. 給要獨立調整的物件穩定 ID，例如 `S01.commissionBook`、`S04.submit` 或 `result.restart`。同一元件在不同畫框沿用 ID。將標題、文案與按鈕拆成文字層，在交付註記列出字串 key、顯示條件及點擊行為。
-3. 正式素材以 2× 原圖交付。背景、紙面、按鈕框及打算獨立移動的插畫各自匯出。按鈕和標題使用無字底圖，裝飾印章可保留畫中文字。合成稿留在參考畫框。
+3. 正式素材以 1 倍（1920×1080 基準）交付。背景、紙面、按鈕框及打算獨立移動的插畫各自匯出。按鈕和標題使用無字底圖，裝飾印章可保留畫中文字。合成稿留在參考畫框。
 4. 每個會改變版面或操作的狀態提供代表畫框。會變動的數字與多語系文字在遊戲以真實內容驗收。清單、筆記內頁與編輯器欄位以整區調整，區內依既有 CSS 和資料排列。
 5. 用「調整版面」套用既有元件的改動。新增有功能的元件由開發先把遊戲動作及 ID 接好。交付時核對 Git 差異，再用試玩和下列情境驗收。
 
@@ -23,6 +23,8 @@
 
 ## 委託完成交付範例
 
+以下連結是舊版畫框。新版的製作過程見 [17](17-figma-guide.md#實例s04-委託完成從設計圖到遊戲)。
+
 - [有下一關](https://www.figma.com/design/UHFlbMqOYrZFrcxbQ85vzF?node-id=1-2)
 - [無下一關](https://www.figma.com/design/UHFlbMqOYrZFrcxbQ85vzF?node-id=1-22)
 - [附圖與首次通關獎勵提案](https://www.figma.com/design/UHFlbMqOYrZFrcxbQ85vzF?node-id=1-39)
@@ -32,8 +34,11 @@
 | --- | --- | --- |
 | `result.level` | `result.levelCaption`、委託名稱 key | 顯示關卡編號和真實關名 |
 | `result.title` | `result.complete` | 送審通過才顯示 |
-| `result.summary` | `result.pass` | 顯示全部通過 |
-| `result.paper`、`result.catTop`、`result.dog`、`result.catRight`、`result.stamp` | `public/layout-art/complete-*.png` | 獨立圖層，可換圖及微調 |
+| `result.reward` | `result.rewardFirst`、`result.rewardAgain` | 第一次通關與再次通關顯示不同文字 |
+| `result.charm`、`result.charmGain`、`result.charmHeld` | `complete-charm.png`、`result.gain`、`result.held` | 吊飾、這次獲得、持有變化 |
+| `result.divider`、`result.coins`、`result.coinsGain`、`result.coinsHeld` | `complete-coins.png`、`result.gain`、`result.held` | 關卡資料有 `coins` 才顯示 |
+| `result.paper`、`result.confetti`、`result.stamp` | `public/layout-art/complete-*.png` | 獨立圖層，可換圖及微調 |
+| `result.catTop`、`result.dog`、`result.catRight` | 同上 | 每次開啟隨機顯示一隻 |
 | `result.mainMenu` | `pause.titleReturn` | 開啟返回主選單確認 |
 | `result.restart` | `pause.reset` | 開啟重新開始確認 |
 | `result.next` | `result.next` | 有下一關才顯示，按下進入該關 |

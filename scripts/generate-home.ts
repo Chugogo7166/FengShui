@@ -72,7 +72,7 @@ function rotateLevel(base:Level,r:Pose['r']):Level {
 function variation(base:Level,n:number,chapter:number){
   const roll=randomizer(n*631+chapter*13499)
   const rotated=rotateLevel(base,roll(4) as Pose['r'])
-  const level:Level={...rotated,id:key(n),title:'level.'+key(n)+'.title',drawingNo:'A-'+String(n).padStart(2,'0')}
+  const level:Level={...rotated,id:key(n),title:'level.'+key(n)+'.title',coins:undefined,drawingNo:'A-'+String(n).padStart(2,'0')}
   const solved=solutionBoard(level)
   const solvedIndex=new BoardIndex(level,solved,furniture)
   const tags=new Set(solvedIndex.items.flatMap(i=>i.def.tags))

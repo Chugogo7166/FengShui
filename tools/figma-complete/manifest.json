@@ -1,0 +1,10 @@
+{
+  "name": "FengShui S04 委託完成",
+  "id": "fengshui-s04-complete",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "documentAccess": "dynamic-page",
+  "editorType": ["figma"],
+  "networkAccess": { "allowedDomains": ["none"] }
+}

@@ -8,7 +8,6 @@ import { t } from '../i18n'
 import { preferences, progress, savePreferences } from '../state/progress'
 import { applyLocale } from '../i18n'
 import { button, buttonText, el, glyph, position } from './dom'
-import { coinsOf, maxCoins } from '../state/session'
 import { confirmation, modal, type Route, type Screen } from './router'
 import { layoutItem } from '../layout/runtime'
 
@@ -74,11 +73,10 @@ export function levelList(nav:Navigation,categoryId:string,initialPage=0):Screen
     const entries=Array.from({length:Math.min(cat.tabSize,cat.total-page*cat.tabSize)},(_,index)=>{
       const i=index+page*cat.tabSize,id=cat.levels[i]
       const level=levels[id],live=Boolean(level)&&(nav.preview||unlocked(cat.id,i)),cleared=progress.levels[id]?.cleared
-      const coins=coinsOf(progress.levels[id])
       const no=String(i+1).padStart(2,'0'), name=t(level?.title??'levelList.pending')
       const control=buttonText('',()=>nav.level(id),'level-row '+(live&&!cleared?'current':''))
-      control.setAttribute('aria-label',no+' '+name+(cleared?' '+t('status.clear')+' '+t('levelList.coins',{n:coins}):live?'':' '+t('status.locked')))
-      const mark=el('span',cleared?'level-coins':live?'level-go':'level-lock',cleared?Array.from({length:maxCoins},(_,n)=>el('i',n<coins?'coin':'coin empty')):live?[glyph('next')]:[])
+      control.setAttribute('aria-label',no+' '+name+(cleared?' '+t('status.clear'):live?'':' '+t('status.locked')))
+      const mark=el('span',cleared?'level-charm':live?'level-go':'level-lock',!cleared&&live?[glyph('next')]:[])
       mark.setAttribute('aria-hidden','true')
       control.append(el('span','level-row-number',[no]),el('span','level-row-name',[name]),mark)
       control.disabled=!live

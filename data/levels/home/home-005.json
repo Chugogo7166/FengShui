@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "coins": 100,
   "floor": "1F",
   "grid": {
     "cols": 9,

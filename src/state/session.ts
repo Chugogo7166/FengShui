@@ -3,11 +3,19 @@ import { BoardIndex, initialBoard, instanceId, type Aperture, type Board, type C
 import { evaluate, submit } from '../engine/checks'
 
 export type Memo = { id: string; x: number; y: number }
-/** `coins` is the best result so far; `fails` counts rejected plans since the level was last started. */
-export type LevelSave = { cleared: boolean; board: Board; memos: Memo[]; coins?: number; fails?: number }
-export const maxCoins = 3
-/** Levels cleared before coins existed count as a full award. */
-export const coinsOf = (save?: LevelSave) => save?.cleared ? save.coins ?? maxCoins : 0
+export type LevelSave = { cleared: boolean; board: Board; memos: Memo[] }
+/**
+ * What the player holds before and after passing `level`: one charm per cleared level, plus the coins of the few levels
+ * that carry some. Both follow from which levels are cleared, so nothing extra is saved and a replay earns nothing.
+ */
+export function rewardsOf(levels: Record<string,{ coins?: number }>, saves: Record<string,LevelSave>, level: Level, again: boolean) {
+  const others = Object.keys(saves).filter(id => id !== level.id && saves[id].cleared && levels[id])
+  const change = (value: (level: { coins?: number }) => number) => {
+    const rest = others.reduce((sum,id) => sum + value(levels[id]),0)
+    return { from: rest + (again ? value(level) : 0), to: rest + value(level) }
+  }
+  return { charm: change(() => 1), coins: level.coins ? change(item => item.coins ?? 0) : undefined }
+}
 export type SessionEvent =
   | { type: 'pickedUp' | 'placed' | 'rotated' | 'returnedToTray' | 'putAside' | 'openingMoved'; id: string }
   | { type: 'ruleChanged'; id: string; pass: boolean }
@@ -109,7 +117,6 @@ export class Session {
   reset() {
     this.past = []
     this.future = []
-    this.save = { ...this.save, fails: 0 }
     this.update(initialBoard(this.level))
   }
   setMemo(id: string, placement?: Point) {
@@ -121,13 +128,9 @@ export class Session {
   submit() {
     const result = submit(this.index,this.results)
     if (result.pass) {
-      const coins = Math.max(coinsOf(this.save),maxCoins - (this.save.fails ?? 0),0)
-      this.save = { ...this.save, cleared: true, coins }
+      this.save = { ...this.save, cleared: true }
       this.emit({ type: 'changed' })
       this.emit({ type: 'levelCleared' })
-    } else {
-      this.save = { ...this.save, fails: (this.save.fails ?? 0) + 1 }
-      this.emit({ type: 'changed' })
     }
     this.emit({ type: 'submitted' })
     return result

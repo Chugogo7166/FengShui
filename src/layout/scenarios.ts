@@ -2,7 +2,7 @@ import type { Route } from '../screens/router'
 
 export const scenarioRoutes = {
   title:'title',category:'category',list:'levelList',level:'level',openings:'level',failed:'level',
-  complete:'level',completeLast:'level',english:'level',completeEnglish:'level',
+  complete:'level',completeCoins:'level',completeDog:'level',completeCatRight:'level',completeAgain:'level',completeLast:'level',english:'level',completeEnglish:'level',
   notes:'level',notePage:'level',pause:'level',howto:'level',settings:'level',credits:'title',
   community:'community',browse:'browse',detail:'ugcDetail',workshop:'workshop',editor:'editor',
 } as const satisfies Record<string,Route>
@@ -25,10 +25,13 @@ export function layoutEntry(stage: HTMLElement, route: Route, category: string) 
   const base = playing ? 'level' : routeScenarios[route]
   const openings = Boolean(stage.querySelector('.opening-mode[aria-pressed="true"]'))
   const next = Boolean(stage.querySelector('[data-layout-id="result.next"]'))
+  const pet = stage.querySelector('[data-layout-id="result.dog"]') ? 'completeDog'
+    : stage.querySelector('[data-layout-id="result.catRight"]') ? 'completeCatRight'
+    : stage.querySelector('[data-layout-id="result.coins"]') ? 'completeCoins' : 'complete'
   const modalScenarios: Record<string,Scenario> = {
     S05:notebook?.dataset.layoutRule?'notePage':'notes',
     S06:'pause',S07:'howto',S08:'settings',S09:'credits',
-    'S04.review':'failed','S04.complete':next?'complete':'completeLast',
+    'S04.review':'failed','S04.complete':next?pet:'completeLast',
   }
   const scene = [...dialogs].reverse().map(dialog=>modalScenarios[dialog.dataset.layoutSurface!]).find(Boolean)
     ?? (openings?'openings':base)

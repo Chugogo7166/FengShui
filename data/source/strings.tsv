@@ -460,7 +460,7 @@ display.fortune	display	財位		Wealth Corner
 display.access	display	可走動線		Walkable Routes
 display.faults	display	犯錯位置		Rule Violations
 result.complete	result	委託完成		Commission Complete
-result.levelCaption	result	委託 {n} ・ {name}		Commission {n} · {name}
+result.levelCaption	result	{category}委託 {n} · {name}		{category} Commission {n} · {name}
 layout.open	layout	調整版面		Edit Layout
 layout.exit	layout	返回遊戲		Back to Game
 layout.scenario	layout	預覽情境		Preview Scenario
@@ -497,6 +497,10 @@ layout.scenario.level	layout	S04 第二關初始		S04 Initial Board
 layout.scenario.openings	layout	S04 門窗模式		S04 Door and Window Mode
 layout.scenario.failed	layout	S04 送審未通過		S04 Review Failed
 layout.scenario.complete	layout	S04 通過・有下一關		S04 Passed · Next Available
+layout.scenario.completeCoins	layout	S04 通過・有銅錢		S04 Passed · With Coins
+layout.scenario.completeDog	layout	S04 通過・小狗		S04 Passed · Dog
+layout.scenario.completeCatRight	layout	S04 通過・花貓		S04 Passed · Calico Cat
+layout.scenario.completeAgain	layout	S04 通過・再次通關		S04 Passed · Cleared Again
 layout.scenario.completeLast	layout	S04 通過・無下一關		S04 Passed · Final Level
 layout.scenario.english	layout	S04 長英文・大字級		S04 Long English · Large Text
 layout.scenario.completeEnglish	layout	S04 通過・長英文大字級		S04 Passed · Long English and Large Text
@@ -695,5 +699,9 @@ property.toward	property	朝{side}		{side}
 notebook.returned	notebook	小抄收回筆記本了。		The note is back in your notebook.
 notebook.pinned	notebook	貼到桌上了。拖出桌面就會收回筆記本。		Pinned. Drag it off the desk to put it back.
 notebook.dragOut	notebook	拖到桌面貼上		Drag to the desk to pin
-levelList.coins	levelList	銅錢 {n} / 3		Coins {n} / 3
-result.coins	result	師父賞銅錢 {n} 枚		{n} of 3 coins awarded
+result.coins	result	銅錢		Coins
+result.charm	result	平安屋吊飾		House charm
+result.rewardFirst	result	首次通關獎勵		First-Clear Reward
+result.rewardAgain	result	再次通關		Cleared Again
+result.gain	result	+{n}		+{n}
+result.held	result	持有 {from} → {to}		Held {from} → {to}

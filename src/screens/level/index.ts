@@ -3,7 +3,7 @@ import { furnitureNode } from '../../board/sprites'
 import { flyOff, slide, toss, visible, type Box, type Velocity } from '../../board/toss'
 import { pointerDrag } from '../../board/pointer'
 import { toLogical } from '../../board/stage'
-import { furniture, rules } from '../../data/loader'
+import { furniture, levels, rules } from '../../data/loader'
 import type { Furniture, Level, Point, Pose, Rule } from '../../data/schemas'
 import { instanceId, type Aperture } from '../../engine/board'
 import { checkpoints } from '../../engine/checks'
@@ -13,7 +13,7 @@ import { playEffect } from '../../effects/audio'
 import { platform } from '../../platform'
 import effects from '../../../data/effects.json'
 import { preferences, progress, saveLevel } from '../../state/progress'
-import { coinsOf, maxCoins, Session } from '../../state/session'
+import { rewardsOf, Session, type LevelSave } from '../../state/session'
 import { button, buttonText, el, glyph, icon, position } from '../dom'
 import { displayOptions } from '../menu'
 import { noteCard, notebook, type PinPlace } from '../notebook'
@@ -32,10 +32,13 @@ function levelNumber(n:number) {
 /** Over the closed notebook in the corner of the desk. */
 const overCover=([x,y]:Point)=>x<262&&y>748
 type Held={ id:string; r:Pose['r']; grab:Point; at:Point; node:HTMLElement }
-export type LevelActions = { list():void; next?:()=>void; title():void; quit():void; howto():void; settings():void; solution?:(session:Session)=>void; name?:string; preview?:boolean }
+/** One of these, picked at random, looks in on each finished commission. */
+export const pets=['catTop','dog','catRight'] as const
+export type Pet=typeof pets[number]
+export type LevelActions = { list():void; next?:()=>void; title():void; quit():void; howto():void; settings():void; solution?:(session:Session)=>void; name?:string; preview?:boolean; completePreview?:{ pet:Pet; again:boolean } }
 
 const completeArt=(name:string)=>import.meta.env.BASE_URL+'layout-art/complete-'+name+'.png'
-export const completeImages=['paper','cat-top','dog','cat-right','stamp'].map(completeArt)
+export const completeImages=['paper','confetti','cat-top','dog','cat-right','stamp','label','charm','coins','button','button-primary'].map(completeArt)
 
 export class LevelScreen implements Screen {
   private root=layoutSurface('S04',el('main','level-screen'))
@@ -794,9 +797,10 @@ export class LevelScreen implements Screen {
   }
   private review() {
     if(this.held){this.say('level.dropBeforeReview');return}
+    const before=this.session.save
     const result=this.session.submit()
     if(result.pass)this.actions.solution?.(this.session)
-    if(result.pass&&!this.actions.solution){this.complete();return}
+    if(result.pass&&!this.actions.solution){this.complete(before);return}
     const groups=this.level.checkpoints.map(cp=>el('section','review-group',[el('h3','',[t(cp.label)]),...cp.rules.map(id=>{
       const rule:Rule=rules[id],pass=this.session.results[id].pass
       const text=t(pass?rule.good.name:rule.bad.name)+'　'+t(pass?'status.good':'status.bad')
@@ -832,29 +836,44 @@ export class LevelScreen implements Screen {
       if(memo)this.moveMemo(memo.id,memo.x,memo.y)
     }
   }
-  private complete() {
-    const { next } = this.actions
+  private complete(saved:LevelSave) {
+    const { next, completePreview } = this.actions
+    const again=completePreview?.again??saved.cleared
+    const pet=completePreview?.pet??pets[Math.floor(Math.random()*pets.length)]
+    const petArt:Record<Pet,string>={catTop:'cat-top',dog:'dog',catRight:'cat-right'}
     const art=(id:string,name:string)=>{
       const node=layoutItem('result.'+id,el('div','complete-art complete-'+id))
       node.style.backgroundImage='url("'+completeArt(name)+'")'
       return node
     }
-    const control=(id:string,key:string,action:()=>void,primary=false)=>
-      layoutItem('result.'+id,button(key,action,'complete-button'+(primary?' complete-next':'')))
+    const control=(id:string,key:string,action:()=>void,primary=false)=>{
+      const node=layoutItem('result.'+id,button(key,action,'complete-button'+(primary?' complete-next':'')))
+      node.autofocus=primary
+      return node
+    }
     const levelName=this.actions.name??t(this.level.title)
     const number=this.level.id.match(/-(\d+)$/)?.[1]
-    const caption=number?t('result.levelCaption',{n:String(Number(number)).padStart(2,'0'),name:levelName}):levelName
-    const coins=coinsOf(this.session.save)
-    const award=el('p','complete-coins',Array.from({length:maxCoins},(_,i)=>el('i',i<coins?'coin':'coin empty')))
-    award.setAttribute('role','img')
-    award.setAttribute('aria-label',t('result.coins',{n:coins}))
-    const content=el('div','complete-content',[
-      art('paper','paper'),art('catTop','cat-top'),art('dog','dog'),art('catRight','cat-right'),
+    const caption=number?t('result.levelCaption',{category:t('category.'+this.level.id.split('-')[0]),n:String(Number(number)).padStart(2,'0'),name:levelName}):levelName
+    const earned=rewardsOf(levels,progress.levels,this.level,again)
+    const reward=(id:'charm'|'coins')=>{
+      const change=earned[id]
+      if(!change)return []
+      const {from,to}=change
+      const picture=art(id,id)
+      picture.setAttribute('role','img')
+      picture.setAttribute('aria-label',t('result.'+id))
+      return [picture,
+        layoutItem('result.'+id+'Gain',el('p','complete-gain complete-'+id+'Gain',[t('result.gain',{n:to-from})])),
+        layoutItem('result.'+id+'Held',el('p','complete-held complete-'+id+'Held',[t('result.held',{from,to})]))]
+    }
+    const content=el('div','complete-content'+(earned.coins?'':' charm-only'),[
+      art('paper','paper'),art('confetti','confetti'),art(pet,petArt[pet]),
       layoutItem('result.level',el('p','complete-level',[caption])),
       layoutItem('result.title',el('h2','complete-title',[t('result.complete')])),
       art('stamp','stamp'),
-      layoutItem('result.summary',el('p','complete-summary',[t('result.pass')])),
-      layoutItem('result.coins',award),
+      layoutItem('result.reward',el('p','complete-reward',[t(again?'result.rewardAgain':'result.rewardFirst')])),
+      ...reward('charm'),
+      ...(earned.coins?[layoutItem('result.divider',el('i','complete-divider')),...reward('coins')]:[]),
       layoutItem('result.actions',el('footer','complete-actions',[
         control('mainMenu','pause.titleReturn',()=>confirmation(this.stage,'title',()=>{dialog.close();this.actions.title()})),
         control('restart','pause.reset',()=>confirmation(this.stage,'reset',()=>{dialog.close();this.session.reset();this.toolsOpen=false;this.cancel()})),

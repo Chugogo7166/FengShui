@@ -550,7 +550,7 @@
   "display.access": "可走動線",
   "display.faults": "犯錯位置",
   "result.complete": "委託完成",
-  "result.levelCaption": "委託 {n} ・ {name}",
+  "result.levelCaption": "{category}委託 {n} · {name}",
   "layout.open": "調整版面",
   "layout.exit": "返回遊戲",
   "layout.scenario": "預覽情境",
@@ -587,6 +587,10 @@
   "layout.scenario.openings": "S04 門窗模式",
   "layout.scenario.failed": "S04 送審未通過",
   "layout.scenario.complete": "S04 通過・有下一關",
+  "layout.scenario.completeCoins": "S04 通過・有銅錢",
+  "layout.scenario.completeDog": "S04 通過・小狗",
+  "layout.scenario.completeCatRight": "S04 通過・花貓",
+  "layout.scenario.completeAgain": "S04 通過・再次通關",
   "layout.scenario.completeLast": "S04 通過・無下一關",
   "layout.scenario.english": "S04 長英文・大字級",
   "layout.scenario.completeEnglish": "S04 通過・長英文大字級",
@@ -785,6 +789,10 @@
   "notebook.returned": "小抄收回筆記本了。",
   "notebook.pinned": "貼到桌上了。拖出桌面就會收回筆記本。",
   "notebook.dragOut": "拖到桌面貼上",
-  "levelList.coins": "銅錢 {n} / 3",
-  "result.coins": "師父賞銅錢 {n} 枚"
+  "result.coins": "銅錢",
+  "result.charm": "平安屋吊飾",
+  "result.rewardFirst": "首次通關獎勵",
+  "result.rewardAgain": "再次通關",
+  "result.gain": "+{n}",
+  "result.held": "持有 {from} → {to}"
 }

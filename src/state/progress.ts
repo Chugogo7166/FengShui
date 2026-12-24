@@ -11,8 +11,6 @@ const levelSave = z.object({
     loose: z.record(z.string(),z.object({ x: z.number(), y: z.number(), r: rotation })).optional(),
   }),
   memos: z.array(z.object({ id: z.string(), x: z.number(), y: z.number() })).max(4),
-  coins: z.number().int().min(0).max(3).optional(),
-  fails: z.number().int().nonnegative().optional(),
 })
 /** One unreadable level must not cost the player the rest of their progress. */
 export const progressSchema = z.object({

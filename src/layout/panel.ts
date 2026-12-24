@@ -198,6 +198,7 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
     for(const name of ['data-layout-highlight','data-layout-key','data-layout-hidden','data-layout-shown'])
       for(const node of doc()?.querySelectorAll<HTMLElement>('['+name+']')??[])node.removeAttribute(name)
     const nodes=layers()
+    doc()?.documentElement.toggleAttribute('data-layout-editing',editing)
     if(editing){
       for(const id of selected)nodes.get(id)?.setAttribute('data-layout-highlight','')
       keyLayer(nodes)?.setAttribute('data-layout-key','')
@@ -635,6 +636,8 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
       '[data-layout-highlight]{outline:4px dashed #09a69f!important;outline-offset:3px!important}',
       '[data-layout-key]{outline-style:solid!important;outline-width:5px!important}',
       '[data-layout-hidden]{visibility:hidden!important}',
+      // Its artwork and text let clicks through in play, but must be selectable here.
+      'html[data-layout-editing] .complete-content>*{pointer-events:auto!important}',
       '[data-layout-shown]{visibility:visible!important}',
       'html[data-layout-pan],html[data-layout-pan] *{cursor:grab!important}',
     ].join('\n')

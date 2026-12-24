@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8">
+<style>body{font:13px/1.6 system-ui;margin:16px}button{font:inherit;padding:6px 14px;margin-top:10px}#say{margin-top:10px;white-space:pre-wrap}</style>
+<b>建立 S04 委託完成畫框</b>
+<div>選專案裡的這些 PNG（可以一次全選）：<br><code>public/layout-art/complete-*.png</code><br>背景參考（可省略）：<br><code>docs/design/img/S04-level.jpg</code></div>
+<input id="files" type="file" accept="image/png,image/jpeg" multiple>
+<div><button id="go">建立畫框</button></div>
+<div id="say" role="status"></div>
+<script>
+// Kept between picks, because the two folders cannot be selected together.
+const images={}
+const say=text=>document.getElementById('say').textContent=text
+document.getElementById('files').onchange=async event=>{
+  for(const file of [...event.target.files])images[file.name]=new Uint8Array(await file.arrayBuffer())
+  say('已選 '+Object.keys(images).length+' 張圖')
+}
+document.getElementById('go').onclick=()=>{
+  say('建立中…')
+  parent.postMessage({pluginMessage:{images}},'*')
+}
+onmessage=event=>say(event.data.pluginMessage)
+</script>

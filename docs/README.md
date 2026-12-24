@@ -40,7 +40,7 @@
 | [design/img/](design/img/) | 介面設計圖與流程圖（縮小版），清單見 `02` |
 | [design/12-pending-ui.md](design/12-pending-ui.md) | 設計圖沒畫的介面草稿：旋轉、門窗模式、送審結果、確認彈窗 |
 | [design/13-prototype-interactions.md](design/13-prototype-interactions.md) | 原型的操作手感：拿放家具、旋轉、犯錯標示、門窗拖曳、小抄、講課、快捷鍵 |
-| [design/16-ui-decisions.md](design/16-ui-decisions.md) | 設計圖沒寫的介面與操作決定：屋外家具、扔出畫面、屬性卡、便條、銅錢 |
+| [design/16-ui-decisions.md](design/16-ui-decisions.md) | 設計圖沒寫的介面與操作決定：屋外家具、扔出畫面、屬性卡、便條、通關獎勵 |
 | [TODO.md](TODO.md) | 依里程碑排序的待完成清單，每項附參考檔 |
 | [tech-stack.md](tech-stack.md) | 正式版技術清單 |
 | [game-architecture.md](game-architecture.md) | 第二關原型（`index.html`）的架構萃取，作為判定邏輯的參考 |

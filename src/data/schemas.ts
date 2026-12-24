@@ -58,6 +58,7 @@ export const levelSchema = z.object({
   fixed: z.array(placement), tray: z.array(z.object({ furniture: id, instance: id.optional(), start: pose.optional(), optional: z.boolean().optional() })),
   rules: z.array(id), checkpoints: z.array(z.object({ id, label: key, focus: id.optional(), rules: z.array(id).min(1) })),
   requireAccess: z.boolean(),
+  coins: positive.optional().describe('Coins awarded on the first clear. Most levels give none.'),
   solution: z.object({ items: z.array(placement), openings: z.record(id, coordinate).optional() }).optional(),
 })
 export const campaignsSchema = z.object({
