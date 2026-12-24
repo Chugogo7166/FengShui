@@ -27,9 +27,9 @@ async function build() {
     const meta=await sharp(file).metadata()
     if(!meta.width||!meta.height){notes.push(id+': missing dimensions');continue}
     if(id.startsWith('bg_')){
-      const double=id==='bg_desk'&&meta.width===5200&&meta.height===2880
-      backgrounds.push({id,file,width:meta.width,height:meta.height,ratio:double?.5:1})
-      if(id==='bg_desk'&&!double&&(meta.width!==2600||meta.height!==1440))notes.push(id+': expected 2600 × 1440')
+      const ratio=meta.width===3840?.5:1
+      backgrounds.push({id,file,width:meta.width,height:meta.height,ratio})
+      if(meta.width*ratio!==1920||meta.height*ratio!==1080)notes.push(id+': expected 1920 × 1080')
       continue
     }
     const def=furniture.find(def=>def.sprite===id.replace(/_r[0-3]$/,''))

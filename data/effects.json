@@ -1,4 +1,12 @@
 {
-  "ruleChanged": { "plt-01": { "pass": "fortune" } },
-  "levelCleared": "approval"
+  "events": {
+    "pickedUp": "lift",
+    "placed": "put",
+    "putAside": "put",
+    "rotated": "turn",
+    "returnedToTray": "swish",
+    "openingMoved": "latch",
+    "levelCleared": "approval"
+  },
+  "rules": { "plt-01": "fortune" }
 }

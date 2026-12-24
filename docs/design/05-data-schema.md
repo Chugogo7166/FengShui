@@ -98,14 +98,10 @@ schemas/              每種資料的 JSON Schema（由 src/data/schemas 的 zod
   "fixed": [ { "furniture": "stove", "x": 1, "y": 0, "r": 0 } ],
   "tray":  [ { "furniture": "bed_double", "start": { "x": 9, "y": 1, "r": 0 } },
              { "furniture": "wardrobe" },
-             { "furniture": "plant_small", "optional": true } ],
-  "rules": ["beam", "water_fire", "stove_entry", "bed_door", "sofa", "wealth", "bed_window", "mirror", "desk_backdoor"],
-  "checkpoints": [
-    { "id": "bed",   "label": "checkpoint.bed",   "focus": "bed_double", "rules": ["bed_window", "bed_door"] },
-    { "id": "stove", "label": "checkpoint.stove", "focus": "stove",      "rules": ["stove_entry", "water_fire"] }
-  ],
+             { "furniture": "plant", "optional": true },
+             { "furniture": "shoe_tall", "choice": "ent-04" }, { "furniture": "shoe_cabinet", "choice": "ent-04" } ],
+  "rules": ["bed-05", "kit-01", "kit-10", "bed-01", "liv-01", "plt-01", "bed-02", "bed-08a", "kit-07"],
   "requireAccess": true,
-  "coins": 100,
   "solution": { "items": [ { "furniture": "bed_double", "x": 8, "y": 1, "r": 0 } ], "openings": { "d1": [6,2] } }
 }
 ```
@@ -116,7 +112,9 @@ schemas/              每種資料的 JSON Schema（由 src/data/schemas 的 zod
 | `doors`、`windows` | 位於格子邊上；`movable` 決定門窗模式能否移動；大門 `entry` 固定 |
 | `fixed` | 不可移動的家具 |
 | `tray` | 可移動的家具；有 `start` 的開局就在圖上，沒有的放家具卡；`optional: true` 的不必放入即可過關。重複家具以 `instance` 設定各自 id |
-| `checkpoints` | 老師提點列的標籤：每個卡關點有短標籤、可選的焦點家具 `focus`、包含的規則（依顯示優先順序）。每條 `rules` 至少屬於一個卡關點（見 03） |
+| `tray[].choice` | 同一組名的家具只能放其中一款，放下另一款時原本那款回到家具卡 |
+| `rules` | 老師提點列的標籤，依顯示順序，最多 9 條。每條規則就是一個標籤 |
+| `brief` | 委託信：`client` 與 `text` 都是字串 key，`text` 用 `\|` 分行。玩家關卡直接存文字 |
 | `solution` | 參考解，驗證時必須能過關。`items[].furniture` 指關卡實例 id；`openings` 記錄移動後的位置。舊版陣列格式匯入時轉成 `items`。 |
 | `version` | 資料格式版本；升級時由 `src/data/migrations` 轉換舊關卡（含玩家關卡） |
 
@@ -138,3 +136,15 @@ schemas/              每種資料的 JSON Schema（由 src/data/schemas 的 zod
 2. 關卡：用關卡編輯器存檔，不手改。
 3. `npm run validate`：schema 檢查、所有 id 參照存在、每關參考解可過關、文字 key 都存在於 zh-Hant。建置與 CI 都要跑。
 4. 開發時 Vite 熱更新，資料一改畫面即更新。
+
+## 居家 100 關
+
+| 要做的事 | 怎麼做 |
+| --- | --- |
+| 改某一關的規則、格局、家具 | 改 `scripts/levels/commissions.ts` 那一列，再跑 `npm run levels:generate -- 25-25 seconds=30` |
+| 改關名、委託人、委託信 | 改 `data/source/levels.tsv`，再跑 `npm run text:export` |
+| 檢查 | `npm run levels:audit`；可分片平行跑，例如 `npm run levels:audit -- 1/4` |
+| 一次看十關的開局與參考解 | `npm run levels:sheet -- 21-30`，圖在 `.audit/sheets/` |
+| 手工改一關 | 用編輯器的「開發工具」，見 [07](07-level-editor.md)。改完要把關號加進 `generate.ts` 的 `drawn`，免得被產生器蓋掉 |
+
+產生器先把家具隨意放好，用模擬退火排出全部規則都吉、又像真的有人住的家，當作參考解；再從那裡弄壞委託信講的規則和幾條複習規則，當作開局。

@@ -431,3 +431,34 @@ button:is(:hover,:focus-visible)>.menu-art{scale:1.06}
 .letter-button{width:100%;height:100%;min-height:0;border:0;border-radius:0;background:none;box-shadow:none;padding:0;font-size:inherit;color:inherit}
 .letter-button::after{content:'';display:inline-block;width:23px;height:16px;margin-left:11px;border:1.7px solid;border-radius:2px;background:linear-gradient(to bottom right,transparent 47%,currentColor 48% 53%,transparent 54%) left / 50% 60% no-repeat,linear-gradient(to bottom left,transparent 47%,currentColor 48% 53%,transparent 54%) right / 50% 60% no-repeat}
 .letter-button:hover:not(:disabled){background:#f9e3a88c;box-shadow:none}
+
+/* Screens of another shape than 16:9: a thumbnail of the scene, stretched out of focus, fills what the stage leaves open. */
+body{background:#fbe9d6;isolation:isolate}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:var(--scene,none) center / cover no-repeat}
+body:has([data-layout-surface=S01]){--scene:url('../assets/ui/far-title-background.webp')}
+body:has([data-layout-surface=S02]){--scene:url('../assets/ui/far-category.webp')}
+body:has([data-layout-surface=S03]){--scene:url('../assets/ui/far-level-list.webp')}
+body:has(.board-screen){--scene:url('../assets/ui/far-community.webp')}
+body:has(.level-screen){--scene:url('../assets/ui/far-desk.webp')}
+
+/* Small answers to what the player does */
+.ink-marks{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:6}
+.landing i{position:absolute;width:var(--l);height:3px;margin-top:-1.5px;border-radius:3px;background:#5b4636;transform-origin:0 50%;rotate:var(--a);opacity:0;animation:stroke .3s ease-out}
+@keyframes stroke{from{transform:translateX(3px) scaleX(.2);opacity:.9}60%{opacity:.85}to{transform:translateX(21px) scaleX(.7);opacity:0}}
+.windfall i{position:absolute;top:-70px;width:86px;height:46px;border:2.5px solid #3b2e25;border-radius:5px 7px 4px 8px;background:radial-gradient(circle,#fff6dd 0 9px,#3b2e25 9.5px 11.5px,transparent 12px),linear-gradient(100deg,#7fd3bd,#a5e2cf 45%,#6fc8b2);opacity:0;animation:flutter 1.7s var(--d) cubic-bezier(.4,.1,.7,.9)}
+@keyframes flutter{0%{transform:translate(0,0) rotate(var(--t));opacity:1}25%{transform:translate(calc(46px*var(--s)),260px) rotate(calc(var(--t) + 38deg*var(--s))) scaleY(.55)}50%{transform:translate(calc(-30px*var(--s)),520px) rotate(calc(var(--t) - 26deg*var(--s)))}75%{transform:translate(calc(38px*var(--s)),800px) rotate(calc(var(--t) + 30deg*var(--s))) scaleY(.6);opacity:1}100%{transform:translate(0,1060px) rotate(var(--t));opacity:0}}
+.tip.fresh .stamp{animation:restamp .34s cubic-bezier(.3,.1,.3,1.3) backwards}
+.tip.fresh.bad .stamp{animation:restamp .34s cubic-bezier(.3,.1,.3,1.3) backwards,wince .3s .32s}
+@keyframes restamp{from{scale:2.3;opacity:0;rotate:16deg}}
+@keyframes wince{25%{translate:-4px 0}60%{translate:4px 0}}
+.send.ready{animation:beckon 2.6s ease-in-out infinite}
+.send.ready:hover{animation:none}
+@keyframes beckon{0%,62%,100%{rotate:0deg;translate:0 0}70%{rotate:-1.6deg;translate:0 -7px}78%{rotate:1.4deg}86%{rotate:-.8deg;translate:0 -3px}}
+@media(prefers-reduced-motion:reduce){.send.ready{animation:none}}
+.toy{position:absolute;background:center / 100% 100% no-repeat;cursor:pointer;transform-origin:50% 100%}
+.toy-chime{transform-origin:50% 0;animation:sway 5.4s ease-in-out infinite}
+.toy-boat{animation:bob 6s ease-in-out infinite}
+.toy-ducks{animation:bob 4.2s ease-in-out infinite reverse}
+@keyframes sway{0%,100%{transform:rotate(-1.3deg)}50%{transform:rotate(1.5deg)}}
+@keyframes bob{0%,100%{transform:translate(0,0)}35%{transform:translate(-4px,2px) rotate(-.8deg)}70%{transform:translate(3px,-1px) rotate(.7deg)}}
+@media(prefers-reduced-motion:reduce){.toy{animation:none!important}}

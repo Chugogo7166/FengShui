@@ -7,10 +7,11 @@ import { toLogical } from '../../board/stage'
 import { furniture, levels, rules } from '../../data/loader'
 import type { Furniture, Level, Point, Pose, Rule } from '../../data/schemas'
 import { instanceId, type Aperture } from '../../engine/board'
-import { primitives, tips } from '../../engine/checks'
+import { missingPieces, primitives, tips } from '../../engine/checks'
 import { edgeLine, footprint, openingEdges, rect, regionCells, turn } from '../../engine/geometry'
 import { t } from '../../i18n'
-import { playEffect } from '../../effects/audio'
+import { playEffect, type Effect } from '../../effects/audio'
+import { landing, windfall } from '../../effects/marks'
 import { platform } from '../../platform'
 import effects from '../../../data/effects.json'
 import { earnCoins, preferences, progress, saveLevel } from '../../state/progress'
@@ -58,6 +59,7 @@ export class LevelScreen implements Screen {
   private cover=el('button')
   private cell:number
   private origin:Point
+  private send!:HTMLElement
   private painter:BoardPainter
   private unsubscribe:()=>void
   private keyboard:(event:KeyboardEvent)=>void
@@ -73,6 +75,8 @@ export class LevelScreen implements Screen {
   private openingPreview?:Aperture
   private fortune=preferences.drawing.fortune
   private lastWheel=0
+  /** Rules that changed sides since the tips were last drawn. */
+  private turned=new Set<string>()
   private toast?:number
   private markedRule?:string
   /** The rule whose mistakes are circled right now. */
@@ -97,15 +101,10 @@ export class LevelScreen implements Screen {
     this.painter=new BoardPainter(this.surface,this.cell,()=>{})
     this.unsubscribe=this.session.subscribe(event=>{
       if(event.type==='changed'&&!actions.preview&&!actions.solution&&!saveLevel(level.id,this.session.save))this.say('level.saveError')
-      if(event.type==='ruleChanged'&&event.pass && event.id in effects.ruleChanged) {
-        const effect=effects.ruleChanged[event.id as keyof typeof effects.ruleChanged]
-        this.celebrate(effect.pass)
-        playEffect(effect.pass)
-      }
-      if(event.type==='levelCleared'){
-        playEffect(effects.levelCleared)
-        if(!actions.preview&&!actions.solution)platform.achievement?.('FIRST_COMMISSION')
-      }
+      if(event.type==='ruleChanged')this.turned.add(event.id)
+      if(event.type==='changed')this.answer()
+      if(event.type in effects.events)playEffect(effects.events[event.type as keyof typeof effects.events] as Effect)
+      if(event.type==='levelCleared'&&!actions.preview&&!actions.solution)platform.achievement?.('FIRST_COMMISSION')
     })
     this.keyboard=event=>{
       if(this.stage.querySelector('dialog[open]'))return
@@ -157,7 +156,7 @@ export class LevelScreen implements Screen {
     const cover=this.cover=layoutItem('S04.notebook',button('notebook.title',()=>this.openNotes(),'notebook-cover'))
     cover.setAttribute('aria-label',t('notebook.title'))
     cover.replaceChildren(el('span','',[t('notebook.cover')]))
-    const send=layoutItem('S04.submit',button('level.submit',()=>this.review(),'send'))
+    const send=this.send=layoutItem('S04.submit',button('level.submit',()=>this.review(),'send'))
     send.setAttribute('aria-label',t('level.submit'))
     send.replaceChildren(el('span','',[t('level.submit')]),el('small','',[t('level.submitCaption')]))
     this.root.append(this.sheet,this.surface,this.boardLabels,this.controls,frame,this.tips,this.tools,
@@ -387,7 +386,7 @@ export class LevelScreen implements Screen {
     const cards=this.level.tray.filter(item=>!items[instanceId(item)]&&!loose[instanceId(item)]&&instanceId(item)!==this.held?.id)
     // Up to three cards hang in one column as on the mockup; more of them use two, so none is buried.
     const columns=cards.length>3?2:1,perColumn=Math.ceil(cards.length/columns)
-    const fit=perColumn>4?.6:perColumn>2?.74:1
+    const fit=perColumn>4?.6:perColumn>2?.65:1
     const sizes=cards.map(({furniture:id})=>{
       const def=furniture[id],w=def.cells[0].length,h=def.cells.length,r:Pose['r']=w>h?1:0
       return {def,r,unit:Math.min(84/Math.min(w,h),146/Math.max(w,h),72)*fit,tall:Math.max(w,h)}
@@ -494,7 +493,7 @@ export class LevelScreen implements Screen {
       return
     }
     const rest={...box,x:end.x,y:end.y},pose=this.poseOf(rest,r),issue=this.session.index.placement(id,def,pose)
-    if(!issue){this.settle(()=>this.session.place(id,pose),'level.placed');return}
+    if(!issue){this.put(id,pose);return}
     if(this.inHouse(rest)&&!end.thrown){
       // Not a legal spot: the piece stays in hand, over the tiles it cannot use.
       this.highlights=footprint(def,pose)
@@ -530,7 +529,12 @@ export class LevelScreen implements Screen {
     if(!this.held||!def)return
     const {id,r}=this.held,pose:Pose={x,y,r},issue=this.session.index.placement(id,def,pose)
     if(issue){this.highlights=footprint(def,pose);this.say('placement.'+issue);this.paint();return}
+    this.put(id,pose)
+  }
+  private put(id:string,pose:Pose) {
     this.settle(()=>this.session.place(id,pose),'level.placed')
+    const [w,h]=this.size(this.session.definition(id)!,pose.r),c=this.cell
+    landing(this.root,{x:this.origin[0]+pose.x*c,y:this.origin[1]+pose.y*c,w,h})
   }
   private select(id:string) {
     if(this.selected===id&&this.toolsOpen&&this.session.definition(id)){this.pick(id);return}
@@ -607,15 +611,17 @@ export class LevelScreen implements Screen {
     const checks=tips(this.session.index,rules,this.session.results)
     const count=el('small','',[el('b','',[String(checks.filter(c=>c.status==='good').length)]),' / '+checks.length])
     this.tips.replaceChildren(el('h3','tip-count',[t('level.tips'),count]))
+    this.send.classList.toggle('ready',checks.every(check=>check.status==='good')&&!missingPieces(this.session.index).length)
     for(const {rule,status} of checks){
       const label=t('rule.'+rule+'.label')
-      const control=buttonText('',()=>this.openNotes(rule),'tip '+status+(rule===this.markedRule?' marked':''))
+      const control=buttonText('',()=>this.openNotes(rule),'tip '+status+(rule===this.markedRule?' marked':'')+(this.turned.has(rule)?' fresh':''))
       control.setAttribute('aria-label',label+' '+t('status.'+status))
-      control.append(el('span','tip-label pen',[label]),el('strong','stamp '+status,[t('status.'+status)]))
+      control.append(el('span','tip-label pen',[label]),el('strong','stamp '+status,[t(status==='pending'?'status.pendingMark':'status.'+status)]))
       control.onpointerenter=()=>this.point(rule)
       control.onpointerleave=()=>this.point()
       this.tips.append(control)
     }
+    this.turned.clear()
   }
   private showCard() {
     if(!this.card.gone)return
@@ -694,6 +700,7 @@ export class LevelScreen implements Screen {
     this.properties.replaceChildren(el('h2','',[t(this.apertureMode?'opening.mode':'property.title')]),...content,away)
   }
   private openNotes(id?:string, tab?:string) {
+    playEffect('page')
     if(id)this.mark(id)
     const dialog=notebook(this.stage,Object.values(rules),this.level.rules,id,(rule,place)=>this.pin(rule,place),rule=>this.mark(rule),tab)
     dialog.addEventListener('close',()=>{if(this.markedRule&&!this.session.results[this.markedRule]?.pass)this.point(this.markedRule,2600)},{once:true})
@@ -795,6 +802,7 @@ export class LevelScreen implements Screen {
     const result=this.session.submit()
     if(result.pass)this.actions.solution?.(this.session)
     if(result.pass&&!this.actions.solution){this.complete(before);return}
+    if(!result.pass)playEffect('rejected')
     const groups=this.level.rules.map(id=>{
       const pass=this.session.results[id].pass
       const text=t('rule.'+id+(pass?'.good':'.bad'))+'　'+t(pass?'status.good':'status.bad')
@@ -888,13 +896,11 @@ export class LevelScreen implements Screen {
     ])
     const dialog=modal(this.stage,'pause.title',menu,'pause')
   }
-  private celebrate(effect:string) {
-    const node=el('div','fortune-effect',Array.from({length:12},(_,i)=>{
-      const chip=el('span','',[effect==='fortune'?'▧':'✧'])
-      chip.style.setProperty('--i',String(i))
-      return chip
-    }))
-    this.root.append(node)
-    window.setTimeout(()=>node.remove(),1250)
+  /** What the rules say to the last move: one chime for the good, one dull note for the bad. */
+  private answer() {
+    const turned=[...this.turned],results=this.session.results,good=turned.filter(id=>results[id]?.pass)
+    if(good.some(id=>id in effects.rules)){playEffect('fortune');windfall(this.root)}
+    else if(good.length)playEffect('good',Object.values(results).filter(result=>result.pass).length-1)
+    if(good.length<turned.length)playEffect('bad')
   }
 }

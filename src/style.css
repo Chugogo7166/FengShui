@@ -41,9 +41,6 @@ button.danger{color:var(--red);border-color:#b75848}
 .result-rule{display:block}
 .approval{color:#a73f2e;border:4px double currentColor;padding:5px 15px;border-radius:7px;transform:rotate(-9deg);animation:stamp .35s ease}
 @keyframes stamp{from{scale:1.9;opacity:.16}to{scale:1;opacity:1}}
-.fortune-effect{position:absolute;inset:0;pointer-events:none}
-.fortune-effect span{position:absolute;left:calc(440px + (var(--i) * 57px));top:0;color:#287c54;font-size:48px;animation:fall 1.2s ease-in both;animation-delay:calc(var(--i) * .013s)}
-@keyframes fall{from{transform:translateY(-60px) rotate(20deg)}to{transform:translateY(850px) rotate(150deg);opacity:0}}
 .app-page{background:radial-gradient(ellipse,#fff8e8,#ecd2aa);padding:50px 85px}
 .app-page>.page-bar{display:flex;align-items:center;gap:32px;border-bottom:2px solid #9f805c;margin-bottom:22px}
 .app-page h1{font-size:61px;margin:0 0 12px}

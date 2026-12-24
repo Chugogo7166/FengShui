@@ -1,7 +1,7 @@
 key	位置與字數上限	zh-Hant	zh-Hans	en
 level.home-001.title	關卡名，6 字內	一室好風水		One Good Room
 level.home-001.client	委託人，12 字內	剛搬家的小葉		Xiao Ye, who just moved in
-level.home-001.brief	委託內容，兩行	房子小小一間，沙發擺在正中央，|坐著總覺得背後涼涼的。		My place is tiny, and the sofa's smack in the middle.|Every time I sit down, I feel a chill at my back.
+level.home-001.brief	委託內容，兩行	客廳小小一間，沙發擺在正中央，|坐著總覺得背後涼涼的。		My living room is tiny, and the sofa's smack in the middle.|Every time I sit down, I feel a chill at my back.
 level.home-002.title	關卡名，6 字內	廚居有序		Kitchen in Order
 level.home-002.client	委託人，12 字內	愛下廚的阿梅		A-Mei, who loves to cook
 level.home-002.brief	委託內容，兩行	廚房我自己整理過了，|臥室卻怎麼躺都不安穩。		I've got the kitchen just the way I like it.|The bedroom's another story. I can't get comfy in there.
@@ -16,19 +16,19 @@ level.home-005.client	委託人，12 字內	愛漂亮的小莉		Xiao Li, who lov
 level.home-005.brief	委託內容，兩行	新買的立鏡好大一面，|半夜起床常被自己嚇到。		I just bought a great big standing mirror.|I get up at night and give myself a fright.
 level.home-006.title	關卡名，6 字內	安床有靠		A Bed to Lean On
 level.home-006.client	委託人，12 字內	輪班的護理師		A nurse on shifts
-level.home-006.brief	委託內容，兩行	下班只想好好睡一覺，|床頭吹風、床尾對電視，翻來翻去。		After a shift, all I want is a good sleep.|A draft at my head, a TV at my feet. I toss all night.
+level.home-006.brief	委託內容，兩行	下班只想好好睡一覺，|電視關了，黑螢幕裡還躺著一個我。		After a shift I just want to sleep.|But there's another me lying in that dark TV screen.
 level.home-007.title	關卡名，6 字內	廊道轉彎		A Turn in the Hall
 level.home-007.client	委託人，12 字內	三代同堂的阿公		Grandpa in a three-generation home
 level.home-007.brief	委託內容，兩行	走廊上兩扇門面對面，|孫子跟媳婦天天撞在一起。		I've got two doors facing each other in the hall.|My grandson and daughter-in-law collide every day.
 level.home-008.title	關卡名，6 字內	灶前留步		Room Around the Stove
 level.home-008.client	委託人，12 字內	開麵攤的老闆		A noodle stall owner
-level.home-008.brief	委託內容，兩行	收攤回家還要煮，|灶台擺在屋子正中，誰都來撞一下。		I close my stall and come home to cook some more.|My stove's in the middle. Everybody bumps into it.
+level.home-008.brief	委託內容，兩行	收攤回家還要煮，|灶台擺在那裡，誰經過都要撞一下。		After closing up I still have to cook.|With the stove where it is, everyone walks into it.
 level.home-009.title	關卡名，6 字內	客廳聚氣		A Place for Qi to Gather
 level.home-009.client	委託人，12 字內	愛請客的老周		Old Zhou, who loves to host
-level.home-009.brief	委託內容，兩行	朋友一進門就看到我躺在沙發上，|對面空蕩蕩，聊著聊著就散了。		My friends walk in and catch me sprawled on the sofa.|The other side's so bare, even the chat fizzles out.
+level.home-009.brief	委託內容，兩行	朋友一開門就對上我的沙發，|風跟著人一起灌進來，坐不久就散了。		Open the door and you're looking straight at my sofa.|The draught comes in with the guests, and nobody stays long.
 level.home-010.title	關卡名，6 字內	小宅納福		Small Home, Big Luck
 level.home-010.client	委託人，12 字內	新婚的小倆口		A newlywed couple
-level.home-010.brief	委託內容，兩行	第一個家，什麼都想放好。|師父說這間交給你驗收。		It's our first home. We want everything just so.|Your master says you get to give it the once-over.
+level.home-010.brief	委託內容，兩行	新家第一晚就沒睡好，|躺下來才發現，床上面橫著一根大樑。		We slept badly on our very first night.|Only when we lay down did we notice the big beam over the bed.
 level.home-011.title	關卡名，6 字內	屏風半掩		A Screen Half Open
 level.home-011.client	委託人，12 字內	退休的方老師		Ms. Fang, a retired teacher
 level.home-011.brief	委託內容，兩行	想在門口擺一座屏風，|三款都搬來了，不曉得留哪一座。		I'd like a screen by the front door.|I brought home three. Which one gets to stay?
@@ -43,10 +43,10 @@ level.home-014.client	委託人，12 字內	在家接案的小安		Xiao An, who 
 level.home-014.brief	委託內容，兩行	送貨的一按門鈴，|就跟我家馬桶打了照面。		Every time a delivery driver rings my bell,|the first thing they meet is my toilet.
 level.home-015.title	關卡名，6 字內	大葉退兩步		Big Leaves, Step Back
 level.home-015.client	委託人，12 字內	攝影師阿凱		A-Kai, a photographer
-level.home-015.brief	委託內容，兩行	龜背芋長得比我還快，|現在要側身才能走到沙發。		My monstera grows faster than I do.|I have to sidle past it to get to the sofa.
+level.home-015.brief	委託內容，兩行	龜背芋長得比我還快，|現在葉子都伸到走道上了。		My monstera grows faster than I do.|Now its leaves reach into the walkway.
 level.home-016.title	關卡名，6 字內	兩窗錯身		Windows Out of Step
 level.home-016.client	委託人，12 字內	夏天省電的林媽		Mrs. Lin, saving power this summer
-level.home-016.brief	委託內容，兩行	兩扇窗對開很涼快，|可是桌上的報紙每天都在飛。		I love the breeze through my two facing windows.|My newspaper takes off from the table every day.
+level.home-016.brief	委託內容，兩行	兩扇窗對開很涼快，|可是飯吃到一半，紙巾就飛走了。		With both windows open it's lovely and cool.|But halfway through dinner the napkins take off.
 level.home-017.title	關卡名，6 字內	玄關三件事		Three at the Door
 level.home-017.client	委託人，12 字內	剛退伍的阿德		A-De, fresh out of the army
 level.home-017.brief	委託內容，兩行	屏風、鞋櫃、立鏡都是朋友送的，|全擠在門口，進退兩難。		My friends gave me a screen, a shoe cabinet and a mirror.|They're all by the door. I can barely get in or out.
@@ -61,7 +61,7 @@ level.home-020.client	委託人，12 字內	要辦滿月酒的一家		A family w
 level.home-020.brief	委託內容，兩行	下禮拜親友都要來，|從大門到沙發，每一步都想順順的。		Next week we're hosting our baby's one-month feast.|We want a clear path from the front door to the sofa.
 level.home-021.title	關卡名，6 字內	背後的眼睛		Eyes at My Back
 level.home-021.client	委託人，12 字內	常熬夜的編輯		An editor who works late
-level.home-021.brief	委託內容，兩行	沙發後面掛著一面鏡子，|總覺得有人在看我改稿。		There's a mirror hanging behind my sofa.|I keep feeling like someone's watching me edit.
+level.home-021.brief	委託內容，兩行	沙發後面擺著一面鏡子，|總覺得有人在看我改稿。		There's a mirror behind the sofa.|It feels like someone's watching me edit.
 level.home-022.title	關卡名，6 字內	頭頂那束光		A Light Overhead
 level.home-022.client	委託人，12 字內	愛看書的阿芬		A-Fen, an avid reader
 level.home-022.brief	委託內容，兩行	裝潢師傅把射燈對準沙發，|看半小時書，頭就發燙。		The installer aimed the spotlight right at my sofa.|Half an hour into my book and my head's roasting.
@@ -73,19 +73,19 @@ level.home-024.client	委託人，12 字內	開小店的阿貴		A-Gui, who runs 
 level.home-024.brief	委託內容，兩行	聽說那個角落是財位，|我就把電視放過去，結果越看越窮。		I heard that spot was the wealth corner.|I put the TV there. The more I watch, the poorer I get.
 level.home-025.title	關卡名，6 字內	尖角退散		A Point Too Close
 level.home-025.client	委託人，12 字內	帶新生兒的爸媽		Parents with a newborn
-level.home-025.brief	委託內容，兩行	客廳有支柱子突出來，尖尖的，|剛好對著我們抱小孩的位子。		There's a pillar jutting into our living room.|Its sharp corner points right where we hold the baby.
+level.home-025.brief	委託內容，兩行	客廳有個牆角突出來，尖尖的，|剛好對著我們抱小孩的位子。		A corner of the wall juts into the living room,|pointing right at the spot where we hold the baby.
 level.home-026.title	關卡名，6 字內	綠葉當軟墊		Softened by Leaves
 level.home-026.client	委託人，12 字內	懶得裝潢的小胡		Xiao Hu, who hates renovations
-level.home-026.brief	委託內容，兩行	柱子敲不掉，也不想花大錢，|有沒有便宜又好看的辦法？		I can't knock out the pillar, and I'm on a budget.|Is there a fix that's easy on the eyes and the wallet?
+level.home-026.brief	委託內容，兩行	牆角敲不掉，也不想花大錢，|有沒有便宜又好看的辦法？		I can't knock that corner down, and I'm not spending big.|Is there something cheap and pretty that works?
 level.home-027.title	關卡名，6 字內	後有靠前有景		A Wall and a View
 level.home-027.client	委託人，12 字內	下棋的兩兄弟		Two brothers who play chess
 level.home-027.brief	委託內容，兩行	一人要靠山，一人要看景，|為了沙發怎麼擺，吵了三天。		I want a wall at my back. My brother wants a view.|We've spent three days arguing over the sofa.
 level.home-028.title	關卡名，6 字內	鏡子搬家記		The Mirror Moves
 level.home-028.client	委託人，12 字內	跳舞的小婷		Xiao Ting, a dancer
-level.home-028.brief	委託內容，兩行	練舞要用鏡子，|但它照到門、照到沙發，也照到床。		I need a mirror to practise my steps.|Mine reflects the door, the sofa and even the bed.
+level.home-028.brief	委託內容，兩行	練舞要用鏡子，|但它照到沙發，也照到床。		I need mirrors to practise my dancing.|But they catch the sofa, and the bed too.
 level.home-029.title	關卡名，6 字內	客廳大風吹		Living Room Shuffle
 level.home-029.client	委託人，12 字內	四代同堂的一家		Four generations under one roof
-level.home-029.brief	委託內容，兩行	每個人都有自己的椅子，|燈和茶几也各有各的意見。		We've each got our own chair.|The lights and coffee table have opinions of their own.
+level.home-029.brief	委託內容，兩行	一家四代搶著坐沙發，|燈又偏偏只照一個人的頭頂。		Four generations fight over one sofa,|and the lamp picks on whoever wins.
 level.home-030.title	關卡名，6 字內	坐得住的家		A Room to Linger In
 level.home-030.client	委託人，12 字內	師父的老朋友		An old friend of the master
 level.home-030.brief	委託內容，兩行	我這客廳誰都坐不久，|你師父說，讓你來試試看。		No one ever stays long in my living room.|Your master said to let you have a go.
@@ -112,13 +112,13 @@ level.home-037.client	委託人，12 字內	做便當的媽媽		A mum who packs 
 level.home-037.brief	委託內容，兩行	每天五個便當，|水槽、爐灶、冰箱之間跑來跑去。		I pack five lunchboxes every day.|I do laps between the sink, the stove and the fridge.
 level.home-038.title	關卡名，6 字內	老灶新家		Old Stove, New Home
 level.home-038.client	委託人，12 字內	懷念柴火的阿伯		An uncle who misses wood fires
-level.home-038.brief	委託內容，兩行	我的灶搬了三次家，|每次都有人說位置不對。		My stove has moved house three times.|Every time, someone says I've put it in the wrong spot.
+level.home-038.brief	委託內容，兩行	我的灶搬了三次家，|現在大門一開，頭一個看到的就是它。		My stove has moved house three times.|Now it's the first thing you see when the front door opens.
 level.home-039.title	關卡名，6 字內	飯香留得住		The Scent of Dinner
 level.home-039.client	委託人，12 字內	試菜的廚師		A chef testing recipes
-level.home-039.brief	委託內容，兩行	這間要拿來試新菜，|火候差一點，味道就差很多。		I'm going to try out new dishes in here.|If my flame's a little off, the whole dish tastes off.
+level.home-039.brief	委託內容，兩行	這間要拿來試新菜，|可是炒菜一抬頭，就撞到吊櫃。		This is where I'll try out new dishes.|But every time I look up from the stove, I hit the cabinet.
 level.home-040.title	關卡名，6 字內	灶王爺點頭		The Stove God's Nod
 level.home-040.client	委託人，12 字內	準備過年的一家		A family preparing for New Year
-level.home-040.brief	委託內容，兩行	年夜飯要開十道菜，|請先讓灶王爺滿意。		We've got ten dishes to make for New Year's Eve.|Could we get the Stove God's blessing first?
+level.home-040.brief	委託內容，兩行	年夜飯要開十道菜，|灶和水槽卻先吵起來了。		We're cooking ten dishes for New Year's Eve,|but the stove and the sink are already fighting.
 level.home-041.title	關卡名，6 字內	枕邊太吵		A Noisy Pillow
 level.home-041.client	委託人，12 字內	淺眠的小雯		Xiao Wen, a light sleeper
 level.home-041.brief	委託內容，兩行	床頭牆後面就是浴室，|半夜水管一響，我就醒了。		The bathroom's just behind my headboard wall.|One clank from the pipes at night and I'm wide awake.
@@ -130,25 +130,25 @@ level.home-043.client	委託人，12 字內	準備出嫁的姊姊		A bride-to-be
 level.home-043.brief	委託內容，兩行	化妝的時候，冷氣一直吹頭頂，|眉毛怎麼畫都歪一邊。		The AC blows on my head at the dressing table.|Every time I draw my brows, one goes sideways.
 level.home-044.title	關卡名，6 字內	櫃門打得開		Room to Open
 level.home-044.client	委託人，12 字內	衣服很多的小曼		Xiao Man, who loves clothes
-level.home-044.brief	委託內容，兩行	衣櫃前面堆滿箱子，|要拿一件外套，得先搬五分鐘。		I've piled boxes in front of my wardrobe.|It takes five minutes of lifting to get one coat.
+level.home-044.brief	委託內容，兩行	衣服多到滿出來，|要拿一件外套，得先搬五分鐘。		I have more clothes than wardrobe.|Getting one coat out takes five minutes of moving things.
 level.home-045.title	關卡名，6 字內	左高右低		High Left, Low Right
 level.home-045.client	委託人，12 字內	練太極的師兄		A fellow tai chi student
 level.home-045.brief	委託內容，兩行	師父教我左青龍、右白虎，|可是衣櫃站錯邊了。		I learned: Azure Dragon left, White Tiger right.|My wardrobe seems to have picked the wrong team.
 level.home-046.title	關卡名，6 字內	睡前收起香花		Lilies After Lights Out
 level.home-046.client	委託人，12 字內	開花店的老闆娘		A florist who owns her shop
-level.home-046.brief	委託內容，兩行	賣剩的百合都放在床邊，|香是很香，早上起來頭好重。		I put my unsold lilies by the bed.|They smell lovely. I wake up with a head full of lead.
+level.home-046.brief	委託內容，兩行	賣剩的百合都帶回房間，|香是很香，早上起來頭好重。		Leftover lilies come home to my bedroom.|They smell lovely, but I wake up with a heavy head.
 level.home-047.title	關卡名，6 字內	兩個人的房間		A Room for Two
 level.home-047.client	委託人，12 字內	結婚二十年的夫妻		A couple married twenty years
 level.home-047.brief	委託內容，兩行	一個怕吵，一個怕冷，|床已經搬過八次了。		I hate noise and my partner hates the cold.|We've moved the bed eight times already.
 level.home-048.title	關卡名，6 字內	小房間大衣櫃		Small Room, Big Wardrobe
 level.home-048.client	委託人，12 字內	剛上小學的弟弟		A boy who's just started school
-level.home-048.brief	委託內容，兩行	我有自己的房間了！|可是門打開只看得到衣櫃。		I've got my very own room!|When I open the door, all I can see is the wardrobe.
+level.home-048.brief	委託內容，兩行	我有自己的房間了！|可是門一打開，就直直對著我的床。		I have my own room now!|But the door opens straight at my bed.
 level.home-049.title	關卡名，6 字內	一覺到天亮		A Good Day's Sleep
 level.home-049.client	委託人，12 字內	失眠的司機大哥		A driver who can't sleep
-level.home-049.brief	委託內容，兩行	開夜車的人白天要睡覺，|光、風、聲音，一樣都不能多。		I drive nights, so I need to sleep in the daytime.|Go easy on the light, the drafts and the noise.
+level.home-049.brief	委託內容，兩行	開夜車的人白天要睡覺，|床頭空空的，一點聲音就醒。		I drive nights and sleep by day.|There's nothing solid behind my head, and every sound wakes me.
 level.home-050.title	關卡名，6 字內	臥室總驗		The Bedroom Check
 level.home-050.client	委託人，12 字內	師母		The master's wife
-level.home-050.brief	委託內容，兩行	老頭子說這房間沒問題，|我不信，你來看看。		My old man says there's nothing wrong with this room.|I don't buy it. Come take a look.
+level.home-050.brief	委託內容，兩行	老頭子說這房間沒問題，|那床上面那根樑，是看我不順眼？		The old man says this room is fine.|So is that beam over the bed just glaring at me for fun?
 level.home-051.title	關卡名，6 字內	衛浴讓中宮		The Bathroom Steps Aside
 level.home-051.client	委託人，12 字內	買到怪格局的小夫妻		Newlyweds with an odd layout
 level.home-051.brief	委託內容，兩行	浴室蓋在屋子正中央，|馬桶就像坐在寶座上。		Our bathroom's smack in the middle of the house.|Our toilet looks like it's holding court.
@@ -160,7 +160,7 @@ level.home-053.client	委託人，12 字內	潮濕公寓的屋主		An owner of a
 level.home-053.brief	委託內容，兩行	淋浴間隔壁就是爐灶，|牆壁一年要刷三次。		My shower is right next to the stove.|I have to paint that wall three times a year.
 level.home-054.title	關卡名，6 字內	浴室門前空		A Clear Way to the Bath
 level.home-054.client	委託人，12 字內	東西捨不得丟的姑姑		An aunt who keeps everything
-level.home-054.brief	委託內容，兩行	鞋櫃、紙箱全堆在浴室門口，|晚上起來都用跳的。		I've piled boxes and a shoe cabinet by the bathroom.|At night I have to hop my way in.
+level.home-054.brief	委託內容，兩行	紙箱越堆越高，堆到浴室門口了，|晚上起來都用跳的。		The boxes have piled up all the way to the bathroom door.|At night I have to hop.
 level.home-055.title	關卡名，6 字內	洗手台轉個身		A Turn for the Sink
 level.home-055.client	委託人，12 字內	雙薪家庭的早晨		A couple who both work
 level.home-055.brief	委託內容，兩行	兩個人搶一個洗手台，|前面還塞不下一個人。		We both race for the same bathroom sink every morning.|There's barely room for one of us to stand there.
@@ -169,16 +169,16 @@ level.home-056.client	委託人，12 字內	愛泡澡的爺爺		Grandpa, who lov
 level.home-056.brief	委託內容，兩行	我泡澡，老伴煮湯，|中間那道牆又濕又熱。		I take a bath while my wife makes soup.|The wall between us gets hot and damp.
 level.home-057.title	關卡名，6 字內	浴室不迷路		A Clear Path to the Bath
 level.home-057.client	委託人，12 字內	帶爸媽同住的女兒		A daughter living with her parents
-level.home-057.brief	委託內容，兩行	爸爸眼睛不好，|去浴室的路要乾乾淨淨。		My dad doesn't see very well.|I need a clear path to the bathroom for him.
+level.home-057.brief	委託內容，兩行	爸爸眼睛不好，|一進門就被箱子絆到腳。		Dad's eyesight is poor.|He trips over the boxes the moment he walks in.
 level.home-058.title	關卡名，6 字內	三扇門的難題		The Three-Door Puzzle
-level.home-058.client	委託人，12 字內	隔成三間的老屋		Residents of a subdivided old house
-level.home-058.brief	委託內容，兩行	三扇門排成一排，|開錯一扇就要說抱歉。		We've got three doors in a row.|I pick the wrong one and out comes my best 'Sorry!'
+level.home-058.client	委託人，12 字內	老屋的三位房客		Three tenants in an old house
+level.home-058.brief	委託內容，兩行	廚房門對著廁所門，|開錯一扇就要說抱歉。		The kitchen door faces the bathroom door.|Open the wrong one and you owe someone an apology.
 level.home-059.title	關卡名，6 字內	水氣出得去		Let the Steam Out
-level.home-059.client	委託人，12 字內	整修中的民宿		An innkeeper renovating the place
-level.home-059.brief	委託內容，兩行	客人都說浴室很漂亮，|就是走到哪裡都濕濕的。		My guests all say the bathroom is beautiful.|They also say they can't take a dry step in it.
+level.home-059.client	委託人，12 字內	整修民宿的老闆		A guesthouse owner, mid-renovation
+level.home-059.brief	委託內容，兩行	客人都說浴室很漂亮，|就是門口擋著東西，要側身才進得去。		Guests love the bathroom.|If they can squeeze past what's blocking the door.
 level.home-060.title	關卡名，6 字內	乾濕總驗		The Wet-and-Dry Check
 level.home-060.client	委託人，12 字內	水電行老闆		A plumbing shop owner
-level.home-060.brief	委託內容，兩行	管線我來接，位置你來定。|定錯了，牆可是要重打。		I'll hook up the pipes. You tell me where they go.|Get it wrong and I'm opening up the wall again.
+level.home-060.brief	委託內容，兩行	管線我來接，位置你來定。|淋浴隔壁就是爐灶，這牆我可不敢保固。		I'll do the pipes, you pick the spots.|With the shower right behind the stove, I can't guarantee that wall.
 level.home-061.title	關卡名，6 字內	背門不專心		What's Behind Me?
 level.home-061.client	委託人，12 字內	準備國考的阿哲		A-Zhe, studying for the civil exam
 level.home-061.brief	委託內容，兩行	書桌背對著門，|每次有人經過，我就回頭一次。		My back's to the door when I sit at my desk.|Every time someone goes by, I turn around.
@@ -196,19 +196,19 @@ level.home-065.client	委託人，12 字內	寫程式的小傑		Xiao Jie, a prog
 level.home-065.brief	委託內容，兩行	頭頂一根大樑，|程式跑不動，都怪它。		I've got a big beam over my head.|My code won't run. I'm blaming the beam.
 level.home-066.title	關卡名，6 字內	書香滿牆		A Wall of Books
 level.home-066.client	委託人，12 字內	收藏舊書的店長		A shopkeeper who collects old books
-level.home-066.brief	委託內容，兩行	書比人還高，|總得留個地方給人坐。		My books are stacked taller than I am.|I suppose I should leave somewhere to sit.
+level.home-066.brief	委託內容，兩行	書比人還高，|坐下來卻總覺得背後有客人要進門。		The books are taller than I am.|But when I sit down, I keep feeling someone's about to walk in behind me.
 level.home-067.title	關卡名，6 字內	在家上班		My Three-Stop Commute
 level.home-067.client	委託人，12 字內	三個月沒出門的工程師		An engineer home for three months
-level.home-067.brief	委託內容，兩行	客廳、書桌、馬桶，|我一天的行程就這三站。		My living room, my desk, my toilet.|That's my whole commute for the day.
+level.home-067.brief	委託內容，兩行	在家上班三個月，|每次開會，隔牆都有人沖水。		Three months of working from home.|In every meeting, someone flushes next door.
 level.home-068.title	關卡名，6 字內	姊弟共用		A Study for Two
 level.home-068.client	委託人，12 字內	國中雙胞胎		Twins in middle school
-level.home-068.brief	委託內容，兩行	一個要靠牆，一個要靠窗，|結果誰也沒在念書。		I want the wall and my twin wants the window.|We've managed to do precisely zero studying.
+level.home-068.brief	委託內容，兩行	兩個人輪流用一張書桌，|誰坐都一樣，門一開就嚇一跳。		We take turns at one desk.|Whoever sits there jumps every time the door opens.
 level.home-069.title	關卡名，6 字內	狀元及第		Top of the Class
 level.home-069.client	委託人，12 字內	陪考的媽媽		A mum on exam duty
-level.home-069.brief	委託內容，兩行	再三個月就要大考，|書房你幫我看緊一點。		My kid's big exam is three months away.|Can you give the study an extra careful look?
+level.home-069.brief	委託內容，兩行	再三個月就要大考，|孩子背對著門，念一頁回頭三次。		Three months until the big exam.|My kid sits with their back to the door and looks round three times a page.
 level.home-070.title	關卡名，6 字內	書房總驗		The Study Check
 level.home-070.client	委託人，12 字內	師父的師兄		The master's senior fellow student
-level.home-070.brief	委託內容，兩行	聽說師弟收了個徒弟，|書桌擺得好，我才認你。		I hear my junior took on an apprentice.|Show me you can place a desk and I'll call you one.
+level.home-070.brief	委託內容，兩行	聽說師弟收了個徒弟，|那張壓在樑下的書桌，你敢不敢坐？		I hear my junior took on an apprentice.|Would you dare sit at that desk under the beam?
 level.home-071.title	關卡名，6 字內	飯桌別見廁		An Awkward Dinner View
 level.home-071.client	委託人，12 字內	每天一起吃晚飯的一家		A family who dine together nightly
 level.home-071.brief	委託內容，兩行	坐在我那個位子，|一抬頭就是廁所門。		I've got my usual seat at dinner.|I look up and there's the bathroom door.
@@ -217,10 +217,10 @@ level.home-072.client	委託人，12 字內	愛燭光的情侶		A couple who lov
 level.home-072.brief	委託內容，兩行	吊燈長得像一排蠟燭，|婆婆來吃飯，都不敢抬頭。		Our pendant light looks like a row of candles.|When Mum comes for dinner, she won't look up.
 level.home-073.title	關卡名，6 字內	角尖不上桌		A Point at the Table
 level.home-073.client	委託人，12 字內	孩子剛學走的家庭		Parents of a new walker
-level.home-073.brief	委託內容，兩行	柱子的尖角對著餐桌，|誰坐那邊誰就吃不下。		Our pillar points its sharp corner at the table.|Whoever sits in its sights loses their appetite.
+level.home-073.brief	委託內容，兩行	牆角尖尖的，對著餐桌，|誰坐那邊誰就吃不下。		The sharp corner of the wall points at the dining table.|Whoever sits there loses their appetite.
 level.home-074.title	關卡名，6 字內	灶邊那支角		A Point at the Stove
 level.home-074.client	委託人，12 字內	接手老屋的阿惠		A-Hui, who took over an old house
-level.home-074.brief	委託內容，兩行	廚房多出一支怪柱子，|尖尖地指著我的爐灶。		I've got a funny pillar jutting into my kitchen.|It points its sharp end right at my stove.
+level.home-074.brief	委託內容，兩行	廚房有個牆角突出來，|尖尖地指著我的爐灶。		A corner juts out in the kitchen,|pointing right at my stove.
 level.home-075.title	關卡名，6 字內	刀不見客		Knives out of Sight
 level.home-075.client	委託人，12 字內	日本料理師傅		A chef of Japanese cuisine
 level.home-075.brief	委託內容，兩行	我的刀都很漂亮，|可是客人一進門就往後退。		I'm quite proud of my knives.|My guests take a step back the moment they see them.
@@ -229,16 +229,16 @@ level.home-076.client	委託人，12 字內	陽台農夫小米		Xiao Mi, a balco
 level.home-076.brief	委託內容，兩行	盆栽放在爐灶旁邊最方便，|只是羅勒都變成乾燥香料。		I keep my potted herbs right by the stove.|My basil has gone and dried itself for me.
 level.home-077.title	關卡名，6 字內	神明先開飯		The Gods Dine First
 level.home-077.client	委託人，12 字內	逢年過節拜拜的阿嬤		Grandma, who prays on holidays
-level.home-077.brief	委託內容，兩行	供桌跟餐桌靠在一起，|拜完直接坐下來，好像怪怪的。		My altar table is right up against the dining table.|I finish my prayers and sit right down. It feels odd.
+level.home-077.brief	委託內容，兩行	拜完直接坐下來吃飯，|神明就在對面看著，誰敢先夾菜。		After praying we sit right down to eat.|With the gods watching from across the room, who dares take the first bite?
 level.home-078.title	關卡名，6 字內	圍爐		Around the Hot Pot
 level.home-078.client	委託人，12 字內	從外地回來的兄弟		Two brothers home for New Year
-level.home-078.brief	委託內容，兩行	一年就圍這麼一次爐，|別讓柱子和吊燈掃了興。		We only gather around the hot pot once a year.|I hope the pillar and pendant light won't spoil it.
+level.home-078.brief	委託內容，兩行	一年就圍這麼一次爐，|頭上那盞燈長得像一排白蠟燭。		We only gather for hotpot once a year.|And that lamp looks like a row of white candles.
 level.home-079.title	關卡名，6 字內	深夜食堂		The Late-Night Kitchen
 level.home-079.client	委託人，12 字內	只開晚上的小館		A cook who opens only at night
-level.home-079.brief	委託內容，兩行	座位不多，火很近，|每一格都要算準。		I've got a few seats and the flame is right there.|I need to make every square count.
+level.home-079.brief	委託內容，兩行	座位不多，每一格都要算準，|偏偏有個牆角，尖尖地對著我的灶。		There aren't many seats, so every tile counts.|And there's a sharp corner aimed right at my stove.
 level.home-080.title	關卡名，6 字內	餐廚總驗		The Kitchen Check
 level.home-080.client	委託人，12 字內	吃遍全台的美食家		A foodie who's eaten across Taiwan
-level.home-080.brief	委託內容，兩行	我不看菜單，先看灶。|再來看我坐在哪裡。		I look at the stove before I even open the menu.|Then I see where I'm meant to sit.
+level.home-080.brief	委託內容，兩行	我不看菜單，先看位子。|坐下來正對廁所門，這頓怎麼吃？		I don't read the menu, I look at my seat.|Facing the bathroom door? How am I meant to eat?
 level.home-081.title	關卡名，6 字內	魚缸不當靠背		A Watery Backrest
 level.home-081.client	委託人，12 字內	養錦鯉的先生		A man who keeps koi
 level.home-081.brief	委託內容，兩行	沙發後面放魚缸，很氣派，|但我每次都不敢往後靠。		I put a fish tank behind the sofa. It looks grand.|I can't bring myself to lean back, though.
@@ -250,70 +250,70 @@ level.home-083.client	委託人，12 字內	信仰虔誠的陳太太		Mrs. Chen,
 level.home-083.brief	委託內容，兩行	神龕下面剛好有空位，|我就把魚缸塞進去了。		I spotted a gap beneath my shrine.|So naturally, I squeezed my fish tank in there.
 level.home-084.title	關卡名，6 字內	魚與電視		Fish and the Big Game
 level.home-084.client	委託人，12 字內	愛看球賽的爸爸		A dad who loves watching sports
-level.home-084.brief	委託內容，兩行	魚缸和電視擠在同一面牆，|水聲比轉播還大。		My fish tank and TV are crammed against the same wall.|I can hear the water over the commentary.
+level.home-084.brief	委託內容，兩行	魚缸跟電視排在同一面牆，|水聲比轉播還大。		The fish tank and the TV share one wall.|The bubbling drowns out the commentary.
 level.home-085.title	關卡名，6 字內	供桌靠實牆		A Wall for the Altar Table
 level.home-085.client	委託人，12 字內	搬新家的林家		The Lins, who just moved in
-level.home-085.brief	委託內容，兩行	供桌該放哪裡，|長輩說了三種答案。		I asked where our altar table ought to go.|My elders gave me three different answers.
+level.home-085.brief	委託內容，兩行	供桌才剛擺好，|三位長輩就搖了三次頭。		We'd only just set up the altar|when three elders shook their heads, three times each.
 level.home-086.title	關卡名，6 字內	安神位		A Home for the Gods
 level.home-086.client	委託人，12 字內	守著老厝的叔公		A great-uncle in the family home
-level.home-086.brief	委託內容，兩行	祖先跟神明都要安好，|子孫才坐得安心。		I want our ancestors and gods to be settled here.|Then the rest of us can sit easy.
+level.home-086.brief	委託內容，兩行	神明請回來半年了，|位子還是坐不安穩。		We brought the gods home six months ago.|They still don't sit right.
 level.home-087.title	關卡名，6 字內	水往哪裡流		Where Does the Water Go?
 level.home-087.client	委託人，12 字內	投資失利的老闆		A boss whose investment went sour
-level.home-087.brief	委託內容，兩行	有人叫我養魚，有人叫我別養，|魚缸已經搬了五次。		I've been told to keep fish and told to give them up.|I've moved the tank five times already.
+level.home-087.brief	委託內容，兩行	有人叫我養魚，有人叫我別養，|搬了五次，現在搬到沙發後面。		Some say keep fish, some say don't.|It's moved five times. Now it's behind the sofa.
 level.home-088.title	關卡名，6 字內	香火與茶香		Tea and Incense
 level.home-088.client	委託人，12 字內	開茶行的阿伯		An uncle who runs a tea shop
-level.home-088.brief	委託內容，兩行	客人進門先聞茶，再聞香，|兩樣都不能亂。		My guests smell the tea first, then the incense.|I want both scents right where they belong.
+level.home-088.brief	委託內容，兩行	客人進門先聞茶，再聞香，|可是茶几擠成那樣，腿都伸不開。		Guests smell the tea first, then the incense.|But the coffee table's so close, nobody can stretch their legs.
 level.home-089.title	關卡名，6 字內	魚躍龍門		The Dragon Gate Leap
 level.home-089.client	委託人，12 字內	等放榜的一家		A family awaiting exam results
-level.home-089.brief	委託內容，兩行	魚要活、神要靜、書要念，|全都擠在一間屋裡。		We've got fish to keep alive, gods to keep at peace,|and exams to study for. All under one roof.
+level.home-089.brief	委託內容，兩行	魚要活、神要靜、書要念，|偏偏書桌孤零零擺在中間。		The fish need care, the gods need quiet, and the books need reading.|Yet the desk stands all alone in the middle.
 level.home-090.title	關卡名，6 字內	神水總驗		The Shrine and Water Check
 level.home-090.client	委託人，12 字內	廟口的香燭店老闆		A temple incense shop owner
-level.home-090.brief	委託內容，兩行	神明不說話，魚也不說話，|就看你怎麼擺。		I get no opinions from the gods or the fish.|Let's see where you put them.
-level.home-091.title	關卡名，6 字內	重回小套房		Back to the Little Flat
+level.home-090.brief	委託內容，兩行	神明不說話，魚也不說話，|可是牠們一上一下，我看了都緊張。		The gods say nothing. The fish say nothing.|But one sits right below the other, and it makes me nervous.
+level.home-091.title	關卡名，6 字內	小葉又來了		Xiao Ye Is Back
 level.home-091.client	委託人，12 字內	還是那個小葉		Xiao Ye, back again
-level.home-091.brief	委託內容，兩行	我換了大一點的家具，|結果又回到從前那樣。		I traded up to slightly bigger furniture.|And here I am, right back where I started.
+level.home-091.brief	委託內容，兩行	上次多虧你。這次換茶几鬧脾氣，|坐在沙發上，腳都沒地方放。		You saved me last time. Now the coffee table's acting up.|I sit on the sofa and there's nowhere to put my feet.
 level.home-092.title	關卡名，6 字內	老屋翻新		An Old House Made New
 level.home-092.client	委託人，12 字內	繼承祖厝的孫女		A granddaughter who inherited a home
-level.home-092.brief	委託內容，兩行	爺爺留下的房子，|我想住得像自己的家。		Grandpa left me his house.|I'd like to feel at home in it, in my own way.
+level.home-092.brief	委託內容，兩行	爺爺的房子，奶奶的梳妝台，|那面鏡子對著的地方，我越看越毛。		Grandpa's house, Grandma's dressing table.|I don't like what that mirror is looking at.
 level.home-093.title	關卡名，6 字內	三代同屋簷		Three Under One Roof
 level.home-093.client	委託人，12 字內	孫子滿月的張家		The Zhangs, with a month-old baby
-level.home-093.brief	委託內容，兩行	爺爺怕吵，奶奶怕暗，|寶寶什麼都怕。		Grandpa hates noise, and Grandma hates the dark.|Our baby is scared of just about everything.
+level.home-093.brief	委託內容，兩行	三代人住一起，兩扇門對著開，|半夜抱著寶寶，差點撞上爺爺。		Three generations, and two doors facing each other.|Carrying the baby at night, I nearly ran into Grandpa.
 level.home-094.title	關卡名，6 字內	一人一貓		One Person, One Cat
 level.home-094.client	委託人，12 字內	不婚的插畫家		An illustrator happily single
-level.home-094.brief	委託內容，兩行	貓睡哪裡，我就坐哪裡，|家具只好自己想辦法。		I sit wherever my cat decides to sleep.|The furniture can fend for itself.
+level.home-094.brief	委託內容，兩行	貓睡哪裡，我就坐哪裡，|只是茶几擋著，我跟貓都伸不直腳。		Wherever the cat sleeps, I sit.|But with that coffee table, neither of us can stretch out.
 level.home-095.title	關卡名，6 字內	民宿開張		The Guesthouse Opens
 level.home-095.client	委託人，12 字內	返鄉的兩姊妹		Two sisters back in their hometown
-level.home-095.brief	委託內容，兩行	下個月第一組客人就要來，|房間、浴室、早餐都要像樣。		Our first guests arrive next month.|Rooms, bathrooms, breakfast. I want it all just right.
+level.home-095.brief	委託內容，兩行	下個月第一組客人就要來，|早餐桌一抬頭，卻看到廁所門。		Our first guests arrive next month.|And from the breakfast table you look straight at the bathroom door.
 level.home-096.title	關卡名，6 字內	退休好日子		Quiet Days at Last
 level.home-096.client	委託人，12 字內	當了一輩子警察的伯伯		A lifelong cop, now retired
 level.home-096.brief	委託內容，兩行	坐要看得到門，睡要聽不到水，|其他的隨便你。		I want to see the door and sleep without hearing pipes.|The rest is up to you.
 level.home-097.title	關卡名，6 字內	書香食堂		Books and Supper
 level.home-097.client	委託人，12 字內	白天教書晚上煮飯的夫妻		Teachers by day, cooks by night
-level.home-097.brief	委託內容，兩行	一張書桌，一口灶，|兩個人都不想讓。		We've got one desk and one stove.|Neither of us wants to give an inch.
+level.home-097.brief	委託內容，兩行	一張書桌，一口灶，|偏偏有個牆角，硬是對著我的鍋子。		One desk, one stove.|And a corner of the wall that insists on pointing at my wok.
 level.home-098.title	關卡名，6 字內	大宅小事		A Big House, a Small Clue
 level.home-098.client	委託人，12 字內	管家老何		Old He, the housekeeper
-level.home-098.brief	委託內容，兩行	老爺只說「哪裡怪怪的」，|我找了三天，找不出來。		My employer just said, 'Something feels off.'|I've looked for three days. I'm still stumped.
+level.home-098.brief	委託內容，兩行	老爺說一坐下就不自在，|我找了三天，只差沒搬開沙發。		The old master can't relax when he sits down.|I've searched for three days. I've done everything but move the sofa.
 level.home-099.title	關卡名，6 字內	師父的家		The Master's Home
 level.home-099.client	委託人，12 字內	師父		The master
-level.home-099.brief	委託內容，兩行	我自己家的風水，|從來沒人敢說話。你說說看。		I've never had anyone dare speak up about my own|feng shui. Go on, tell me what you think.
+level.home-099.brief	委託內容，兩行	我自己家的風水，沒人敢說話。|徒弟，你來沙發坐坐，頭頂燙不燙？		Nobody dares comment on my own home.|Sit on the sofa, apprentice. Is your head getting warm?
 level.home-100.title	關卡名，6 字內	出師		A Key of Your Own
 level.home-100.client	委託人，12 字內	你自己		You
-level.home-100.brief	委託內容，兩行	師父把鑰匙交給你。|這一次，是你的家。		My master handed me the keys.|This time, it's my home.
+level.home-100.brief	委託內容，兩行	師父把鑰匙交給你。|門一開，風就從屋裡直直穿過去。		Your master hands you the key.|You open the door, and the wind runs straight through the house.
 level.sample-001.title	示範作品名	鋼琴搬來了		Here Comes the Piano
 level.sample-001.client	委託人	學琴的小雨		Xiao Yu, who's learning to play
-level.sample-001.brief	委託信	外婆把鋼琴送給我，|搬進來以後，哪裡都卡卡的。		Grandma gave me her piano.|Since it moved in, nothing fits.
+level.sample-001.brief	委託信	為了放鋼琴，沙發只好讓位，|現在坐著，背後都空空的。		The sofa had to make way for the piano.|Now there's nothing behind my back when I sit.
 level.sample-002.title	示範作品名	貓說了算		The Cat Decides
 level.sample-002.client	委託人	三隻貓的室友		Roommate of three cats
-level.sample-002.brief	委託信	貓跳台不能動，|剩下的你看著辦。		The cat tree stays where it is.|The rest is up to you.
+level.sample-002.brief	委託信	貓都躲到跳台上去了。|大門一開，風就從窗戶直直穿出去。		The cats have all fled up their tree.|Open the front door and the wind runs straight out the window.
 level.sample-003.title	示範作品名	夜貓子的房間		Night Owl's Room
 level.sample-003.client	委託人	凌晨才睡的編劇		A writer who sleeps at dawn
 level.sample-003.brief	委託信	半夜寫完稿回頭一看，|鏡子裡有個人，嚇死我。		I finish a script, turn around,|and someone's staring at me from the mirror.
 level.sample-004.title	示範作品名	小廚房大野心		Big Dreams, Tiny Kitchen
 level.sample-004.client	委託人	想開甜點店的室友		A roommate with bakery plans
-level.sample-004.brief	委託信	烤箱、流理台、冰箱，|每一樣都想站在正中間。		Oven, counter, fridge.|Each of them wants the middle of the room.
+level.sample-004.brief	委託信	爐子和水槽，|每一樣都想站在正中間。		The stove and the sink:|each of them wants the middle of the room.
 level.sample-005.title	示範作品名	鞋子比人多		More Shoes Than People
 level.sample-005.client	委託人	收藏球鞋的阿翔		A-Xiang, who collects sneakers
 level.sample-005.brief	委託信	我知道玄關很擠，|可是每一雙我都有在穿。		I know the entryway is packed.|But I do wear every pair.
 level.sample-006.title	示範作品名	一個人的豪宅		Mansion for One
 level.sample-006.client	委託人	中了發票的鄰居		The neighbour who won the lottery
-level.sample-006.brief	委託信	房間太多，家具太少，|晚上起床會迷路。		Too many rooms, too little furniture.|I get lost on the way to the bathroom.
+level.sample-006.brief	委託信	房子大到有回音，|門一開，風從這頭吹到那頭。		The place is so big it echoes.|Open the door and the wind blows from one end to the other.

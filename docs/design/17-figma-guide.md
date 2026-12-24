@@ -108,12 +108,10 @@ npm ci
 | S03 關卡列表 | `S03.back`、`S03.heading`、`S03.book`、`S03.tabs` |
 | S04 關卡 | `S04.tips`、`S04.tools`、`S04.properties`、`S04.notebook`、`S04.submit`、`S04.tray` |
 | S04 送審未過 | `S04.review.heading`、`S04.review.close`、`S04.review.content`、`S04.review.checks`、`S04.review.edit` |
-| S04 委託完成 | `S04.complete.heading`、`S04.complete.close`、`S04.complete.content`、`result.paper`、`result.confetti`、`result.catTop`、`result.dog`、`result.catRight`、`result.level`、`result.title`、`result.stamp`、`result.reward`、`result.charm`、`result.charmGain`、`result.charmHeld`、`result.divider`、`result.coins`、`result.coinsGain`、`result.coinsHeld`、`result.actions`、`result.mainMenu`、`result.restart`、`result.next` |
+| S04 委託完成 | `S04.complete.heading`、`S04.complete.close`、`S04.complete.content`、`result.paper`、`result.confetti`、`result.catTop`、`result.dog`、`result.catRight`、`result.level`、`result.title`、`result.stamp`、`result.reward`、`result.prize`、`result.gain`、`result.held`、`result.actions`、`result.mainMenu`、`result.restart`、`result.next` |
 | S05 學徒筆記 | `S05.heading`、`S05.close`、`S05.content`、`S05.pages`、`S05.tabs`、`S05.pin` |
 | S06 遊戲選單 | `S06.heading`、`S06.close`、`S06.content`、`S06.resume`、`S06.howto`、`S06.settings`、`S06.restart`、`S06.mainMenu`、`S06.quit` |
 | S07 說明、S08 設定、S09 製作誌 | 各有 `.heading`、`.close`、`.content` |
-| S10 社群、S11 探索 | 各有 `.header`、`.content`、`.commands1`、`.commands2` |
-| S12 作品詳情、S13 工坊 | 各有 `.header`、`.content` |
 | S14 關卡編輯器 | `S14.header`、`S14.commands`、`S14.workspace`、`S14.tools`、`S14.preview` |
 
 關卡中央的平面圖不在清單裡，它由程式繪製，不能在編輯器移動。清單、筆記內頁這類內容只能整區調整。
@@ -172,7 +170,7 @@ npm ci
 | 別的畫面 | 其他畫面已經有 | 後方變暗的桌面、筆記本、夾板 | 不拆，見步驟 5 |
 | 簡單線條 | 直線或純色 | 關名兩側短線、獎勵中間的直線 | Figma 畫矩形，遊戲用程式畫 |
 
-每次只出現其中一個的東西一定要分開拆。寵物每次隨機出現一隻，所以三隻各一張。跟著寵物走的小東西要留在同一張：橘貓頭上的三條線、花貓上方的葉子。
+會各自動起來的東西一定要分開拆。三隻寵物會先後探頭，所以各一張。跟著寵物走的小東西要留在同一張：橘貓頭上的三條線、花貓上方的葉子。
 
 ### 步驟 2：拆圖
 
@@ -193,21 +191,19 @@ npm ci
 
 ### 步驟 3：在 Figma 排版
 
-1. 按 `F` 建立 1920×1080 的畫框，命名 `S04 委託完成－有銅錢`。先做內容最多的狀態，其他狀態再用刪減的。
+1. 按 `F` 建立 1920×1080 的畫框，命名 `S04 委託完成－有下一關`。先做內容最多的狀態，其他狀態再用刪減的。
 2. 把原始設計圖拖進畫框，寬高設成 1920×1080，命名 `_ref.design`，不透明度調成 50%，按 `Ctrl+Shift+L` 鎖定。它只用來對位。
 3. 把拆好的 PNG 拖進來，按住 `Shift` 縮放到和底下的設計稿重合。X、Y、W、H 都取整數。
 4. 用文字圖層（`T`）重打所有文字，中文選辰宇落雁體，`+1` 和 `+100` 選 Patrick Hand。
 5. 對好後，把 `_ref.design` 按眼睛隱藏。
 
-**想直接看做好的檔案**：專案附了一個 Figma 外掛，會用遊戲現在的圖和座標建立下面五張畫框和交付註記。
+**想直接看做好的檔案**：專案附了一個 Figma 外掛，會用遊戲現在的圖和座標建立四張畫框和交付註記。
 
 1. 用 Figma 桌面版開啟有編輯權限的設計檔。
 2. 選左上角 Figma 圖示 → **Plugins** → **Development** → **Import new plugin from manifest…**，選專案裡的 `tools/figma-complete/manifest.json`。
 3. 再從 **Plugins** → **Development** 執行「FengShui S04 委託完成」。
 4. 按選檔按鈕，全選 `public/layout-art/` 裡 `complete-` 開頭的 PNG。背景參考可再選一次檔，加入 `docs/design/img/S04-level.jpg`。
 5. 按 **建立畫框**。外掛會新增一個分頁，不會改動原有內容；免費方案的分頁數用完時，會畫在目前分頁的右側。
-
-![外掛建立的畫框預覽：有銅錢、無下一關、小狗、花貓、再次通關，右下是交付註記](img/figma-guide-complete-frames.jpg)
 
 ### 步驟 4：命名
 
@@ -221,18 +217,18 @@ npm ci
 | `result.dog` | `complete-dog.png` | 231×286 |
 | `result.catRight` | `complete-cat-right.png` | 223×376 |
 | `result.stamp` | `complete-stamp.png` | 138×138 |
-| `result.charm` | `complete-charm.png` | 113×152 |
-| `result.coins` | `complete-coins.png` | 136×148 |
+| `result.prize`（官方關卡） | `complete-charm.png` | 113×152 |
+| `result.prize`（社群關卡） | `complete-coins.png` | 136×148 |
 | `result.reward.art` | `complete-label.png` | 255×46 |
 | `result.mainMenu.art`、`result.restart.art` | `complete-button.png` | 280×90 |
 | `result.next.art` | `complete-button-primary.png` | 280×90 |
 
 命名規則：
 
-- **純文字**直接用元件 ID，例如 `result.title`、`result.level`、`result.charmGain`、`result.charmHeld`。
+- **純文字**直接用元件 ID，例如 `result.title`、`result.level`、`result.gain`、`result.held`。
 - **有底圖又有文字的元件**先做成一個畫框，畫框名用元件 ID，例如 `result.next`。裡面的圖叫 `result.next.art`，文字叫 `result.next.text`。`.art` 和 `.text` 只在 Figma 使用，遊戲只認 `result.next`。
 - **只供參考、不會放進遊戲的圖層**用 `_ref.` 開頭，例如 `_ref.design`。
-- **由程式畫的線**用 `_line.` 開頭；會隨狀態出現的線要有元件 ID，例如 `result.divider`。
+- **由程式畫的線**用 `_line.` 開頭；會隨狀態出現的線要有元件 ID。
 
 `result.` 是這個畫面沿用的舊前綴。新畫面請用「畫面編號.英文名稱」，例如底圖叫 `S03.paper`。
 
@@ -257,19 +253,13 @@ npm ci
 
 | 狀況 | 畫框名稱 | 和第一張的差別 | 編輯器的預覽情境 |
 | --- | --- | --- | --- |
-| 通過，有下一關，有銅錢 | `S04 委託完成－有銅錢` | 第一張，全部元件都在 | S04 通過・有銅錢 |
-| 通過，有下一關，沒有銅錢 | `－小狗`、`－花貓` | 刪掉 `result.divider`、`result.coins`、`result.coinsGain`、`result.coinsHeld`；吊飾三個圖層往右 180 px；換寵物 | S04 通過・小狗、S04 通過・花貓；橘貓是「有下一關」 |
-| 通過，無下一關 | `－無下一關` | 同上，再刪掉 `result.next`，剩下兩個按鈕置中；寵物用橘貓 | S04 通過・無下一關 |
-| 再次通關 | `－再次通關` | 沒有銅錢；`result.reward` 改成「再次通關」，數字改 `+0` | S04 通過・再次通關 |
+| 通過，有下一關 | `S04 委託完成－有下一關` | 第一張，全部元件都在 | S04 通過・有下一關 |
+| 通過，無下一關 | `－無下一關` | 刪掉 `result.next`，剩下兩個按鈕置中 | S04 通過・無下一關 |
+| 再次通關 | `－再次通關` | `result.reward` 改成「再次通關」，數字改成「已經領過」 | S04 通過・再次通關 |
+| 社群關卡 | `－社群關卡` | `result.prize` 換成銅錢，數字改 `+100` | S04 通過・有銅錢 |
 | 送審沒通過 | `S04 送審未過` | **這是另一個畫面**，另外設計，用 `S04.review.*` 的 ID | S04 送審未通過 |
 
-會隨狀態移動的只有這些圖層：
-
-| 圖層 | 有銅錢時的 X | 沒有銅錢時的 X |
-| --- | --- | --- |
-| `result.charm` | 545 | 725 |
-| `result.charmGain` | 677 | 857 |
-| `result.charmHeld` | 662 | 842 |
+會隨狀態移動的只有按鈕：
 
 | 按鈕 | 三個按鈕時的 X | 兩個按鈕時的 X |
 | --- | --- | --- |
@@ -283,21 +273,20 @@ npm ci
 
 只有數字或關名不同時不必多畫。
 
-「這關有沒有銅錢」由關卡資料決定：在 `data/levels/home/` 的關卡 JSON 加上 `"coins": 100` 就會出現，數字是給的數量。目前只有第 5 關有。
+給哪一種獎勵由程式決定：官方關卡給玉珮，別人的社群作品給銅錢（[11](11-decisions.md) 的 D34）。
 
 ### 步驟 7：寫註記
 
 在畫框右邊放一個文字框，名稱叫 `交付註記`。功能相同的元件可以寫在同一行，格式是「元件 ID｜文字 key｜什麼時候顯示｜按下去會怎樣」。沒有的欄位寫「無」。
 
 ```text
-result.paper（底圖）、result.confetti、result.stamp、result.charm｜無｜一定顯示｜無
-result.catTop、result.dog、result.catRight｜無｜每次開啟隨機顯示其中一隻｜無
+result.paper（底圖）、result.confetti、result.stamp｜無｜一定顯示｜無
+result.catTop、result.dog、result.catRight｜無｜一定顯示｜無
 result.level｜result.levelCaption｜一定顯示，類別、編號和關名由遊戲填入｜無
 result.title｜result.complete｜一定顯示｜無
 result.reward｜result.rewardFirst／result.rewardAgain｜第一次通關／再次通關｜無
-result.charmGain、result.charmHeld｜result.gain、result.held｜一定顯示，數字由遊戲填入｜無
-result.divider、result.coins｜無｜關卡資料有 coins 才顯示｜無
-result.coinsGain、result.coinsHeld｜result.gain、result.held｜關卡資料有 coins 才顯示｜無
+result.prize｜無｜一定顯示，官方關卡是玉珮，社群關卡是銅錢｜無
+result.gain、result.held｜result.gain、result.held｜一定顯示，數字由遊戲填入｜無
 result.mainMenu｜pause.titleReturn｜一定顯示｜開啟返回主選單確認
 result.restart｜pause.reset｜一定顯示｜開啟重新開始確認
 result.next｜result.next｜有下一關才顯示，沒有時其他按鈕置中｜進入下一關
@@ -310,7 +299,7 @@ S04.complete.close｜ui.close｜一定顯示，共用｜關閉並回到盤面
 
 Figma 沒有「送到遊戲」的按鈕。先匯出，再依改了什麼選一條路。
 
-**匯出**：選取步驟 4 表格裡的圖層，在右側 **Export** 設 `1x`、`PNG`，按 **Export**。三隻寵物在不同畫框，要各匯出一次；兩個橘色按鈕是同一張，匯出一個就好。Figma 會用圖層名當檔名，所以要依表格改名，例如 `result.dog.png` 改成 `complete-dog.png`。另外把每張畫框整張匯出成 PNG，對稿用。
+**匯出**：選取步驟 4 表格裡的圖層，在右側 **Export** 設 `1x`、`PNG`，按 **Export**。兩個橘色按鈕是同一張，匯出一個就好；玉珮和銅錢在不同畫框，要各匯出一次。Figma 會用圖層名當檔名，所以要依表格改名，例如 `result.dog.png` 改成 `complete-dog.png`。另外把每張畫框整張匯出成 PNG，對稿用。
 
 | 改了什麼 | 操作 |
 | --- | --- |
@@ -321,18 +310,18 @@ Figma 沒有「送到遊戲」的按鈕。先匯出，再依改了什麼選一�
 B 的完整操作：
 
 1. 執行 `npm run dev`，開啟 `http://127.0.0.1:5173/?layout`。
-2. 「預覽情境」選「S04 通過・有銅錢」。
-3. 在「畫布設定」→「設計稿疊圖」按「選擇設計稿」，選**同一個狀態**的整張畫框，也就是「有銅錢」那張。混合模式選「差異（重疊處變黑）」，把「疊圖不透明度」調到 100。後方關卡、持有數字和文字邊緣不會全黑，只看圖片有沒有對準。
+2. 「預覽情境」選「S04 通過・有下一關」。
+3. 在「畫布設定」→「設計稿疊圖」按「選擇設計稿」，選**同一個狀態**的整張畫框，也就是「有下一關」那張。混合模式選「差異（重疊處變黑）」，把「疊圖不透明度」調到 100。後方關卡、持有數字和文字邊緣不會全黑，只看圖片有沒有對準。
 4. 在畫面上點元件，或在右側清單點它的 ID。
    - 圖片：X、Y、W、H 都填 Figma 的數字。
    - 文字：只調 X、Y，不填 W、H。關名兩側的短線屬於 `result.level`，會跟著移動；它的範圍比 Figma 的文字寬，直接拖曳對齊，不要填 Figma 的數字。
    - 按鈕：要整排移動就選 `result.actions`，程式會自動排列裡面的按鈕。
-5. 換到「無下一關」、「小狗」、「花貓」、「再次通關」檢查，每次改疊同名的畫框。寵物只能在有牠的情境調整。
+5. 換到「無下一關」、「再次通關」、「有銅錢」檢查，每次改疊同名的畫框。
 6. 按「移除設計稿」→「切換至試玩」，每個按鈕按一次。按了「下一關」或關閉後，完成畫面會消失；把「預覽情境」換成別的再換回來，就能試下一個。
 7. 按「儲存至專案」，看到「已儲存，可以在 Git 檢查變更。」。沒有改動時這個按鈕不能按。
 8. 照[把修改交給其他人](#把修改交給其他人)提交。這個畫面用的指令是 `git add src/layout/layout.json public/layout-art`。
 
-同一個元件 ID 在所有狀態共用同一份調整，存的是「移動了多少」。在「有銅錢」把吊飾右移 10 px，其他狀態也會右移 10 px。所以每個狀態要填它自己的 X（見步驟 6 的表），在沒有銅錢的情境填 545 會讓有銅錢的版面跑掉。
+同一個元件 ID 在所有狀態共用同一份調整，存的是「移動了多少」。在「有下一關」把獎勵右移 10 px，其他狀態也會右移 10 px。
 
 **檔名是全新的圖**放進 `public/layout-art/` 後，要在終端機按 `Ctrl+C` 停止，再執行一次 `npm run dev`，否則圖不會出現。覆蓋舊檔不必重啟。
 
@@ -482,7 +471,6 @@ agent 做完後，由人打開編輯器疊上設計稿檢查。agent 也能直�
 | 換圖後看到兩張圖重疊 | 舊圖畫在背景或子元件裡，要請開發者拆開 |
 | 出現「版面檔已被其他人更新」 | 先記下自己的改動，重新整理頁面，再改一次 |
 | 放了新的 PNG，畫面卻沒有圖 | 檔名是新的就要停止並重新執行 `npm run dev`；也檢查檔名大小寫 |
-| 只看得到一隻寵物 | 這是正常的，每次隨機一隻。在編輯器用「預覽情境」指定小狗或花貓 |
 | 差異模式怎麼對都是灰的 | 「疊圖不透明度」要調到 100，並確認疊的畫框和預覽情境是同一個狀態 |
 | 存檔了，同事卻看不到 | 還沒有提交並推送到 Git，或 Pull Request 尚未合併 |
 | 改了 Figma，遊戲沒變 | 兩邊不會同步；小改請在編輯器重做，大改請重新交付 |

@@ -42,6 +42,9 @@ flows.S10=async(page,shot)=>{
   await page.locator('.editor-steps .tip').nth(4).click();await shot('S14-publish')
 }
 flows.letter=async(page,shot)=>{await level(page,/01.*一室好風水/);await page.waitForTimeout(700);await shot('S04-letter')}
+flows.done=async(page,shot)=>{for(const state of ['complete','completeAgain','completeCoins']){
+  await page.goto(page.url().split('?')[0]+'?layout-preview='+state);await page.locator('.commission-complete').waitFor();await page.waitForTimeout(1900);await shot(state)
+}}
 const browser=await chromium.launch({executablePath:path,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']})
 try {
   await fs.mkdir(out,{recursive:true})

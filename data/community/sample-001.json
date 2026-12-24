@@ -70,7 +70,7 @@
     "doors": [
       {
         "x": 6,
-        "y": 6,
+        "y": 4,
         "side": "W",
         "len": 1,
         "id": "d1",
@@ -79,7 +79,7 @@
       },
       {
         "x": 6,
-        "y": 1,
+        "y": 0,
         "side": "W",
         "len": 1,
         "id": "d2",
@@ -89,29 +89,29 @@
     ],
     "windows": [
       {"x": 10, "y": 7, "side": "S", "len": 2, "id": "w1", "movable": true},
-      {"x": 0, "y": 1, "side": "W", "len": 2, "id": "w2", "movable": true},
+      {"x": 0, "y": 6, "side": "W", "len": 2, "id": "w2", "movable": true},
       {"x": 5, "y": 7, "side": "S", "len": 2, "id": "w3", "movable": true}
     ],
     "beams": [],
     "wealthSpot": "auto",
     "fixed": [],
     "tray": [
-      {"furniture": "piano"},
       {
-        "furniture": "tv_stand",
+        "furniture": "piano",
+        "start": {"x": 5, "y": 1, "r": 1}
+      },
+      {"furniture": "tv_stand"},
+      {
+        "furniture": "sofa",
         "start": {"x": 0, "y": 3, "r": 3}
       },
       {
-        "furniture": "sofa",
-        "start": {"x": 1, "y": 6, "r": 2}
-      },
-      {
         "furniture": "plant",
-        "start": {"x": 5, "y": 0, "r": 2}
+        "start": {"x": 0, "y": 7, "r": 2}
       },
       {
         "furniture": "desk",
-        "start": {"x": 7, "y": 6, "r": 1}
+        "start": {"x": 8, "y": 4, "r": 1}
       },
       {
         "furniture": "toilet",
@@ -122,18 +122,16 @@
     "requireAccess": true,
     "solution": {
       "items": [
-        {"x": 0, "y": 1, "r": 3, "furniture": "sofa"},
-        {"x": 5, "y": 2, "r": 1, "furniture": "tv_stand"},
-        {"x": 11, "y": 6, "r": 2, "furniture": "desk"},
-        {"x": 1, "y": 7, "r": 2, "furniture": "piano"},
-        {"x": 6, "y": 2, "r": 2, "furniture": "toilet"},
-        {"x": 5, "y": 0, "r": 2, "furniture": "plant"}
+        {"x": 0, "y": 3, "r": 3, "furniture": "sofa"},
+        {"x": 1, "y": 7, "r": 2, "furniture": "tv_stand"},
+        {"x": 7, "y": 4, "r": 0, "furniture": "desk"},
+        {"x": 5, "y": 5, "r": 1, "furniture": "piano"},
+        {"x": 8, "y": 2, "r": 1, "furniture": "toilet"},
+        {"x": 0, "y": 7, "r": 3, "furniture": "plant"}
       ],
       "openings": {
-        "d1": [6, 7],
-        "w1": [8, 7],
-        "w2": [0, 6],
-        "w3": [4, 7]
+        "d2": [6, 2],
+        "w2": [0, 1]
       }
     }
   }

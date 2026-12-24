@@ -27,6 +27,8 @@ function hatch(g: Graphics,x:number,y:number,c:number,color:number,alpha:number,
     line(g,x+Math.max(0,i-c),y+Math.min(i,c),x+Math.min(i,c),y+Math.max(0,i-c),color,1.1,alpha)
   }
 }
+/** Paper, not white: the mockup's floors are a warm cream. */
+const floor=0xfffaf4
 const jitter=(n:number)=>{const v=Math.sin(n*127.1)*43758.5453;return v-Math.floor(v)-.5}
 /** A wall drawn by hand: thick, dark, with an edge that wavers a little. */
 function penWall(g:Graphics,x:number,y:number,x1:number,y1:number) {
@@ -132,15 +134,34 @@ export function furnitureArt(g: Graphics, item: Furniture, pose: Pose, c: number
   g.addChild(shape)
 }
 
+/** Colours a door's swing the way the mockup does: pale slanted strokes, and a warmer rub along the arc. */
+function crayon(g:Graphics,x:number,y:number,r:number,angle:number,sweep:number) {
+  const [ux,uy]=[Math.cos(angle),Math.sin(angle)],[vx,vy]=[Math.cos(angle+sweep),Math.sin(angle+sweep)]
+  for(let d=9;d<r*1.38;d+=9) {
+    // A stroke runs from one straight side to the other, cut off where the arc is.
+    const at=(t:number)=>[ux*d*t+vx*d*(1-t),uy*d*t+vy*d*(1-t)] as const
+    const inside=Array.from({length:21},(_,i)=>i/20).filter(t=>Math.hypot(...at(t))<r-5)
+    if(inside.length<3)continue
+    const [a,b]=[at(inside[0]),at(inside[inside.length-1])]
+    line(g,x+a[0],y+a[1],x+b[0],y+b[1],0xfffaf4,2.2,.5)
+  }
+  const strokes=Math.round(r/4)
+  for(let i=0;i<strokes;i++) {
+    const turn=angle+sweep*(i+.6+jitter(i)*.7)/strokes,deep=r*(.8+jitter(i+31)*.1),lean=.05*Math.sign(sweep)
+    line(g,x+Math.cos(turn)*(r-4),y+Math.sin(turn)*(r-4),x+Math.cos(turn+lean)*deep,y+Math.sin(turn+lean)*deep,0xffb98a,3.4,.3)
+  }
+}
 function aperture(g:Graphics,a:Aperture,c:number,active:boolean,preview=false) {
   const edges=openingEdges(a),first=edges[0],last=edges[edges.length-1]
   const [x,y]=edgeLine(first,c),[, , x2,y2]=edgeLine(last,c)
   if(a.kind==='window'){
     const flat=y===y2,w=flat?x2-x:9,h=flat?9:y2-y,left=flat?x:x-4.5,top=flat?y-4.5:y
-    g.rect(left,top,w,h).fill(0xfff9ef).rect(left,top,w,h).fill({color:0x63cfcb,alpha:.85}).stroke({color:0x1c6f73,width:1.6})
-    if(flat)line(g,x,y,x2,y2,0x2f8f92,1.2);else line(g,x,y,x2,y2,0x2f8f92,1.2)
+    g.rect(left,top,w,h).fill(0xe2f3ec)
+    line(g,x,y,x2,y2,0x4fbcb8,4.6)
+    line(g,x,y,x2,y2,0x1f7f82,1.2)
+    g.rect(left,top,w,h).stroke({color:ink,width:1.7})
     const [mx,my]=[(x+x2)/2,(y+y2)/2]
-    if(flat)line(g,mx,my-5,mx,my+5,0x1c6f73,1.6);else line(g,mx-5,my,mx+5,my,0x1c6f73,1.6)
+    if(flat)line(g,mx,my-6,mx,my+6,ink,1.9);else line(g,mx-6,my,mx+6,my,ink,1.9)
   } else {
     const direction=a.kind==='entry'||a.swing!=='out'?opposite(a.side):a.side
     const [dx,dy]=step([0,0],direction)
@@ -152,18 +173,24 @@ function aperture(g:Graphics,a:Aperture,c:number,active:boolean,preview=false) {
     let sweep=end-angle
     while(sweep>Math.PI)sweep-=2*Math.PI
     while(sweep<-Math.PI)sweep+=2*Math.PI
-    line(g,x,y,x2,y2,0xfffaf1,10)
+    line(g,x,y,x2,y2,0xfffaf4,10)
+    line(g,x,y,x2,y2,0xa9714f,1.2)
     g.moveTo(startX,startY).lineTo(endX,endY)
     for(let i=1;i<=24;i++)g.lineTo(startX+Math.cos(angle+sweep*i/24)*r,startY+Math.sin(angle+sweep*i/24)*r)
-    g.lineTo(startX,startY).fill({color:0xf6b988,alpha:.36})
+    g.lineTo(startX,startY).fill({color:0xffd3ae,alpha:.5})
+    crayon(g,startX,startY,r,angle,sweep)
     const dashes=Math.max(8,Math.round(r/7))
     for(let i=0;i<dashes;i++){
       const a1=angle+sweep*(i+.1)/dashes,a2=angle+sweep*(i+.68)/dashes
       line(g,startX+Math.cos(a1)*r,startY+Math.sin(a1)*r,startX+Math.cos(a2)*r,startY+Math.sin(a2)*r,ink,1.5)
     }
-    line(g,startX,startY,startX+dx*r,startY+dy*r,0x7c4a30,8)
-    line(g,startX,startY,startX+dx*r,startY+dy*r,0xf4a878,5)
-    g.circle(startX,startY,3).fill(0xf4a878).stroke({color:0x7c4a30,width:1.4})
+    const [ax,ay]=[Math.abs(dy)*4.6,Math.abs(dx)*4.6]
+    g.rect(Math.min(startX,startX+dx*r)-ax,Math.min(startY,startY+dy*r)-ay,Math.abs(dx*r)+ax*2,Math.abs(dy*r)+ay*2).fill(0xf9ad78).stroke({color:ink,width:1.8})
+    for(let d=9;d<r-3;d+=6)line(g,startX+dx*d-ax*.7,startY+dy*d-ay*.7,startX+dx*(d-3)+ax*.7,startY+dy*(d-3)+ay*.7,0xe8824a,1.2,.6)
+    // The knob sits on the side the door closes towards.
+    const [kx,ky]=[Math.cos(angle)*8.5,Math.sin(angle)*8.5]
+    g.circle(startX+dx*(r-13)+kx,startY+dy*(r-13)+ky,2.6).fill(0xffcf6a).stroke({color:ink,width:1.5})
+    g.circle(startX,startY,3.8).fill(0xffcf6a).stroke({color:ink,width:1.6})
   }
   if((active && a.movable)||preview)line(g,x,y,x2,y2,0x3387b7,preview?10:7,.8)
 }
@@ -218,22 +245,22 @@ export class BoardPainter {
     for(const [x,y] of rect(0,0,cols,rows)){
       const cell:Point=[x,y],room=index.room(cell)
       if(!room){
-        if(index.level.blocked.length&&!view.tint)hatch(ground,x*c,y*c,c,0x8f7a62,.28,13,.035)
+        if(index.level.blocked.length&&!view.tint)hatch(ground,x*c,y*c,c,0xb08d66,.3,17,.1)
         continue
       }
-      ground.rect(x*c,y*c,c,c).fill(view.tint?roomTints[room]??0xfffefa:0xfffefa)
+      ground.rect(x*c,y*c,c,c).fill(view.tint?roomTints[room]??floor:floor)
       if(view.grid!==false)ground.rect(x*c,y*c,c,c).stroke({color:0xa89a7c,width:.8,alpha:.6})
       if(view.access&&index.reachable.has(pointKey(cell)))ground.rect(x*c+1,y*c+1,c-2,c-2).fill({color:0x7fb68a,alpha:.25})
       if(index.beams.has(pointKey(cell)))beams.push(cell)
     }
     // The beam hangs over the furniture, so it is drawn on top of it.
     for(const [x,y] of beams){
-      hatch(above,x*c,y*c,c,0xb8433c,.62,11,.13)
+      hatch(above,x*c,y*c,c,0xc5452f,.7,14,.16)
       for(const side of sides){
         const next=step([x,y],side)
         if(index.beams.has(pointKey(next))||!index.room(next))continue
         const [a,b,a2,b2]=edgeLine([x,y,side],c)
-        for(let i=0;i<8;i++)line(above,a+(a2-a)*(i+.1)/8,b+(b2-b)*(i+.1)/8,a+(a2-a)*(i+.6)/8,b+(b2-b)*(i+.6)/8,0xb8433c,1.4,.85)
+        for(let i=0;i<8;i++)line(above,a+(a2-a)*(i+.1)/8,b+(b2-b)*(i+.1)/8,a+(a2-a)*(i+.6)/8,b+(b2-b)*(i+.6)/8,0xc5452f,1.5,.9)
       }
     }
     for(const [x,y] of rect(0,0,cols,rows))if(index.room([x,y]))for(const side of sides){
@@ -255,14 +282,14 @@ export class BoardPainter {
       if(view.selected===item.id&&!view.apertureMode){
         const shape=new Set(item.cells.map(pointKey))
         for(const [x,y] of item.cells)for(const side of sides){
-          if(!shape.has(pointKey(step([x,y],side))))line(overlay,...edgeLine([x,y,side],c),teal,3,.95)
+          if(!shape.has(pointKey(step([x,y],side))))line(overlay,...edgeLine([x,y,side],c),teal,3.6,.95)
         }
         const left=Math.min(...item.cells.map(([x])=>x))*c
         const right=(Math.max(...item.cells.map(([x])=>x))+1)*c
         const top=Math.min(...item.cells.map(([,y])=>y))*c
         const bottom=(Math.max(...item.cells.map(([,y])=>y))+1)*c
         for(const [x,y] of [[left,top],[right,top],[left,bottom],[right,bottom]]){
-          overlay.rect(x-5.5,y-5.5,11,11).fill(0xfffdf6).stroke({color:teal,width:2.2})
+          overlay.roundRect(x-6,y-6,12,12,2.5).fill(0xfffdf6).stroke({color:teal,width:2.2})
         }
       }
     }

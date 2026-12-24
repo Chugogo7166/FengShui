@@ -10,9 +10,10 @@ import { applyLocale } from '../i18n'
 import { button, buttonText, el, glyph, position } from './dom'
 import { confirmation, modal, type Route, type Screen } from './router'
 import { layoutItem } from '../layout/runtime'
+import { toyImages, toys } from './toys'
 
 type Navigation = { stage:HTMLElement; go(route:Route):void; category(id:string):void; level(id:string):void; quit():void; preview?:boolean }
-export const menuImages=[titleArt,clipboardArt,mapArt,listArt,seal]
+export const menuImages=[titleArt,clipboardArt,mapArt,listArt,seal,...toyImages]
 const sealArt=()=>el('i','seal-art')
 export const back=(action:()=>void)=>{
   const node=buttonText('',action,'map-back')
@@ -46,7 +47,7 @@ export function title(nav:Navigation):Screen {
     clipboard.style.backgroundImage='url('+clipboardArt+')'
     for (const [index, id] of ['start','community','settings','credits','quit'].entries())
       layoutItem('S01.'+id,list.querySelectorAll('button')[index])
-    root.append(heading,clipboard)
+    root.append(...toys(['chime','dog','cat','leaf','orange','train']),heading,clipboard)
     return root
   } }
 }
@@ -59,7 +60,7 @@ export function category(nav:Navigation):Screen {
       if(cat.comingSoon)modal(nav.stage,'category.soon',el('p','notice',[t(cat.label),' · ',t('category.soon')]))
       else nav.category(cat.id)
     },'map-choice'),...boxes[cat.id])))
-    root.append(layoutItem('S02.back',position(back(()=>nav.go('title')),66,48,190,74)),
+    root.append(...toys(['boat','ducks','runners']),layoutItem('S02.back',position(back(()=>nav.go('title')),66,48,190,74)),
       position(purse('S02.purse'),277,45),
       layoutItem('S02.title',position(el('h1','map-title',[t('category.title'),sealArt()]),730,8,480,116)),...buttons)
     return root

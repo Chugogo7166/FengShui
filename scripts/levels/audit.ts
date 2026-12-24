@@ -4,7 +4,7 @@ import { solutionBoard, verifyLevel } from '../../src/data/validation'
 import { BoardIndex, initialBoard } from '../../src/engine/board'
 import { evaluate, tips } from '../../src/engine/checks'
 import { chapters } from './commissions'
-import { arrange, blockage, failing, oddness, randomizer } from './furnish'
+import { arrange, astray, blockage, failing, oddness, randomizer } from './furnish'
 
 /** Answers the level questions of docs/design/18-lens-checklist.md. Exits with an error when one fails. */
 const part = process.argv.find(arg => /^\d+\/\d+$/.test(arg))?.split('/').map(Number) ?? [1,1]
@@ -22,10 +22,15 @@ for (const [i,id] of ids.entries()) {
   seen.set(opening,id); before = layout(level)
   if (i%part[1] !== part[0]-1) continue
   const start = new BoardIndex(level,initialBoard(level),furniture)
-  const bad = tips(start,rules,evaluate(start,rules)).filter(tip => tip.status === 'bad').map(tip => tip.rule)
-  const fresh = level.rules.slice(0,commission.fresh)
+  const results = evaluate(start,rules), blamed = new Set(Object.values(results).flatMap(result => result.culprits))
+  const bad = tips(start,rules,results).filter(tip => tip.status === 'bad').map(tip => tip.rule)
+  const fresh = level.rules.slice(0,commission.fresh), silent = commission.about.filter(rule => !bad.includes(rule))
+  if (!commission.about.length) problems.push('L9 '+id+' has a letter about no rule')
+  if (silent.length) problems.push('L9 '+id+' complains of what is fine: '+silent)
   if (!bad.length || fresh.some(rule => !bad.includes(rule))) problems.push('L1 '+id+' starts without its lesson broken: '+fresh.filter(rule => !bad.includes(rule)))
   for (const error of verifyLevel(level,furniture,rules)) problems.push('L2 '+id+' '+error)
+  const lost = [...astray(start).filter(name => !blamed.has(name)),...astray(new BoardIndex(level,solutionBoard(level),furniture))]
+  if (lost.length) problems.push('L8 '+id+' has pieces in the wrong room: '+lost)
   if (fresh.length > 2) problems.push('L3 '+id+' teaches '+fresh.length+' rules')
   // The fewest pieces a quick search has to move from the opening, starting with everything on the plan.
   const solution = solutionBoard(level), random = randomizer(i+7)

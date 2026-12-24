@@ -8,13 +8,13 @@ import { evaluate, submit, tips } from '../../src/engine/checks'
 import { opposite, pointKey, rect, same, sides, step } from '../../src/engine/geometry'
 import { chapters, samples, type Commission } from './commissions'
 import { beamed, corners, pieces, swaps } from './furniture'
-import { arrange, blockage, failing, oddness, randomizer, scatter, type Random } from './furnish'
+import { arrange, astray, blockage, failing, oddness, randomizer, scatter, type Random } from './furnish'
 import { flip, plans, shell } from '../../src/data/plans'
 
 const sampling = process.argv.includes('samples'), all = sampling ? samples : chapters.flat()
 export const levelId = (n: number) => (sampling ? 'sample-' : 'home-')+String(n).padStart(3,'0')
-/** Level 2 is drawn in the design, so its plan is kept by hand. */
-const drawn = new Set(sampling ? [] : [2])
+/** Kept by hand: level 1 matches its letter word for word, and level 2 is drawn in the design. */
+const drawn = new Set(sampling ? [] : [1,2])
 
 /** A corner that juts from a wall into open floor, away from the openings. */
 function jut(level: Level, room: string, random: Random) {
@@ -74,11 +74,12 @@ function attempt(n: number, commission: Commission, seed: number) {
   const solved = arrange(level,scattered,{ steps: 7000, heat: 7, openings: true, random, target: board => oddness(board)+blockage(board)+failing(board).length*5 })
   const wrong = failing(solved.index)
   if (wrong.length || blockage(solved.index)) return { why: 'unsolved '+wrong.join(' ') }
+  if (astray(solved.index).length) return { why: 'astray '+astray(solved.index) }
 
-  // The rules to break: the new ones, then reviews picked at random.
-  const others = level.rules.slice(commission.fresh)
-  while (commission.fresh+others.length > Math.max(commission.faults,commission.fresh)) others.splice(random(others.length),1)
-  const broken = [...level.rules.slice(0,commission.fresh),...others]
+  // The rules to break: the ones the letter complains of, then others picked at random.
+  const { about } = commission, others = level.rules.filter(rule => !about.includes(rule))
+  while (others.length > Math.max(commission.faults-about.length,0)) others.splice(random(others.length),1)
+  const broken = [...about,...others]
   const swapped = Object.fromEntries(Object.entries(solved.board.items).map(([id,pose]) => {
     const choice = level.tray.find(item => instanceId(item) === id)?.choice
     return [choice && broken.includes(choice) ? swaps[choice][random(swaps[choice].length-1)] : id,pose]
@@ -89,14 +90,14 @@ function attempt(n: number, commission: Commission, seed: number) {
   }).length
   const messy = arrange(level,calm,{ steps: 7000, heat: 7, openings: true, random, target: board => {
     const results = evaluate(board,rules), bad = level.rules.filter(rule => !results[rule].pass)
-    // A new rule should be broken plainly, not by one tile.
-    const plain = level.rules.slice(0,commission.fresh).reduce((sum,rule) => sum+Math.max(0,4-results[rule].cells.length),0)
+    // What the letter complains of should be broken plainly, not by one tile.
+    const plain = about.reduce((sum,rule) => sum+Math.max(0,4-results[rule].cells.length),0)
     return plain*.5+broken.filter(rule => !bad.includes(rule)).length*9+bad.filter(rule => !broken.includes(rule)).length*5+blockage(board)*3
       +oddness(board)*1.1+Math.max(0,kept(board)-broken.length-1)*1.2
   } })
   const start: Board = { openings: messy.board.openings, items: { ...messy.board.items } }
   const culprits = new Set(Object.values(evaluate(messy.index,rules)).flatMap(result => result.culprits))
-  const spare = Object.keys(start.items).filter(id => !culprits.has(id) && !level.tray.find(item => instanceId(item) === id)?.choice && !['stove','sink','toilet'].includes(id))
+  const spare = Object.keys(start.items).filter(id => !culprits.has(id) && !level.tray.find(item => instanceId(item) === id)?.choice && !['stove','sink','toilet','bed_single','bed_double','desk'].includes(id))
     .sort((a,b) => furniture[a.replace(/-\d+$/,'')].cells.join('').length-furniture[b.replace(/-\d+$/,'')].cells.join('').length)
   for (let i = 0; i < commission.loose!; i++) {
     const id = spare.splice(random(Math.min(4,spare.length)),1)[0]
@@ -118,8 +119,10 @@ function attempt(n: number, commission: Commission, seed: number) {
   if (errors.length) return { why: errors.join('; ') }
   const opening = new BoardIndex(finished,initialBoard(finished),furniture), results = evaluate(opening,rules)
   const bad = tips(opening,rules,results).filter(tip => tip.status === 'bad').map(tip => tip.rule)
-  const lesson = level.rules.slice(0,commission.fresh).filter(rule => !bad.includes(rule))
+  const lesson = about.filter(rule => !bad.includes(rule))
   if (lesson.length) return { why: 'not broken '+lesson.join(' ') }
+  const blamed = new Set(bad.flatMap(rule => results[rule].culprits)), lost = astray(opening).filter(id => !blamed.has(id))
+  if (lost.length) return { why: 'astray start '+lost }
   if (blockage(opening)) return { why: 'blocked start' }
   const easy = n > 3 && broken.length > 1 && oneMove(finished,initialBoard(finished))
   const score = oddness(solved.index)+oddness(opening)*.7+Math.abs(bad.length-broken.length)*4+(easy ? 12 : 0)

@@ -214,6 +214,7 @@ status.clear	status	 ✓ 完成		✓ Clear
 status.good	status	 吉		Good
 status.locked	status	 未解鎖		Locked
 status.pending	status	 未放		Unplaced
+status.pendingMark	提點列還沒放的記號，1 字	未		?
 ui.back	ui	返回		Back
 ui.cancel	ui	 取消		Cancel
 ui.close	ui	 關閉		Close
@@ -502,7 +503,7 @@ hint.corner_post	hint，18 字內	尖角正對的地方不好坐。綠葉能緩�
 furniture.dining_set	furniture，6 字內	餐桌椅		Dining Set
 hint.dining_set	hint，18 字內	椅子要拉得開，上方別有橫樑。		Leave room to pull out chairs, with no beam above.
 room.parlor	room	客廳		Living Room
-room.studio	room	套房		Studio
+room.studio	room	客廳		Living Room
 furniture.piano	furniture，6 字內	直立鋼琴		Upright Piano
 hint.piano	hint，18 字內	靠牆放，彈琴的人才坐得下。		Set it by a wall with room for the player.
 furniture.cat_tree	furniture，6 字內	貓跳台		Cat Tree

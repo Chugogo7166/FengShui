@@ -1,4 +1,4 @@
-import { enableAudio } from './effects/audio'
+import { enableAudio, tapSound } from './effects/audio'
 import type { Session } from './state/session'
 import './fonts.css'
 import './style.css'
@@ -58,6 +58,7 @@ let listPage=Number.isInteger(entryPage)?entryPage:0
 let carry:Session|undefined
 document.addEventListener('pointerdown',enableAudio,{once:true})
 document.addEventListener('keydown',enableAudio,{once:true})
+document.addEventListener('click',tapSound)
 const nav={
   stage,
   preview: Boolean(scenario),

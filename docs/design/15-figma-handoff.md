@@ -35,10 +35,9 @@
 | `result.level` | `result.levelCaption`、委託名稱 key | 顯示關卡編號和真實關名 |
 | `result.title` | `result.complete` | 送審通過才顯示 |
 | `result.reward` | `result.rewardFirst`、`result.rewardAgain` | 第一次通關與再次通關顯示不同文字 |
-| `result.charm`、`result.charmGain`、`result.charmHeld` | `complete-charm.png`、`result.gain`、`result.held` | 吊飾、這次獲得、持有變化 |
-| `result.divider`、`result.coins`、`result.coinsGain`、`result.coinsHeld` | `complete-coins.png`、`result.gain`、`result.held` | 關卡資料有 `coins` 才顯示 |
+| `result.prize`、`result.gain`、`result.held` | `complete-charm.png` 或 `complete-coins.png`、`result.gain`、`result.held` | 官方關卡是玉珮，社群關卡是銅錢；這次獲得、持有變化 |
 | `result.paper`、`result.confetti`、`result.stamp` | `public/layout-art/complete-*.png` | 獨立圖層，可換圖及微調 |
-| `result.catTop`、`result.dog`、`result.catRight` | 同上 | 每次開啟隨機顯示一隻 |
+| `result.catTop`、`result.dog`、`result.catRight` | 同上 | 三隻同時顯示 |
 | `result.mainMenu` | `pause.titleReturn` | 開啟返回主選單確認 |
 | `result.restart` | `pause.reset` | 開啟重新開始確認 |
 | `result.next` | `result.next` | 有下一關才顯示，按下進入該關 |

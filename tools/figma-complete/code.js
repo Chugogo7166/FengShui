@@ -7,30 +7,29 @@ const art = {
   'result.dog': ['complete-dog.png', 167, 494, 231, 286],
   'result.catRight': ['complete-cat-right.png', 1501, 424, 223, 376],
   'result.stamp': ['complete-stamp.png', 1211, 362, 138, 138],
-  'result.charm': ['complete-charm.png', 545, 594, 113, 152],
-  'result.coins': ['complete-coins.png', 1020, 596, 136, 148],
+  // The game shows one of these two as `result.prize`.
+  charm: ['complete-charm.png', 776, 592, 113, 152],
+  coins: ['complete-coins.png', 764, 594, 136, 148],
 }
 const button = 'complete-button.png', primary = 'complete-button-primary.png', label = 'complete-label.png'
 const required = Object.values(art).map(item => item[0]).concat(button, primary, label)
-// Each frame matches one preview scenario of the layout editor, pet included, so it can be overlaid there.
+// Each frame matches one preview scenario of the layout editor, so it can be overlaid there.
 const states = [
-  { name: 'S04 委託完成－有銅錢', pet: 'result.catTop', next: true, coins: true, again: false },
-  { name: 'S04 委託完成－無下一關', pet: 'result.catTop', next: false, coins: false, again: false },
-  { name: 'S04 委託完成－小狗', pet: 'result.dog', next: true, coins: false, again: false },
-  { name: 'S04 委託完成－花貓', pet: 'result.catRight', next: true, coins: false, again: false },
-  { name: 'S04 委託完成－再次通關', pet: 'result.catTop', next: true, coins: false, again: true },
+  { name: 'S04 委託完成－有下一關', next: true, prize: 'charm', gain: '+1', held: '持有 4 → 5', reward: '首次通關獎勵' },
+  { name: 'S04 委託完成－無下一關', next: false, prize: 'charm', gain: '+1', held: '持有 99 → 100', reward: '首次通關獎勵' },
+  { name: 'S04 委託完成－再次通關', next: true, prize: 'charm', gain: '已經領過', held: '持有 5', reward: '再次通關' },
+  { name: 'S04 委託完成－社群關卡', next: false, prize: 'coins', gain: '+100', held: '持有 360 → 460', reward: '首次通關獎勵' },
 ]
 const notes = [
   '元件 ID｜文字 key｜什麼時候顯示｜按下去會怎樣',
   '_ref.S04｜無｜只供參考，不匯出；遊戲會顯示真正的關卡畫面加深色遮罩｜無',
   'result.paper（底圖）、result.confetti、result.stamp｜無｜一定顯示｜無',
-  'result.catTop、result.dog、result.catRight｜無｜每次開啟隨機顯示其中一隻｜無',
+  'result.catTop、result.dog、result.catRight｜無｜一定顯示｜無',
   'result.level｜result.levelCaption｜一定顯示，類別、編號和關名由遊戲填入｜無',
   'result.title｜result.complete｜一定顯示｜無',
   'result.reward｜result.rewardFirst／result.rewardAgain｜第一次通關／再次通關｜無',
-  'result.charm｜無｜一定顯示｜無',
-  'result.charmGain、result.charmHeld｜result.gain、result.held｜一定顯示；第一次通關 +1，再次通關 +0｜無',
-  'result.divider、result.coins、result.coinsGain、result.coinsHeld｜同上｜關卡資料有 coins 才顯示；沒有時吊飾往右移 180 px 置中｜無',
+  'result.prize｜無｜一定顯示；官方關卡是玉珮，社群關卡是銅錢｜無',
+  'result.gain、result.held｜result.gain、result.held｜一定顯示；再次通關改成 result.already、result.heldSame｜無',
   'result.mainMenu｜pause.titleReturn｜一定顯示｜開啟返回主選單確認',
   'result.restart｜pause.reset｜一定顯示｜開啟重新開始確認',
   'result.next｜result.next｜有下一關才顯示；沒有時其餘按鈕置中｜進入下一關',
@@ -127,7 +126,7 @@ async function build(images) {
     frame.appendChild(shade)
     shade.locked = true
 
-    for (const id of ['result.paper', 'result.confetti', state.pet]) picture(frame, id, ...art[id])
+    for (const id of ['result.paper', 'result.confetti', 'result.catTop', 'result.dog', 'result.catRight']) picture(frame, id, ...art[id])
     text(frame, 'result.level', '居家委託 05 · 明鏡安放', 700, 324, 520, 46, 40, '#674730')
     line(frame, '_line.left', 618, 346, 118, 2)
     line(frame, '_line.right', 1184, 346, 118, 2)
@@ -136,19 +135,11 @@ async function build(images) {
 
     const reward = holder(frame, 'result.reward', 833, 509, 255, 46)
     picture(reward, 'result.reward.art', label, 0, 0, 255, 46)
-    text(reward, 'result.reward.text', state.again ? '再次通關' : '首次通關獎勵', 0, 0, 255, 46, 40, '#53301d')
+    text(reward, 'result.reward.text', state.reward, 0, 0, 255, 46, 40, '#53301d')
 
-    const shift = state.coins ? 0 : 180
-    const [file, x, y, width, height] = art['result.charm']
-    picture(frame, 'result.charm', file, x + shift, y, width, height)
-    text(frame, 'result.charmGain', state.again ? '+0' : '+1', 677 + shift, 606, 240, 57, 52, '#b3261e')
-    text(frame, 'result.charmHeld', state.again ? '持有 5 → 5' : '持有 4 → 5', 662 + shift, 688, 270, 42, 38, '#674730')
-    if (state.coins) {
-      line(frame, 'result.divider', 959, 604, 2, 130)
-      picture(frame, 'result.coins', ...art['result.coins'])
-      text(frame, 'result.coinsGain', '+100', 1181, 606, 240, 57, 52, '#b0480f')
-      text(frame, 'result.coinsHeld', '持有 360 → 460', 1166, 688, 270, 42, 38, '#674730')
-    }
+    picture(frame, 'result.prize', ...art[state.prize])
+    text(frame, 'result.gain', state.gain, 923, 606, 240, 57, 52, state.prize === 'coins' ? '#b0480f' : '#b3261e')
+    text(frame, 'result.held', state.held, 908, 688, 270, 42, 38, '#674730')
 
     const controls = [['result.mainMenu', '返回主選單'], ['result.restart', '重新開始']].concat(state.next ? [['result.next', '下一關']] : [])
     const total = controls.length * 280 + (controls.length - 1) * 42
@@ -165,7 +156,7 @@ async function build(images) {
   note.textAlignVertical = 'TOP'
   note.textAutoResize = 'HEIGHT'
   figma.viewport.scrollAndZoomIntoView(made.concat(note))
-  return '完成。' + (fresh ? '新分頁「S04 委託完成」' : '分頁數已達上限，目前這一頁的右側') + '有 5 張畫框和 1 份交付註記。' +
+  return '完成。' + (fresh ? '新分頁「S04 委託完成」' : '分頁數已達上限，目前這一頁的右側') + '有 4 張畫框和 1 份交付註記。' +
     (font.fallback ? '\n找不到辰宇落雁體，文字先用 Inter；安裝字型並重開 Figma 後可再建一次。' : '')
 }
 

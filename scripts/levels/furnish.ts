@@ -20,9 +20,17 @@ const homes: Record<string,string[]> = {
   wet: ['bathroom'], basin: ['bathroom'], sofa: ['living'], armchair: ['living'], tv: ['living','bedroom'], coffee_table: ['living'], table: ['living','kitchen'], desk: ['study'], bookshelf: ['study','living'],
   shoe: ['entryway','living'], screen: ['entryway','living'], altar: ['living'], shrine: ['living'], aquarium: ['living'], spotlight: ['living'], lamp: ['living','kitchen'], aircon: ['bedroom','living'],
   music: ['living','study','bedroom'], pet: ['living','bedroom'], laundry: ['bathroom'], light: ['living','study','bedroom'],
-  big_plant: ['living'], potted: ['living','entryway','study'],
+  big_plant: ['living'], potted: ['living','entryway','study','kitchen'],
 }
-export const home = (def: Furniture) => def.tags.map(tag => homes[tag]).find(Boolean) ?? ['living','study','entryway']
+/** The rooms of this home a piece belongs in. Without a kitchen of its own, a home cooks in the living room; nobody washes there. */
+export function home(def: Furniture, level: Level) {
+  const wanted = def.tags.map(tag => homes[tag]).find(Boolean) ?? ['living','study','entryway']
+  const present = wanted.filter(id => level.rooms.some(room => room.id === id))
+  return present.length || wanted[0] === 'bathroom' ? present : ['living']
+}
+/** Pieces standing in a room they have no business in. */
+export const astray = (board: BoardIndex) => board.items
+  .filter(item => !item.def.tags.includes('spike') && !home(item.def,board.level).includes(board.room(item.cells[0]) ?? '')).map(item => item.id)
 const has = (item: Item, tag: string) => item.def.tags.includes(tag)
 const centre = ({ cells }: Item): Point => [cells.reduce((sum,[x]) => sum+x,0)/cells.length,cells.reduce((sum,[,y]) => sum+y,0)/cells.length]
 const apart = (a: Item, b: Item) => Math.min(...a.cells.flatMap(([x,y]) => b.cells.map(([u,v]) => Math.abs(x-u)+Math.abs(y-v))))
@@ -30,13 +38,12 @@ const share = (cells: Point[], test: (cell: Point) => boolean) => cells.filter(t
 
 /** How far a layout is from one people would really live in. Zero is a tidy home. */
 export function oddness(board: BoardIndex) {
-  const present = new Set(board.level.rooms.map(room => room.id))
   const cooking = board.items.filter(item => ['fire','water','prep','cupboard'].some(tag => has(item,tag)))
   let cost = 0
-  for (const item of board.items) {
-    const room = board.room(item.cells[0]) ?? '', wanted = home(item.def).filter(id => present.has(id))
+  for (const item of board.items.filter(item => !has(item,'spike'))) {
+    const room = board.room(item.cells[0]) ?? '', wanted = home(item.def,board.level)
     const place = wanted.indexOf(room)
-    cost += place < 0 ? (wanted.length || room === 'bathroom' ? 7 : 0) : place
+    cost += place < 0 ? 7 : place
     const back = furnitureEdges(item.def,item.pose,has(item,'bed') ? 'head' : has(item,'desk') ? 'front' : 'back')
     const open = back.filter(edge => !board.solid(edge)).length/Math.max(1,back.length)
     if (['against_wall','sofa','bed','cabinet','tv'].some(tag => has(item,tag))) cost += open*2.4
@@ -49,6 +56,8 @@ export function oddness(board: BoardIndex) {
       const front = furnitureEdges(item.def,item.pose,'front')
       cost += share(front.map(([x,y,side]) => step([x,y],side)),cell => !board.room(cell) || board.occupancy.has(pointKey(cell)))
     }
+    // Chairs along the long sides need room to pull out.
+    if (has(item,'table') && has(item,'large')) cost += 2.5*['left','right'].filter(name => furnitureEdges(item.def,item.pose,name as 'left').some(edge => board.solid(edge))).length
     const near = (tag: string, weight: number, reach = 1) => {
       const others = board.items.filter(other => other !== item && has(other,tag))
       if (others.length) cost += weight*Math.max(0,Math.min(...others.map(other => apart(item,other)))-reach)
@@ -61,8 +70,10 @@ export function oddness(board: BoardIndex) {
       const sofas = board.items.filter(other => has(other,'sofa'))
       const gaze = furnitureEdges(item.def,item.pose,'front')[0]
       if (gaze && sofas.length && room === 'living' && !sofas.some(sofa => {
-        const [dx,dy] = [centre(sofa)[0]-centre(item)[0],centre(sofa)[1]-centre(item)[1]], [fx,fy] = step([0,0],gaze[2])
+        const [from,to] = [centre(item),centre(sofa)], [dx,dy] = [to[0]-from[0],to[1]-from[1]], [fx,fy] = step([0,0],gaze[2])
+        // In front of the screen, with no other room in between.
         return dx*fx+dy*fy > Math.abs(dx*fy)+Math.abs(dy*fx)
+          && [.2,.4,.6,.8].every(t => board.room([Math.round(from[0]+dx*t),Math.round(from[1]+dy*t)]) === room)
       })) cost += 1.5
     }
     if (cooking.includes(item) && cooking.length > 1) near(has(item,'fire') ? 'water' : 'fire',.35,3)
@@ -114,7 +125,7 @@ export function scatter(level: Level, ids: string[], random: Random): Board | un
   const pieces = ids.map(id => ({ id, def: furniture[level.tray.find(item => instanceId(item) === id)!.furniture] }))
     .sort((a,b) => b.def.cells.length*b.def.cells[0].length-a.def.cells.length*a.def.cells[0].length)
   for (const { id, def } of pieces) {
-    const rooms = home(def)
+    const rooms = home(def,level)
     let placed = false
     for (let i = 0; i < 900 && !placed; i++) {
       const pose: Pose = { x: random(level.grid.cols), y: random(level.grid.rows), r: random(4) as Pose['r'] }
