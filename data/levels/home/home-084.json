@@ -27,40 +27,44 @@
   "entry": {"x": 4, "y": 7, "side": "S", "len": 2},
   "doors": [],
   "windows": [
-    {"x": 8, "y": 0, "side": "N", "len": 2, "id": "w1", "movable": true},
-    {"x": 9, "y": 0, "side": "E", "len": 2, "id": "w2", "movable": true},
-    {"x": 0, "y": 0, "side": "W", "len": 2, "id": "w3", "movable": true}
+    {"x": 1, "y": 0, "side": "N", "len": 2, "id": "w1", "movable": true},
+    {"x": 9, "y": 5, "side": "E", "len": 2, "id": "w2", "movable": true},
+    {"x": 0, "y": 6, "side": "W", "len": 2, "id": "w3", "movable": true}
   ],
   "beams": [],
   "wealthSpot": "auto",
   "fixed": [],
   "tray": [
-    {"furniture": "sofa"},
+    {
+      "furniture": "sofa",
+      "start": {"x": 3, "y": 0, "r": 0}
+    },
     {
       "furniture": "aquarium",
-      "start": {"x": 0, "y": 7, "r": 1}
+      "start": {"x": 9, "y": 6, "r": 2}
     },
     {
       "furniture": "tv_stand",
-      "start": {"x": 6, "y": 7, "r": 2}
+      "start": {"x": 9, "y": 0, "r": 1}
     },
     {
       "furniture": "shrine",
-      "start": {"x": 1, "y": 7, "r": 2}
+      "start": {"x": 8, "y": 7, "r": 2}
     }
   ],
   "rules": ["dec-04", "dec-03", "liv-01", "liv-07"],
   "requireAccess": true,
   "solution": {
     "items": [
-      {"x": 0, "y": 0, "r": 0, "furniture": "sofa"},
+      {"x": 0, "y": 2, "r": 3, "furniture": "sofa"},
       {"x": 9, "y": 4, "r": 1, "furniture": "tv_stand"},
-      {"x": 0, "y": 3, "r": 3, "furniture": "aquarium"},
-      {"x": 9, "y": 4, "r": 1, "furniture": "shrine"}
+      {"x": 4, "y": 0, "r": 3, "furniture": "aquarium"},
+      {"x": 8, "y": 0, "r": 0, "furniture": "shrine"}
     ],
     "openings": {
       "w1": [5, 0],
-      "w3": [0, 4]
+      "w2": [9, 1],
+      "w3": [0, 0]
     }
   }
 }

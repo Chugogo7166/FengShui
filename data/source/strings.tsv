@@ -51,7 +51,7 @@ editor.levelName	editor	 關卡名稱		Level Name
 editor.movable	editor	玩家可移		Movable
 editor.openings	editor	門窗與樑		Doors & Beams
 editor.optional	editor	可以不放		Optional
-editor.rules	editor	老師提點		Teacher's Tips
+editor.rules	editor	老師提點		Master's Tips
 editor.saveFailed	editor	 無法保存草稿。		Could not save the draft.
 editor.swing	editor	內外開		In / Out
 editor.template	editor	格局 {n}		Plan {n}
@@ -181,20 +181,19 @@ property.facing	property	 朝向		Facing
 property.select	property	 選一件家具來查看它的擺放方式。		Select a piece to see its placement tips.
 property.size	property	 占格		Size
 property.title	property	 家具屬性		Furniture Details
-result.accessNo	result	 動線受阻　凶		Access · Blocked
-result.accessYes	result	 動線可走　吉		Access · Good
+result.accessNo	result	動線受阻		Something blocks the way
+result.accessYes	result	動線可走		Every room can be reached
 result.approved	result	 合格		Approved
 result.edit	result	 回去修改		Revise Plan
 result.fail	result	 還差 {n} 處		{n} Checks Left
-result.illegal	result	 盤面有不合法的擺放。		Some placements are invalid.
+result.illegal	result	有家具放在不能放的地方		A piece stands where it cannot
 result.list	result	 返回列表		Back to List
-result.missing	result	 還有 {n} 件必放家具		{n} required pieces remain
+result.missing	result	還有 {n} 件家具沒放		Furniture still to place: {n}
 result.next	result	 下一關		Next Level
-result.overall	result	 整體		Overall
 result.pass	result	 全部通過		All Checks Passed
 result.stay	result	 留在此關		Stay Here
 result.title	result	 老師批閱		Master’s Review
-result.trayYes	result	 家具已放完　吉		Furniture · Placed
+result.trayYes	result	家具放完了		All furniture placed
 room.bathroom	room	 衛浴		Bathroom
 room.bedroom	room	 臥室		Bedroom
 room.entryway	room	 玄關		Entryway
@@ -570,7 +569,7 @@ editor.chore.solved	editor	自己試玩過關		Clear it yourself
 editor.stepHint.rooms	editor	先畫出房間，或挑一個現成格局。		Paint the rooms, or pick a floor plan.
 editor.stepHint.openings	editor	裝上大門、房門、窗，也可以加橫樑。		Set the doors and windows. Beams are optional.
 editor.stepHint.furniture	editor	放家具，故意留點問題給人解。		Place furniture and leave some trouble behind.
-editor.stepHint.rules	editor	挑老師要檢查的提點。		Choose what the teacher will check.
+editor.stepHint.rules	editor	挑老師要檢查的提點。		Choose what the master will check.
 editor.stepHint.publish	editor	寫委託信，自己過關後就能發布。		Write the letter. Clear it once to publish.
 editor.testCaption	editor	自己先解一次		Solve it yourself
 editor.publish	editor	發布委託		Publish
@@ -613,6 +612,10 @@ community.fromFile	community	選檔案		Choose File
 community.pinUp	community	貼上佈告欄		Pin It Up
 level.letter	level	委託信		Letter
 result.own	result	自己的作品不發銅錢		No coins for your own home
+result.remarkClose	送審沒過，剩兩處以內	就差一點點，再看一眼。		So close. Take one more look.
+result.remarkSome	送審沒過，剩三到五處	方向對了，一條一條來。		You're on track. One line at a time.
+result.remarkMany	送審沒過，剩六處以上	不急，先喝口茶再搬。		No rush. Have some tea, then move things.
+result.hint	送審結果下方提示	點凶的那一條，可以翻筆記。		Tap a red line to open its note.
 community.staff	示範作品的作者	製作組		The Makers
 confirm.sheet.title	confirm	要換一張白紙嗎？		Start a fresh sheet?
 confirm.sheet.body	confirm	房間、門窗、家具和提點都會清掉。反悔可以按上一步。		Rooms, doors, furniture and tips are cleared. Undo brings them back.

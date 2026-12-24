@@ -29,7 +29,7 @@ export const chapters: Commission[][] = [
   [
     c(1,'屏風半掩','loft','','ent-03 ent-01 liv-01',2,0,'tv_stand'),
     c(1,'鞋不擋路','foyer','','ent-04 ent-03 ent-02',2,0,'sofa_small tv_stand coffee_table'),
-    c(1,'綠葉迎人','foyer','x','plt-03 ent-04 liv-01 plt-01',3,1,'tv_stand'),
+    c(1,'綠葉迎人','foyer','x','plt-03 ent-04 liv-01 plt-01',3,0,'tv_stand'),
     c(2,'開門不見廁','galley','x','ent-07 ent-06 ent-02 liv-01',3,0,'basin stove sink'),
     c(1,'大葉退兩步','scholar','x','plt-02 liv-01 liv-02 plt-01',3,1,'desk tv_stand'),
     c(1,'兩窗錯身','loft','y','din-03 ent-01 din-01 plt-03',3,0,'sofa'),
@@ -121,7 +121,7 @@ export const chapters: Commission[][] = [
     c(1,'魚缸不當靠背','loft','','dec-01 liv-01 plt-01',2,1,'tv_stand coffee_table'),
     c(1,'魚不看火','galley','','dec-02 dec-01 kit-01',3,0,'sofa_small prep'),
     c(1,'神龕下無水','open','x','dec-03 dec-01 dec-02',2,1,'sink prep'),
-    c(1,'魚與電視','loft','x','dec-04 dec-03 liv-01 liv-07',3,1,'sofa'),
+    c(1,'魚與電視','loft','x','dec-04 dec-03 liv-01 liv-07',3,0,'sofa'),
     c(1,'供桌靠實牆','corridor','','dec-05 din-04 liv-02',3,1,'sofa dining_table stove sink bed_single'),
     c(0,'安神位','courtyard','y','dec-05 dec-03 din-04 ent-05 plt-03',4,0,'sofa dining_table stove bed_single','dec-03'),
     c(0,'水往哪裡流','galley','x','dec-01 dec-02 dec-04 plt-01 bth-04 liv-07',5,0,'sofa_small','dec-01'),

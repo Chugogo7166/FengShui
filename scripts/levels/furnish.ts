@@ -66,6 +66,11 @@ export function oddness(board: BoardIndex) {
     if (has(item,'hood')) { near('fire',1.5,0); cost += 2.5*(1-over('fire')) }
     if (item.def.id === 'aircon') cost += 3*over('bed')
     if (has(item,'hanging')) cost += 3*Math.max(over('sofa'),over('tv'))
+    // People stand before a shrine to pray.
+    if (has(item,'shrine')) {
+      const ground = [...item.cells,...furnitureEdges(item.def,item.pose,'front').map(([x,y,side]) => step([x,y],side))]
+      cost += 4*share(ground,cell => Boolean(board.occupancy.get(pointKey(cell))?.some(other => !has(other,'altar') && !has(other,'aquarium'))))
+    }
     if (has(item,'lamp')) near('table',1.5,0)
     if (has(item,'coffee_table')) near('sofa',.8,2)
     if (has(item,'armchair')) near('sofa',.5,3)

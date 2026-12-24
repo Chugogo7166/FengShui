@@ -67,7 +67,10 @@
       "furniture": "cactus",
       "start": {"x": 11, "y": 5, "r": 3}
     },
-    {"furniture": "sofa"},
+    {
+      "furniture": "sofa",
+      "start": {"x": 2, "y": 6, "r": 2}
+    },
     {
       "furniture": "plant",
       "start": {"x": 7, "y": 7, "r": 0}

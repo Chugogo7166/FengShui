@@ -27,15 +27,7 @@ button.danger{color:var(--red);border-color:#b75848}
 .modal-heading .icon{border:0;background:transparent}
 .notice,.credits,.howto{padding:10px 0 22px;line-height:1.55}
 .dialog-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:11px;margin-top:16px}
-.result{width:990px}
-.result-content h3{display:flex;align-items:center;justify-content:space-between}
 .review-scroll{overflow:auto;max-height:598px}
-.review-group{padding:8px 10px;border-bottom:1px solid #b58c63}
-.review-group h3{font-size:28px;color:#85633d}
-.review-group p,.review-group button{margin:3px 8px 3px 0}
-.result-rule{display:block}
-.approval{color:#a73f2e;border:4px double currentColor;padding:5px 15px;border-radius:7px;transform:rotate(-9deg);animation:stamp .35s ease}
-@keyframes stamp{from{scale:1.9;opacity:.16}to{scale:1;opacity:1}}
 .app-page{background:radial-gradient(ellipse,#fff8e8,#ecd2aa);padding:50px 85px}
 .app-page>.page-bar{display:flex;align-items:center;gap:32px;border-bottom:2px solid #9f805c;margin-bottom:22px}
 .app-page h1{font-size:61px;margin:0 0 12px}

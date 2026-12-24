@@ -5,14 +5,14 @@ import { t } from '../i18n'
 import { el, position } from '../screens/dom'
 
 /** The middle of the largest block of ground outside the house that has room for a label. */
-function yard(cells: Point[]): [number,number] | undefined {
+function yard(cells: Point[]) {
   const free=new Set(cells.map(cell=>cell.join(','))), clear=(x:number,y:number,w:number)=>rect(x,y,w,1).every(cell=>free.has(cell.join(',')))
-  let best=0,spot:[number,number]|undefined
+  let best=0,spot:{x:number;y:number;w:number}|undefined
   for(const [x,y] of cells)for(let w=3;clear(x,y,w);w++) {
     let h=1
     while(clear(x,y+h,w))h++
     // A single row is where the front door's own label goes.
-    if(h>1&&w*h>best){best=w*h;spot=[x+w/2,y+h/2]}
+    if(h>1&&w*h>best){best=w*h;spot={x:x+w/2,y:y+h/2,w}}
   }
   return spot
 }
@@ -34,6 +34,8 @@ export function planLabels(index: BoardIndex, c: number): HTMLElement[] {
     return at(el('div','room-label',[t(room.label)]),spot[0],spot[1])
   })
   const outside=yard(regionCells(level.blocked))
+  const sign=el('div','room-label outside-label',[t('level.outside')])
+  if(outside)sign.style.maxWidth=outside.w*c-20+'px'
   const beams=level.beams.map(beam=>at(el('div','room-label beam-label',[t('level.beam')]),beam.x+beam.w/2,beam.y+.5))
   const doors=index.apertures.filter(a=>a.kind!=='window').flatMap(a=>{
     const edges=openingEdges(a),[x,y]=edgeLine(edges[0],1),[,,x2,y2]=edgeLine(edges[edges.length-1],1)
@@ -55,5 +57,5 @@ export function planLabels(index: BoardIndex, c: number): HTMLElement[] {
     position(el('span','dimension vertical',[el('b','',[t('level.cells',{n:bottom-top})])]),left*c-97,top*c,76,(bottom-top)*c),
     ...axes(true).map((x,i)=>position(el('span','axis top',[String(i+1)]),x*c,top*c-28)),
     ...axes(false).map((y,i)=>position(el('span','axis side',[String.fromCharCode(65+i)]),left*c-27,y*c)),
-    ...(outside?[at(el('div','room-label outside-label',[t('level.outside')]),...outside)]:[])]
+    ...(outside?[at(sign,outside.x,outside.y)]:[])]
 }

@@ -7,7 +7,7 @@ import { toLogical } from '../../board/stage'
 import { furniture, levels, rules } from '../../data/loader'
 import type { Furniture, Level, Point, Pose, Rule } from '../../data/schemas'
 import { instanceId, type Aperture } from '../../engine/board'
-import { missingPieces, primitives, tips } from '../../engine/checks'
+import { missingPieces, primitives, tips, type Tip } from '../../engine/checks'
 import { edgeLine, footprint, openingEdges, rect, regionCells, turn } from '../../engine/geometry'
 import { t } from '../../i18n'
 import { playEffect, type Effect } from '../../effects/audio'
@@ -40,6 +40,9 @@ export type LevelActions = { list():void; next?:()=>void; title():void; quit():v
 
 const completeArt=(name:string)=>import.meta.env.BASE_URL+'layout-art/complete-'+name+'.png'
 export const completeImages=['paper','confetti','cat-top','dog','cat-right','stamp','label','charm','coins','button','button-primary'].map(completeArt)
+
+/** One line of the master's marking: a rule, the walkways, or the pieces still to place. */
+type Mark={status:Tip['status'];text:string;open:()=>void}
 
 export class LevelScreen implements Screen {
   private root=layoutSurface('S04',el('main','level-screen'))
@@ -803,26 +806,34 @@ export class LevelScreen implements Screen {
     if(result.pass)this.actions.solution?.(this.session)
     if(result.pass&&!this.actions.solution){this.complete(before);return}
     if(!result.pass)playEffect('rejected')
-    const groups=this.level.rules.map(id=>{
-      const pass=this.session.results[id].pass
-      const text=t('rule.'+id+(pass?'.good':'.bad'))+'　'+t(pass?'status.good':'status.bad')
-      return el('section','review-group',[el('h3','',[t('rule.'+id+'.label')]),
-        pass?el('p','good',[text]):buttonText(text,()=>{dialog.close();this.openNotes(id)},'bad result-rule')])
-    })
     const access=result.connectsRooms&&!result.inaccessible.length
-    const overall=el('section','review-group',[el('h3','',[t('result.overall')]),
-      button(access?'result.accessYes':'result.accessNo',()=>{
-        dialog.close();this.highlights=result.inaccessible.flatMap(item=>{const points=this.session.index.accessPoints(item);return points.length?points:item.cells});this.paint()
-      },access?'good':'bad'),
-      button(result.missing.length?'result.missing':'result.trayYes',()=>{dialog.close();this.tray.querySelector('button')?.focus()},result.missing.length?'bad':'good',{n:result.missing.length}),
-      ...(!result.legal?[el('p','bad',[t('result.illegal')])]:[]),
-    ])
+    const checks=tips(this.session.index,rules,this.session.results)
+    const marks:Mark[]=[
+      ...checks.map(({rule,status}):Mark=>({status,text:t('rule.'+rule+(status==='good'?'.good':'.bad')),open:()=>this.openNotes(rule)})),
+      {status:access?'good':'bad',text:t(access?'result.accessYes':'result.accessNo'),open:()=>{
+        this.highlights=result.inaccessible.flatMap(item=>{const points=this.session.index.accessPoints(item);return points.length?points:item.cells});this.paint()
+      }},
+      {status:result.missing.length?'bad':'good',text:t(result.missing.length?'result.missing':'result.trayYes',{n:result.missing.length}),open:()=>this.tray.querySelector('button')?.focus()},
+      ...(result.legal?[]:[{status:'bad' as const,text:t('result.illegal'),open:()=>{}}]),
+    ]
+    const order=['bad','pending','good'],wrong=marks.filter(mark=>mark.status==='bad')
+    const row=({status,text,open}:Mark,i:number)=>{
+      const words=[el('strong','stamp '+status,[t(status==='pending'?'status.pendingMark':'status.'+status)]),el('span','mark-text',[text])]
+      const line=status==='good'?el('p','mark-row good',words):el('button','mark-row '+status,words)
+      if(status!=='good')line.onclick=()=>{dialog.close();open()}
+      line.style.setProperty('--turn',String(i))
+      return line
+    }
     const leaves=result.pass?[button('result.stay',()=>dialog.close()),button('editor.backToDrawing',()=>{dialog.close();this.actions.list()},'primary')]:
       [layoutItem('S04.review.edit',button('result.edit',()=>dialog.close(),'primary'))]
-    const failures=Object.values(this.session.results).filter(r=>!r.pass).length+Number(!access)+Number(Boolean(result.missing.length))+Number(!result.legal)
-    const content=el('div','result-content',[
-      el('h3','',[t(result.pass?'result.pass':'result.fail',{n:failures}),result.pass?el('span','approval',[t('result.approved')]):null]),
-      layoutItem('S04.review.checks',el('div','review-scroll',[...groups,overall])),el('footer','dialog-actions',leaves),
+    const content=el('div','graded',[
+      el('aside','grade',[
+        el('p','grade-score',[el('b','',[String(checks.filter(check=>check.status==='good').length)]),' / '+checks.length]),
+        el('h3','',[t(result.pass?'result.pass':'result.fail',{n:wrong.length})]),
+        el('p','grade-remark',[t(result.pass?'result.approved':wrong.length<3?'result.remarkClose':wrong.length<6?'result.remarkSome':'result.remarkMany')]),
+      ]),
+      layoutItem('S04.review.checks',el('div','marks',marks.sort((a,b)=>order.indexOf(a.status)-order.indexOf(b.status)).map(row))),
+      el('footer','dialog-actions',[...(result.pass?[]:[el('small','grade-hint',[t('result.hint')])]),...leaves]),
     ])
     const dialog=modal(this.stage,'result.title',content,'result')
   }

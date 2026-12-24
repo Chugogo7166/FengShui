@@ -132,7 +132,7 @@ html:has(.level-screen){background:#f8dcc3}
 .room-label{font-size:calc(27px * min(var(--read),1.12));letter-spacing:1px;line-height:1;white-space:nowrap;color:#8b735a;pointer-events:none;translate:-50% -50%}
 .beam-label{color:#b8433c;font-size:25px;letter-spacing:0}
 .door-label{font-size:23px;color:#6f5843;letter-spacing:0}
-.outside-label{color:#85725e}
+.outside-label{width:max-content;color:#85725e;white-space:normal;text-align:center;line-height:1.2}
 .entry-label{color:#3d3027;font-size:26px}
 .entry-label.S::before,.entry-label.N::before,.entry-label.E::before,.entry-label.W::before{content:'';display:inline-block;margin-right:14px;border:6px solid transparent;border-bottom:11px solid #6b5140;border-top:0}
 .entry-label.N::before{rotate:180deg}.entry-label.E::before{rotate:-90deg}.entry-label.W::before{rotate:90deg}
@@ -213,7 +213,7 @@ html:has(.level-screen){background:#f8dcc3}
 .two-columns .tray-label{left:0;top:0;margin-top:-58px;z-index:2}
 .tray.two-columns:not(:has(.tray-card:is(:hover,:focus-visible))) .tray-card .tray-label{opacity:0!important}
 .tray.waiting{opacity:.5}
-:lang(en) .tray-label{font-size:19px;white-space:normal}
+:lang(en) .tray-label{padding:0 14px 4px 32px;font-size:19px;white-space:normal;text-align:center}
 .loose-items{position:absolute;inset:0;pointer-events:none}
 .loose-item{pointer-events:auto;border:0;background:none;padding:0;min-width:0;min-height:0;cursor:grab}
 .loose-item .furniture-art,.held-item .furniture-art{filter:drop-shadow(4px 7px 3px #6b452b59)}
@@ -472,6 +472,26 @@ button.primary:hover:not(:disabled){box-shadow:3px 4px 0 #2a211c2e;translate:0 -
 
 .rule-box{display:grid;place-items:center;width:25px;height:25px;border:1.8px solid #6d5641;border-radius:6px 7px 5px 8px;background:#fffdf6}
 .rule-box .glyph{width:22px;height:22px;color:#157a70;stroke-width:4.4}
+
+/* The master's marking */
+.result.modal{width:1180px}
+.graded{display:grid;grid-template-columns:270px 1fr;gap:8px 38px}
+.grade{text-align:center;color:#b23c30}
+.grade-score{position:relative;margin:18px 0 26px;font:400 58px/170px Patrick,Chen,serif;rotate:-5deg}
+.grade-score b{font-size:104px;font-weight:400}
+.grade-score::before,.grade-score::after{content:'';position:absolute;inset:-4px 14px;border:5px solid #c04a3b;border-radius:52% 48% 55% 45% / 47% 56% 44% 53%}
+.grade-score::after{inset:-9px 6px 0 20px;border-width:3px;border-color:#c04a3b #c04a3b transparent transparent;rotate:-14deg}
+.grade h3{font-size:38px}
+.grade-remark{margin-top:8px;font-size:27px;line-height:1.35;color:#6d5641}
+.marks{display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:0 26px;max-height:560px;overflow:auto;padding:6px 4px}
+.mark-row,.mark-row:hover:not(:disabled){display:flex;align-items:center;gap:15px;min-height:66px;margin:0;padding:6px 4px;border:0;border-bottom:1.6px dashed #cfae7f;border-radius:0;background:none;box-shadow:none;text-align:left;font-size:30px;line-height:1.15}
+.mark-row .stamp{font-size:27px;animation:restamp .32s calc(var(--turn)*70ms + .12s) cubic-bezier(.3,.1,.3,1.3) backwards}
+.mark-row.good .mark-text{color:#7b6a55}
+.mark-text{background:linear-gradient(#d9604f,#d9604f) 0 100% / 0 3px no-repeat;padding-bottom:4px;transition:background-size .2s}
+button.mark-row:is(:hover,:focus-visible) .mark-text{background-size:100% 3px}
+.graded .dialog-actions{grid-column:1 / 3;align-items:center}
+.grade-hint{margin-right:auto;font-size:25px;color:#7b6a55}
+:lang(en) .mark-row{font-size:24px}:lang(en) .grade-remark{font-size:23px}
 
 /* S08 */
 .settings.modal{width:900px}
