@@ -16,7 +16,7 @@ import { LevelScreen } from '../level'
 import { back, howto, purse, settings } from '../menu'
 import { confirmation, modal, unpublishConfirmation, type Screen } from '../router'
 import { toys } from '../toys'
-import { bringIn, paid, source, wanted, type Post, type Sort } from './source'
+import { bringIn, own, paid, source, wanted, type Post, type Sort } from './source'
 
 export const editorScreen = editor
 export const communityImages = [boardArt]
@@ -115,7 +115,7 @@ export function communityScreen(nav: CommunityNavigation): Screen {
   }
   function pinned(title: string, note: string, open: () => void, face: Node, ...marks: Node[]) {
     const card = buttonText('',open,'pin-card')
-    card.append(el('i','pin'),el('span','pin-picture',[face]),el('strong','',[title]),el('small','',[note]),...marks)
+    card.append(el('i','pin'),el('span','pin-picture',[face]),el('strong',title.length > 10 ? 'long' : '',[title]),el('small','',[note]),...marks)
     card.setAttribute('aria-label',title + ' ' + note)
     return card
   }
@@ -184,7 +184,7 @@ export function communityScreen(nav: CommunityNavigation): Screen {
       leave = () => { source.left(post); leave = () => {} }
       const exit = () => nav.go('community')
       game = new LevelScreen(nav.stage,level,{ name: post.title, list: exit, title: () => nav.go('title'), quit: nav.quit,
-        howto: () => howto(nav.stage), settings: () => settings(nav.stage), community: { id: post.id, author: post.author, paid: !post.mine } })
+        howto: () => howto(nav.stage), settings: () => settings(nav.stage), community: { id: post.id, author: post.author, paid: !post.mine && !own(level.id) } })
       root.replaceChildren(el('div','trial',[game.render()]))
     } catch { say('community.invalid') }
   }

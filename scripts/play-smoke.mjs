@@ -88,7 +88,8 @@ try{
   await drag(cell(1,2),[250,560],{fast:true})
   await page.waitForFunction(()=>!document.querySelector('.held-item'))
   // On a busy machine the pointer moves too slowly for a throw and the piece lands on the desk. Throw it from there.
-  if(await loose('fridge').count()){
+  const landed=await loose('fridge').count()>0
+  if(landed){
     const lying=await loose('fridge').boundingBox()
     await drag([(lying.x+lying.width/2)/k,(lying.y+lying.height/2)/k],[4,560],{fast:true})
   }
@@ -97,6 +98,7 @@ try{
   await page.waitForTimeout(450)
   await shot('thrown')
   step('thrown off the screen it becomes a card')
+  if(landed)await button('上一步').click()
   await button('上一步').click()
   assert.deepEqual((await saved()).board.items.fridge,{x:1,y:2,r:1})
   step('undo brings it back')

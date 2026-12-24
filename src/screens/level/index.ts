@@ -15,7 +15,7 @@ import { landing, windfall } from '../../effects/marks'
 import { platform } from '../../platform'
 import effects from '../../../data/effects.json'
 import { earnCoins, preferences, progress, saveLevel } from '../../state/progress'
-import { charmGain, Session, type LevelSave } from '../../state/session'
+import { charmGain, Session, type Gain, type LevelSave } from '../../state/session'
 import { button, buttonText, el, glyph, icon, keepFocus, letterText, position } from '../dom'
 import { displayOptions } from '../menu'
 import { pokeable } from '../toys'
@@ -916,7 +916,7 @@ export class LevelScreen implements Screen {
     const caption=number&&!community?t('result.levelCaption',{category:t('category.home'),n:String(Number(number)).padStart(2,'0'),name:levelName}):levelName
     // The master's levels pay in charms, other players' levels in coins.
     const prize=community?'coins':'charm'
-    const {from,to}=community?completePreview?{from:360,to:460}:community.paid?earnCoins(community.id):{from:progress.coins,to:progress.coins}:charmGain(levels,progress.levels,this.level.id,again)
+    const {from,to,unsaved}:Gain&{unsaved?:boolean}=community?completePreview?{from:360,to:460}:community.paid?earnCoins(community.id,this.level.id):{from:progress.coins,to:progress.coins}:charmGain(levels,progress.levels,this.level.id,again)
     const picture=art('prize',prize)
     picture.setAttribute('role','img')
     picture.setAttribute('aria-label',t('result.'+prize))
@@ -927,7 +927,7 @@ export class LevelScreen implements Screen {
       art('stamp'),
       layoutItem('result.reward',el('p','complete-reward',[t(again?'result.rewardAgain':'result.rewardFirst')])),
       picture,
-      layoutItem('result.gain',el('p','complete-gain '+prize+(from===to?' already':''),[community&&!community.paid?t('result.own'):from===to?t('result.already'):t('result.gain',{n:to-from,prize:t('result.'+prize)})])),
+      layoutItem('result.gain',el('p','complete-gain '+prize+(from===to?' already':''),[unsaved?t('level.saveError'):community&&!community.paid?t('result.own'):from===to?t('result.already'):t('result.gain',{n:to-from,prize:t('result.'+prize)})])),
       layoutItem('result.held',el('p','complete-held',[t(from===to?'result.heldSame':'result.held',{from,to})])),
       layoutItem('result.actions',el('footer','complete-actions',[
         control('mainMenu',community?'result.list':'pause.titleReturn',()=>{

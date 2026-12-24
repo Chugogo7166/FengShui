@@ -8,7 +8,7 @@ const root = path.resolve(__dirname,'..','dist')
 const url = 'fengshui://game/index.html'
 protocol.registerSchemesAsPrivileged([{scheme:'fengshui',privileges:{standard:true,secure:true,supportFetchAPI:true,corsEnabled:true}}])
 const appId = Number(process.env.FENGSHUI_STEAM_APP_ID || process.env.SteamAppId)
-const saveKeys = new Set(['settings','progress','drafts'])
+const saveKeys = new Set(['settings','progress','drafts','works'])
 let steam = null
 let window
 try { steam = connect(appId) }
@@ -16,16 +16,18 @@ catch (error) { console.error('Steam initialization:',error.message) }
 
 const allowed = event => event.sender === window?.webContents && event.senderFrame?.url === url
 const savePath = key => path.join(app.getPath('userData'),'saves',key+'.json')
+/** A save as written below, or null when it or the text inside it cannot be read. */
+function opened(read) {
+  try {
+    const save=JSON.parse(read())
+    JSON.parse(save.value)
+    return save
+  } catch { return null }
+}
 function readSave(key) {
-  let local=null
-  try { local=JSON.parse(readFileSync(savePath(key),'utf8')) } catch { /* no usable local save */ }
-  if (key === 'progress') {
-    try {
-      const cloud = JSON.parse(steam?.readCloud('progress.json') ?? 'null')
-      if (cloud?.updated > (local?.updated ?? 0) && typeof cloud.value==='string') return cloud.value
-    } catch { /* keep local copy */ }
-  }
-  return typeof local?.value === 'string' ? local.value : null
+  const local=opened(()=>readFileSync(savePath(key),'utf8'))
+  const cloud=key==='progress'?opened(()=>steam?.readCloud('progress.json')):null
+  return (cloud&&cloud.updated>(local?.updated??0)?cloud:local)?.value??null
 }
 ipcMain.on('game:read',(event,key)=>{
   event.returnValue=allowed(event)&&saveKeys.has(key)?readSave(key):null

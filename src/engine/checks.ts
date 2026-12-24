@@ -87,7 +87,7 @@ export function inZone(board: BoardIndex, zone: string, radius: number): (cell: 
 function wallsOf(board: BoardIndex, item: Item) {
   const [w,h] = [item.def.cells[0].length,item.def.cells.length], [across,down] = item.pose.r%2 ? [h,w] : [w,h]
   const along = sides.filter(side => 'NS'.includes(side) ? across >= down : down >= across)
-  return new Set(item.cells.flatMap(([x,y]) => along.flatMap(side => board.solid([x,y,side]) ? [board.room([x,y])+side+('NS'.includes(side) ? y : x)] : [])))
+  return new Set(item.cells.flatMap(([x,y]) => along.flatMap(side => board.solid([x,y,side]) ? [board.wall([x,y,side])] : [])))
 }
 
 export function evaluateCheck(board: BoardIndex, check: Check): RuleResult {
@@ -241,7 +241,7 @@ export function missingPieces(board: BoardIndex) {
   const placed = (item: Level['tray'][number]) => Boolean(board.board.items[instanceId(item)])
   const settled = new Set(board.level.tray.filter(placed).map(item => item.choice))
   return board.level.tray.filter((item,i,tray) => !item.optional && !placed(item) &&
-    (!item.choice || !settled.has(item.choice) && tray.findIndex(other => other.choice === item.choice) === i))
+    (!item.choice || !settled.has(item.choice) && tray.findIndex(other => other.choice === item.choice && !other.optional) === i))
 }
 
 export function submit(board: BoardIndex, results: Record<string,RuleResult>) {
@@ -249,8 +249,9 @@ export function submit(board: BoardIndex, results: Record<string,RuleResult>) {
   const inaccessible = board.level.requireAccess ? board.items.filter(item => !board.accessible(item)) : []
   const connectsRooms = !board.level.requireAccess || board.level.rooms.every(room =>
     [...board.reachable].some(cell => board.rooms.get(cell) === room.id))
+  const choices = board.level.tray.flatMap(item => item.choice && board.board.items[instanceId(item)] ? [item.choice] : [])
   const legal = board.apertures.every(opening => board.openingValid(opening)) &&
-    board.items.every(i => !board.placement(i.id,i.def,i.pose))
+    board.items.every(i => !board.placement(i.id,i.def,i.pose)) && new Set(choices).size === choices.length
   const pass = legal && connectsRooms && !missing.length && !inaccessible.length && Object.values(results).every(r => r.pass)
   return { pass, legal, missing, inaccessible, connectsRooms }
 }

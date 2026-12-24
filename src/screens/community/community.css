@@ -28,7 +28,8 @@
 .pin-card:nth-child(even) .pin{background:radial-gradient(circle at 36% 32%,#e5fffa 0 16%,#3db9ad 24%)}
 .pin-picture{display:grid;place-items:center;width:320px;height:190px;overflow:hidden}
 .pin-picture :is(canvas,img){width:100%;height:100%;object-fit:contain}
-.pin-card strong{font-weight:400;font-size:33px;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pin-card strong{font-weight:400;font-size:33px;line-height:1.1;max-width:100%;padding-block:.12em;margin-block:-.12em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pin-card strong.long{font-size:27px}
 .pin-card small{font-size:21px;color:#7d6a52;white-space:nowrap}
 .pin-coins{position:absolute;right:-9px;top:12px;display:flex;align-items:center;gap:3px;padding:3px 11px 3px 5px;border:1.6px solid #6f5642;border-radius:17px;background:#fff3c9;font:400 25px/1 Patrick,Chen,serif;color:#9a4a10;rotate:4deg}
 .pin-coins i{width:28px;height:31px;background:url('/layout-art/complete-coins.png') center / contain no-repeat}
@@ -41,7 +42,7 @@
 .board-status{position:absolute;left:92px;top:532px;width:450px;text-align:center;font-size:25px;line-height:1.35;color:#8a3f30}
 .post-sheet blockquote{margin:10px 0;padding:12px 18px;border-left:4px solid #e2b04a;background:#fff3c98c;font-size:27px;line-height:1.4}
 .post-sheet cite{display:block;margin-top:4px;text-align:right;font-style:normal;font-size:23px;color:#7d6a52}
-.post-author,.post-size{color:#7d6a52}
+.post-author,.post-size{color:#7d6a52}.post-size{margin-top:14px}
 .post-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .post-actions button{padding:5px 20px;font-size:27px}
 .code-modal.modal{width:820px}.code-entry p{font-size:26px;line-height:1.45}.code-entry .level-code{height:170px}

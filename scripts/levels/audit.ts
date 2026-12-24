@@ -1,8 +1,10 @@
-import type { Level } from '../../src/data/schemas'
+import type { Level, Pose } from '../../src/data/schemas'
 import { campaigns, furniture, levels, rules } from '../../src/data/loader'
 import { solutionBoard, verifyLevel } from '../../src/data/validation'
-import { BoardIndex, initialBoard, type Board } from '../../src/engine/board'
-import { evaluate, tips } from '../../src/engine/checks'
+import { BoardIndex, initialBoard, instanceId, type Board } from '../../src/engine/board'
+import { evaluate, submit, tips } from '../../src/engine/checks'
+import { regionCells } from '../../src/engine/geometry'
+import { Session } from '../../src/state/session'
 import { chapters } from './commissions'
 import { arrange, astray, blockage, failing, lost, oddness, randomizer } from './furnish'
 
@@ -12,6 +14,21 @@ const plan = chapters.flat(), ids = campaigns.categories.find(category => catego
 const problems: string[] = []
 const layout = (level: Level) => JSON.stringify([level.rooms.map(room => room.cells),level.entry,level.windows.map(({ x, y, side }) => [x,y,side])])
 const poses = (board: Board) => JSON.stringify([Object.entries(board.items).sort(),Object.entries(board.openings).sort()])
+/** The one piece or opening that solves a level when it alone is moved, if there is one. */
+function singleMove(level: Level) {
+  const session = new Session(level,furniture,rules), { board } = session.save, cells = level.rooms.flatMap(room => regionCells(room.cells))
+  const solves = (next: Board) => { const index = new BoardIndex(level,next,furniture); return submit(index,evaluate(index,rules)).pass }
+  const turns = [0,1,2,3] as const
+  for (const item of level.tray) {
+    const id = instanceId(item), def = furniture[item.furniture]
+    const poses: Pose[] = cells.flatMap(([x,y]) => turns.map(r => ({ x, y, r })))
+    if (poses.some(pose => !session.index.placement(id,def,pose) && solves({ ...board, items: { ...board.items, [id]: pose } }))) return id
+  }
+  return session.index.apertures.find(opening => cells.some(cell => {
+    const next = session.openingCandidate(opening,cell)
+    return next && solves(next)
+  }))?.id
+}
 const seen = new Map<string,string>()
 let before = ''
 for (const [i,id] of ids.entries()) {
@@ -33,7 +50,9 @@ for (const [i,id] of ids.entries()) {
   const misplaced = [...lost(start,blamed),...astray(new BoardIndex(level,solutionBoard(level),furniture))]
   if (misplaced.length) problems.push('L8 '+id+' has pieces in the wrong room: '+misplaced)
   if (fresh.length > 2) problems.push('L3 '+id+' teaches '+fresh.length+' rules')
-  // The fewest pieces a quick search has to move from the opening, starting with everything on the plan.
+  const single = singleMove(level)
+  if (single) problems.push('L7 '+id+' is solved by moving nothing but '+single)
+  // A quick search for another answer that stays near the opening, starting with everything on the plan.
   const solution = solutionBoard(level), random = randomizer(i+7)
   const placed = { ...initialBoard(level), items: { ...solution.items, ...initialBoard(level).items } }
   for (const item of level.tray) if (item.choice && !solution.items[item.instance ?? item.furniture]) delete placed.items[item.instance ?? item.furniture]
@@ -45,7 +64,7 @@ for (const [i,id] of ids.entries()) {
   // The search above stays near the opening. When it ends at the reference answer, a longer one walks away from that answer.
   const away = (board: BoardIndex) => Object.entries(board.board.items).filter(([name,pose]) => JSON.stringify(solution.items[name]) === JSON.stringify(pose)).length
   if (!differs(other) && ![1,2,3,4].some(() => differs(arrange(level,solution,{ steps: 12000, heat: 7, openings: true, random, target: board => (failing(board).length+blockage(board))*9+away(board)*.6+.01 })))) problems.push('L6 '+id+' has no second answer that a search can find')
-  console.log([id,commission.title,'pieces '+level.tray.length,'rules '+level.rules.length,'broken '+bad.length,'moves '+moves(other.index),'odd '+oddness(start).toFixed(1)+' > '+oddness(new BoardIndex(level,solution,furniture)).toFixed(1)].join('\t'))
+  console.log([id,commission.title,'pieces '+level.tray.length,'rules '+level.rules.length,'broken '+bad.length,'odd '+oddness(start).toFixed(1)+' > '+oddness(new BoardIndex(level,solution,furniture)).toFixed(1)].join('\t'))
 }
 const taught = plan.flatMap(commission => commission.rules.split(' ').slice(0,commission.fresh))
 for (const rule of Object.keys(rules)) if (!taught.includes(rule) && !levels['home-002'].rules.includes(rule)) problems.push('L3 '+rule+' is never taught')

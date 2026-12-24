@@ -4,7 +4,7 @@ import type { Source } from '../src/screens/community/source'
 const saved = new Map<string,string>()
 vi.stubGlobal('localStorage',{ getItem: (key: string) => saved.get(key) ?? null, setItem: (key: string, value: string) => { saved.set(key,value) } })
 const { bringIn, withPasted } = await import('../src/screens/community/source')
-const { pack } = await import('../src/editor/code')
+const { admit, pack } = await import('../src/editor/code')
 const { levels } = await import('../src/data/loader')
 
 const every = { text: '', sort: 'newest' as const, saved: false }
@@ -28,7 +28,7 @@ test('levels brought in with a code stay on the Steam board, and no Steam level 
 })
 test('a pasted letter is cut to the length the editor allows',async () => {
   const post = await paste('work-long',{ client: 'x'.repeat(500), text: 'y'.repeat(9000) })
-  expect(post.level?.brief).toEqual({ client: 'x'.repeat(14), text: 'y'.repeat(60) })
+  expect(post.level?.brief).toEqual({ client: 'x'.repeat(28), text: 'y'.repeat(120) })
 })
 test('the pasted levels stay when Steam cannot be reached',async () => {
   await paste('work-a')
@@ -43,4 +43,7 @@ test('a search and the saved tab cover pasted levels as well',async () => {
   await board.save(first,true)
   expect((await board.list({ ...every, saved: true, page: 1 })).posts.map(post => post.id)).toEqual([first.id])
   expect((await board.list({ ...every, text: 'pasted work-b', page: 1 })).posts.map(post => post.id)).toEqual(['work-b'])
+})
+test('a level that calls itself one of the game\'s own gets another id',() => {
+  expect(admit(levels['home-001']).id).toBe('work-home-001')
 })

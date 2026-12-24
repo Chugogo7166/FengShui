@@ -24,6 +24,7 @@ import { noteCard, notebook } from '../screens/notebook'
 import { confirmation, modal, type Route, type Screen } from '../screens/router'
 import { pokeable } from '../screens/toys'
 import type { Session } from '../state/session'
+import { clip, limits } from './code'
 import { storeDraft, type Draft } from './drafts'
 import { shelfNames, shelves, type Shelf } from './shelves'
 import { publishDialog } from './publish'
@@ -56,6 +57,15 @@ const brushRect = ({ from, to }: Brush, thin: boolean): [number,number,number,nu
   return [Math.min(from[0],to[0]),Math.min(from[1],to[1]),w,h]
 }
 
+/** Stops the writing at its limit, but never while a character is still being composed. */
+function limited(node: HTMLInputElement | HTMLTextAreaElement, most: number) {
+  const cut = (event: Event) => {
+    if (event instanceof InputEvent && event.isComposing) return
+    const text = clip(node.value,most)
+    if (text !== node.value) node.value = text
+  }
+  for (const type of ['input','compositionend','change']) node.addEventListener(type,cut)
+}
 /** The level maker's desk: the same drawing table as a level, with the tools to draw one. */
 export class EditorScreen implements Screen {
   private root = layoutSurface('S14',el('main','level-screen editor-screen'))
@@ -251,7 +261,7 @@ export class EditorScreen implements Screen {
   private drawFrame() {
     const name = el('input','title-input')
     name.value = this.draft.title === t('editor.untitled') ? '' : this.draft.title
-    name.placeholder = t('editor.untitled'); name.maxLength = 12
+    name.placeholder = t('editor.untitled'); limited(name,limits.title)
     name.setAttribute('aria-label',t('editor.levelName'))
     name.onchange = () => { this.describe({ title: name.value.trim() || t('editor.untitled') }); this.keepScroll(this.card,this.cardContent()) }
     const { cols, rows } = cropped(this.level).grid
@@ -361,16 +371,16 @@ export class EditorScreen implements Screen {
       return [head('editor.rules'),...(rule ? [el('div','rule-note',[noteCard(rule)])] : [el('p','property-empty',[t('editor.pickRule')])])]
     }
     return [head('editor.letter'),this.scroll('letter','letter-form',[
-      this.field('editor.levelName',this.draft.title === t('editor.untitled') ? '' : this.draft.title,12,title => this.describe({ title: title || t('editor.untitled') })),
-      this.field('editor.client',this.written('client'),14,client => this.letter({ client })),
-      this.field('editor.brief',this.written('text').replace('|','\n'),60,text => this.letter({ text: text.trim().replace(/\n+/,'|').replace(/\n+/g,' ') }),true),
-      this.field('community.author',this.draft.author,14,author => this.describe({ author })),
-      this.field('community.description',this.draft.description,120,description => this.describe({ description }),true),
+      this.field('editor.levelName',this.draft.title === t('editor.untitled') ? '' : this.draft.title,limits.title,title => this.describe({ title: title || t('editor.untitled') })),
+      this.field('editor.client',this.written('client'),limits.client,client => this.letter({ client })),
+      this.field('editor.brief',this.written('text').replace('|','\n'),limits.brief,text => this.letter({ text: text.trim().replace(/\n+/,'|').replace(/\n+/g,' ') }),true),
+      this.field('community.author',this.draft.author,limits.author,author => this.describe({ author })),
+      this.field('community.description',this.draft.description,limits.description,description => this.describe({ description }),true),
     ])]
   }
   private field(key: string, value: string, most: number, change: (value: string) => void, tall = false) {
     const node = el(tall ? 'textarea' : 'input')
-    node.value = value; node.maxLength = most
+    node.value = value; limited(node,most)
     node.setAttribute('aria-label',t(key)); node.placeholder = t(key + 'Hint')
     node.onchange = () => change(node.value.trim())
     return el('label','letter-field',[el('span','',[t(key)]),node])

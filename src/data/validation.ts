@@ -37,7 +37,7 @@ export function verifyLevel(level:Level,catalog:Catalog,rules:Record<string,Rule
   if(level.solution.items.some(i=>!ids.includes(i.furniture))||new Set(level.solution.items.map(i=>i.furniture)).size!==level.solution.items.length)errors.push('Invalid solution furniture')
   for(const [id,[x,y]] of Object.entries(level.solution.openings??{})){
     const a=openings.find(a=>a.id===id)
-    if(!a?.movable||('NS'.includes(a.side)?y!==a.y:x!==a.x))errors.push('Invalid solution opening '+id)
+    if(!a?.movable||!initial.slides(a,[x,y]))errors.push('Invalid solution opening '+id)
   }
   const board=new BoardIndex(level,solutionBoard(level),catalog)
   const checks=evaluate(board,rules)

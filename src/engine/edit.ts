@@ -51,7 +51,13 @@ export function cropped(level: Level): Level {
   if (!cells.length) return level
   const [left,top] = [0,1].map(axis => Math.min(...cells.map(cell => cell[axis])))
   const [right,bottom] = [0,1].map(axis => Math.max(...cells.map(cell => cell[axis])))
-  return shiftAll(level,{ cols: right - left + 1, rows: bottom - top + 1 },-left,-top)
+  const beams = level.beams.flatMap(beam => {
+    const x = Math.max(left,beam.x), y = Math.max(top,beam.y), w = Math.min(right + 1,beam.x + beam.w) - x, h = Math.min(bottom + 1,beam.y + beam.h) - y
+    return w > 0 && h > 0 ? [{ x, y, w, h }] : []
+  })
+  // A home still too small for its front door keeps the door at its edge, so that the sheet can be read again.
+  const entry = { ...level.entry, x: Math.min(right,Math.max(left,level.entry.x)), y: Math.min(bottom,Math.max(top,level.entry.y)) }
+  return shiftAll({ ...level, beams, entry },{ cols: right - left + 1, rows: bottom - top + 1 },-left,-top)
 }
 
 export function blankLevel(id: string, title: string): Level {
@@ -166,9 +172,11 @@ export function addPiece(level: Level, furniture: string, start?: Pose): [Level,
 }
 export type PieceState = { start?: Pose; optional?: boolean; choice?: string }
 export function changePiece(level: Level, id: string, value: PieceState): Level {
+  // Of several alternatives only one can be on the plan; a piece that joins them goes back to its card.
+  const joins = value.choice && level.tray.some(item => item.choice === value.choice && item.start && instanceId(item) !== id)
   return { ...level, tray: level.tray.map(item => {
     if (instanceId(item) !== id) return item
-    const { start, optional, choice, ...rest } = { ...item, ...value }
+    const { start, optional, choice, ...rest } = { ...item, ...value, ...(joins ? { start: undefined } : {}) }
     return { ...rest, ...(start ? { start } : {}), ...(optional ? { optional } : {}), ...(choice ? { choice } : {}) }
   }) }
 }
@@ -194,12 +202,14 @@ export function chores(level: Level, catalog: Catalog, rules: Record<string,Rule
 }
 /** Drops a recorded answer that a later change has broken. */
 export function recheck(level: Level, catalog: Catalog, rules: Record<string,Rule>): Level {
-  const { solution, ...rest } = level
+  const { solution: _, ...rest } = level
+  // Judged on the cut sheet: that is the home others play, and some rules ask for its middle.
+  const home = cropped(level), { solution } = home
   if (!solution) return level
-  const ids = level.tray.map(instanceId)
+  const ids = home.tray.map(instanceId)
   if (solution.items.some(item => !ids.includes(item.furniture))) return rest
-  const openings = [...level.doors,...level.windows]
-  if (Object.keys(solution.openings ?? {}).some(id => !openings.some(value => value.id === id && value.movable))) return rest
-  const board = new BoardIndex(level,{ items: Object.fromEntries(solution.items.map(({ furniture, ...pose }) => [furniture,pose])), openings: solution.openings ?? {} },catalog)
+  const openings = [...home.doors,...home.windows], walls = new BoardIndex(home,{ items: {}, openings: {} },catalog)
+  if (Object.entries(solution.openings ?? {}).some(([id,point]) => !openings.some(value => value.id === id && value.movable && walls.slides(value,point)))) return rest
+  const board = new BoardIndex(home,{ items: Object.fromEntries(solution.items.map(({ furniture, ...pose }) => [furniture,pose])), openings: solution.openings ?? {} },catalog)
   return board.apertures.every(value => board.openingValid(value)) && submit(board,evaluate(board,rules)).pass ? level : rest
 }

@@ -12,21 +12,24 @@ const levelSave = z.object({
   }),
   memos: z.array(z.object({ id: z.string(), x: z.number(), y: z.number() })).max(4),
 })
-/** One unreadable level must not cost the player the rest of their progress. */
+/** Coins for passing another player's level. Each one pays once, so replaying it cannot be farmed. */
+export const coinPrize = 100
+const ids = z.array(z.string()).catch([])
+/** One unreadable level or field must not cost the player the rest of their progress. */
 export const progressSchema = z.object({
   version: z.literal(1),
   levels: z.record(z.string(),z.unknown()).transform(levels => Object.fromEntries(Object.entries(levels).flatMap(([id,value]) => {
     const result = levelSave.safeParse(value)
     return result.success ? [[id,result.data as LevelSave]] : []
   }))),
-  coins: z.number().int().nonnegative().default(0),
-  /** Levels by other players that have already paid out. */
-  visited: z.array(z.string()).default([]),
+  coins: z.number().int().nonnegative().optional().catch(undefined),
+  /** Levels by other players that have already paid out, under every id they are known by. */
+  visited: ids,
   /** Levels this player has handed out. Clearing one never pays, even after its draft is gone. */
-  made: z.array(z.string()).default([]),
+  made: ids,
   /** Levels the player no longer wants to see on the board. */
-  hidden: z.array(z.string()).default([]),
-})
+  hidden: ids,
+}).transform(saved => ({ ...saved, coins: saved.coins ?? saved.visited.length * coinPrize }))
 export const languages = ['zh-Hant','zh-Hans','en'] as const
 const settings = z.object({
   language: z.enum(languages), textSize: z.number().min(1).max(1.4),
@@ -34,7 +37,7 @@ const settings = z.object({
   seen: z.array(z.string()).default([]),
   music: z.number().min(0).max(1), sound: z.number().min(0).max(1),
 })
-function read<T>(schema: z.ZodType<T>, key: string): T | undefined {
+function read<T>(schema: z.ZodType<T,unknown>, key: string): T | undefined {
   try {
     const result = schema.safeParse(JSON.parse(platform.read(key) ?? 'null'))
     if (result.success) return result.data
@@ -51,16 +54,14 @@ export function claimLevel(id: string) {
 }
 export function hideLevel(id: string) { progress.hidden.push(id); keep() }
 export function showHidden() { progress.hidden = []; keep() }
-/** Coins for passing another player's level. Each one pays once, so replaying it cannot be farmed. */
-export const coinPrize = 100
-export function earnCoins(id: string): Gain {
-  const from = progress.coins
-  if (!progress.visited.includes(id)) {
-    progress.visited.push(id)
-    progress.coins += coinPrize
-    keep()
-  }
-  return { from, to: progress.coins }
+/** A level shared both on Steam and as a code goes by two ids; having passed it under one of them is enough. */
+export function earnCoins(...names: string[]): Gain & { unsaved?: boolean } {
+  const { coins: from, visited } = progress
+  if (names.some(name => visited.includes(name))) return { from, to: from }
+  Object.assign(progress,{ coins: from + coinPrize, visited: [...visited,...new Set(names)] })
+  if (keep()) return { from, to: progress.coins }
+  Object.assign(progress,{ coins: from, visited })
+  return { from, to: from, unsaved: true }
 }
 export const preferences = read(settings,'settings') ?? {
   language: (/^en/i.test(platform.language()) ? 'en' : /^zh-(CN|SG|Hans)/i.test(platform.language()) ? 'zh-Hans' : 'zh-Hant') as 'en' | 'zh-Hans' | 'zh-Hant',

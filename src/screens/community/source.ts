@@ -1,9 +1,7 @@
-import { unpack } from '../../editor/code'
+import { admit, unpack } from '../../editor/code'
 import { drafts } from '../../editor/drafts'
-import { furniture, rules } from '../../data/loader'
 import type { Level } from '../../data/schemas'
 import { levelSchema } from '../../data/schemas'
-import { migrateLevel, verifyLevel } from '../../data/validation'
 import { t } from '../../i18n'
 import { steam, type WorkshopItem, type WorkshopList } from '../../platform/steam'
 import { progress } from '../../state/progress'
@@ -32,7 +30,8 @@ export interface Source {
 }
 export const paid = (post: Post) => progress.visited.includes(post.id)
 
-const own = (id: string) => progress.made.includes(id) || drafts().some(draft => draft.id === id)
+/** Whether this player made the level, also when it is met again as a code or on Steam. */
+export const own = (id: string) => progress.made.includes(id) || drafts().some(draft => draft.id === id)
 export const wanted = (post: Post) => !progress.hidden.includes(post.id)
 
 const samples = Object.values(import.meta.glob<{ id: string; title: string; author: string; description: string; level: unknown }>('../../../data/community/*.json',{ eager: true, import: 'default' }))
@@ -81,10 +80,7 @@ const workshop = (service: NonNullable<typeof steam>): Source => {
     },
     async fetch({ id }) {
       const data = await service<{ level?: unknown } | null>('load',{ id })
-      if (!data) return
-      const level = migrateLevel(data.level ?? data), problems = verifyLevel(level,furniture,rules,true)
-      if (problems.length) throw new Error(problems.join('; '))
-      return level
+      return data ? admit(data.level ?? data) : undefined
     },
     async save({ id }, saved) { await service(saved ? 'subscribe' : 'unsubscribe',{ id }) },
     started({ id }) { tracking.set(id,service<boolean>('trackStart',{ id }).catch(() => false)) },

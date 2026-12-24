@@ -82,6 +82,14 @@ class House {
   }
   boundary([x,y,side]: Edge) { return this.room([x,y]) !== this.room(step([x,y], side)) }
   solid(edge: Edge) { return this.boundary(edge) && !this.openings.has(edgeKey(edge)) }
+  /** Names the unbroken stretch of wall an edge belongs to, seen from its room. Doors and windows do not break it. */
+  wall([x,y,side]: Edge) {
+    const room = this.room([x,y]), back = 'NS'.includes(side) ? 'W' : 'N'
+    if (!room || !this.boundary([x,y,side])) return
+    let start: Point = [x,y]
+    for (let next = step(start,back); this.room(next) === room && this.boundary([...next,side]); next = step(start,back)) start = next
+    return [room,...start,side].join()
+  }
   walkableEdge(edge: Edge) {
     return !this.boundary(edge) || this.openings.get(edgeKey(edge))?.kind === 'door'
   }
@@ -134,6 +142,7 @@ export class BoardIndex {
   room(cell: Point) { return this.house.room(cell) }
   boundary(edge: Edge) { return this.house.boundary(edge) }
   solid(edge: Edge) { return this.house.solid(edge) }
+  wall(edge: Edge) { return this.house.wall(edge) }
   walkableEdge(edge: Edge) { return this.house.walkableEdge(edge) }
   placement(id: string, def: Furniture, pose: Pose): PlacementIssue | undefined {
     const cells = footprint(def, pose), own = rivals(this.level,id)
@@ -153,6 +162,11 @@ export class BoardIndex {
     if (!room || room === other || (opening.kind === 'door') !== Boolean(other)) return false
     const taken = new Set(this.apertures.filter(value => value.id !== opening.id).flatMap(openingEdges).map(edgeKey))
     return edges.every(edge => this.room([edge[0],edge[1]]) === room && this.room(step([edge[0],edge[1]],side)) === other && !taken.has(edgeKey(edge)))
+  }
+  /** Whether an opening can be slid along its own wall to `point`. */
+  slides({ x, y, side }: Opening, point: Point) {
+    const wall = this.wall([x,y,side])
+    return wall !== undefined && wall === this.wall([...point,side])
   }
   accessPoints(item: Item): Point[] {
     const own = new Set(item.cells.map(pointKey))

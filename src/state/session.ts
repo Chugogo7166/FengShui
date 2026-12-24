@@ -30,12 +30,29 @@ export class Session {
   results: ReturnType<typeof evaluate>
   save: LevelSave
   constructor(readonly level: Level, readonly catalog: Catalog, readonly rules: Record<string,Rule>, saved?: LevelSave) {
-    // A level may have changed since it was saved; furniture it no longer has is dropped.
+    // A level may have changed since it was saved. What it no longer has, or has no room for, is dropped.
     const known = <T>(values: Record<string,T> = {}) => Object.fromEntries(Object.entries(values).filter(([id]) => this.definition(id)))
-    this.save = saved ? { ...saved, board: { ...saved.board, items: known(saved.board.items), loose: known(saved.board.loose) } }
+    this.save = saved ? { ...saved, board: this.fitting({ ...saved.board, items: known(saved.board.items), loose: known(saved.board.loose) }) }
       : { board: initialBoard(level), memos: [], cleared: false }
     this.index = new BoardIndex(level,this.save.board,catalog)
     this.results = evaluate(this.index,rules)
+  }
+  private fitting(board: Board): Board {
+    const openings = Object.fromEntries(Object.entries(board.openings).filter(([id,point]) => this.slides(id,point)))
+    for (;;) {
+      const index = new BoardIndex(this.level,{ items: {}, openings: { ...openings } },this.catalog)
+      const lost = index.apertures.find(value => openings[value.id] && !index.openingValid(value))
+      if (!lost) break
+      delete openings[lost.id]
+    }
+    const index = new BoardIndex(this.level,{ ...board, openings },this.catalog)
+    const items = Object.fromEntries(Object.entries(board.items).filter(([id,pose]) => !index.placement(id,this.definition(id)!,pose)))
+    return { ...board, items, openings }
+  }
+  /** Whether a movable opening of this level can be slid from its first place to `point`. */
+  private slides(id: string, point: Point) {
+    const original = [...this.level.doors,...this.level.windows].find(value => value.id === id)
+    return Boolean(original?.movable && new BoardIndex(this.level,{ items: {}, openings: {} },this.catalog).slides(original,point))
   }
   subscribe(listener: (event: SessionEvent) => void) {
     this.listeners.add(listener)
@@ -90,16 +107,12 @@ export class Session {
     this.commit({ ...board, items: without(board.items,id), loose: { ...without(board.loose,id), [id]: spot } },{ type: 'putAside', id })
   }
   openingCandidate(opening: Aperture, point: Point) {
-    if (!opening.movable) return
-    const original = [...this.level.doors,...this.level.windows].find(a => a.id === opening.id)
-    if (!original) return
-    const [x,y] = point
-    if ('NS'.includes(opening.side) ? y !== original.y : x !== original.x) return
-    if (this.index.room([x,y]) !== this.index.room([original.x,original.y])) return
+    if (!this.slides(opening.id,point)) return
     const board = { ...this.save.board, openings: { ...this.save.board.openings, [opening.id]: point } }
     const next = new BoardIndex(this.level,board,this.catalog)
     const value = next.apertures.find(a => a.id === opening.id)
-    return value && next.openingValid(value) && !next.blockedClearance.size ? board : undefined
+    const holds = next.items.every(item => !next.placement(item.id,item.def,item.pose))
+    return value && next.openingValid(value) && !next.blockedClearance.size && holds ? board : undefined
   }
   moveOpening(opening: Aperture, point: Point) {
     if (opening.x === point[0] && opening.y === point[1]) return true
