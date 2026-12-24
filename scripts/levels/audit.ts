@@ -1,12 +1,10 @@
-import type { Level, Pose } from '../../src/data/schemas'
+import type { Level } from '../../src/data/schemas'
 import { campaigns, furniture, levels, rules } from '../../src/data/loader'
 import { solutionBoard, verifyLevel } from '../../src/data/validation'
-import { BoardIndex, initialBoard, instanceId, type Board } from '../../src/engine/board'
-import { evaluate, submit, tips } from '../../src/engine/checks'
-import { regionCells } from '../../src/engine/geometry'
-import { Session } from '../../src/state/session'
-import { chapters } from './commissions'
-import { arrange, astray, blockage, failing, lost, oddness, randomizer } from './furnish'
+import { BoardIndex, initialBoard, type Board } from '../../src/engine/board'
+import { evaluate, tips } from '../../src/engine/checks'
+import { chapters, tooFew } from './commissions'
+import { arrange, astray, blockage, failing, fewestMoves, lost, oddness, randomizer } from './furnish'
 
 /** Answers the level questions of docs/design/18-lens-checklist.md. Exits with an error when one fails. */
 const part = process.argv.find(arg => /^\d+\/\d+$/.test(arg))?.split('/').map(Number) ?? [1,1]
@@ -14,21 +12,6 @@ const plan = chapters.flat(), ids = campaigns.categories.find(category => catego
 const problems: string[] = []
 const layout = (level: Level) => JSON.stringify([level.rooms.map(room => room.cells),level.entry,level.windows.map(({ x, y, side }) => [x,y,side])])
 const poses = (board: Board) => JSON.stringify([Object.entries(board.items).sort(),Object.entries(board.openings).sort()])
-/** The one piece or opening that solves a level when it alone is moved, if there is one. */
-function singleMove(level: Level) {
-  const session = new Session(level,furniture,rules), { board } = session.save, cells = level.rooms.flatMap(room => regionCells(room.cells))
-  const solves = (next: Board) => { const index = new BoardIndex(level,next,furniture); return submit(index,evaluate(index,rules)).pass }
-  const turns = [0,1,2,3] as const
-  for (const item of level.tray) {
-    const id = instanceId(item), def = furniture[item.furniture]
-    const poses: Pose[] = cells.flatMap(([x,y]) => turns.map(r => ({ x, y, r })))
-    if (poses.some(pose => !session.index.placement(id,def,pose) && solves({ ...board, items: { ...board.items, [id]: pose } }))) return id
-  }
-  return session.index.apertures.find(opening => cells.some(cell => {
-    const next = session.openingCandidate(opening,cell)
-    return next && solves(next)
-  }))?.id
-}
 const seen = new Map<string,string>()
 let before = ''
 for (const [i,id] of ids.entries()) {
@@ -50,8 +33,8 @@ for (const [i,id] of ids.entries()) {
   const misplaced = [...lost(start,blamed),...astray(new BoardIndex(level,solutionBoard(level),furniture))]
   if (misplaced.length) problems.push('L8 '+id+' has pieces in the wrong room: '+misplaced)
   if (fresh.length > 2) problems.push('L3 '+id+' teaches '+fresh.length+' rules')
-  const single = singleMove(level)
-  if (single) problems.push('L7 '+id+' is solved by moving nothing but '+single)
+  const short = fewestMoves(level,tooFew(i+1,commission))
+  if (short) problems.push('L7 '+id+' is solved by '+short+' moves')
   // A quick search for another answer that stays near the opening, starting with everything on the plan.
   const solution = solutionBoard(level), random = randomizer(i+7)
   const placed = { ...initialBoard(level), items: { ...solution.items, ...initialBoard(level).items } }

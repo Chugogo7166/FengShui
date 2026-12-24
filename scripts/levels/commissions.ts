@@ -11,6 +11,8 @@ export type Commission = {
 const c = (fresh: number, title: string, plan: PlanId, flip: Commission['flip'] | '', rules: string, faults: number, loose = 0, extra = '', about = ''): Commission =>
   ({ fresh, title, plan, ...flip ? { flip } : {}, rules, faults, loose, extra, about: [...new Set([...rules.split(' ').slice(0,fresh),...about.split(' ').filter(Boolean)])] })
 
+/** How many moves must not be enough to solve a level. Past the first chapter, one that only reviews takes three. */
+export const tooFew = (n: number, { fresh }: Commission) => n > 10 && !fresh ? 2 : 1
 export const chapters: Commission[][] = [
   // 一　初入師門
   [
@@ -47,7 +49,7 @@ export const chapters: Commission[][] = [
     c(1,'尖角退散','loft','x','liv-08 liv-01 liv-06',2,1,'tv_stand'),
     c(1,'綠葉當軟墊','library','x','plt-06 liv-08 liv-05 plt-01',3,1,'desk'),
     c(0,'後有靠前有景','opposite','','liv-05 liv-01 liv-06 liv-02 plt-02',4,0,'bed_double','liv-05'),
-    c(0,'鏡子搬家記','twin','y','liv-03 ent-05 bed-04 liv-01 bed-02',4,0,'sofa_small tv_stand','liv-03 bed-04'),
+    c(0,'鏡子搬家記','twin','y','liv-03 ent-05 bed-04 liv-01 bed-02',4,1,'sofa_small tv_stand','liv-03 bed-04'),
     c(0,'客廳大風吹','corridor','x','liv-04 liv-06 liv-08 liv-01 liv-07 ent-01',5,0,'armchair stove sink bed_single','liv-04'),
     c(0,'坐得住的家','scholar','y','liv-03 liv-04 liv-05 liv-06 liv-07 plt-06 liv-01 plt-01',6,1,'desk','liv-04'),
   ],
@@ -57,7 +59,7 @@ export const chapters: Commission[][] = [
     c(1,'吊櫃別壓灶','galley','x','kit-04 kit-03a kit-01',2,1,'sofa_small prep'),
     c(1,'灶前照不得','open','','kit-05 kit-04 kit-10 kit-07',3,1,'sink sofa_small tv_stand'),
     c(1,'廚房換淺色','dining','','kit-09 kit-01 kit-05 din-01',3,0,'prep sofa_small dining_table'),
-    c(1,'夕陽別曬鍋','terrace','','kit-03b kit-03a kit-07 bed-01',3,0,'sink sofa_small bed_single'),
+    c(1,'夕陽別曬鍋','terrace','','kit-03b kit-03a kit-07 bed-01',3,1,'sink sofa_small bed_single'),
     c(1,'廚廁不相望','facing','x','kit-02 ent-07 kit-01 kit-04 ent-06',4,0,'sofa_small basin'),
     c(0,'小廚大事','dining','y','kit-01 kit-04 kit-07 kit-03a kit-08 liv-02',4,1,'prep fridge sofa_small','kit-01'),
     c(0,'老灶新家','courtyard','x','kit-03b kit-10 kit-05 kit-09 liv-01 bed-01',4,0,'sink sofa bed_double','kit-10'),

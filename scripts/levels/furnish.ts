@@ -1,8 +1,9 @@
 import type { Furniture, Level, Point, Pose, Rule } from '../../src/data/schemas'
 import { furniture, rules } from '../../src/data/loader'
 import { BoardIndex, instanceId, type Board, type Item } from '../../src/engine/board'
-import { evaluate, tips } from '../../src/engine/checks'
-import { furnitureEdges, openingEdges, pointKey, same, step } from '../../src/engine/geometry'
+import { evaluate, submit, tips } from '../../src/engine/checks'
+import { furnitureEdges, openingEdges, pointKey, regionCells, same, step } from '../../src/engine/geometry'
+import { Session } from '../../src/state/session'
 
 export type Random = (max: number) => number
 export function randomizer(seed: number): Random {
@@ -156,6 +157,45 @@ export function blockage(board: BoardIndex) {
 export const failing = (board: BoardIndex) => {
   const results = evaluate(board,rules)
   return board.level.rules.filter(id => !results[id].pass)
+}
+/**
+ * The fewest pieces and openings a player has to touch, up to `most`. One move is tried in every possible way, so
+ * a level that one move solves is always found. Longer answers are searched from the most promising moves only.
+ */
+export function fewestMoves(level: Level, most: number, width = 8) {
+  type Node = { board: Board; touched: string[]; wrong: number }
+  const cells = level.rooms.flatMap(room => regionCells(room.cells)), turns = [0,1,2,3] as const
+  let nodes: Node[] = [{ board: new Session(level,furniture,rules).save.board, touched: [], wrong: 0 }]
+  for (let count = 1; count <= most; count++) {
+    const next: Node[] = []
+    for (const { board, touched } of nodes) {
+      const session = new Session(level,furniture,rules,{ board, memos: [], cleared: false })
+      const add = (id: string, board: Board) => {
+        const index = new BoardIndex(level,board,furniture), result = submit(index,evaluate(index,rules))
+        if (result.pass) return true
+        next.push({ board, touched: [...touched,id], wrong: failing(index).length+result.missing.length+blockage(index) })
+      }
+      for (const item of level.tray) {
+        const id = instanceId(item), def = furniture[item.furniture]
+        if (touched.includes(id)) continue
+        const { [id]: _, ...items } = board.items, own = level.tray.filter(other => item.choice && other.choice === item.choice).map(instanceId)
+        const others = Object.fromEntries(Object.entries(items).filter(([other]) => !own.includes(other)))
+        for (const [x,y] of cells) for (const r of turns)
+          if (!session.index.placement(id,def,{ x, y, r }) && add(id,{ ...board, items: { ...others, [id]: { x, y, r } } })) return count
+      }
+      for (const opening of session.index.apertures.filter(value => value.movable && !touched.includes(value.id))) for (const cell of cells) {
+        const moved = same(cell,[opening.x,opening.y]) ? undefined : session.openingCandidate(opening,cell)
+        if (moved && add(opening.id,moved)) return count
+      }
+    }
+    const kinds = new Map<string,number>()
+    // Only a few layouts per set of pieces, so that one lucky piece does not crowd out the rest.
+    nodes = next.sort((a,b) => a.wrong-b.wrong).filter(({ touched }) => {
+      const kind = [...touched].sort().join(), seen = kinds.get(kind) ?? 0
+      kinds.set(kind,seen+1)
+      return seen < 3
+    }).slice(0,width)
+  }
 }
 /** Rules with something on the plan, in the tray or in the walls to judge. */
 export function judged(level: Level, board: BoardIndex) {

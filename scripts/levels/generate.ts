@@ -4,13 +4,13 @@ import { furniture, rules } from '../../src/data/loader'
 import { levelSchema } from '../../src/data/schemas'
 import { solutionBoard, verifyLevel } from '../../src/data/validation'
 import { BoardIndex, initialBoard, instanceId, type Board } from '../../src/engine/board'
-import { evaluate, submit, tips } from '../../src/engine/checks'
+import { evaluate, tips } from '../../src/engine/checks'
 import { opposite, pointKey, rect, same, sides, step } from '../../src/engine/geometry'
 import byHand from '../../data/drawn.json'
-import { chapters, samples, type Commission } from './commissions'
+import { chapters, samples, tooFew, type Commission } from './commissions'
 import { beamed, corners, pieces, swaps } from './furniture'
 import { tidy } from './tidy'
-import { arrange, astray, blockage, failing, lost, oddness, randomizer, scatter, type Random } from './furnish'
+import { arrange, astray, blockage, failing, fewestMoves, lost, oddness, randomizer, scatter, type Random } from './furnish'
 import { flip, plans, shell } from '../../src/data/plans'
 
 const sampling = process.argv.includes('samples'), all = sampling ? samples : chapters.flat()
@@ -49,24 +49,6 @@ function drawLevel(n: number, commission: Commission, random: Random): Level {
     if (spot) level.fixed.push(spot)
   }
   return level
-}
-/** Whether a single change is enough to pass. */
-export function oneMove(level: Level, start: Board) {
-  const index = new BoardIndex(level,start,furniture), passes = (board: Board) => {
-    const next = new BoardIndex(level,board,furniture)
-    return submit(next,evaluate(next,rules)).pass
-  }
-  for (const item of level.tray) {
-    const id = instanceId(item), def = furniture[item.furniture]
-    const { [id]: _, ...rest } = start.items
-    const others = Object.fromEntries(Object.entries(rest).filter(([other]) => !item.choice || level.tray.find(piece => instanceId(piece) === other)?.choice !== item.choice))
-    const bare = new BoardIndex(level,{ ...start, items: others },furniture)
-    for (const [x,y] of rect(0,0,level.grid.cols,level.grid.rows)) for (const r of [0,1,2,3] as const)
-      if (!bare.placement(id,def,{ x, y, r }) && passes({ ...start, items: { ...others, [id]: { x, y, r } } })) return true
-  }
-  for (const a of index.apertures.filter(value => value.movable)) for (const [x,y] of rect(0,0,level.grid.cols,level.grid.rows))
-    if (('NS'.includes(a.side) ? y === a.y : x === a.x) && !same([x,y],[a.x,a.y]) && passes({ ...start, openings: { ...start.openings, [a.id]: [x,y] } })) return true
-  return false
 }
 function attempt(n: number, commission: Commission, seed: number) {
   const random = randomizer(seed), level = drawLevel(n,commission,random)
@@ -126,9 +108,8 @@ function attempt(n: number, commission: Commission, seed: number) {
   const misplaced = lost(opening,new Set(bad.flatMap(rule => results[rule].culprits)))
   if (misplaced.length) return { why: 'astray start '+misplaced }
   if (blockage(opening)) return { why: 'blocked start' }
-  const easy = n > 3 && broken.length > 1 && oneMove(finished,initialBoard(finished))
-  const score = oddness(solved.index)+oddness(opening)*.7+Math.abs(bad.length-broken.length)*4+(easy ? 12 : 0)
-  return { level: finished, score, bad, easy, odd: [oddness(solved.index),oddness(opening)] }
+  const score = oddness(solved.index)+oddness(opening)*.7+Math.abs(bad.length-broken.length)*4
+  return { level: finished, score, bad, odd: [oddness(solved.index),oddness(opening)] }
 }
 
 const [from = 1,to = all.length] = (process.argv.find(arg => /^\d+-\d+$/.test(arg)) ?? '').split('-').filter(Boolean).map(Number)
@@ -143,11 +124,11 @@ for (let n = from; n <= to; n++) {
     const result = attempt(n,commission,n*1000+tries++)
     if ('why' in result) { reasons.set(result.why!,(reasons.get(result.why!) ?? 0)+1); continue }
     found++
-    if (!best || result.score < best.score) best = result
+    if ((!best || result.score < best.score) && !fewestMoves(result.level,tooFew(n,commission))) best = result
   }
   if (!best) { console.log(levelId(n)+' FAILED '+commission.title+' '+tries+' tries '+JSON.stringify([...reasons].sort((a,b) => b[1]-a[1]).slice(0,4))); continue }
   const level = levelSchema.parse(best.level)
   await writeFile(folder+levelId(n)+'.json',tidy(sampling ? { id: level.id, title: level.title, author: 'community.staff', description: '', level } : level))
-  console.log(levelId(n)+' '+commission.title+' '+found+'/'+tries+' score '+best.score.toFixed(1)+' odd '+best.odd.map(value => value.toFixed(1))+' bad '+best.bad.length+'/'+best.level.rules.length+(best.easy ? ' EASY' : ''))
+  console.log(levelId(n)+' '+commission.title+' '+found+'/'+tries+' score '+best.score.toFixed(1)+' odd '+best.odd.map(value => value.toFixed(1))+' bad '+best.bad.length+'/'+best.level.rules.length)
 }
 void solutionBoard
