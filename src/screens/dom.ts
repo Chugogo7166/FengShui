@@ -32,11 +32,12 @@ const glyphs = {
   next: 'M2 17Q20 15.500 39 17M29 8L40 17L28 26',
   prev: 'M41 17Q22 15.500 4 17M14 8L3 17L15 26',
   check: 'M5 18L14 28Q22 14 33 5',
+  spark: 'M23 3L28 12M12 13L20 19M4 27L15 28',
 }
 /** Small hand-drawn marks, coloured by the text around them. */
 export function glyph(name: keyof typeof glyphs) {
   const node = document.createElementNS('http://www.w3.org/2000/svg','svg')
-  node.setAttribute('viewBox',name === 'close' || name === 'check' ? '0 0 34 34' : '0 0 44 34')
+  node.setAttribute('viewBox',name === 'next' || name === 'prev' ? '0 0 44 34' : '0 0 34 34')
   node.setAttribute('class','glyph glyph-' + name)
   node.setAttribute('aria-hidden','true')
   const path = document.createElementNS('http://www.w3.org/2000/svg','path')

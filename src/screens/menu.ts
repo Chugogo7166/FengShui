@@ -19,6 +19,16 @@ const back=(action:()=>void)=>{
   node.append(el('i'),t('ui.back'))
   return node
 }
+/** What the player has earned so far: a charm for each commission, coins from other players' homes. */
+const purse=(id:string)=>{
+  const count=(kind:'charm'|'coins',n:number)=>{
+    const node=el('span','purse-'+kind,[el('i'),String(n)])
+    node.title=t('result.'+kind)+' '+n
+    return node
+  }
+  const charms=Object.keys(progress.levels).filter(id=>levels[id]&&progress.levels[id].cleared).length
+  return layoutItem(id,el('div','purse',[count('charm',charms),count('coins',progress.coins)]))
+}
 export function title(nav:Navigation):Screen {
   return { render(){
     const root=layoutItem('S01.background',el('main','title-screen'))
@@ -50,6 +60,7 @@ export function category(nav:Navigation):Screen {
       else nav.category(cat.id)
     },'map-choice'),...boxes[cat.id])))
     root.append(layoutItem('S02.back',position(back(()=>nav.go('title')),66,48,190,74)),
+      position(purse('S02.purse'),277,45),
       layoutItem('S02.title',position(el('h1','map-title',[t('category.title'),sealArt()]),730,8,480,116)),...buttons)
     return root
   } }
@@ -74,16 +85,16 @@ export function levelList(nav:Navigation,categoryId:string,initialPage=0):Screen
       const i=index+page*cat.tabSize,id=cat.levels[i]
       const level=levels[id],live=Boolean(level)&&(nav.preview||unlocked(cat.id,i)),cleared=progress.levels[id]?.cleared
       const no=String(i+1).padStart(2,'0'), name=t(level?.title??'levelList.pending')
-      const control=buttonText('',()=>nav.level(id),'level-row '+(live&&!cleared?'current':''))
+      const control=buttonText('',()=>nav.level(id),'level-row '+(cleared?'cleared':live?'current':''))
       control.setAttribute('aria-label',no+' '+name+(cleared?' '+t('status.clear'):live?'':' '+t('status.locked')))
-      const mark=el('span',cleared?'level-charm':live?'level-go':'level-lock',!cleared&&live?[glyph('next')]:[])
+      const mark=el('span','level-mark',live?[el('i','level-charm'),glyph('next')]:[el('i','level-lock')])
       mark.setAttribute('aria-hidden','true')
-      control.append(el('span','level-row-number',[no]),el('span','level-row-name',[name]),mark)
+      control.append(...(live&&!cleared?[glyph('spark')]:[]),el('span','level-row-number',[no]),el('span','level-row-name',[name]),mark)
       control.disabled=!live
       return control
     })
     const half=Math.ceil(cat.tabSize/2)
-    root.replaceChildren(layoutItem('S03.back',back(()=>nav.go('category'))),layoutItem('S03.heading',el('aside','list-heading',[
+    root.replaceChildren(layoutItem('S03.back',back(()=>nav.go('category'))),position(purse('S03.purse'),268,31),layoutItem('S03.heading',el('aside','list-heading',[
       el('h1','',[t('levelList.title',{category:t(cat.label)}),sealArt()]),el('p','',[t('levelList.complete'),el('b','',[String(complete)]),el('span','',['/ '+cat.total])]),
     ])),layoutItem('S03.book',el('div','level-book',[layoutItem('S03.tabs',tabs),el('div','level-pages',[el('section','',[...entries.slice(0,half)]),el('section','',[...entries.slice(half)])])])))
     return root

@@ -10,29 +10,21 @@
 .complete-content{position:absolute;inset:0;text-align:center}
 .complete-content>*{position:absolute;margin:0}
 .complete-art{background-size:100% 100%;background-repeat:no-repeat}
-.complete-paper{left:328px;top:242px;width:1235px;height:789px}
+.complete-paper{z-index:0;left:328px;top:242px;width:1235px;height:789px}
 .complete-confetti{left:421px;top:31px;width:887px;height:192px}
 .complete-catTop{left:624px;top:30px;width:613px;height:246px}
 .complete-dog{left:167px;top:494px;width:231px;height:286px}
 .complete-catRight{left:1501px;top:424px;width:223px;height:376px}
 .complete-stamp{left:1211px;top:362px;width:138px;height:138px}
-.complete-charm{left:545px;top:594px;width:113px;height:152px}
-.complete-coins{left:1020px;top:596px;width:136px;height:148px}
+.complete-prize{left:764px;top:592px;width:136px;height:152px;background-size:contain;background-position:center}
 .complete-level{left:520px;top:324px;width:880px;display:flex;align-items:center;justify-content:center;gap:32px;color:#674730;font-size:calc(40px * var(--type-scale));line-height:1.13;letter-spacing:4px;white-space:nowrap}
 .complete-level::before,.complete-level::after{content:'';flex:0 0 118px;height:2px;background:#a58a6d}
 .complete-title{left:660px;top:380px;width:600px;font-size:calc(97px * var(--type-scale));line-height:1.05;white-space:nowrap}
 .complete-reward{left:833px;top:509px;width:255px;height:46px;display:grid;place-items:center;background:url('/layout-art/complete-label.png') center / 100% 100% no-repeat;color:#53301d;font-size:calc(40px * var(--type-scale));line-height:1;letter-spacing:2px;white-space:nowrap}
-.complete-gain{top:606px;width:240px;font:calc(52px * var(--type-scale))/1.1 Patrick,var(--hand)}
-.complete-held{top:688px;width:270px;color:#674730;font-size:calc(38px * var(--type-scale));line-height:1.1;word-spacing:8px;white-space:nowrap}
-.complete-charmGain{left:677px;color:#b3261e}
-.complete-charmHeld{left:662px}
-.complete-coinsGain{left:1181px;color:#b0480f}
-.complete-coinsHeld{left:1166px}
-.complete-divider{left:959px;top:604px;width:2px;height:130px;background:#a58a6d}
-/* Set with left, not translate: the layout editor stores its moves in translate. */
-.charm-only .complete-charm{left:725px}
-.charm-only .complete-charmGain{left:857px}
-.charm-only .complete-charmHeld{left:842px}
+.complete-gain{left:923px;top:606px;width:240px;font:calc(52px * var(--type-scale))/1.1 Patrick,var(--hand)}
+.complete-held{left:908px;top:688px;width:270px;color:#674730;font-size:calc(38px * var(--type-scale));line-height:1.1;word-spacing:8px;white-space:nowrap}
+.complete-gain.charm{color:#b3261e}.complete-gain.coins{color:#b0480f}
+.complete-gain.already{color:#674730;font-size:calc(38px * var(--type-scale));line-height:1.5}
 .complete-actions{left:490px;top:819px;width:940px;display:flex;justify-content:center;align-items:center;gap:42px;pointer-events:none}
 .complete-button{position:relative;width:280px;min-height:90px;border:0;padding:10px 20px;background:transparent url('/layout-art/complete-button.png') center / 100% 100% no-repeat;font-size:calc(43px * var(--type-scale));letter-spacing:2px;pointer-events:auto}
 .complete-button.complete-next{padding-right:64px;background-image:url('/layout-art/complete-button-primary.png')}
@@ -45,3 +37,17 @@
 :lang(en) .complete-reward{letter-spacing:0;font-size:calc(25px * var(--type-scale))}
 :lang(en) .complete-held{word-spacing:0;font-size:calc(26px * var(--type-scale))}
 :lang(en) .complete-stamp{left:1300px;top:396px;width:120px;height:120px}
+/* The pets look in one after another, then the master's seal comes down. */
+@keyframes peek{from{translate:var(--from)}60%{translate:var(--past,0 0)}to{translate:0 0}}
+@keyframes seal{from{opacity:0;scale:1.9;rotate:-14deg}70%{opacity:1;scale:.94}to{opacity:1;scale:1;rotate:0deg}}
+@keyframes drift{from{translate:0 -160px;opacity:0}to{translate:0 0;opacity:1}}
+@keyframes earned{from{scale:.4;opacity:0}65%{scale:1.14;opacity:1}to{scale:1;opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+.complete-catTop{--from:0 260px;--past:0 -12px;animation:peek .5s .15s ease-out backwards}
+.complete-dog{--from:240px 0;--past:-10px 0;animation:peek .45s .4s ease-out backwards}
+.complete-catRight{--from:-240px 0;--past:10px 0;animation:peek .45s .6s ease-out backwards}
+.complete-confetti{animation:drift .9s .2s ease-out backwards}
+.complete-stamp{animation:seal .34s .85s cubic-bezier(.3,1.3,.6,1) backwards}
+.complete-prize{animation:earned .42s 1.1s ease-out backwards}
+.complete-gain,.complete-held{animation:earned .36s 1.25s ease-out backwards}
+}

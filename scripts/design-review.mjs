@@ -1,55 +1,62 @@
+// Screenshots of the designed screens, one page per flow so they run side by side.
+// node scripts/design-review.mjs <folder> [flow…]
 import fs from 'node:fs/promises'
 import { chromium } from 'playwright-core'
 
-const name=process.argv[2]??'baseline'
+const [name='baseline',...only]=process.argv.slice(2)
 const url=process.env.FENGSHUI_TEST_URL??'http://127.0.0.1:5173/'
 const out='reports/design-review/'+name
 const chrome='C:/Program Files/Google/Chrome/Application/chrome.exe'
 const path=process.env.FENGSHUI_CHROME??(await fs.access(chrome).then(()=>chrome,()=>undefined))
+const id=n=>'home-'+String(n).padStart(3,'0')
+const cleared=n=>JSON.stringify({version:1,coins:360,visited:[],levels:Object.fromEntries(Array.from({length:n},(_,i)=>[id(i+1),{cleared:true,board:{items:{},openings:{}},memos:[]}]))})
+const text=(page,name)=>page.getByRole('button',{name,exact:typeof name==='string'})
+const list=async page=>{
+  await text(page,'開始遊戲').click()
+  await text(page,'居家').click()
+}
+const level=async(page,name)=>{
+  await list(page)
+  await text(page,name).click()
+  await page.locator('.board-surface canvas').waitFor()
+}
+const flows={
+  async S01(page,shot){await shot('S01');await text(page,'開始遊戲').hover();await shot('S01-hover')},
+  async S02(page,shot){await text(page,'開始遊戲').click();await shot('S02');await text(page,'居家').hover();await shot('S02-hover')},
+  async S03(page,shot){await list(page);await shot('S03');await text(page,/02.*廚居有序/).hover();await shot('S03-hover')},
+  async S04(page,shot){await level(page,/02.*廚居有序/);await shot('S04');await page.mouse.move(960,1060);await page.keyboard.press('1');await page.waitForTimeout(900);await shot('S04-memo')},
+  async S05(page,shot){
+    await level(page,/02.*廚居有序/)
+    await text(page,'學徒筆記').click();await shot('S05-index')
+    await page.getByRole('dialog').getByRole('button',{name:/水火/}).last().click();await shot('S05-page')
+    await text(page,'下一頁').click();await text(page,'下一頁').click();await shot('S05-page2')
+  },
+  async S06(page,shot){await level(page,/02.*廚居有序/);await text(page,'遊戲選單').click();await text(page,'回到遊戲').hover();await shot('S06')},
+}
 const browser=await chromium.launch({executablePath:path,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']})
 try {
   await fs.mkdir(out,{recursive:true})
-  const page=await browser.newPage({locale:'zh-TW',viewport:{width:1920,height:1080}})
-  const errors=[]
-  page.on('pageerror',e=>errors.push(e.message))
-  await page.addInitScript(()=>{
-    localStorage.setItem('fengshui:progress',JSON.stringify({version:1,levels:{'home-001':{cleared:true,board:{items:{},openings:{}},memos:[]}}}))
-  })
-  await page.addInitScript(()=>addEventListener('DOMContentLoaded',()=>document.head.insertAdjacentHTML('beforeend','<style>.layout-shortcut,.layout-editor-shortcut,[data-layout-shortcut]{display:none!important}</style>')))
-  const shot=async id=>{
-    await page.locator('.screen-entering').waitFor({state:'detached'}).catch(()=>{})
-    await page.waitForFunction(()=>!document.querySelector('.screen-entering,.splash'))
-    await page.waitForTimeout(350)
-    await page.evaluate(()=>document.fonts.ready)
-    await page.screenshot({path:out+'/'+id+'.jpg',quality:90})
-    console.log(id)
-  }
-  await page.goto(url)
-  await page.getByRole('button',{name:'開始遊戲',exact:true}).waitFor()
-  await shot('S01')
-  await page.getByRole('button',{name:'開始遊戲',exact:true}).hover()
-  await shot('S01-hover')
-  await page.getByRole('button',{name:'開始遊戲',exact:true}).click()
-  await shot('S02')
-  await page.getByRole('button',{name:'居家',exact:true}).click()
-  await shot('S03')
-  await page.getByRole('button',{name:/02.*廚居有序/}).click()
-  await page.locator('.board-surface canvas').waitFor()
-  await page.waitForTimeout(650)
-  await shot('S04')
-  await page.mouse.move(960,1060)
-  await page.keyboard.press('1')
-  await page.waitForTimeout(3200)
-  await shot('S04-memo')
-  await page.getByRole('button',{name:'學徒筆記',exact:true}).click()
-  await shot('S05-index')
-  await page.getByRole('button',{name:/水火相沖.*水火相濟/}).click()
-  await shot('S05-page')
-  await page.getByRole('dialog').getByRole('button',{name:'關閉',exact:true}).click()
-  await page.getByRole('button',{name:'遊戲選單',exact:true}).click()
-  await page.getByRole('button',{name:'回到遊戲',exact:true}).hover()
-  await shot('S06')
-  if(errors.length)throw Error(errors.join('\n'))
+  const failures=await Promise.all(Object.entries(flows).filter(([key])=>!only.length||only.includes(key)).map(async([key,flow])=>{
+    const context=await browser.newContext({locale:'zh-TW',viewport:{width:1920,height:1080}})
+    const page=await context.newPage(),errors=[]
+    page.setDefaultTimeout(30000)
+    page.on('pageerror',e=>errors.push(key+': '+e.message))
+    await page.addInitScript(saved=>localStorage.setItem('fengshui:progress',saved),cleared(['S02','S03'].includes(key)?4:1))
+    const shot=async file=>{
+      await page.waitForFunction(()=>!document.querySelector('.screen-entering,.splash'))
+      await page.addStyleTag({content:'.layout-open{display:none!important}'})
+      await page.waitForTimeout(450)
+      await page.evaluate(()=>document.fonts.ready)
+      await page.screenshot({path:out+'/'+file+'.jpg',quality:90})
+    }
+    try{
+      await page.goto(url)
+      await text(page,'開始遊戲').waitFor()
+      await flow(page,shot)
+    }catch(error){errors.push(key+': '+error.message)}
+    return errors
+  }))
+  if(failures.flat().length)throw Error(failures.flat().join('\n'))
 } finally {
   await browser.close()
 }
