@@ -4,23 +4,27 @@ import { levelPicture } from '../../board/picture'
 import { drafts, removeDraft, storeDraft, type Draft } from '../../editor/drafts'
 import { publishDialog } from '../../editor/publish'
 import { editor, setDraft, type CommunityNavigation } from '../../editor/screen'
+import { furniture, rules } from '../../data/loader'
 import type { Level } from '../../data/schemas'
+import { chores } from '../../engine/edit'
 import { t } from '../../i18n'
 import { layoutItem } from '../../layout/runtime'
 import { steam } from '../../platform/steam'
 import { coinPrize, hideLevel, progress, showHidden } from '../../state/progress'
-import { button, buttonText, el, glyph, letterText, position } from '../dom'
+import { button, buttonText, el, glyph, keepFocus, letterText, position } from '../dom'
 import { LevelScreen } from '../level'
 import { back, howto, purse, settings } from '../menu'
 import { confirmation, modal, unpublishConfirmation, type Screen } from '../router'
 import { toys } from '../toys'
-import { bringIn, paid, source, type Post, type Sort } from './source'
+import { bringIn, paid, source, wanted, type Post, type Sort } from './source'
 
 export const editorScreen = editor
 export const communityImages = [boardArt]
 const views = ['all','saved','mine'] as const
 type View = typeof views[number]
 const cardsPerBoard = 6
+/** Whether nothing on the editor's publishing list is still open. */
+const finished = (draft: Draft) => Object.values(chores(draft.level,furniture,rules)).every(Boolean)
 /** How much there is to think about: every tip counts, and every two pieces count as one more. */
 function difficulty(level: Level) {
   const weight = level.rules.length + level.tray.length / 2
@@ -43,18 +47,18 @@ export function communityScreen(nav: CommunityNavigation): Screen {
   const picture = (level: Level, width: number, height: number) => levelPicture(level,{ width: width * 2, height: height * 2, pad: 16 }).canvas
   function show(view: View) { place.view = view; place.page = 0; refresh() }
   function refresh() {
-    menu.replaceChildren(...views.map(view => {
+    keepFocus(menu,() => menu.replaceChildren(...views.map(view => {
       const tab = button('community.view.' + view,() => show(view),'board-tab' + (view === place.view ? ' active' : ''))
       if (view === place.view) tab.setAttribute('aria-current','page')
       return tab
-    }),button('community.create',() => { setDraft(undefined); nav.go('editor') },'board-create'),button('community.enterCode',enterCode,'board-code'))
+    }),button('community.create',() => { setDraft(undefined); nav.go('editor') },'board-create'),button('community.enterCode',enterCode,'board-code')))
     drawFilters()
     void fill()
   }
   async function fill() {
     const request = ++serial, own = place.view === 'mine'
     say('community.loading')
-    let cards: HTMLElement[] = [], total = 0
+    let cards: HTMLElement[] = [], total = 0, partial = false
     try {
       if (own) {
         const list = drafts()
@@ -66,10 +70,11 @@ export function communityScreen(nav: CommunityNavigation): Screen {
         const parts = await Promise.all([page,...((first + cardsPerBoard - 1) / source.perPage >= page + 1 ? [page + 1] : [])]
           .map(page => source.list({ text: place.text, sort: place.sort, saved: place.view === 'saved', page: page + 1 })))
         total = parts[0].total
-        cards = parts.flatMap(part => part.posts).slice(first - page * source.perPage,first - page * source.perPage + cardsPerBoard).map(postCard)
+        partial = parts.some(part => part.partial)
+        cards = parts.flatMap(part => part.posts).slice(first - page * source.perPage,first - page * source.perPage + cardsPerBoard).filter(wanted).map(postCard)
       }
       if (request !== serial || gone) return
-      say('')
+      say(partial ? 'community.error' : '')
     } catch {
       if (request !== serial || gone) return
       say('community.error')
@@ -84,13 +89,13 @@ export function communityScreen(nav: CommunityNavigation): Screen {
     }
     cardsHost.classList.toggle('own',own)
     cardsHost.replaceChildren(...(cards.length ? cards : [emptyNote()]))
-    footer.replaceChildren(...(pages > 1 ? [turn(-1,'notebook.prev'),el('span','',[place.page + 1 + ' / ' + pages]),turn(1,'notebook.next')] : []),
-      ...(progress.hidden.length && !own ? [button('community.showHidden',() => { showHidden(); void fill() },'board-hidden',{ n: progress.hidden.length })] : []))
+    keepFocus(footer,() => footer.replaceChildren(...(pages > 1 ? [turn(-1,'notebook.prev'),el('span','',[place.page + 1 + ' / ' + pages]),turn(1,'notebook.next')] : []),
+      ...(progress.hidden.length && !own ? [button('community.showHidden',() => { showHidden(); void fill() },'board-hidden',{ n: progress.hidden.length })] : [])),'.board-turn')
   }
   function emptyNote() {
     const own = place.view === 'mine'
     return el('article','pin-card empty-note',[el('p','',[t(own ? 'community.noDrafts' : place.view === 'saved' ? 'community.noSaved' : 'community.empty')]),
-      ...(own ? [button('community.create',() => { setDraft(undefined); nav.go('editor') },'primary')] : [])])
+      ...(own ? [button('community.create',() => { setDraft(undefined); nav.go('editor') })] : [])])
   }
   function drawFilters() {
     bar.hidden = place.view === 'mine'
@@ -102,11 +107,11 @@ export function communityScreen(nav: CommunityNavigation): Screen {
       window.clearTimeout(typing)
       typing = window.setTimeout(() => { place.text = search.value.trim(); place.page = 0; void fill() },260)
     }
-    bar.replaceChildren(search,...(['newest','popular','plays'] as const).map(sort => {
+    keepFocus(bar,() => bar.replaceChildren(search,...(['newest','popular','plays'] as const).map(sort => {
       const control = button('community.' + sort,() => { place.sort = sort; place.page = 0; drawFilters(); void fill() },sort === place.sort ? 'active' : '')
       control.setAttribute('aria-pressed',String(sort === place.sort))
       return control
-    }))
+    })))
   }
   function pinned(title: string, note: string, open: () => void, face: Node, ...marks: Node[]) {
     const card = buttonText('',open,'pin-card')
@@ -125,7 +130,7 @@ export function communityScreen(nav: CommunityNavigation): Screen {
     ...(post.mine ? [] : [el('b','pin-coins' + (paid(post) ? ' paid' : ''),[el('i'),paid(post) ? t('community.got') : t('community.prize',{ n: coinPrize })])]),
     ...(post.level ? [levelMark(post.level)] : []))
   const levelMark = (level: Level) => el('em','pin-level ' + difficulty(level),[t('community.level.' + difficulty(level))])
-  const draftCard = (draft: Draft) => pinned(draft.title,t(draft.steamPublished ? 'community.published' : draft.published ? 'community.shared' : draft.level.solution ? 'community.ready' : 'community.unfinished'),
+  const draftCard = (draft: Draft) => pinned(draft.title,t(draft.steamPublished ? 'community.published' : draft.published ? 'community.shared' : finished(draft) ? 'community.ready' : 'community.unfinished'),
     () => draftDetails(draft),picture(draft.level,320,190))
 
   function sheet(title: string, author: string, level: Level | undefined, about: string, art: Node, actions: Node[], reward: Node | null = null) {
@@ -144,7 +149,7 @@ export function communityScreen(nav: CommunityNavigation): Screen {
     const dialog = sheet(post.title,post.author,post.level,post.description,post.level ? picture(post.level,310,230) : face(post),[
       button('community.play',() => { dialog.close(); void play(post) },'primary'),
       button(post.saved ? 'community.unsave' : 'community.save',() => { dialog.close(); void source.save(post,!post.saved).catch(() => say('community.error')).then(fill) }),
-      ...(source.visit ? [button('community.steam',() => { void source.visit?.(post).catch(() => say('community.error')) })] : []),
+      ...(source.visit && !post.removable ? [button('community.steam',() => { void source.visit?.(post).catch(() => say('community.error')) })] : []),
       ...(post.removable && source.remove ? [button('community.takeDown',() => { dialog.close(); source.remove?.(post); void fill() },'danger')]
         : post.mine ? [] : [button('community.hide',() => { dialog.close(); hideLevel(post.id); void fill() })]),
     ],post.mine ? null : el('p','post-prize',[el('i'),t(paid(post) ? 'community.prizeTaken' : 'community.prizeAbout',{ n: coinPrize })]))
@@ -159,7 +164,7 @@ export function communityScreen(nav: CommunityNavigation): Screen {
     const forget = () => { removeDraft(draft.id); void fill() }
     const dialog = sheet(draft.title,draft.author,draft.level,draft.description,picture(draft.level,310,230),[
       button('community.open',() => { dialog.close(); setDraft(draft); nav.go('editor') },'primary'),
-      ...(draft.level.solution ? [button(draft.published ? 'community.steamUpdate' : 'editor.publish',() => { dialog.close(); publishDialog(nav,draft,change) })] : []),
+      ...(finished(draft) ? [button(draft.published ? 'community.steamUpdate' : 'editor.publish',() => { dialog.close(); publishDialog(nav,draft,change) })] : []),
       ...(draft.steamPublished ? [button('community.steamHide',() => { dialog.close(); void hide() })] : []),
       button('community.delete',() => confirmation(nav.stage,'delete',() => {
         dialog.close()

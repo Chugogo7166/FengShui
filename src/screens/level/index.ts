@@ -16,10 +16,10 @@ import { platform } from '../../platform'
 import effects from '../../../data/effects.json'
 import { earnCoins, preferences, progress, saveLevel } from '../../state/progress'
 import { charmGain, Session, type LevelSave } from '../../state/session'
-import { button, buttonText, el, glyph, icon, letterText, position } from '../dom'
+import { button, buttonText, el, glyph, icon, keepFocus, letterText, position } from '../dom'
 import { displayOptions } from '../menu'
 import { pokeable } from '../toys'
-import { noteCard, notebook, type PinPlace } from '../notebook'
+import { badName, noteCard, notebook, type PinPlace } from '../notebook'
 import { confirmation, modal, type Screen } from '../router'
 import { layoutItem, layoutSurface } from '../../layout/runtime'
 import { firstHome, nextLesson, pawHint } from './coach'
@@ -128,7 +128,12 @@ export class LevelScreen implements Screen {
         const [x,y]=arrows[event.key]
         this.carry([this.held.at[0]+x*this.cell,this.held.at[1]+y*this.cell])
       }
-      else if(this.held&&event.key==='Enter'&&document.activeElement===document.body){event.preventDefault();this.drop()}
+      else if(this.held&&event.key==='Enter'&&document.activeElement===document.body){
+        event.preventDefault()
+        const {id}=this.held
+        this.drop()
+        if(!this.held)this.root.querySelector<HTMLElement>('.board-controls [data-furniture="'+id+'"],.loose-item[data-furniture="'+id+'"]')?.focus()
+      }
       else if(event.key==='Delete'||event.key==='Backspace'){event.preventDefault();this.returnItem()}
       else if(event.key.toLowerCase()==='h')this.openNotes()
       else if(event.key.toLowerCase()==='m')this.pause()
@@ -288,6 +293,11 @@ export class LevelScreen implements Screen {
       faultIds:preferences.drawing.faults&&this.pointed?this.session.results[this.pointed]?.culprits:[]})
   }
   private refresh() {
+    // With a piece in hand the keys move it, so no button may hold the focus.
+    if(this.held)this.draw()
+    else keepFocus(this.root,()=>this.draw())
+  }
+  private draw() {
     this.drawLabels()
     this.drawControls()
     this.drawTray()
@@ -309,7 +319,9 @@ export class LevelScreen implements Screen {
   }
   private drawCoach() {
     if(!this.learning||!this.root.isConnected)return
-    const lesson=this.held?undefined:nextLesson(this.session,this.learning.read)
+    const next=this.held?undefined:nextLesson(this.session,this.learning.read)
+    // The paw would lie on the buttons of the piece it points at.
+    const lesson=next==='move'&&this.toolsOpen?undefined:next
     const wrong=this.session.index.items.find(item=>Object.values(this.session.results).some(result=>result.culprits.includes(item.id)))
     const target=lesson&&{move:this.controls.querySelector('[data-furniture="'+wrong?.id+'"]'),note:this.tips.querySelector('.tip.bad'),card:this.tray.querySelector('.tray-card'),send:this.send}[lesson]
     const box=target?.getBoundingClientRect()
@@ -431,9 +443,10 @@ export class LevelScreen implements Screen {
       members.forEach((i,n)=>{
         const id=instanceId(cards[i]),{def,r,unit}=sizes[i]
         const control=buttonText('',()=>this.pick(id),'tray-card'+(id===this.selected?' selected':''))
+        control.dataset.furniture=id
         control.setAttribute('aria-label',t(def.name))
         control.disabled=this.apertureMode
-        control.append(el('span','tray-label',[t(def.name)]),el('span','photo',[furnitureNode(def,r,unit)]))
+        control.append(el('span','tray-label'+(t(def.name).length>3?' long':''),[t(def.name)]),el('span','photo',[furnitureNode(def,r,unit)]))
         const [left,width,centre]=columns===1?[0,268,204]:column?[126,142,72]:[0,142,72]
         control.style.setProperty('--column',centre+'px')
         this.furnitureDrag(control,id)
@@ -473,6 +486,7 @@ export class LevelScreen implements Screen {
     const placed=items[id],lying=loose[id],r=placed?.r??lying?.r??0,[w,h]=this.size(def,r)
     const from:Point=placed?[this.origin[0]+placed.x*c,this.origin[1]+placed.y*c]:lying?[lying.x,lying.y]:[204-w/2,570-h/2]
     const node=el('div','held-item',[furnitureNode(def,r,c)])
+    const keys=Boolean(document.activeElement?.matches(':focus-visible'))
     this.letGo()
     this.selected=id
     this.showCard()
@@ -480,8 +494,8 @@ export class LevelScreen implements Screen {
     this.hand.replaceChildren(node)
     this.session.emit({type:'pickedUp',id})
     this.carry(this.held.at)
-    if(!at){this.say('level.held',{name:t(def.name)});this.refresh()}
-    else {this.drawProperties();this.paint()}
+    if(!at){this.say(keys?'level.heldKeys':'level.held',{name:t(def.name)});this.refresh()}
+    else {this.drawProperties();this.drawCoach();this.paint()}
   }
   private furnitureDrag(btn:HTMLElement,id:string) {
     let from:Point=[0,0]
@@ -826,6 +840,12 @@ export class LevelScreen implements Screen {
     if(import.meta.env.DEV)d.dataset.layoutMemo=id
     d.append(button('ui.done',()=>d.close(),'primary'))
   }
+  /** Makes a piece that still waits outside jump, so the eye finds it. */
+  private callOut(id:string) {
+    const waiting=[this.tray,this.loose].map(place=>place.querySelector<HTMLElement>('[data-furniture="'+id+'"]')).find(Boolean)
+    waiting?.focus()
+    waiting?.animate([{scale:'1'},{scale:'1.16'},{scale:'.97'},{scale:'1.08'},{scale:'1'}],{duration:900,easing:'ease-in-out'})
+  }
   private review() {
     if(this.held){this.say('level.dropBeforeReview');return}
     const before=this.session.save
@@ -836,16 +856,16 @@ export class LevelScreen implements Screen {
     const access=result.connectsRooms&&!result.inaccessible.length
     const checks=tips(this.session.index,rules,this.session.results)
     const marks:Mark[]=[
-      ...checks.map(({rule,status}):Mark=>({status,text:t('rule.'+rule+(status==='good'?'.good':'.bad')),open:()=>this.openNotes(rule)})),
+      ...checks.map(({rule,status}):Mark=>({status,text:status==='good'?t('rule.'+rule+'.good'):badName(rules[rule],this.level.rules.map(id=>rules[id])),open:()=>this.openNotes(rule)})),
       {status:access?'good':'bad',text:t(access?'result.accessYes':'result.accessNo'),open:()=>{
         const {index}=this.session,cut=this.level.rooms.filter(room=>!regionCells(room.cells).some(cell=>index.reachable.has(pointKey(cell))))
         this.highlights=[...result.inaccessible.flatMap(item=>{const points=index.accessPoints(item);return points.length?points:item.cells}),...cut.flatMap(room=>regionCells(room.cells))]
         this.paint()
       }},
-      {status:result.missing.length?'bad':'good',text:t(result.missing.length?'result.missing':'result.trayYes',{n:result.missing.length}),open:()=>this.tray.querySelector('button')?.focus()},
+      {status:result.missing.length?'bad':'good',text:t(result.missing.length?'result.missing':'result.trayYes',{n:result.missing.length}),open:()=>this.callOut(instanceId(result.missing[0]))},
       ...(result.legal?[]:[{status:'bad' as const,text:t('result.illegal'),open:()=>{}}]),
     ]
-    const order=['bad','pending','good'],wrong=marks.filter(mark=>mark.status==='bad')
+    const order=['bad','pending','good'],wrong=marks.filter(mark=>mark.status==='bad'),failing=checks.filter(check=>check.status!=='good').length
     const row=({status,text,open}:Mark,i:number)=>{
       const words=[el('strong','stamp '+status,[t(status==='pending'?'status.pendingMark':'status.'+status)]),el('span','mark-text',[text])]
       const line=status==='good'?el('p','mark-row good',words):el('button','mark-row '+status,words)
@@ -858,7 +878,7 @@ export class LevelScreen implements Screen {
     const content=el('div','graded',[
       el('aside','grade',[
         pokeable(el('p','grade-score',[el('b','',[String(checks.filter(check=>check.status==='good').length)]),' / '+checks.length,el('small','',[t('result.tips')])])),
-        el('h3','',[t(result.pass?'result.pass':'result.fail',{n:wrong.length})]),
+        el('h3','',[result.pass?t('result.pass'):failing?t('result.fail',{n:failing}):t('result.almost')]),
         el('p','grade-remark',[t(result.pass?'result.approved':wrong.length<3?'result.remarkClose':wrong.length<6?'result.remarkSome':'result.remarkMany')]),
       ]),
       layoutItem('S04.review.checks',el('div','marks',marks.sort((a,b)=>order.indexOf(a.status)-order.indexOf(b.status)).map(row))),
@@ -913,7 +933,7 @@ export class LevelScreen implements Screen {
         control('mainMenu',community?'result.list':'pause.titleReturn',()=>{
           if(community){dialog.close();this.actions.list()}
           else confirmation(this.stage,'title',()=>{dialog.close();this.actions.title()})
-        }),
+        },Boolean(community)),
         control('restart','pause.reset',()=>confirmation(this.stage,'reset',()=>{dialog.close();this.session.reset();this.toolsOpen=false;this.cancel()})),
         ...(next?[control('next','result.next',()=>{dialog.close();next()},true)]:[]),
       ])),

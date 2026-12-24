@@ -76,7 +76,7 @@ const router:Router=new Router(root,route=>{
     const index=cat?.levels.indexOf(levelId)??-1
     const level=levels[levelId]
     if(!level||index<0||(!scenario&&!unlocked(categoryId,index)))return levelList(nav,categoryId)
-    const next=scenario==='completeLast'||practice?undefined:cat?.levels.slice(index+1).find(id=>levels[id])
+    const next=scenario==='completeLast'||scenario==='completeCoins'||practice?undefined:cat?.levels.slice(index+1).find(id=>levels[id])
     const solved=scenario?.startsWith('complete')
     const saved=entryLevel===levelId?progress.levels[levelId]:undefined
     const prior=carry??(scenario?new PreviewSession(level,furniture,rules,saved??(solved?{

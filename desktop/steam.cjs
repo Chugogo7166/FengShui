@@ -34,10 +34,13 @@ function connect(appId) {
           const all = workshop.getSubscribedItems()
           const size = 50
           const first = (Math.max(1,Math.min(100,Number(data.page)||1))-1)*size
-          const ids = all.slice(first,first+size)
-          const matches=ids.length?items((await workshop.getItems(ids,queryConfig)).items):[]
           const query=String(data.query??'').toLowerCase()
-          return { items:matches.filter(item=>item.title.toLowerCase().includes(query)), total:all.length }
+          const read=async ids=>ids.length?items((await workshop.getItems(ids,queryConfig)).items):[]
+          if (!query) return { items:await read(all.slice(first,first+size)), total:all.length }
+          // A search has to look at every subscription before it can be cut into pages.
+          const batches=Array.from({ length:Math.ceil(Math.min(all.length,500)/size) },(_,i)=>all.slice(i*size,(i+1)*size))
+          const found=(await Promise.all(batches.map(read))).flat().filter(item=>item.title.toLowerCase().includes(query))
+          return { items:found.slice(first,first+size), total:found.length }
         }
         const queryId = data.sort==='plays'?18:data.sort==='popular'?0:data.query?11:1
         const page = Math.max(1,Math.min(100,Number(data.page)||1))

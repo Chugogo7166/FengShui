@@ -30,6 +30,8 @@ const pokes: Record<ToyId,Move & { also?: ToyId }> = {
   runners: { frames: dash, time: 2200 },
   boardDog: { frames: hop, time: 520 },
   boardCat: { frames: hop, time: 560, also: 'boardDog' },
+  listDog: { frames: hop, time: 520, also: 'listCat' },
+  listCat: { frames: hop, time: 560 },
 }
 const spin: Keyframe[] = [0,760,700,728,714,720].map(angle => ({ rotate: angle+'deg' }))
 function play(node: HTMLElement, frames: Keyframe[], time: number) {

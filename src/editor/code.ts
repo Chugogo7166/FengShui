@@ -28,6 +28,8 @@ export async function unpack(text: string): Promise<Parcel> {
   const problems = verifyLevel(level,furniture,rules,true)
   if (problems.length) throw new Error(problems.join('; '))
   const words = (value: unknown, most: number) => typeof value === 'string' ? value.slice(0,most) : ''
+  // The same lengths as the letter form of the editor.
+  if (level.brief) level.brief = { ...level.brief, client: words(level.brief.client,14), text: words(level.brief.text,60) }
   // A copy of one of the game's own levels must not share its saved progress.
   if (levels[level.id]) level.id = 'work-' + level.id
   return { id: level.id, title: words(parcel.title,40) || level.title, author: words(parcel.author,30), description: words(parcel.description,300), level }

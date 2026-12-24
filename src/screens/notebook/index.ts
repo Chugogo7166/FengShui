@@ -1,6 +1,6 @@
 import type { Rule } from '../../data/schemas'
 import { t } from '../../i18n'
-import { button, buttonText, el, glyph, position, stamp } from '../dom'
+import { button, buttonText, el, glyph, keepFocus, position, stamp } from '../dom'
 import { modal } from '../router'
 import { pointerDrag } from '../../board/pointer'
 import { toLogical } from '../../board/stage'
@@ -14,6 +14,11 @@ const spread=18
 const tabs=['entryway','living','bedroom','kitchen','bathroom','study']
 const pictures:Record<string,string>={'kit-01':'water-fire'}
 const text=(rule:Rule,field:string)=>t('rule.'+rule.id+'.'+field)
+/** What a rule is called when broken. Several share a name in the rule table; next to each other they also carry the word on their tip. */
+export function badName(rule:Rule,among:Rule[]) {
+  const name=text(rule,'bad')
+  return among.some(other=>other.id!==rule.id&&text(other,'bad')===name)?name+'・'+text(rule,'label'):name
+}
 /** The yellow note: the same card on the notebook page and on the desk. */
 export function noteCard(rule:Rule) {
   const pane=(good:boolean)=>el('figure','note-pane',[
@@ -28,8 +33,9 @@ export function noteCard(rule:Rule) {
   ])
 }
 export type PinPlace={ x:number; y:number; velocity:Velocity }
+/** `pin` puts a note on the desk; without a desk there is nothing to peel off the page. */
 export function notebook(stage:HTMLElement, rules:Rule[], current:string[], start:string|undefined,
-  pin:(id:string,place?:PinPlace)=>void, focus:(id?:string)=>void, initialTab='all') {
+  pin:((id:string,place?:PinPlace)=>void)|undefined, focus:(id?:string)=>void, initialTab='all') {
   const order=[...rules].sort((a,b)=>a.order-b.order)
   let chosen=start
   let sheet=0
@@ -55,7 +61,8 @@ export function notebook(stage:HTMLElement, rules:Rule[], current:string[], star
     control.append(...(next?[t('notebook.next'),glyph('next')]:[glyph('prev'),t('notebook.prev')]))
     return control
   }
-  const update = () => {
+  const update=()=>keepFocus(body,draw,'.note-peel,.page-nav,.index-row')
+  const draw=()=>{
     const rule=order.find(r=>r.id===chosen)
     if(rule&&!preferences.seen.includes(rule.id)){preferences.seen.push(rule.id);savePreferences()}
     body.dataset.layoutRule=rule?.id??''
@@ -71,10 +78,12 @@ export function notebook(stage:HTMLElement, rules:Rule[], current:string[], star
     if(rule){
       const place=order.indexOf(rule)
       const holder=el('div','page-note',[noteCard(rule)])
-      const peel=layoutItem('S05.pin',button('notebook.pin',()=>{dialog.close();pin(rule.id)},'note-peel'))
-      peel.title=t('notebook.dragOut')
-      holder.append(peel)
-      dragOut(holder,rule)
+      if(pin){
+        const peel=layoutItem('S05.pin',button('notebook.pin',()=>{dialog.close();pin(rule.id)},'note-peel'))
+        peel.title=t('notebook.dragOut')
+        holder.append(peel)
+        dragOut(holder,rule,pin)
+      }
       const prev=turner(false,()=>select(order[place-1].id)),next=turner(true,()=>select(order[place+1].id))
       prev.disabled=place===0
       next.disabled=place===order.length-1
@@ -99,13 +108,14 @@ export function notebook(stage:HTMLElement, rules:Rule[], current:string[], star
       const list=(part:Rule[])=>part.map(r=>{
         const row=buttonText('',()=>select(r.id),'index-row'+(current.includes(r.id)?' current':''))
         if(current.includes(r.id))row.title=t('notebook.current')
-        row.append(el('span','index-number',[String(r.order).padStart(2,'0')]),el('span','index-bad',[text(r,'bad')]),glyph('next'),el('span','index-good',[text(r,'good')]))
+        row.append(el('span','index-number',[String(r.order).padStart(2,'0')]),el('span','index-bad',[badName(r,view)]),glyph('next'),el('span','index-good',[text(r,'good')]))
         return row
       })
+      const key=()=>el('small','index-key',[el('i','new-dot'),t('notebook.keyUnread'),el('i','index-flag'),t('notebook.keyCurrent')])
       const heads=()=>el('div','index-head',[stamp(false),stamp(true)])
       pages.append(el('section','book-page index',[el('h3','',[t(tab==='all'?'notebook.contents':tab==='living'?'notebook.room.living':'room.'+tab)]),heads(),...list(shown.slice(0,split)),
         ...(sheet?[turner(false,()=>{sheet--;update()})]:[])]),
-        el('section','book-page index',[el('h3'),...(shown.length>split?[heads(),...list(shown.slice(split))]:[]),
+        el('section','book-page index',[el('h3','',[key()]),...(shown.length>split?[heads(),...list(shown.slice(split))]:[]),
           ...(view.length>spread?[el('span','index-sheet',[sheet+1+' / '+Math.ceil(view.length/spread)])]:[]),
           ...(from+spread<view.length?[turner(true,()=>{sheet++;update()})]:[])]))
     }
@@ -113,7 +123,7 @@ export function notebook(stage:HTMLElement, rules:Rule[], current:string[], star
     body.replaceChildren(...(strip?[strip]:[]),pages,side)
   }
   /** Lifts the note off the page: the book fades so the whole desk is there to drop it on. */
-  function dragOut(holder:HTMLElement,rule:Rule) {
+  function dragOut(holder:HTMLElement,rule:Rule,pin:(id:string,place?:PinPlace)=>void) {
     let ghost:HTMLElement|undefined,grab:[number,number]=[0,0],home:DOMRect|undefined
     const put=(event:PointerEvent)=>{
       const [x,y]=toLogical(stage,event),box=dialog.getBoundingClientRect(),origin=stage.getBoundingClientRect(),scale=origin.width/1920

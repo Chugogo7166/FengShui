@@ -45,11 +45,20 @@ export function glyph(name: keyof typeof glyphs) {
   node.append(path)
   return node
 }
-/** Text where [square brackets] mark the words painted over with a highlighter. */
 /** A letter is stored in lines; on paper it runs on, with spaces only where the words need them. */
 export const letterText = (key: string) => t(key).replace(/([\w.,!?'’])\|/g,'$1 ').replaceAll('|','')
+/** Text where [square brackets] mark the words painted over with a highlighter. */
 export function highlighted(text: string) {
   return text.split(/(\[[^\]]*\])/).filter(Boolean).map(part => part.startsWith('[') ? el('mark','pen',[part.slice(1,-1)]) : part)
+}
+/** Redraws `host` and hands the keyboard focus to the control that took over from the focused one, or else to the first that matches `next`. */
+export function keepFocus(host: HTMLElement, draw: () => void, next?: string) {
+  const focused = document.activeElement, name = (node: Element) => node.getAttribute('aria-label') ?? node.textContent
+  const held = focused && host.contains(focused) ? name(focused) : undefined
+  draw()
+  if (held === undefined) return
+  const controls = [...host.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')]
+  ;(controls.find(control => name(control) === held) ?? controls.find(control => next && control.matches(next)))?.focus({ preventScroll: true })
 }
 export function stamp(good: boolean, className = '') {
   return el('strong','stamp ' + (good ? 'good ' : 'bad ') + className,[t(good ? 'status.good' : 'status.bad')])

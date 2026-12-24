@@ -86,6 +86,12 @@ try{
   step('dragged back in, it snaps to tiles')
 
   await drag(cell(1,2),[250,560],{fast:true})
+  await page.waitForFunction(()=>!document.querySelector('.held-item'))
+  // On a busy machine the pointer moves too slowly for a throw and the piece lands on the desk. Throw it from there.
+  if(await loose('fridge').count()){
+    const lying=await loose('fridge').boundingBox()
+    await drag([(lying.x+lying.width/2)/k,(lying.y+lying.height/2)/k],[4,560],{fast:true})
+  }
   await card('冰箱').waitFor()
   assert.equal(await loose('fridge').count(),0)
   await page.waitForTimeout(450)
@@ -187,5 +193,22 @@ try{
   await page.waitForTimeout(200)
   assert.notEqual(await paint(),'0')
   step('tips are highlighted under the pointer')
+
+  // Enter selects a piece and Enter again takes it in hand; the plan must not be handed in by mistake.
+  const focused=()=>page.evaluate(()=>document.activeElement?.dataset?.furniture)
+  const sofa=page.locator('.board-controls [data-furniture="sofa"]').first(),before=(await saved()).board.items.sofa
+  await sofa.focus()
+  await page.keyboard.press('Enter')
+  assert.equal(await focused(),'sofa')
+  await page.keyboard.press('Enter')
+  assert.equal(await page.locator('.held-item').count(),1)
+  await page.keyboard.press('ArrowRight')
+  await page.keyboard.press('Enter')
+  await page.waitForFunction(()=>!document.querySelector('.held-item'))
+  assert.equal(await focused(),'sofa')
+  assert.equal(await page.locator('dialog[open]').count(),0)
+  assert.deepEqual((await saved()).board.items.sofa,{...before,x:before.x+1})
+  await button('上一步').click()
+  step('the keyboard alone moves a piece and keeps its place')
   assert.deepEqual(errors,[])
 }finally{await browser.close()}

@@ -19,7 +19,8 @@ export type Post = {
 /** Where the board's levels come from: the Steam Workshop, or this computer when Steam is not running. */
 export interface Source {
   perPage: number
-  list(query: Query): Promise<{ posts: Post[]; total: number }>
+  /** A full page of posts, hidden ones included, so that pages stay in step. `partial` means some could not be reached. */
+  list(query: Query): Promise<{ posts: Post[]; total: number; partial?: boolean }>
   /** The level itself; `undefined` while it is still being downloaded. */
   fetch(post: Post): Promise<Level | undefined>
   save(post: Post, saved: boolean): Promise<void>
@@ -32,22 +33,24 @@ export interface Source {
 export const paid = (post: Post) => progress.visited.includes(post.id)
 
 const own = (id: string) => progress.made.includes(id) || drafts().some(draft => draft.id === id)
-const wanted = (post: Post) => !progress.hidden.includes(post.id)
+export const wanted = (post: Post) => !progress.hidden.includes(post.id)
 
 const samples = Object.values(import.meta.glob<{ id: string; title: string; author: string; description: string; level: unknown }>('../../../data/community/*.json',{ eager: true, import: 'default' }))
   .map(sample => ({ ...sample, level: levelSchema.parse(sample.level) }))
+/** The levels brought in with a code. */
+const pasted = (): Post[] => works().filter(work => !samples.some(sample => sample.id === work.id)).map(work => ({ ...work, mine: own(work.id), removable: true }))
+function matching(posts: Post[], { text, sort, saved }: Query) {
+  const added = new Map(works().map(work => [work.id,work.added])), words = text.toLocaleLowerCase()
+  return posts.filter(wanted).filter(post => (!saved || post.saved) && (post.title + ' ' + post.author).toLocaleLowerCase().includes(words))
+    .sort((a,b) => sort === 'newest' ? (added.get(b.id) ?? 0) - (added.get(a.id) ?? 0) : b.plays - a.plays)
+}
 const local: Source = {
   perPage: 6,
-  async list({ text, sort, saved, page }) {
-    const kept = works(), known = new Map(kept.map(work => [work.id,work]))
-    const posts: Post[] = [
-      ...kept.filter(work => !samples.some(sample => sample.id === work.id)).map(work => ({ ...work, mine: own(work.id), removable: true })),
-      ...samples.map(sample => ({ ...sample, title: t(sample.title), author: t(sample.author), description: t(sample.description), mine: false,
-        plays: known.get(sample.id)?.plays ?? 0, saved: known.get(sample.id)?.saved ?? false })),
-    ].filter(wanted).filter(post => (!saved || post.saved) && (post.title + ' ' + post.author).toLocaleLowerCase().includes(text.toLocaleLowerCase()))
-    if (sort === 'newest') posts.sort((a,b) => (known.get(b.id)?.added ?? 0) - (known.get(a.id)?.added ?? 0))
-    else posts.sort((a,b) => b.plays - a.plays)
-    return { posts: posts.slice((page - 1) * 6,page * 6), total: posts.length }
+  async list(query) {
+    const known = new Map(works().map(work => [work.id,work]))
+    const posts = matching([...pasted(),...samples.map(sample => ({ ...sample, title: t(sample.title), author: t(sample.author), description: t(sample.description), mine: false,
+      plays: known.get(sample.id)?.plays ?? 0, saved: known.get(sample.id)?.saved ?? false }))],query)
+    return { posts: posts.slice((query.page - 1) * 6,query.page * 6), total: posts.length }
   },
   fetch: async post => post.level,
   save: async (post,saved) => { keep(post,{ saved }) },
@@ -74,7 +77,7 @@ const workshop = (service: NonNullable<typeof steam>): Source => {
     perPage: 50,
     async list({ text, sort, saved, page }) {
       const { items, total } = await service<WorkshopList>('list',{ query: text, sort, subscribed: saved, page })
-      return { posts: items.map(post).filter(wanted), total }
+      return { posts: items.map(post), total }
     },
     async fetch({ id }) {
       const data = await service<{ level?: unknown } | null>('load',{ id })
@@ -92,4 +95,25 @@ const workshop = (service: NonNullable<typeof steam>): Source => {
     visit: ({ id }) => service('open',{ id }),
   }
 }
-export const source = steam ? workshop(steam) : local
+/** Puts the levels brought in with a code in front of those of `remote`. */
+export function withPasted(remote: Source): Source {
+  const home = (post: Post) => post.removable ? local : remote
+  return {
+    ...remote,
+    async list(query) {
+      const mine = matching(pasted(),query), size = remote.perPage, start = (query.page - 1) * size
+      const from = Math.max(0,start - mine.length), to = start + size - mine.length, first = Math.floor(from / size)
+      const pages = to > from ? Array.from({ length: Math.floor((to - 1) / size) - first + 1 },(_,i) => first + i + 1) : [1]
+      const parts = await Promise.all(pages.map(page => remote.list({ ...query, page }))).catch(() => undefined)
+      if (!parts && !mine.length) throw new Error('The board cannot be reached')
+      if (!parts) return { posts: mine.slice(start,start + size), total: mine.length, partial: true }
+      return { posts: [...mine.slice(start,start + size),...(to > from ? parts.flatMap(part => part.posts).slice(from - first * size,to - first * size) : [])], total: mine.length + parts[0].total }
+    },
+    fetch: post => home(post).fetch(post),
+    save: (post,saved) => home(post).save(post,saved),
+    started: post => home(post).started(post),
+    left: post => home(post).left(post),
+    remove: local.remove,
+  }
+}
+export const source = steam ? withPasted(workshop(steam)) : local

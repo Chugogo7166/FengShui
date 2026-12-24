@@ -15,6 +15,7 @@ import { addOpening, addPiece, blankLevel, changeOpening, changePiece, chores, c
   removePiece, roomKinds, spotToward, spread, tidy, useShell, type Chore, type Openable, type RoomKind } from '../engine/edit'
 import { edgeLine, openingEdges, rect, regionCells, turn } from '../engine/geometry'
 import { t } from '../i18n'
+import { steam } from '../platform/steam'
 import { layoutItem, layoutSurface } from '../layout/runtime'
 import { button, buttonText, el, glyph, icon, position } from '../screens/dom'
 import { LevelScreen } from '../screens/level'
@@ -194,7 +195,7 @@ export class EditorScreen implements Screen {
     this.root.dataset.step = this.step
     const missing = this.missing
     this.send.replaceChildren(el('span','',[t(this.canPublish ? 'editor.publish' : 'editor.test')]),
-      el('small','',[this.canPublish ? t('editor.publishCaption') : missing ? t('editor.needs',{ what: t('editor.chore.' + missing) }) : t('editor.testCaption')]))
+      el('small','',[this.canPublish ? t(steam ? 'editor.publishCaption' : 'editor.codeCaption') : missing ? t('editor.needs',{ what: t('editor.chore.' + missing) }) : t('editor.testCaption')]))
     this.send.classList.toggle('waiting',Boolean(missing))
     this.paint()
   }
@@ -317,6 +318,9 @@ export class EditorScreen implements Screen {
   private scroll(list: string, className: string, content: Node[]) {
     const node = el('div','editor-scroll ' + className,content)
     node.dataset.list = list
+    // The last row fades while more lies below it.
+    node.onscroll = () => node.classList.toggle('more',node.scrollTop + node.clientHeight < node.scrollHeight - 8)
+    queueMicrotask(() => node.onscroll?.(new Event('scroll')))
     return node
   }
   /** Tools for making the game's own levels; only in the development build. */
@@ -738,7 +742,7 @@ export class EditorScreen implements Screen {
     this.commit({ ...this.level, rules: picks })
   }
   private openNotes() {
-    notebook(this.nav.stage,Object.values(rules),this.level.rules,this.rule,() => {},id => { if (id) this.rule = id })
+    notebook(this.nav.stage,Object.values(rules),this.level.rules,this.rule,undefined,id => { if (id) this.rule = id })
   }
 
   private finish() {

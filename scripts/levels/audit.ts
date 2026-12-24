@@ -1,7 +1,7 @@
 import type { Level } from '../../src/data/schemas'
 import { campaigns, furniture, levels, rules } from '../../src/data/loader'
 import { solutionBoard, verifyLevel } from '../../src/data/validation'
-import { BoardIndex, initialBoard } from '../../src/engine/board'
+import { BoardIndex, initialBoard, type Board } from '../../src/engine/board'
 import { evaluate, tips } from '../../src/engine/checks'
 import { chapters } from './commissions'
 import { arrange, astray, blockage, failing, lost, oddness, randomizer } from './furnish'
@@ -9,8 +9,9 @@ import { arrange, astray, blockage, failing, lost, oddness, randomizer } from '.
 /** Answers the level questions of docs/design/18-lens-checklist.md. Exits with an error when one fails. */
 const part = process.argv.find(arg => /^\d+\/\d+$/.test(arg))?.split('/').map(Number) ?? [1,1]
 const plan = chapters.flat(), ids = campaigns.categories.find(category => category.id === 'home')!.levels
-const problems: string[] = [], notes: string[] = []
+const problems: string[] = []
 const layout = (level: Level) => JSON.stringify([level.rooms.map(room => room.cells),level.entry,level.windows.map(({ x, y, side }) => [x,y,side])])
+const poses = (board: Board) => JSON.stringify([Object.entries(board.items).sort(),Object.entries(board.openings).sort()])
 const seen = new Map<string,string>()
 let before = ''
 for (const [i,id] of ids.entries()) {
@@ -40,8 +41,10 @@ for (const [i,id] of ids.entries()) {
   const legal = new BoardIndex(level,placed,furniture)
   const from = legal.items.every(item => !legal.placement(item.id,item.def,item.pose)) ? placed : solution
   const other = arrange(level,from,{ steps: 3500, heat: 5, openings: true, random, target: board => (failing(board).length+blockage(board))*9+moves(board)*.5+.01 })
-  if (failing(other.index).length || blockage(other.index)) notes.push('L6 '+id+' the quick search found no second answer')
-  else if (JSON.stringify(Object.entries(other.board.items).sort()) === JSON.stringify(Object.entries(solution.items).sort()) && !Object.keys(other.board.openings).length) notes.push('L6 '+id+' the quick search came back to the reference answer')
+  const differs = (found: typeof other) => !failing(found.index).length && !blockage(found.index) && poses(found.board) !== poses(solution)
+  // The search above stays near the opening. When it ends at the reference answer, a longer one walks away from that answer.
+  const away = (board: BoardIndex) => Object.entries(board.board.items).filter(([name,pose]) => JSON.stringify(solution.items[name]) === JSON.stringify(pose)).length
+  if (!differs(other) && ![1,2,3,4].some(() => differs(arrange(level,solution,{ steps: 12000, heat: 7, openings: true, random, target: board => (failing(board).length+blockage(board))*9+away(board)*.6+.01 })))) problems.push('L6 '+id+' has no second answer that a search can find')
   console.log([id,commission.title,'pieces '+level.tray.length,'rules '+level.rules.length,'broken '+bad.length,'moves '+moves(other.index),'odd '+oddness(start).toFixed(1)+' > '+oddness(new BoardIndex(level,solution,furniture)).toFixed(1)].join('\t'))
 }
 const taught = plan.flatMap(commission => commission.rules.split(' ').slice(0,commission.fresh))
@@ -59,5 +62,5 @@ for (const [i,id] of ids.entries()) {
   for (const item of level?.tray ?? []) if (!pictures.has(item.furniture)) { pictures.add(item.furniture); (news[chapter] ??= new Set()).add(item.furniture) }
 }
 for (const [i,items] of news.entries()) if (!items?.size && i < 9) problems.push('L12 chapter '+(i+1)+' shows no new furniture')
-console.log('\n'+[...notes,...problems].join('\n')+'\n'+problems.length+' problems, '+notes.length+' notes')
+console.log('\n'+problems.join('\n')+'\n'+problems.length+' problems')
 if (problems.length) process.exitCode = 1

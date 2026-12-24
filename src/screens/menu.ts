@@ -9,7 +9,7 @@ import { playEffect } from '../effects/audio'
 import { t } from '../i18n'
 import { preferences, progress, savePreferences } from '../state/progress'
 import { applyLocale } from '../i18n'
-import { button, buttonText, el, glyph, position } from './dom'
+import { button, buttonText, el, glyph, keepFocus, position } from './dom'
 import { confirmation, modal, type Route, type Screen } from './router'
 import { layoutItem } from '../layout/runtime'
 import { pokeable, toyImages, toys } from './toys'
@@ -79,8 +79,10 @@ export function levelList(nav:Navigation,categoryId:string,initialPage=0):Screen
   const root=el('main','list-screen'+(categoryId==='home'?' home-list':''))
   if(categoryId==='home')root.style.backgroundImage='url('+listArt+')'
   const cat=campaigns.categories.find(c=>c.id===categoryId)??campaigns.categories[0]
+  const pets=categoryId==='home'?toys(['listDog','listCat']):[]
   let page=Math.max(0,Math.min(initialPage,Math.ceil(cat.total/cat.tabSize)-1))
-  const render=()=>{
+  const render=()=>{keepFocus(root,draw,'.list-tabs .active');return root}
+  const draw=()=>{
     const complete=cat.levels.filter(id=>progress.levels[id]?.cleared).length
     const tabs=el('nav','list-tabs',Array.from({length:Math.ceil(cat.total/cat.tabSize)},(_,i)=>button('levelList.range',()=>{page=i;render()},'tab '+(i===page?'active':''),{
       a:String(i*cat.tabSize+1).padStart(2,'0'),b:Math.min(cat.total,(i+1)*cat.tabSize),
@@ -98,10 +100,9 @@ export function levelList(nav:Navigation,categoryId:string,initialPage=0):Screen
       return control
     })
     const half=Math.ceil(cat.tabSize/2)
-    root.replaceChildren(layoutItem('S03.back',back(()=>nav.go('category'))),position(purse('S03.purse'),268,31),layoutItem('S03.heading',el('aside','list-heading',[
+    root.replaceChildren(...pets,layoutItem('S03.back',back(()=>nav.go('category'))),position(purse('S03.purse'),268,31),layoutItem('S03.heading',el('aside','list-heading',[
       el('h1','',[t('levelList.title',{category:t(cat.label)}),sealArt()]),el('p','',[t('levelList.complete'),el('b','',[String(complete)]),el('span','',['/ '+cat.total])]),
     ])),layoutItem('S03.book',el('div','level-book',[layoutItem('S03.tabs',tabs),el('div','level-pages',[el('section','',[...entries.slice(0,half)]),el('section','',[...entries.slice(half)])])])))
-    return root
   }
   return {render}
 }
