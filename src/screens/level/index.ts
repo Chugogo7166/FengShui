@@ -865,7 +865,7 @@ export class LevelScreen implements Screen {
       {status:result.missing.length?'bad':'good',text:t(result.missing.length?'result.missing':'result.trayYes',{n:result.missing.length}),open:()=>this.callOut(instanceId(result.missing[0]))},
       ...(result.legal?[]:[{status:'bad' as const,text:t('result.illegal'),open:()=>{}}]),
     ]
-    const order=['bad','pending','good'],wrong=marks.filter(mark=>mark.status==='bad'),failing=checks.filter(check=>check.status!=='good').length
+    const order=['bad','pending','good'],passed=checks.filter(check=>check.status==='good').length,failing=checks.length-passed
     const row=({status,text,open}:Mark,i:number)=>{
       const words=[el('strong','stamp '+status,[t(status==='pending'?'status.pendingMark':'status.'+status)]),el('span','mark-text',[text])]
       const line=status==='good'?el('p','mark-row good',words):el('button','mark-row '+status,words)
@@ -877,9 +877,9 @@ export class LevelScreen implements Screen {
       [layoutItem('S04.review.edit',button('result.edit',()=>dialog.close(),'primary'))]
     const content=el('div','graded',[
       el('aside','grade',[
-        pokeable(el('p','grade-score',[el('b','',[String(checks.filter(check=>check.status==='good').length)]),' / '+checks.length,el('small','',[t('result.tips')])])),
+        pokeable(el('p','grade-score',[el('b','',[String(passed)]),' / '+checks.length,el('small','',[t('result.tips')])])),
         el('h3','',[result.pass?t('result.pass'):failing?t('result.fail',{n:failing}):t('result.almost')]),
-        el('p','grade-remark',[t(result.pass?'result.approved':wrong.length<3?'result.remarkClose':wrong.length<6?'result.remarkSome':'result.remarkMany')]),
+        el('p','grade-remark',[t(result.pass?'result.approved':passed>failing?'result.remarkClose':passed?'result.remarkSome':'result.remarkMany')]),
       ]),
       layoutItem('S04.review.checks',el('div','marks',marks.sort((a,b)=>order.indexOf(a.status)-order.indexOf(b.status)).map(row))),
       el('footer','dialog-actions',[...(result.pass?[]:[el('small','grade-hint',[t('result.hint')])]),...leaves]),
@@ -900,7 +900,7 @@ export class LevelScreen implements Screen {
   }
   private complete(saved:LevelSave) {
     const { next, completePreview, community } = this.actions
-    const again=completePreview?.again??(community?progress.visited.includes(community.id):saved.cleared)
+    const again=completePreview?.again??(community?[community.id,this.level.id].some(id=>progress.visited.includes(id)):saved.cleared)
     const art=(id:string,name=id)=>{
       const node=layoutItem('result.'+id,el('div','complete-art complete-'+id))
       node.style.backgroundImage='url("'+completeArt(name)+'")'
