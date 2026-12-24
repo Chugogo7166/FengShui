@@ -27,9 +27,9 @@
   "entry": {"x": 4, "y": 7, "side": "S", "len": 2},
   "doors": [],
   "windows": [
-    {"x": 2, "y": 0, "side": "N", "len": 2, "id": "w1", "movable": true},
+    {"x": 6, "y": 0, "side": "N", "len": 2, "id": "w1", "movable": true},
     {"x": 0, "y": 0, "side": "W", "len": 2, "id": "w2", "movable": true},
-    {"x": 9, "y": 5, "side": "E", "len": 2, "id": "w3", "movable": true}
+    {"x": 9, "y": 1, "side": "E", "len": 2, "id": "w3", "movable": true}
   ],
   "beams": [
     {"x": 6, "y": 0, "w": 1, "h": 8}
@@ -39,35 +39,36 @@
   "tray": [
     {
       "furniture": "tv_stand",
-      "start": {"x": 6, "y": 0, "r": 0}
+      "start": {"x": 0, "y": 7, "r": 2}
     },
     {
       "furniture": "dining_set",
-      "start": {"x": 5, "y": 1, "r": 2}
+      "start": {"x": 6, "y": 1, "r": 2}
     },
     {
       "furniture": "sofa",
-      "start": {"x": 6, "y": 6, "r": 2}
+      "start": {"x": 2, "y": 0, "r": 0}
     },
     {
       "furniture": "lamp_candle",
-      "start": {"x": 4, "y": 2, "r": 0},
+      "start": {"x": 7, "y": 3, "r": 2},
       "choice": "din-05b"
     },
     {"furniture": "lamp_round", "choice": "din-05b"}
   ],
-  "rules": ["din-05b", "din-01", "liv-01"],
+  "rules": ["din-05b", "din-01", "liv-01", "din-03"],
   "requireAccess": true,
   "solution": {
     "items": [
       {"x": 0, "y": 6, "r": 2, "furniture": "sofa"},
-      {"x": 3, "y": 4, "r": 1, "furniture": "dining_set"},
-      {"x": 6, "y": 0, "r": 0, "furniture": "tv_stand"},
-      {"x": 5, "y": 4, "r": 2, "furniture": "lamp_round"}
+      {"x": 7, "y": 2, "r": 0, "furniture": "dining_set"},
+      {"x": 5, "y": 0, "r": 0, "furniture": "tv_stand"},
+      {"x": 8, "y": 3, "r": 3, "furniture": "lamp_round"}
     ],
     "openings": {
-      "w1": [4, 0],
-      "w2": [0, 1]
+      "w1": [0, 0],
+      "w2": [0, 5],
+      "w3": [9, 3]
     }
   }
 }

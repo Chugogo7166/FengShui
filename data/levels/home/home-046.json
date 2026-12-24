@@ -77,7 +77,7 @@
       "swing": "in"
     },
     {
-      "x": 6,
+      "x": 5,
       "y": 4,
       "side": "N",
       "len": 1,
@@ -88,7 +88,7 @@
   ],
   "windows": [
     {"x": 3, "y": 8, "side": "S", "len": 2, "id": "w1", "movable": true},
-    {"x": 9, "y": 8, "side": "S", "len": 2, "id": "w2", "movable": true},
+    {"x": 8, "y": 8, "side": "S", "len": 2, "id": "w2", "movable": true},
     {"x": 0, "y": 4, "side": "W", "len": 2, "id": "w3", "movable": true}
   ],
   "beams": [],
@@ -97,38 +97,36 @@
   "tray": [
     {
       "furniture": "toilet",
-      "start": {"x": 5, "y": 1, "r": 3}
+      "start": {"x": 7, "y": 0, "r": 1}
     },
     {"furniture": "sofa"},
     {
       "furniture": "lily",
-      "start": {"x": 12, "y": 8, "r": 0}
+      "start": {"x": 6, "y": 4, "r": 3}
     },
     {
       "furniture": "bed_double",
-      "start": {"x": 8, "y": 4, "r": 0}
+      "start": {"x": 7, "y": 4, "r": 0}
     },
     {
       "furniture": "floor_mirror",
       "start": {"x": 0, "y": 7, "r": 3}
     }
   ],
-  "rules": ["plt-04", "bed-03", "bed-07", "bed-04"],
+  "rules": ["plt-04", "bed-03", "bed-07", "bed-04", "ent-05"],
   "requireAccess": true,
   "solution": {
     "items": [
-      {"x": 9, "y": 4, "r": 0, "furniture": "bed_double"},
-      {"x": 3, "y": 0, "r": 1, "furniture": "sofa"},
-      {"x": 7, "y": 2, "r": 1, "furniture": "toilet"},
-      {"x": 4, "y": 8, "r": 2, "furniture": "lily"},
-      {"x": 4, "y": 5, "r": 0, "furniture": "floor_mirror"}
+      {"x": 9, "y": 4, "r": 1, "furniture": "bed_double"},
+      {"x": 3, "y": 1, "r": 1, "furniture": "sofa"},
+      {"x": 6, "y": 2, "r": 2, "furniture": "toilet"},
+      {"x": 0, "y": 1, "r": 0, "furniture": "lily"},
+      {"x": 3, "y": 0, "r": 0, "furniture": "floor_mirror"}
     ],
     "openings": {
-      "d1": [5, 6],
-      "d2": [7, 4],
       "w1": [0, 8],
-      "w2": [7, 8],
-      "w3": [0, 0]
+      "w2": [10, 8],
+      "w3": [0, 3]
     }
   }
 }

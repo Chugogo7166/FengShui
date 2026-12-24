@@ -50,7 +50,7 @@
   "doors": [
     {
       "x": 3,
-      "y": 3,
+      "y": 5,
       "side": "E",
       "len": 1,
       "id": "d1",
@@ -59,7 +59,7 @@
     },
     {
       "x": 8,
-      "y": 5,
+      "y": 1,
       "side": "W",
       "len": 1,
       "id": "d2",
@@ -68,9 +68,9 @@
     }
   ],
   "windows": [
-    {"x": 2, "y": 0, "side": "N", "len": 2, "id": "w1", "movable": true},
-    {"x": 5, "y": 0, "side": "N", "len": 2, "id": "w2", "movable": true},
-    {"x": 11, "y": 0, "side": "N", "len": 2, "id": "w3", "movable": true},
+    {"x": 1, "y": 0, "side": "N", "len": 2, "id": "w1", "movable": true},
+    {"x": 6, "y": 0, "side": "N", "len": 2, "id": "w2", "movable": true},
+    {"x": 8, "y": 0, "side": "N", "len": 2, "id": "w3", "movable": true},
     {"x": 0, "y": 4, "side": "W", "len": 2, "id": "w4", "movable": true}
   ],
   "beams": [],
@@ -79,7 +79,7 @@
   "tray": [
     {
       "furniture": "sink",
-      "start": {"x": 0, "y": 5, "r": 2}
+      "start": {"x": 3, "y": 2, "r": 1}
     },
     {
       "furniture": "sofa_small",
@@ -87,27 +87,28 @@
     },
     {
       "furniture": "bed_double",
-      "start": {"x": 10, "y": 2, "r": 2}
+      "start": {"x": 9, "y": 1, "r": 1}
     },
     {
       "furniture": "stove",
-      "start": {"x": 2, "y": 5, "r": 2}
+      "start": {"x": 1, "y": 5, "r": 2}
     }
   ],
-  "rules": ["kit-03b", "kit-03a", "kit-07"],
+  "rules": ["kit-03b", "kit-03a", "kit-07", "bed-01"],
   "requireAccess": true,
   "solution": {
     "items": [
-      {"x": 9, "y": 2, "r": 1, "furniture": "bed_double"},
-      {"x": 6, "y": 1, "r": 1, "furniture": "sofa_small"},
-      {"x": 0, "y": 5, "r": 2, "furniture": "sink"},
-      {"x": 0, "y": 1, "r": 3, "furniture": "stove"}
+      {"x": 8, "y": 0, "r": 0, "furniture": "bed_double"},
+      {"x": 4, "y": 1, "r": 3, "furniture": "sofa_small"},
+      {"x": 2, "y": 5, "r": 2, "furniture": "sink"},
+      {"x": 0, "y": 4, "r": 3, "furniture": "stove"}
     ],
     "openings": {
-      "d1": [3, 2],
-      "w1": [0, 0],
-      "w3": [9, 0],
-      "w4": [0, 3]
+      "d1": [3, 0],
+      "d2": [8, 4],
+      "w1": [2, 0],
+      "w3": [11, 0],
+      "w4": [0, 2]
     }
   }
 }

@@ -41,7 +41,7 @@
   "entry": {"x": 9, "y": 7, "side": "S", "len": 2},
   "doors": [
     {
-      "x": 1,
+      "x": 4,
       "y": 4,
       "side": "S",
       "len": 1,
@@ -51,10 +51,10 @@
     }
   ],
   "windows": [
-    {"x": 2, "y": 0, "side": "N", "len": 2, "id": "w1", "movable": true},
-    {"x": 4, "y": 0, "side": "N", "len": 2, "id": "w2", "movable": true},
-    {"x": 12, "y": 5, "side": "E", "len": 2, "id": "w3", "movable": true},
-    {"x": 0, "y": 4, "side": "W", "len": 1, "id": "w4", "movable": true}
+    {"x": 7, "y": 0, "side": "N", "len": 2, "id": "w1", "movable": true},
+    {"x": 10, "y": 0, "side": "N", "len": 2, "id": "w2", "movable": true},
+    {"x": 12, "y": 0, "side": "E", "len": 2, "id": "w3", "movable": true},
+    {"x": 0, "y": 2, "side": "W", "len": 1, "id": "w4", "movable": true}
   ],
   "beams": [],
   "wealthSpot": "auto",
@@ -62,52 +62,52 @@
   "tray": [
     {
       "furniture": "bathtub",
-      "start": {"x": 7, "y": 2, "r": 1}
-    },
-    {
-      "furniture": "bookshelf",
-      "start": {"x": 1, "y": 7, "r": 2}
-    },
-    {
-      "furniture": "toilet",
       "start": {"x": 6, "y": 3, "r": 2}
     },
     {
-      "furniture": "shoe_cabinet",
-      "start": {"x": 7, "y": 7, "r": 2}
+      "furniture": "bookshelf",
+      "start": {"x": 3, "y": 7, "r": 2}
     },
-    {"furniture": "basin"},
+    {
+      "furniture": "toilet",
+      "start": {"x": 4, "y": 2, "r": 0}
+    },
+    {"furniture": "shoe_cabinet"},
+    {
+      "furniture": "basin",
+      "start": {"x": 3, "y": 3, "r": 3}
+    },
     {
       "furniture": "big_plant",
-      "start": {"x": 6, "y": 0, "r": 2}
+      "start": {"x": 11, "y": 2, "r": 1}
     },
     {
       "furniture": "sofa",
-      "start": {"x": 8, "y": 0, "r": 0}
+      "start": {"x": 11, "y": 4, "r": 1}
     },
     {
       "furniture": "plant",
-      "start": {"x": 12, "y": 2, "r": 0}
+      "start": {"x": 8, "y": 1, "r": 1}
     }
   ],
-  "rules": ["bth-01", "bth-05", "bth-06", "plt-02", "liv-02", "plt-01"],
+  "rules": ["bth-01", "bth-05", "bth-06", "plt-02", "liv-02", "plt-01", "ent-06"],
   "requireAccess": true,
   "solution": {
     "items": [
-      {"x": 1, "y": 5, "r": 0, "furniture": "sofa"},
-      {"x": 1, "y": 3, "r": 2, "furniture": "bathtub"},
-      {"x": 1, "y": 0, "r": 0, "furniture": "big_plant"},
-      {"x": 9, "y": 0, "r": 0, "furniture": "bookshelf"},
-      {"x": 7, "y": 2, "r": 1, "furniture": "toilet"},
-      {"x": 7, "y": 7, "r": 2, "furniture": "shoe_cabinet"},
-      {"x": 6, "y": 4, "r": 2, "furniture": "basin"},
-      {"x": 12, "y": 0, "r": 2, "furniture": "plant"}
+      {"x": 11, "y": 4, "r": 1, "furniture": "sofa"},
+      {"x": 4, "y": 2, "r": 0, "furniture": "bathtub"},
+      {"x": 2, "y": 0, "r": 0, "furniture": "big_plant"},
+      {"x": 5, "y": 0, "r": 0, "furniture": "bookshelf"},
+      {"x": 0, "y": 2, "r": 0, "furniture": "toilet"},
+      {"x": 1, "y": 5, "r": 0, "furniture": "shoe_cabinet"},
+      {"x": 1, "y": 2, "r": 0, "furniture": "basin"},
+      {"x": 0, "y": 1, "r": 3, "furniture": "plant"}
     ],
     "openings": {
       "d1": [5, 4],
-      "w1": [6, 0],
+      "w1": [11, 0],
       "w2": [0, 0],
-      "w4": [0, 3]
+      "w3": [12, 2]
     }
   }
 }

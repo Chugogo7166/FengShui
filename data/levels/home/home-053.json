@@ -56,7 +56,7 @@
   "doors": [
     {
       "x": 7,
-      "y": 0,
+      "y": 3,
       "side": "W",
       "len": 1,
       "id": "d1",
@@ -65,7 +65,7 @@
     },
     {
       "x": 7,
-      "y": 7,
+      "y": 4,
       "side": "W",
       "len": 1,
       "id": "d2",
@@ -74,10 +74,10 @@
     }
   ],
   "windows": [
-    {"x": 4, "y": 0, "side": "N", "len": 2, "id": "w1", "movable": true},
+    {"x": 5, "y": 0, "side": "N", "len": 2, "id": "w1", "movable": true},
     {"x": 10, "y": 0, "side": "N", "len": 2, "id": "w2", "movable": true},
-    {"x": 5, "y": 7, "side": "S", "len": 2, "id": "w3", "movable": true},
-    {"x": 11, "y": 6, "side": "E", "len": 2, "id": "w4", "movable": true}
+    {"x": 0, "y": 7, "side": "S", "len": 2, "id": "w3", "movable": true},
+    {"x": 11, "y": 4, "side": "E", "len": 2, "id": "w4", "movable": true}
   ],
   "beams": [],
   "wealthSpot": "auto",
@@ -85,11 +85,11 @@
   "tray": [
     {
       "furniture": "toilet",
-      "start": {"x": 8, "y": 6, "r": 2}
+      "start": {"x": 9, "y": 4, "r": 0}
     },
     {
       "furniture": "sofa",
-      "start": {"x": 5, "y": 3, "r": 1}
+      "start": {"x": 3, "y": 6, "r": 2}
     },
     {
       "furniture": "stove",
@@ -97,29 +97,29 @@
     },
     {
       "furniture": "shower",
-      "start": {"x": 10, "y": 4, "r": 0}
+      "start": {"x": 10, "y": 6, "r": 1}
     },
     {
       "furniture": "sink",
-      "start": {"x": 7, "y": 1, "r": 3}
+      "start": {"x": 11, "y": 1, "r": 1}
     }
   ],
-  "rules": ["bth-04", "bth-03", "kit-01"],
+  "rules": ["bth-04", "bth-03", "kit-01", "kit-10"],
   "requireAccess": true,
   "solution": {
     "items": [
-      {"x": 5, "y": 3, "r": 1, "furniture": "sofa"},
-      {"x": 7, "y": 5, "r": 3, "furniture": "shower"},
-      {"x": 10, "y": 4, "r": 0, "furniture": "toilet"},
+      {"x": 3, "y": 6, "r": 2, "furniture": "sofa"},
+      {"x": 8, "y": 6, "r": 2, "furniture": "shower"},
+      {"x": 10, "y": 4, "r": 1, "furniture": "toilet"},
       {"x": 11, "y": 1, "r": 1, "furniture": "stove"},
       {"x": 8, "y": 3, "r": 2, "furniture": "sink"}
     ],
     "openings": {
-      "d1": [7, 1],
-      "w1": [1, 0],
-      "w2": [9, 0],
-      "w3": [4, 7],
-      "w4": [11, 4]
+      "d1": [7, 0],
+      "d2": [7, 5],
+      "w1": [2, 0],
+      "w3": [1, 7],
+      "w4": [11, 5]
     }
   }
 }

@@ -65,7 +65,7 @@
   "doors": [
     {
       "x": 6,
-      "y": 4,
+      "y": 5,
       "side": "W",
       "len": 2,
       "id": "d1",
@@ -74,7 +74,7 @@
     },
     {
       "x": 6,
-      "y": 1,
+      "y": 2,
       "side": "W",
       "len": 1,
       "id": "d2",
@@ -83,73 +83,73 @@
     }
   ],
   "windows": [
-    {"x": 3, "y": 7, "side": "S", "len": 2, "id": "w1", "movable": true},
-    {"x": 10, "y": 7, "side": "S", "len": 2, "id": "w2", "movable": true},
-    {"x": 0, "y": 2, "side": "W", "len": 2, "id": "w3", "movable": true}
+    {"x": 4, "y": 7, "side": "S", "len": 2, "id": "w1", "movable": true},
+    {"x": 6, "y": 7, "side": "S", "len": 2, "id": "w2", "movable": true},
+    {"x": 0, "y": 4, "side": "W", "len": 2, "id": "w3", "movable": true}
   ],
   "beams": [],
   "wealthSpot": "auto",
   "fixed": [
-    {"x": 9, "y": 4, "r": 0, "furniture": "corner_post"}
+    {"x": 11, "y": 7, "r": 2, "furniture": "corner_post"}
   ],
   "tray": [
     {
       "furniture": "sink",
-      "start": {"x": 6, "y": 7, "r": 2}
+      "start": {"x": 6, "y": 4, "r": 0}
     },
     {
       "furniture": "toilet",
-      "start": {"x": 6, "y": 2, "r": 2}
+      "start": {"x": 8, "y": 2, "r": 2}
     },
     {
       "furniture": "sofa",
-      "start": {"x": 3, "y": 4, "r": 3}
+      "start": {"x": 0, "y": 6, "r": 2}
     },
     {
       "furniture": "stove",
-      "start": {"x": 9, "y": 7, "r": 2}
+      "start": {"x": 10, "y": 4, "r": 0}
     },
+    {"furniture": "knife_rack"},
     {
-      "furniture": "knife_rack",
-      "start": {"x": 11, "y": 5, "r": 2}
+      "furniture": "fridge",
+      "start": {"x": 9, "y": 6, "r": 0}
     },
-    {"furniture": "fridge"},
     {
       "furniture": "dining_set",
-      "start": {"x": 1, "y": 2, "r": 3}
+      "start": {"x": 2, "y": 2, "r": 0}
     },
     {
       "furniture": "lamp_candle",
-      "start": {"x": 3, "y": 2, "r": 2},
+      "start": {"x": 2, "y": 3, "r": 1},
       "choice": "din-05b"
     },
     {"furniture": "lamp_round", "choice": "din-05b"},
     {
       "furniture": "cupboard_red",
-      "start": {"x": 10, "y": 4, "r": 0},
+      "start": {"x": 8, "y": 4, "r": 0},
       "choice": "kit-09"
     },
     {"furniture": "cupboard_light", "choice": "kit-09"}
   ],
-  "rules": ["kit-06a", "kit-06b", "din-02", "din-05b", "kit-03a", "kit-09"],
+  "rules": ["kit-06a", "kit-06b", "din-02", "din-05b", "kit-03a", "kit-09", "ent-07"],
   "requireAccess": true,
   "solution": {
     "items": [
-      {"x": 0, "y": 6, "r": 2, "furniture": "sofa"},
-      {"x": 3, "y": 2, "r": 2, "furniture": "dining_set"},
-      {"x": 9, "y": 5, "r": 2, "furniture": "fridge"},
-      {"x": 6, "y": 4, "r": 0, "furniture": "sink"},
+      {"x": 0, "y": 3, "r": 3, "furniture": "sofa"},
+      {"x": 2, "y": 4, "r": 0, "furniture": "dining_set"},
+      {"x": 6, "y": 4, "r": 2, "furniture": "fridge"},
+      {"x": 11, "y": 5, "r": 1, "furniture": "sink"},
       {"x": 6, "y": 3, "r": 3, "furniture": "toilet"},
-      {"x": 6, "y": 7, "r": 2, "furniture": "stove"},
-      {"x": 3, "y": 1, "r": 1, "furniture": "lamp_round"},
-      {"x": 11, "y": 6, "r": 1, "furniture": "cupboard_light"},
-      {"x": 11, "y": 5, "r": 2, "furniture": "knife_rack"}
+      {"x": 9, "y": 4, "r": 0, "furniture": "stove"},
+      {"x": 2, "y": 3, "r": 1, "furniture": "lamp_round"},
+      {"x": 9, "y": 7, "r": 2, "furniture": "cupboard_light"},
+      {"x": 8, "y": 4, "r": 2, "furniture": "knife_rack"}
     ],
     "openings": {
-      "d1": [6, 5],
-      "w1": [4, 7],
-      "w2": [8, 7],
-      "w3": [0, 4]
+      "d1": [6, 6],
+      "d2": [6, 1],
+      "w1": [0, 7],
+      "w3": [0, 1]
     }
   }
 }

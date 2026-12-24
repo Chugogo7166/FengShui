@@ -65,7 +65,7 @@
   "doors": [
     {
       "x": 8,
-      "y": 4,
+      "y": 6,
       "side": "W",
       "len": 1,
       "id": "d1",
@@ -84,8 +84,8 @@
   ],
   "windows": [
     {"x": 6, "y": 0, "side": "N", "len": 2, "id": "w1", "movable": true},
-    {"x": 12, "y": 5, "side": "E", "len": 2, "id": "w2", "movable": true},
-    {"x": 0, "y": 1, "side": "W", "len": 1, "id": "w3", "movable": true}
+    {"x": 12, "y": 2, "side": "E", "len": 2, "id": "w2", "movable": true},
+    {"x": 0, "y": 4, "side": "W", "len": 1, "id": "w3", "movable": true}
   ],
   "beams": [],
   "wealthSpot": "auto",
@@ -97,18 +97,18 @@
     },
     {
       "furniture": "bed_double",
-      "start": {"x": 9, "y": 4, "r": 2}
+      "start": {"x": 9, "y": 3, "r": 0}
     },
     {
       "furniture": "wardrobe",
-      "start": {"x": 12, "y": 1, "r": 1}
+      "start": {"x": 8, "y": 0, "r": 3}
     },
     {
       "furniture": "toilet",
-      "start": {"x": 2, "y": 3, "r": 2}
+      "start": {"x": 0, "y": 0, "r": 3}
     }
   ],
-  "rules": ["bed-09b", "bed-02", "bed-01", "liv-01"],
+  "rules": ["bed-09b", "bed-02", "bed-01", "liv-01", "ent-06"],
   "requireAccess": true,
   "solution": {
     "items": [

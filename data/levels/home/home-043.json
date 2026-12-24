@@ -49,44 +49,47 @@
     }
   ],
   "windows": [
-    {"x": 5, "y": 0, "side": "N", "len": 2, "id": "w1", "movable": true},
-    {"x": 10, "y": 0, "side": "N", "len": 2, "id": "w2", "movable": true},
-    {"x": 0, "y": 0, "side": "W", "len": 2, "id": "w3", "movable": true}
+    {"x": 4, "y": 0, "side": "N", "len": 2, "id": "w1", "movable": true},
+    {"x": 9, "y": 0, "side": "N", "len": 2, "id": "w2", "movable": true},
+    {"x": 0, "y": 5, "side": "W", "len": 2, "id": "w3", "movable": true}
   ],
   "beams": [],
   "wealthSpot": "auto",
   "fixed": [],
   "tray": [
+    {"furniture": "sofa"},
     {
-      "furniture": "sofa",
-      "start": {"x": 5, "y": 3, "r": 1}
+      "furniture": "tv_stand",
+      "start": {"x": 0, "y": 0, "r": 3}
     },
-    {"furniture": "tv_stand"},
     {
       "furniture": "dresser",
-      "start": {"x": 11, "y": 0, "r": 2}
+      "start": {"x": 11, "y": 4, "r": 2}
     },
     {
       "furniture": "aircon",
-      "start": {"x": 12, "y": 0, "r": 1}
+      "start": {"x": 12, "y": 4, "r": 1}
     },
     {
       "furniture": "bed_double",
-      "start": {"x": 9, "y": 4, "r": 1}
+      "start": {"x": 10, "y": 0, "r": 0}
     }
   ],
-  "rules": ["bed-08b", "bed-08a", "bed-02"],
+  "rules": ["bed-08b", "bed-08a", "bed-02", "bed-06"],
   "requireAccess": true,
   "solution": {
     "items": [
-      {"x": 7, "y": 1, "r": 3, "furniture": "bed_double"},
-      {"x": 5, "y": 3, "r": 1, "furniture": "sofa"},
-      {"x": 0, "y": 0, "r": 0, "furniture": "tv_stand"},
-      {"x": 11, "y": 4, "r": 2, "furniture": "dresser"},
-      {"x": 8, "y": 0, "r": 0, "furniture": "aircon"}
+      {"x": 7, "y": 0, "r": 3, "furniture": "bed_double"},
+      {"x": 5, "y": 1, "r": 1, "furniture": "sofa"},
+      {"x": 0, "y": 3, "r": 3, "furniture": "tv_stand"},
+      {"x": 7, "y": 3, "r": 0, "furniture": "dresser"},
+      {"x": 12, "y": 0, "r": 1, "furniture": "aircon"}
     ],
     "openings": {
-      "w2": [11, 0]
+      "d1": [7, 6],
+      "w1": [3, 0],
+      "w2": [11, 0],
+      "w3": [0, 1]
     }
   }
 }

@@ -83,9 +83,9 @@
     }
   ],
   "windows": [
-    {"x": 7, "y": 0, "side": "N", "len": 2, "id": "w1", "movable": true},
-    {"x": 12, "y": 1, "side": "E", "len": 2, "id": "w2", "movable": true},
-    {"x": 0, "y": 3, "side": "W", "len": 1, "id": "w3", "movable": true}
+    {"x": 5, "y": 0, "side": "N", "len": 2, "id": "w1", "movable": true},
+    {"x": 12, "y": 3, "side": "E", "len": 2, "id": "w2", "movable": true},
+    {"x": 0, "y": 4, "side": "W", "len": 1, "id": "w3", "movable": true}
   ],
   "beams": [],
   "wealthSpot": "auto",
@@ -97,19 +97,19 @@
     },
     {
       "furniture": "basin",
-      "start": {"x": 0, "y": 4, "r": 2}
+      "start": {"x": 0, "y": 2, "r": 3}
     },
     {
       "furniture": "toilet",
-      "start": {"x": 2, "y": 1, "r": 1}
+      "start": {"x": 0, "y": 0, "r": 3}
     },
     {
       "furniture": "stove",
-      "start": {"x": 9, "y": 0, "r": 3}
+      "start": {"x": 12, "y": 1, "r": 1}
     },
     {
       "furniture": "sink",
-      "start": {"x": 9, "y": 2, "r": 3}
+      "start": {"x": 11, "y": 0, "r": 0}
     },
     {
       "furniture": "hanging_cabinet",
@@ -117,27 +117,26 @@
     },
     {
       "furniture": "range_hood",
-      "start": {"x": 9, "y": 0, "r": 3}
+      "start": {"x": 12, "y": 1, "r": 1}
     }
   ],
-  "rules": ["kit-02", "ent-07", "kit-01", "kit-04"],
+  "rules": ["kit-02", "ent-07", "kit-01", "kit-04", "ent-06"],
   "requireAccess": true,
   "solution": {
     "items": [
-      {"x": 7, "y": 0, "r": 1, "furniture": "sofa_small"},
+      {"x": 7, "y": 3, "r": 1, "furniture": "sofa_small"},
       {"x": 3, "y": 2, "r": 1, "furniture": "basin"},
-      {"x": 2, "y": 4, "r": 1, "furniture": "toilet"},
-      {"x": 12, "y": 2, "r": 1, "furniture": "stove"},
-      {"x": 9, "y": 2, "r": 3, "furniture": "sink"},
+      {"x": 1, "y": 3, "r": 2, "furniture": "toilet"},
+      {"x": 11, "y": 0, "r": 0, "furniture": "stove"},
+      {"x": 12, "y": 3, "r": 1, "furniture": "sink"},
       {"x": 9, "y": 2, "r": 3, "furniture": "hanging_cabinet"},
-      {"x": 12, "y": 2, "r": 1, "furniture": "range_hood"}
+      {"x": 11, "y": 0, "r": 0, "furniture": "range_hood"}
     ],
     "openings": {
-      "d1": [9, 7],
+      "d1": [9, 6],
       "d2": [3, 1],
-      "w1": [6, 0],
-      "w2": [12, 5],
-      "w3": [0, 2]
+      "w1": [4, 0],
+      "w2": [12, 6]
     }
   }
 }

@@ -68,7 +68,7 @@
     },
     {
       "x": 6,
-      "y": 6,
+      "y": 8,
       "side": "W",
       "len": 1,
       "id": "d2",
@@ -79,8 +79,8 @@
   "windows": [
     {"x": 6, "y": 0, "side": "N", "len": 2, "id": "w1", "movable": true},
     {"x": 3, "y": 0, "side": "N", "len": 2, "id": "w2", "movable": true},
-    {"x": 0, "y": 0, "side": "W", "len": 2, "id": "w3", "movable": true},
-    {"x": 10, "y": 1, "side": "E", "len": 2, "id": "w4", "movable": true}
+    {"x": 0, "y": 4, "side": "W", "len": 2, "id": "w3", "movable": true},
+    {"x": 10, "y": 0, "side": "E", "len": 2, "id": "w4", "movable": true}
   ],
   "beams": [],
   "wealthSpot": "auto",
@@ -88,39 +88,38 @@
   "tray": [
     {
       "furniture": "toilet",
-      "start": {"x": 6, "y": 5, "r": 3}
+      "start": {"x": 6, "y": 6, "r": 3}
     },
     {
       "furniture": "basin",
-      "start": {"x": 9, "y": 5, "r": 0}
+      "start": {"x": 7, "y": 5, "r": 0}
     },
     {"furniture": "sofa"},
     {
       "furniture": "piano",
-      "start": {"x": 0, "y": 2, "r": 3}
+      "start": {"x": 5, "y": 5, "r": 1}
     },
     {
       "furniture": "desk",
       "start": {"x": 7, "y": 3, "r": 0}
     }
   ],
-  "rules": ["stu-05", "stu-03", "stu-01"],
+  "rules": ["stu-05", "stu-03", "stu-01", "bth-06", "stu-02"],
   "requireAccess": true,
   "solution": {
     "items": [
-      {"x": 4, "y": 3, "r": 1, "furniture": "sofa"},
-      {"x": 7, "y": 3, "r": 2, "furniture": "desk"},
-      {"x": 0, "y": 2, "r": 3, "furniture": "piano"},
-      {"x": 6, "y": 8, "r": 3, "furniture": "toilet"},
-      {"x": 9, "y": 5, "r": 0, "furniture": "basin"}
+      {"x": 0, "y": 0, "r": 3, "furniture": "sofa"},
+      {"x": 9, "y": 0, "r": 3, "furniture": "desk"},
+      {"x": 0, "y": 4, "r": 3, "furniture": "piano"},
+      {"x": 9, "y": 5, "r": 1, "furniture": "toilet"},
+      {"x": 9, "y": 8, "r": 2, "furniture": "basin"}
     ],
     "openings": {
-      "d1": [6, 0],
+      "d1": [6, 2],
       "d2": [6, 7],
       "w1": [7, 0],
       "w2": [2, 0],
-      "w3": [0, 7],
-      "w4": [10, 3]
+      "w3": [0, 7]
     }
   }
 }
