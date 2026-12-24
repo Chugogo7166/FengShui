@@ -9,7 +9,7 @@
 :is(.board-tab,.board-code):is(.active,:hover,:focus-visible)::before{clip-path:inset(0)}
 :is(.board-tab,.board-code):not(.active):is(:hover,:focus-visible)::before{opacity:.45}
 .board-menu button:hover:not(:disabled){background:none;box-shadow:none}
-.board-menu .board-create,.board-menu .board-create:hover:not(:disabled){grid-column:1 / 4;height:118px;font-size:50px;letter-spacing:5px;color:#fffaf0;background:url('/layout-art/complete-button-primary.png') center / 100% 100% no-repeat}
+.board-menu .board-create,.board-menu .board-create:hover:not(:disabled){grid-column:1 / 4;height:118px;font-size:50px;letter-spacing:5px;padding:0 64px 0 12px;color:#2a211c;background:url('/layout-art/complete-button-primary.png') center / 100% 100% no-repeat}
 .board-create{transition:translate .12s}.board-create:hover{translate:0 -4px}.board-create:active{translate:0 2px}
 .board-code{position:relative;isolation:isolate;grid-column:1 / 4;justify-self:center;width:260px;height:54px;padding:0;font-size:30px;color:#5a4736}
 .pin-board{position:absolute;left:641px;top:132px;width:1232px;height:810px;background:radial-gradient(#d9a86a2b 1.3px,transparent 1.7px) 0 0 / 13px 11px,radial-gradient(#b9783f24 1.2px,transparent 1.6px) 5px 4px / 17px 15px,#f7e2c2;box-shadow:inset 6px 8px 18px #b9783f45}

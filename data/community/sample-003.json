@@ -45,7 +45,7 @@
     "doors": [
       {
         "x": 7,
-        "y": 2,
+        "y": 0,
         "side": "W",
         "len": 1,
         "id": "d1",
@@ -54,8 +54,8 @@
       }
     ],
     "windows": [
-      {"x": 4, "y": 6, "side": "S", "len": 2, "id": "w1", "movable": true},
-      {"x": 10, "y": 6, "side": "S", "len": 2, "id": "w2", "movable": true},
+      {"x": 5, "y": 6, "side": "S", "len": 2, "id": "w1", "movable": true},
+      {"x": 8, "y": 6, "side": "S", "len": 2, "id": "w2", "movable": true},
       {"x": 0, "y": 0, "side": "W", "len": 2, "id": "w3", "movable": true}
     ],
     "beams": [
@@ -64,43 +64,41 @@
     "wealthSpot": "auto",
     "fixed": [],
     "tray": [
-      {"furniture": "floor_mirror"},
       {
-        "furniture": "wardrobe",
-        "start": {"x": 7, "y": 0, "r": 0}
+        "furniture": "floor_mirror",
+        "start": {"x": 1, "y": 0, "r": 3}
       },
+      {"furniture": "wardrobe"},
       {
         "furniture": "tv_stand",
-        "start": {"x": 0, "y": 3, "r": 3}
+        "start": {"x": 6, "y": 2, "r": 1}
       },
       {
         "furniture": "bed_double",
-        "start": {"x": 7, "y": 4, "r": 3}
+        "start": {"x": 9, "y": 0, "r": 0}
       },
       {
         "furniture": "dresser",
-        "start": {"x": 11, "y": 2, "r": 2}
+        "start": {"x": 11, "y": 5, "r": 3}
       },
       {
         "furniture": "sofa",
-        "start": {"x": 1, "y": 5, "r": 2}
+        "start": {"x": 0, "y": 2, "r": 3}
       }
     ],
     "rules": ["bed-04", "bed-05", "bed-08a", "liv-01"],
     "requireAccess": true,
     "solution": {
       "items": [
-        {"x": 10, "y": 3, "r": 2, "furniture": "bed_double"},
-        {"x": 1, "y": 5, "r": 2, "furniture": "sofa"},
-        {"x": 7, "y": 1, "r": 3, "furniture": "wardrobe"},
-        {"x": 0, "y": 3, "r": 3, "furniture": "tv_stand"},
-        {"x": 11, "y": 0, "r": 2, "furniture": "dresser"},
-        {"x": 0, "y": 2, "r": 1, "furniture": "floor_mirror"}
+        {"x": 10, "y": 0, "r": 0, "furniture": "bed_double"},
+        {"x": 0, "y": 2, "r": 3, "furniture": "sofa"},
+        {"x": 7, "y": 2, "r": 3, "furniture": "wardrobe"},
+        {"x": 6, "y": 2, "r": 1, "furniture": "tv_stand"},
+        {"x": 11, "y": 4, "r": 2, "furniture": "dresser"},
+        {"x": 1, "y": 0, "r": 1, "furniture": "floor_mirror"}
       ],
       "openings": {
-        "d1": [7, 5],
-        "w1": [6, 6],
-        "w2": [8, 6]
+        "w2": [7, 6]
       }
     }
   }

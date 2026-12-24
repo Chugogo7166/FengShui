@@ -59,7 +59,7 @@
   "doors": [
     {
       "x": 6,
-      "y": 0,
+      "y": 2,
       "side": "W",
       "len": 1,
       "id": "d1",
@@ -77,55 +77,55 @@
     }
   ],
   "windows": [
-    {"x": 8, "y": 0, "side": "N", "len": 2, "id": "w1", "movable": true},
-    {"x": 1, "y": 0, "side": "N", "len": 2, "id": "w2", "movable": true},
+    {"x": 6, "y": 0, "side": "N", "len": 2, "id": "w1", "movable": true},
+    {"x": 4, "y": 0, "side": "N", "len": 2, "id": "w2", "movable": true},
     {"x": 0, "y": 0, "side": "W", "len": 2, "id": "w3", "movable": true},
-    {"x": 10, "y": 3, "side": "E", "len": 2, "id": "w4", "movable": true}
+    {"x": 10, "y": 2, "side": "E", "len": 2, "id": "w4", "movable": true}
   ],
   "beams": [],
   "wealthSpot": "auto",
   "fixed": [
-    {"x": 0, "y": 1, "r": 3, "furniture": "corner_post"}
+    {"x": 0, "y": 0, "r": 3, "furniture": "corner_post"}
   ],
   "tray": [
     {
       "furniture": "desk",
-      "start": {"x": 9, "y": 3, "r": 1}
+      "start": {"x": 7, "y": 3, "r": 1}
     },
     {
       "furniture": "money_tree",
-      "start": {"x": 5, "y": 4, "r": 3}
+      "start": {"x": 5, "y": 3, "r": 0}
     },
     {
       "furniture": "sofa",
-      "start": {"x": 0, "y": 4, "r": 3}
+      "start": {"x": 2, "y": 0, "r": 0}
     },
     {"furniture": "bookshelf"},
     {
       "furniture": "plant",
-      "start": {"x": 5, "y": 2, "r": 3}
+      "start": {"x": 0, "y": 8, "r": 0}
     },
     {
       "furniture": "toilet",
-      "start": {"x": 8, "y": 7, "r": 2}
+      "start": {"x": 10, "y": 5, "r": 0}
     }
   ],
   "rules": ["plt-06", "liv-08", "liv-05", "plt-01"],
   "requireAccess": true,
   "solution": {
     "items": [
-      {"x": 0, "y": 4, "r": 3, "furniture": "sofa"},
-      {"x": 6, "y": 1, "r": 0, "furniture": "desk"},
-      {"x": 5, "y": 2, "r": 1, "furniture": "bookshelf"},
-      {"x": 8, "y": 7, "r": 2, "furniture": "toilet"},
-      {"x": 5, "y": 8, "r": 2, "furniture": "money_tree"},
-      {"x": 1, "y": 1, "r": 0, "furniture": "plant"}
+      {"x": 0, "y": 1, "r": 3, "furniture": "sofa"},
+      {"x": 9, "y": 3, "r": 0, "furniture": "desk"},
+      {"x": 10, "y": 0, "r": 1, "furniture": "bookshelf"},
+      {"x": 10, "y": 5, "r": 0, "furniture": "toilet"},
+      {"x": 1, "y": 0, "r": 0, "furniture": "money_tree"},
+      {"x": 5, "y": 0, "r": 2, "furniture": "plant"}
     ],
     "openings": {
       "d2": [6, 5],
-      "w1": [7, 0],
-      "w2": [4, 0],
-      "w4": [10, 1]
+      "w2": [3, 0],
+      "w3": [0, 5],
+      "w4": [10, 3]
     }
   }
 }

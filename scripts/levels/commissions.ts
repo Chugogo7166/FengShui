@@ -32,11 +32,11 @@ export const chapters: Commission[][] = [
     c(1,'綠葉迎人','foyer','x','plt-03 ent-04 liv-01 plt-01',3,1,'tv_stand'),
     c(2,'開門不見廁','galley','x','ent-07 ent-06 ent-02 liv-01',3,0,'basin stove sink'),
     c(1,'大葉退兩步','scholar','x','plt-02 liv-01 liv-02 plt-01',3,1,'desk tv_stand'),
-    c(1,'兩窗錯身','loft','y','din-03 ent-01 din-01 plt-03',3,1,'sofa'),
-    c(0,'玄關三件事','foyer','','ent-03 ent-04 ent-05 liv-01 ent-02',4,0,'tv_stand','ent-02'),
-    c(0,'轉角有禮','library','','ent-04 plt-03 ent-02 plt-02 liv-01',4,1,'desk coffee_table basin','ent-02'),
+    c(1,'兩窗錯身','loft','y','din-03 ent-01 din-01 plt-03',3,0,'sofa'),
+    c(0,'玄關三件事','foyer','','ent-03 ent-04 ent-05 liv-01 ent-02',4,0,'tv_stand','ent-05'),
+    c(0,'轉角有禮','library','','ent-04 plt-03 ent-02 plt-02 liv-01',4,1,'desk coffee_table basin','plt-03'),
     c(0,'風走小路','courtyard','','ent-01 din-03 ent-02 liv-02 kit-10 bed-01',4,1,'sink wardrobe','ent-01'),
-    c(0,'迎賓考題','trio','','ent-03 ent-04 plt-03 ent-07 ent-06 liv-01 plt-02 ent-02',5,1,'bed_single stove','ent-02'),
+    c(0,'迎賓考題','trio','','ent-03 ent-04 plt-03 ent-07 ent-06 liv-01 plt-02 ent-02',5,1,'bed_single stove','ent-06'),
   ],
   // 三　客廳坐定
   [
@@ -49,7 +49,7 @@ export const chapters: Commission[][] = [
     c(0,'後有靠前有景','opposite','','liv-05 liv-01 liv-06 liv-02 plt-02',4,0,'bed_double','liv-05'),
     c(0,'鏡子搬家記','twin','y','liv-03 ent-05 bed-04 liv-01 bed-02',4,0,'sofa_small tv_stand','liv-03 bed-04'),
     c(0,'客廳大風吹','corridor','x','liv-04 liv-06 liv-08 liv-01 liv-07 ent-01',5,0,'armchair stove sink bed_single','liv-04'),
-    c(0,'坐得住的家','scholar','y','liv-03 liv-04 liv-05 liv-06 liv-07 plt-06 liv-01 plt-01',6,1,'desk','liv-01'),
+    c(0,'坐得住的家','scholar','y','liv-03 liv-04 liv-05 liv-06 liv-07 plt-06 liv-01 plt-01',6,1,'desk','liv-04'),
   ],
   // 四　灶火分寸
   [
@@ -57,7 +57,7 @@ export const chapters: Commission[][] = [
     c(1,'吊櫃別壓灶','galley','x','kit-04 kit-03a kit-01',2,1,'sofa_small prep'),
     c(1,'灶前照不得','open','','kit-05 kit-04 kit-10',2,1,'sink sofa_small tv_stand'),
     c(1,'廚房換淺色','dining','','kit-09 kit-01 kit-05',2,0,'prep sofa_small dining_table'),
-    c(1,'夕陽別曬鍋','terrace','','kit-03b kit-03a kit-07',2,1,'sink sofa_small bed_single'),
+    c(1,'夕陽別曬鍋','terrace','','kit-03b kit-03a kit-07',2,0,'sink sofa_small bed_single'),
     c(1,'廚廁不相望','facing','x','kit-02 ent-07 kit-01 kit-04',3,0,'sofa_small basin'),
     c(0,'小廚大事','dining','y','kit-01 kit-04 kit-07 kit-03a kit-08',4,1,'prep fridge sofa_small','kit-01'),
     c(0,'老灶新家','courtyard','x','kit-03b kit-10 kit-05 kit-09 liv-01',4,0,'sink sofa bed_double','kit-10'),
@@ -70,7 +70,7 @@ export const chapters: Commission[][] = [
     c(1,'廁門別看床','ensuite','x','bed-07 bed-03 bed-01',2,1,'toilet wardrobe sofa_small'),
     c(1,'妝台淨頭頂','twin','','bed-08b bed-08a bed-02',2,1,'sofa_small tv_stand'),
     c(1,'櫃門打得開','twin','x','bed-09a bed-08b bed-06',3,0,'sofa_small bed_single'),
-    c(1,'左高右低','opposite','x','bed-09b bed-02 bed-01',2,1,'sofa_small'),
+    c(1,'左高右低','opposite','x','bed-09b bed-02 bed-01 liv-01',3,0,'sofa_small'),
     c(1,'睡前收起香花','ensuite','y','plt-04 bed-03 bed-07 bed-04',3,1,'toilet sofa_small'),
     c(0,'兩個人的房間','family','','bed-01 bed-03 bed-09b bed-08b bed-05',4,0,'sofa toilet','bed-03'),
     c(0,'小房間大衣櫃','terrace','x','bed-09a bed-09b bed-02 bed-01 kit-03a',4,1,'bed_single sink sofa_small','bed-01'),
@@ -87,7 +87,7 @@ export const chapters: Commission[][] = [
     c(0,'一牆之隔','trio','','bth-04 kit-03a bed-03 ent-07 kit-01',4,0,'bathtub sofa_small','bth-04'),
     c(0,'浴室不迷路','library','y','bth-05 bth-06 ent-02 bth-03 liv-02',4,1,'storage_box bookshelf sofa','ent-02'),
     c(0,'三扇門的難題','facing','y','kit-02 ent-07 bth-05 bth-06 liv-01',4,0,'stove sink','kit-02'),
-    c(0,'水氣出得去','core','x','bth-01 bth-05 bth-06 plt-02 liv-02 plt-01',5,1,'bathtub bookshelf','bth-05'),
+    c(0,'水氣出得去','core','x','bth-01 bth-05 bth-06 plt-02 liv-02 plt-01',5,1,'bathtub bookshelf','bth-01'),
     c(0,'乾濕總驗','corridor','y','bth-02 bth-03 bth-04 bth-05 bed-01 kit-01 kit-04',6,0,'wardrobe sofa_small','bth-04'),
   ],
   // 七　伏案有靠
@@ -120,10 +120,10 @@ export const chapters: Commission[][] = [
   [
     c(1,'魚缸不當靠背','loft','','dec-01 liv-01 plt-01',2,1,'tv_stand coffee_table'),
     c(1,'魚不看火','galley','','dec-02 dec-01 kit-01',3,0,'sofa_small prep'),
-    c(1,'神龕下無水','open','x','dec-03 dec-01 dec-02',2,1),
+    c(1,'神龕下無水','open','x','dec-03 dec-01 dec-02',2,1,'sink prep'),
     c(1,'魚與電視','loft','x','dec-04 dec-03 liv-01 liv-07',3,1,'sofa'),
     c(1,'供桌靠實牆','corridor','','dec-05 din-04 liv-02',3,1,'sofa dining_table stove sink bed_single'),
-    c(0,'安神位','courtyard','y','dec-05 dec-03 din-04 ent-05 plt-03',4,0,'sofa dining_table stove bed_single','dec-05'),
+    c(0,'安神位','courtyard','y','dec-05 dec-03 din-04 ent-05 plt-03',4,0,'sofa dining_table stove bed_single','dec-03'),
     c(0,'水往哪裡流','galley','x','dec-01 dec-02 dec-04 plt-01 bth-04 liv-07',5,0,'sofa_small','dec-01'),
     c(0,'香火與茶香','library','y','dec-05 dec-01 liv-06 stu-01 plt-02 ent-02',5,1,'desk toilet','liv-06'),
     c(0,'魚躍龍門','mansion','y','dec-02 dec-03 dec-05 stu-04 bed-01 plt-01 liv-01',5,1,'sink','stu-04'),
@@ -133,14 +133,14 @@ export const chapters: Commission[][] = [
   [
     c(0,'小葉又來了','studio','x','liv-01 plt-01 ent-01 liv-06 liv-07',4,0,'','liv-06'),
     c(0,'老屋翻新','suite','x','bed-05 bed-01 bed-08a kit-01 kit-10 liv-01 plt-06',5,1,'tv_stand wardrobe','bed-08a'),
-    c(0,'三代同屋簷','corridor','xy','bth-02 bed-01 bed-09b kit-01 liv-08 bth-05 liv-01',5,1,'toilet','bth-02'),
-    c(0,'一人一貓','terrace','xy','bed-02 bed-08b kit-04 liv-06 plt-04 kit-01 ent-01',5,1,'sofa_small tv_stand cat_tree','liv-06'),
+    c(0,'寶寶來過夜','corridor','xy','bth-02 bed-01 bed-09b kit-01 liv-08 bth-05 liv-01',5,1,'toilet','bth-02'),
+    c(0,'一人一貓','open','x','bed-02 bed-08b kit-04 liv-06 plt-04 kit-01 ent-01',5,1,'sofa_small tv_stand cat_tree','liv-06'),
     c(0,'民宿開張','trio','','bed-01 bth-03 bth-05 din-02 ent-07 liv-01 kit-10 ent-04',6,0,'bed_double sofa_small','din-02'),
     c(0,'退休好日子','ensuite','y','liv-02 bed-03 bed-07 bed-09a liv-05 bth-03 plt-01',6,0,'washing_machine','bed-03'),
     c(0,'書香食堂','mansion','xy','stu-01 stu-04 kit-04 kit-06a din-04 bed-02 liv-01 bed-05',6,1,'','kit-06a'),
     c(0,'大宅小事','family','xy','kit-01 kit-07 bed-08a stu-03 dec-04 liv-03 bth-06',7,0,'bed_double sofa_small piano','liv-03'),
     c(0,'師父的家','mansion','','liv-01 liv-04 dec-05 kit-03a kit-10 bed-01 bed-09b stu-04 plt-01',7,1,'','liv-04'),
-    c(0,'出師','courtyard','','ent-01 liv-05 liv-06 plt-01 kit-01 kit-04 bed-01 bed-02 bed-04',7,2,'wardrobe tv_stand','ent-01'),
+    c(0,'出師','crossing','','ent-01 liv-05 liv-06 plt-01 kit-01 kit-04 bed-01 bed-02 bed-04',7,2,'wardrobe tv_stand toilet','ent-01'),
   ],
 ]
 

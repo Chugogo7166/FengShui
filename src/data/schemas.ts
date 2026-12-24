@@ -37,7 +37,7 @@ const primitive = z.discriminatedUnion('type', [
   z.object({ type: z.literal('backAgainstWall'), a: selector, edge: id }),
   z.object({ type: z.literal('notBacking'), a: selector, edge: id, rooms: z.array(id).min(1) }),
   z.object({ type: z.literal('notInSight'), a: selector, from: openingSelector.optional(), edge: id.optional(), b: selector.optional(), through: id.optional(),
-    openings: openingSelector.optional(), softBlocker: selector.optional(), wide: z.boolean().default(false).describe('Also look along slanted lines, not only straight ahead.') }),
+    openings: openingSelector.optional(), softBlocker: selector.optional(), sameRoom: z.boolean().optional().describe('Openings seen through a doorway into another room do not count.'), wide: z.boolean().default(false).describe('Also look along slanted lines, not only straight ahead.') }),
   z.object({ type: z.literal('openingsApart'), from: openingSelector, to: openingSelector }),
   z.object({ type: z.literal('faces'), a: selector, edge: id, b: selector }),
   z.object({ type: z.literal('touching'), a: selector, edge: id, b: selector }),

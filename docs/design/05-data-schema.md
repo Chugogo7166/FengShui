@@ -145,6 +145,6 @@ schemas/              每種資料的 JSON Schema（由 src/data/schemas 的 zod
 | 改關名、委託人、委託信 | 改 `data/source/levels.tsv`，再跑 `npm run text:export` |
 | 檢查 | `npm run levels:audit`；可分片平行跑，例如 `npm run levels:audit -- 1/4` |
 | 一次看十關的開局與參考解 | `npm run levels:sheet -- 21-30`，圖在 `.audit/sheets/` |
-| 手工改一關 | 用編輯器的「開發工具」，見 [07](07-level-editor.md)。改完要把關號加進 `generate.ts` 的 `drawn`，免得被產生器蓋掉 |
+| 手工改一關 | 用編輯器的「開發工具」，見 [07](07-level-editor.md)。存入時會把關號記進 `data/drawn.json`，產生器不會再蓋掉它；想交回產生器就把那一行刪掉 |
 
 產生器先把家具隨意放好，用模擬退火排出全部規則都吉、又像真的有人住的家，當作參考解；再從那裡弄壞委託信講的規則和幾條複習規則，當作開局。

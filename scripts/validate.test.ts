@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { campaigns, furniture, levels, parseRecords, rejected, rules } from '../src/data/loader'
-import { furnitureSchema } from '../src/data/schemas'
+import { furnitureSchema, levelSchema } from '../src/data/schemas'
 import { progressSchema } from '../src/state/progress'
 import { verifyLevel } from '../src/data/validation'
 import messages from '../data/i18n/zh-Hant.json'
@@ -24,6 +24,10 @@ describe('damaged data',()=>{
 describe('official data',()=>{
   test('every record is accepted',()=>expect(rejected).toEqual([]))
   for(const level of Object.values(levels))test(level.id,()=>expect(verifyLevel(level,furniture,rules)).toEqual([]))
+  for(const file of readdirSync('data/community'))test('sample '+file,()=>{
+    const {level}=JSON.parse(readFileSync(resolve('data/community',file),'utf8'))
+    expect(verifyLevel(levelSchema.parse(level),furniture,rules)).toEqual([])
+  })
   test('campaign level ids and dictionary coverage',()=>{
     const ids=campaigns.categories.flatMap(c=>c.levels)
     expect(new Set(ids)).toEqual(new Set(Object.keys(levels)))

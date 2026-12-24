@@ -290,8 +290,6 @@ layout.scenario.completeLast	layout	S04 通過・無下一關		S04 Passed · Fin
 layout.scenario.english	layout	S04 長英文・大字級		S04 Long English · Large Text
 layout.scenario.completeEnglish	layout	S04 通過・長英文大字級		S04 Passed · Long English and Large Text
 layout.scenario.community	layout	S10 社群創作		S10 Community
-layout.scenario.browse	layout	S11 探索關卡		S11 Explore
-layout.scenario.workshop	layout	S13 我的工坊		S13 My Workshop
 layout.scenario.editor	layout	S14 關卡編輯器		S14 Level Editor
 layout.scenario.longName	layout	長關名換行測試		A Harmonious Arrangement for the Kitchen and Dining Room
 layout.scenario.notes	layout	S05 學徒筆記目錄		S05 Notebook Index
@@ -300,7 +298,6 @@ layout.scenario.pause	layout	S06 遊戲選單		S06 Pause Menu
 layout.scenario.howto	layout	S07 操作說明		S07 How to Play
 layout.scenario.settings	layout	S08 設定		S08 Settings
 layout.scenario.credits	layout	S09 製作誌		S09 Credits
-layout.scenario.detail	layout	S12 作品詳情		S12 Workshop Item
 layout.position	layout	目前位置 {x}, {y} · {w} × {h}		Position {x}, {y} · {w} × {h}
 layout.undo	layout	上一步		Undo
 layout.redo	layout	下一步		Redo
@@ -599,6 +596,7 @@ community.view.mine	community	我的作品		Mine
 community.enterCode	community	輸入關卡碼		Enter a Code
 community.by	community	{name} 出題		By {name}
 community.playCount	community	{n} 人玩過		{n} plays
+community.ruleCount	community，卡片上的難度	提點 {n} 條		{n} tips
 community.got	community	已領		Got it
 community.save	community	收藏		Save
 community.unsave	community	取消收藏		Unsave

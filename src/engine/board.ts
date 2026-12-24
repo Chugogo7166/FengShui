@@ -146,14 +146,13 @@ export class BoardIndex {
     }
     if (def.mount && furnitureEdges(def, pose, 'back').some(edge => !this.solid(edge))) return 'mount'
   }
+  /** An opening joins one room to one other, or to the outside. It never runs past the end of a wall between rooms. */
   openingValid(opening: Aperture) {
-    return openingEdges(opening).every(([x,y,side]) => {
-      const room = this.room([x,y])
-      const other = this.room(step([x,y],side))
-      const conflicts = this.apertures.some(value => value.id !== opening.id &&
-        openingEdges(value).some(edge => edgeKey(edge) === edgeKey([x,y,side])))
-      return room && room !== other && !conflicts && (opening.kind === 'door' ? Boolean(other) : !other)
-    })
+    const edges = openingEdges(opening), [[x,y,side]] = edges
+    const room = this.room([x,y]), other = this.room(step([x,y],side))
+    if (!room || room === other || (opening.kind === 'door') !== Boolean(other)) return false
+    const taken = new Set(this.apertures.filter(value => value.id !== opening.id).flatMap(openingEdges).map(edgeKey))
+    return edges.every(edge => this.room([edge[0],edge[1]]) === room && this.room(step([edge[0],edge[1]],side)) === other && !taken.has(edgeKey(edge)))
   }
   accessPoints(item: Item): Point[] {
     const own = new Set(item.cells.map(pointKey))

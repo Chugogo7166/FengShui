@@ -87,7 +87,7 @@
     }
   ],
   "windows": [
-    {"x": 4, "y": 8, "side": "S", "len": 2, "id": "w1", "movable": true},
+    {"x": 3, "y": 8, "side": "S", "len": 2, "id": "w1", "movable": true},
     {"x": 9, "y": 8, "side": "S", "len": 2, "id": "w2", "movable": true},
     {"x": 0, "y": 4, "side": "W", "len": 2, "id": "w3", "movable": true}
   ],
@@ -126,6 +126,7 @@
     "openings": {
       "d1": [5, 6],
       "d2": [7, 4],
+      "w1": [0, 8],
       "w2": [7, 8],
       "w3": [0, 0]
     }

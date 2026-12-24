@@ -81,6 +81,10 @@ describe('board and state',()=>{
     expect(board.placement('plant',furniture.plant,{x:11,y:7,r:0})).toBe('outside')
     expect(board.placement('prep',furniture.prep,{x:5,y:0,r:1})).toBe('wall')
   })
+  test('a window stays on the wall of one room',()=>{
+    const board=new BoardIndex(second,initialBoard(second),furniture),window=board.apertures.find(a=>a.id==='w1')!
+    expect([4,5,6].map(x=>board.openingValid({...window,x}))).toEqual([true,false,true])
+  })
   test('history caps at 40, excludes notes, and clears redo after a new move',()=>{
     const session=new Session(second,furniture,rules,{board:solved,memos:[],cleared:false})
     for(let i=0;i<45;i++){session.returnToTray('plant');session.place('plant',{x:0,y:0,r:0})}

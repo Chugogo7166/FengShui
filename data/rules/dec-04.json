@@ -4,22 +4,46 @@
   "order": 20,
   "check": {
     "type": "notSameWall",
-    "a": {"tag": "aquarium"},
-    "b": {"tag": "tv"}
+    "a": {
+      "tag": "aquarium"
+    },
+    "b": {
+      "tag": "tv"
+    }
   },
   "example": {
-    "cols": 5,
+    "cols": 6,
     "rows": 4,
     "bad": {
       "items": [
-        ["tv_stand", 1, 0, 0],
-        ["aquarium", 0, 0, 0]
+        [
+          "tv_stand",
+          2,
+          0,
+          0
+        ],
+        [
+          "aquarium",
+          0,
+          0,
+          1
+        ]
       ]
     },
     "good": {
       "items": [
-        ["tv_stand", 1, 0, 0],
-        ["aquarium", 0, 2, 0]
+        [
+          "tv_stand",
+          2,
+          0,
+          0
+        ],
+        [
+          "aquarium",
+          0,
+          1,
+          0
+        ]
       ]
     }
   }

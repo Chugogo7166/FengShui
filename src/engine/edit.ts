@@ -71,9 +71,8 @@ export function openingSpots(level: Level, kind: Openable, len: number, catalog:
   for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) for (const side of sides) {
     // A door is the same seen from either room, so only one side of it is offered.
     if (kind === 'door' && (side === 'E' || side === 'S')) continue
-    const spot = { x, y, side, len }, edges = openingEdges(spot)
-    const rooms = new Set(edges.map(([ex,ey]) => board.room([ex,ey]))), beyond = new Set(edges.map(([ex,ey]) => board.room(step([ex,ey],side))))
-    if (rooms.size === 1 && beyond.size === 1 && board.openingValid({ ...spot, id, kind, movable: true })) spots.push(spot)
+    const spot = { x, y, side, len }
+    if (board.openingValid({ ...spot, id, kind, movable: true })) spots.push(spot)
   }
   return spots
 }

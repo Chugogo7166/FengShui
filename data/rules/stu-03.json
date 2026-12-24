@@ -4,24 +4,43 @@
   "order": 64,
   "check": {
     "type": "notInSight",
-    "a": {"tag": "desk"},
+    "a": {
+      "tag": "desk"
+    },
     "edge": "gaze",
-    "openings": "windows"
+    "openings": "windows",
+    "sameRoom": true
   },
   "example": {
     "cols": 5,
     "rows": 4,
     "windows": [
-      {"id": "w", "x": 1, "y": 0, "side": "N", "len": 2}
+      {
+        "id": "w",
+        "x": 1,
+        "y": 0,
+        "side": "N",
+        "len": 2
+      }
     ],
     "bad": {
       "items": [
-        ["desk", 1, 0, 0]
+        [
+          "desk",
+          1,
+          0,
+          0
+        ]
       ]
     },
     "good": {
       "items": [
-        ["desk", 0, 0, 1]
+        [
+          "desk",
+          0,
+          0,
+          1
+        ]
       ]
     }
   }

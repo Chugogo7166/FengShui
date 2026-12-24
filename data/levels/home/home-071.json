@@ -65,7 +65,7 @@
   "doors": [
     {
       "x": 6,
-      "y": 3,
+      "y": 2,
       "side": "W",
       "len": 2,
       "id": "d1",
@@ -74,7 +74,7 @@
     },
     {
       "x": 6,
-      "y": 7,
+      "y": 4,
       "side": "W",
       "len": 1,
       "id": "d2",
@@ -85,7 +85,7 @@
   "windows": [
     {"x": 2, "y": 0, "side": "N", "len": 2, "id": "w1", "movable": true},
     {"x": 6, "y": 0, "side": "N", "len": 2, "id": "w2", "movable": true},
-    {"x": 0, "y": 0, "side": "W", "len": 2, "id": "w3", "movable": true}
+    {"x": 0, "y": 5, "side": "W", "len": 2, "id": "w3", "movable": true}
   ],
   "beams": [
     {"x": 4, "y": 0, "w": 1, "h": 8}
@@ -95,42 +95,42 @@
   "tray": [
     {
       "furniture": "toilet",
-      "start": {"x": 8, "y": 7, "r": 1}
+      "start": {"x": 6, "y": 6, "r": 2}
+    },
+    {"furniture": "basin"},
+    {
+      "furniture": "sofa",
+      "start": {"x": 0, "y": 1, "r": 3}
     },
     {
-      "furniture": "basin",
-      "start": {"x": 9, "y": 5, "r": 1}
-    },
-    {"furniture": "sofa"},
-    {
-      "furniture": "dining_table",
-      "start": {"x": 4, "y": 3, "r": 0}
+      "furniture": "dining_set",
+      "start": {"x": 3, "y": 3, "r": 0}
     },
     {
       "furniture": "stove",
-      "start": {"x": 9, "y": 0, "r": 0}
+      "start": {"x": 8, "y": 0, "r": 0}
     },
     {
       "furniture": "sink",
-      "start": {"x": 11, "y": 1, "r": 1}
+      "start": {"x": 11, "y": 0, "r": 1}
     }
   ],
   "rules": ["din-02", "din-01"],
   "requireAccess": true,
   "solution": {
     "items": [
-      {"x": 0, "y": 2, "r": 3, "furniture": "sofa"},
-      {"x": 8, "y": 7, "r": 1, "furniture": "toilet"},
-      {"x": 9, "y": 5, "r": 1, "furniture": "basin"},
-      {"x": 2, "y": 0, "r": 1, "furniture": "dining_table"},
-      {"x": 10, "y": 3, "r": 2, "furniture": "stove"},
-      {"x": 10, "y": 0, "r": 0, "furniture": "sink"}
+      {"x": 0, "y": 1, "r": 3, "furniture": "sofa"},
+      {"x": 2, "y": 3, "r": 2, "furniture": "dining_set"},
+      {"x": 8, "y": 6, "r": 2, "furniture": "toilet"},
+      {"x": 7, "y": 4, "r": 0, "furniture": "basin"},
+      {"x": 9, "y": 3, "r": 2, "furniture": "stove"},
+      {"x": 11, "y": 0, "r": 1, "furniture": "sink"}
     ],
     "openings": {
-      "d1": [6, 0],
-      "w1": [5, 0],
-      "w2": [7, 0],
-      "w3": [0, 6]
+      "d1": [6, 1],
+      "d2": [6, 6],
+      "w1": [3, 0],
+      "w2": [7, 0]
     }
   }
 }

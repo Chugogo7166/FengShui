@@ -27,7 +27,7 @@ const essentials: Record<string,string> = { living: 'sofa', kitchen: 'stove sink
 export function pieces(commission: Commission, space: Record<string,number>) {
   const rules = commission.rules.split(' '), counts = new Map<string,number>()
   const sized = (name: string) => name === 'sofa' ? (space.living > 44 ? 'sofa' : 'sofa_small')
-    : name === 'bed' ? (space.bedroom > 30 ? 'bed_double' : 'bed_single') : name === 'table' ? (space.living > 48 ? 'dining_set' : 'dining_table') : name
+    : name === 'bed' ? (space.bedroom >= 28 ? 'bed_double' : 'bed_single') : name === 'table' ? (space.living >= 48 ? 'dining_set' : 'dining_table') : name
   const add = (list = '') => {
     const names = list.split(' ').filter(Boolean).map(sized)
     for (const name of new Set(names)) {

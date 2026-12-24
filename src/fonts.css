@@ -1,14 +1,14 @@
 /* Written by scripts/subset-font.py. */
 @font-face{font-family:Chen;src:url('/fonts/ApprenticeHand-01.woff2') format('woff2');font-display:swap;unicode-range:U+D-4EA5}
-@font-face{font-family:Chen;src:url('/fonts/ApprenticeHand-02.woff2') format('woff2');font-display:swap;unicode-range:U+4EA6-55AC}
-@font-face{font-family:Chen;src:url('/fonts/ApprenticeHand-03.woff2') format('woff2');font-display:swap;unicode-range:U+55AD-5C8C}
-@font-face{font-family:Chen;src:url('/fonts/ApprenticeHand-04.woff2') format('woff2');font-display:swap;unicode-range:U+5C8D-63C9}
-@font-face{font-family:Chen;src:url('/fonts/ApprenticeHand-05.woff2') format('woff2');font-display:swap;unicode-range:U+63CB-6AEB}
-@font-face{font-family:Chen;src:url('/fonts/ApprenticeHand-06.woff2') format('woff2');font-display:swap;unicode-range:U+6AEC-7230}
-@font-face{font-family:Chen;src:url('/fonts/ApprenticeHand-07.woff2') format('woff2');font-display:swap;unicode-range:U+7232-793D}
-@font-face{font-family:Chen;src:url('/fonts/ApprenticeHand-08.woff2') format('woff2');font-display:swap;unicode-range:U+7941-80EE}
-@font-face{font-family:Chen;src:url('/fonts/ApprenticeHand-09.woff2') format('woff2');font-display:swap;unicode-range:U+80EF-8816}
-@font-face{font-family:Chen;src:url('/fonts/ApprenticeHand-10.woff2') format('woff2');font-display:swap;unicode-range:U+8818-9082}
-@font-face{font-family:Chen;src:url('/fonts/ApprenticeHand-11.woff2') format('woff2');font-display:swap;unicode-range:U+9083-9927}
-@font-face{font-family:Chen;src:url('/fonts/ApprenticeHand-12.woff2') format('woff2');font-display:swap;unicode-range:U+992B-31C7F}
+@font-face{font-family:Chen;src:url('/fonts/ApprenticeHand-02.woff2') format('woff2');font-display:swap;unicode-range:U+4EA6-55AB}
+@font-face{font-family:Chen;src:url('/fonts/ApprenticeHand-03.woff2') format('woff2');font-display:swap;unicode-range:U+55AC-5C88}
+@font-face{font-family:Chen;src:url('/fonts/ApprenticeHand-04.woff2') format('woff2');font-display:swap;unicode-range:U+5C8C-63C8}
+@font-face{font-family:Chen;src:url('/fonts/ApprenticeHand-05.woff2') format('woff2');font-display:swap;unicode-range:U+63C9-6AEA}
+@font-face{font-family:Chen;src:url('/fonts/ApprenticeHand-06.woff2') format('woff2');font-display:swap;unicode-range:U+6AEB-7235}
+@font-face{font-family:Chen;src:url('/fonts/ApprenticeHand-07.woff2') format('woff2');font-display:swap;unicode-range:U+7239-7945}
+@font-face{font-family:Chen;src:url('/fonts/ApprenticeHand-08.woff2') format('woff2');font-display:swap;unicode-range:U+7946-80F1}
+@font-face{font-family:Chen;src:url('/fonts/ApprenticeHand-09.woff2') format('woff2');font-display:swap;unicode-range:U+80F2-8821}
+@font-face{font-family:Chen;src:url('/fonts/ApprenticeHand-10.woff2') format('woff2');font-display:swap;unicode-range:U+8822-9088}
+@font-face{font-family:Chen;src:url('/fonts/ApprenticeHand-11.woff2') format('woff2');font-display:swap;unicode-range:U+9089-9932}
+@font-face{font-family:Chen;src:url('/fonts/ApprenticeHand-12.woff2') format('woff2');font-display:swap;unicode-range:U+9933-31C7F}
 @font-face{font-family:Chen;src:url('/fonts/ApprenticeHand.woff2') format('woff2');font-display:swap}

@@ -5,8 +5,8 @@
 ## 執行流程
 
 1. 每次盤面改變（家具落地、旋轉、門窗移動）後，從關卡資料與目前配置建 `BoardIndex`：每格佔用者、牆與門窗邊、房間歸屬、從大門出發的可走格（BFS）。
-2. 對關卡 `rules` 的每一條，以 `check.type` 從判定表取函式，傳入 `BoardIndex` 與參數。
-3. 每個函式回傳 `RuleResult`：
+2. 對關卡 `rules` 的每一條，`evaluateCheck(board, check)` 依 `check.type` 判定。
+3. 每次判定回傳 `RuleResult`：
 
 ```ts
 interface RuleResult {
@@ -14,55 +14,59 @@ interface RuleResult {
   culprits: string[];     // 造成凶的家具／門窗 id
   cells: [number, number][]; // 要標紅的格子
 }
-type CheckFn = (board: BoardIndex, params: unknown) => RuleResult;
 ```
 
-4. 狀態層把結果依 `checkpoints` 彙整後送到老師提點列（即時）；送審時再加擺放合法性、動線、家具卡檢查，全部通過即過關。
+4. `tips()` 把每條規則變成一個提點：`good`（吉）、`bad`（凶）、`pending`（這條規則管的家具還沒放）。老師提點列即時顯示。
+5. 送審時 `submit()` 再檢查擺放合法、每個房間走得到、家具都能使用、家具卡放完，全部通過才過關。
+
+牆、門窗、開門範圍與財位只在門窗移動時重算（`House`），搬家具時沿用上次結果。
 
 ## 判定元件
 
-| 元件 | 用途（對應格局） |
-| --- | --- |
-| `notAdjacent` | 水火相沖、廚廁同牆 |
-| `notUnder` | 橫樑壓頂 |
-| `backAgainstWall` | 沙發無靠、床頭無靠、爐灶靠實牆；之後可加「牆後不可是某類家具」參數（床頭靠電視牆或灶牆） |
-| `notInSight` | 門沖床、開門見灶、門對門、穿堂煞、鏡子對床或門 |
-| `facing` | 背門而坐、坐實朝空 |
-| `placeAt` | 財位空虛（盆栽放財位） |
-| `notInZone` | 廁所居中、中宮受壓 |
-| `keepClear` | 雜物堵窗、鞋櫃擋門 |
-| `reachable` | 動線：家具使用面走得到 |
-| `allOf`、`anyOf`、`not` | 組合上列元件 |
+參數以 `src/data/schemas.ts` 為準。
 
-視線判定沿用原型的投影遮擋（牆與 `tall` 家具會擋）。
-
-## 第二關的 9 條規則
-
-判定以原型為準（細節見 [../game-architecture.md](../game-architecture.md)）。
-
-| 規則 id | 原型名稱 | 元件 |
+| 元件 | 凶的情況 | 用到的規則 |
 | --- | --- | --- |
-| `beam` | 橫樑壓頂 | `notUnder` |
-| `water_fire` | 水火相沖 | `notAdjacent` |
-| `stove_entry` | 開門見灶 | `notInSight` |
-| `bed_door` | 門沖床 | `notInSight` |
-| `sofa` | 沙發無靠 | `backAgainstWall` |
-| `wealth` | 財位空虛 | `placeAt` |
-| `bed_window` | 床頭無靠 | `backAgainstWall` |
-| `mirror` | 鏡子照床 | `notInSight` |
-| `desk_backdoor` | 背門而坐 | `facing` |
+| `notAdjacent` | 兩件家具相鄰；可設定斜角、隔牆也算 | kit-01、bed-09b、bth-04、dec-01、liv-06 |
+| `notUnder` | 在橫樑下，或在指定的懸掛家具下 | bed-05、din-01、kit-04、liv-04、dec-03 |
+| `backAgainstWall` | 背面沒有貼實牆，貼著門窗也算 | liv-01、bed-02、kit-03a、stu-04 |
+| `notBacking` | 背面隔牆是指定房間 | bed-03、stu-05 |
+| `notInSight` | 從門窗直線看得到，或鏡面照到指定目標 | bed-01、bed-04、ent-05、kit-10、dec-02 等 25 條 |
+| `openingsApart` | 兩個門窗相對 | ent-01、ent-06、bth-02、kit-02、din-03 |
+| `faces` | 前方沒有指定的家具 | liv-05 |
+| `touching` | 指定的一面沒有靠著目標 | plt-06 |
+| `notOppositeEntry` | 朝向和大門相反 | kit-07 |
+| `placeAt` | 沒有放在財位 | plt-01、liv-07 |
+| `notInZone` | 在中央、正南、玄關或指定房間 | bth-01、ent-02、kit-08、plt-03、plt-04 |
+| `keepClear` | 離指定門窗太近 | bth-05、bed-08b、plt-02 |
+| `frontClear` | 使用面前方被擋住 | bed-09a、bth-06 |
+| `notSameWall` | 兩件家具長邊靠同一面牆 | dec-04 |
+| `absent` | 放了不該用的款式（擇一換件，見 D38） | ent-03、din-05b、kit-09 |
+| `reachable` | 走不到使用面 | 目前只用在送審 |
+| `allOf`、`anyOf`、`not` | 組合上列元件 | |
 
-老師提點列不是一條規則一個標籤，而是「卡關點」：每個標籤（設計圖上的橫樑、水火、灶位、房門、沙發、財位、床頭、鏡子、座向）是關卡資料 `checkpoints` 裡的一組規則，可能包含多條。卡關點的凶吉 = 其規則全部通過才吉；回傳時保留每條規則的 `RuleResult`，讓點標籤時能翻到第一條犯錯的規則。第二關的九個標籤以 S04 設計圖為準，映射見 [03](03-gameplay.md)。
+`notInSight` 的細節：
+
+- 直線遇到牆或 `tall` 家具就停，開著的門擋不住。
+- `wide` 加看斜線，`softBlocker` 指定還有哪些家具擋得住，`sameRoom` 不計穿過房門才看到的窗。
+
+門窗也有合法位置：整段開口的兩側都只能是同一間房（或屋外），不能跨過隔間牆。玩家拖曳、編輯器和關卡產生器都用 `BoardIndex.openingValid`。
+
+## 規則資料
+
+- 居家共 67 條，來自《風水規則總表》，一條一檔放在 `data/rules/`。編號開頭是房間：`ent` 玄關、`liv` 客廳、`bed` 臥室、`kit` 廚房、`din` 餐廳、`bth` 衛浴、`stu` 書房、`plt` 植物、`dec` 擺飾。
+- 名稱、提點短字與說明在 `data/source/rules.tsv`。
+- `example` 是筆記本圖解用的一凶一吉小盤面。
 
 ## 新增規則
 
 | 情況 | 做法 |
 | --- | --- |
-| 現有元件能表達（如「書桌不在樑下」） | `data/rules/` 新增一檔，填 `check` 與文案 key、筆記圖解；關卡 `rules` 加 id。不寫程式 |
-| 需要新判定方式（如光線、五行相生） | `src/engine/checks/` 新增一個 `CheckFn` 並登記；schema 加參數；補一組凶、一組吉的測試盤面 |
+| 現有元件能表達 | 在 `data/rules/` 新增一檔，填 `check` 與 `example`，在 `rules.tsv` 補文案，再把 id 加進關卡的 `rules`。不寫程式 |
+| 需要新的判定方式 | 在 `src/data/schemas.ts` 加一種 `check`，在 `src/engine/checks.ts` 的 `evaluateCheck` 補上判定 |
 
 ## 測試
 
-- 每個判定元件都有「凶盤面」與「吉盤面」測試（Vitest）。
-- 每個官方關卡的 `solution` 都是回歸測試：改引擎後有關卡變無解，建置失敗。
-- 此分支無原型檔，依原型架構萃取與試算表重建格線視線、遮擋及 BFS。
+- `scripts/rules.test.ts`：每條規則都要把自己的凶圖判成凶、吉圖判成吉。
+- `scripts/validate.test.ts`：每個官方關卡的格局與擺放都要合法，參考解都要能過關。
+- `npm run levels:audit`：檢查開局有凶、難度、重複與委託信，題目見 [18](18-lens-checklist.md)。

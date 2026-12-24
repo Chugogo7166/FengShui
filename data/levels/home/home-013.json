@@ -42,7 +42,7 @@
   "doors": [
     {
       "x": 7,
-      "y": 0,
+      "y": 2,
       "side": "E",
       "len": 2,
       "id": "d1",
@@ -52,29 +52,29 @@
   ],
   "windows": [
     {"x": 10, "y": 0, "side": "N", "len": 2, "id": "w1", "movable": true},
-    {"x": 7, "y": 0, "side": "N", "len": 2, "id": "w2", "movable": true},
+    {"x": 6, "y": 0, "side": "N", "len": 2, "id": "w2", "movable": true},
     {"x": 0, "y": 2, "side": "W", "len": 2, "id": "w3", "movable": true}
   ],
   "beams": [],
   "wealthSpot": "auto",
   "fixed": [],
   "tray": [
-    {"furniture": "tv_stand"},
+    {
+      "furniture": "tv_stand",
+      "start": {"x": 2, "y": 0, "r": 0}
+    },
     {
       "furniture": "cactus",
-      "start": {"x": 11, "y": 7, "r": 2}
+      "start": {"x": 11, "y": 5, "r": 3}
     },
-    {
-      "furniture": "sofa",
-      "start": {"x": 1, "y": 6, "r": 2}
-    },
+    {"furniture": "sofa"},
     {
       "furniture": "plant",
-      "start": {"x": 7, "y": 2, "r": 3}
+      "start": {"x": 7, "y": 7, "r": 0}
     },
     {
       "furniture": "shoe_tall",
-      "start": {"x": 11, "y": 5, "r": 1},
+      "start": {"x": 11, "y": 2, "r": 1},
       "choice": "ent-04"
     },
     {"furniture": "shoe_cabinet", "choice": "ent-04"}
@@ -83,16 +83,16 @@
   "requireAccess": true,
   "solution": {
     "items": [
-      {"x": 1, "y": 6, "r": 2, "furniture": "sofa"},
-      {"x": 7, "y": 1, "r": 1, "furniture": "tv_stand"},
-      {"x": 8, "y": 2, "r": 3, "furniture": "shoe_cabinet"},
-      {"x": 1, "y": 0, "r": 2, "furniture": "cactus"},
-      {"x": 11, "y": 0, "r": 0, "furniture": "plant"}
+      {"x": 3, "y": 6, "r": 2, "furniture": "sofa"},
+      {"x": 0, "y": 4, "r": 3, "furniture": "tv_stand"},
+      {"x": 11, "y": 2, "r": 1, "furniture": "shoe_cabinet"},
+      {"x": 7, "y": 2, "r": 0, "furniture": "cactus"},
+      {"x": 11, "y": 0, "r": 2, "furniture": "plant"}
     ],
     "openings": {
-      "d1": [7, 5],
+      "d1": [7, 0],
       "w1": [9, 0],
-      "w2": [4, 0],
+      "w2": [0, 0],
       "w3": [0, 0]
     }
   }

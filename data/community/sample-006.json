@@ -82,7 +82,7 @@
         "swing": "in"
       },
       {
-        "x": 10,
+        "x": 11,
         "y": 4,
         "side": "N",
         "len": 1,
@@ -93,11 +93,11 @@
     ],
     "windows": [
       {"x": 3, "y": 8, "side": "S", "len": 2, "id": "w1", "movable": true},
-      {"x": 10, "y": 8, "side": "S", "len": 2, "id": "w2", "movable": true},
+      {"x": 11, "y": 8, "side": "S", "len": 2, "id": "w2", "movable": true},
       {"x": 5, "y": 3, "side": "S", "len": 2, "id": "w3", "movable": true},
       {"x": 0, "y": 1, "side": "W", "len": 2, "id": "w4", "movable": true},
-      {"x": 12, "y": 0, "side": "E", "len": 2, "id": "w5", "movable": true},
-      {"x": 4, "y": 5, "side": "E", "len": 2, "id": "w6", "movable": true}
+      {"x": 12, "y": 2, "side": "E", "len": 2, "id": "w5", "movable": true},
+      {"x": 4, "y": 6, "side": "E", "len": 2, "id": "w6", "movable": true}
     ],
     "beams": [],
     "wealthSpot": "auto",
@@ -105,59 +105,60 @@
     "tray": [
       {
         "furniture": "wardrobe",
-        "start": {"x": 8, "y": 5, "r": 3}
+        "start": {"x": 8, "y": 4, "r": 3}
       },
       {
         "furniture": "tv_stand",
-        "start": {"x": 6, "y": 3, "r": 2}
+        "start": {"x": 7, "y": 3, "r": 2}
       },
       {
         "furniture": "stove",
-        "start": {"x": 0, "y": 4, "r": 0}
+        "start": {"x": 0, "y": 6, "r": 3}
       },
       {
         "furniture": "sink",
-        "start": {"x": 0, "y": 5, "r": 3}
+        "start": {"x": 0, "y": 5, "r": 2}
       },
       {
         "furniture": "hanging_cabinet",
-        "start": {"x": 1, "y": 4, "r": 0}
+        "start": {"x": 0, "y": 4, "r": 0}
       },
-      {
-        "furniture": "range_hood",
-        "start": {"x": 0, "y": 4, "r": 3}
-      },
+      {"furniture": "range_hood"},
       {
         "furniture": "bed_single",
-        "start": {"x": 11, "y": 5, "r": 2}
+        "start": {"x": 10, "y": 5, "r": 2}
       },
       {
         "furniture": "sofa",
-        "start": {"x": 7, "y": 0, "r": 0}
+        "start": {"x": 9, "y": 0, "r": 0}
       },
-      {"furniture": "bookshelf"}
+      {
+        "furniture": "bookshelf",
+        "start": {"x": 1, "y": 0, "r": 0}
+      }
     ],
     "rules": ["ent-01", "kit-01", "kit-04", "bed-01", "bed-02", "liv-05"],
     "requireAccess": true,
     "solution": {
       "items": [
-        {"x": 9, "y": 7, "r": 1, "furniture": "bed_single"},
-        {"x": 0, "y": 0, "r": 3, "furniture": "sofa"},
-        {"x": 9, "y": 4, "r": 0, "furniture": "wardrobe"},
-        {"x": 9, "y": 3, "r": 2, "furniture": "tv_stand"},
-        {"x": 6, "y": 0, "r": 0, "furniture": "bookshelf"},
-        {"x": 0, "y": 4, "r": 0, "furniture": "stove"},
-        {"x": 0, "y": 7, "r": 3, "furniture": "sink"},
-        {"x": 4, "y": 7, "r": 1, "furniture": "hanging_cabinet"},
-        {"x": 0, "y": 4, "r": 0, "furniture": "range_hood"}
+        {"x": 8, "y": 7, "r": 3, "furniture": "bed_single"},
+        {"x": 9, "y": 0, "r": 0, "furniture": "sofa"},
+        {"x": 9, "y": 5, "r": 0, "furniture": "wardrobe"},
+        {"x": 7, "y": 3, "r": 2, "furniture": "tv_stand"},
+        {"x": 1, "y": 0, "r": 0, "furniture": "bookshelf"},
+        {"x": 2, "y": 4, "r": 0, "furniture": "stove"},
+        {"x": 4, "y": 5, "r": 1, "furniture": "sink"},
+        {"x": 4, "y": 5, "r": 1, "furniture": "hanging_cabinet"},
+        {"x": 2, "y": 4, "r": 0, "furniture": "range_hood"}
       ],
       "openings": {
-        "d1": [4, 4],
-        "d2": [8, 4],
+        "d1": [1, 4],
         "w1": [2, 8],
+        "w2": [8, 8],
         "w3": [6, 3],
-        "w4": [0, 3],
-        "w6": [4, 4]
+        "w4": [0, 2],
+        "w5": [12, 1],
+        "w6": [4, 7]
       }
     }
   }

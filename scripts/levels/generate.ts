@@ -6,15 +6,17 @@ import { solutionBoard, verifyLevel } from '../../src/data/validation'
 import { BoardIndex, initialBoard, instanceId, type Board } from '../../src/engine/board'
 import { evaluate, submit, tips } from '../../src/engine/checks'
 import { opposite, pointKey, rect, same, sides, step } from '../../src/engine/geometry'
+import byHand from '../../data/drawn.json'
 import { chapters, samples, type Commission } from './commissions'
 import { beamed, corners, pieces, swaps } from './furniture'
+import { tidy } from './tidy'
 import { arrange, astray, blockage, failing, oddness, randomizer, scatter, type Random } from './furnish'
 import { flip, plans, shell } from '../../src/data/plans'
 
 const sampling = process.argv.includes('samples'), all = sampling ? samples : chapters.flat()
 export const levelId = (n: number) => (sampling ? 'sample-' : 'home-')+String(n).padStart(3,'0')
-/** Kept by hand: level 1 matches its letter word for word, and level 2 is drawn in the design. */
-const drawn = new Set(sampling ? [] : [1,2])
+/** Levels made or changed by hand; the editor adds to this list when it stores one. */
+const drawn = new Set<string>(byHand)
 
 /** A corner that juts from a wall into open floor, away from the openings. */
 function jut(level: Level, room: string, random: Random) {
@@ -128,21 +130,13 @@ function attempt(n: number, commission: Commission, seed: number) {
   const score = oddness(solved.index)+oddness(opening)*.7+Math.abs(bad.length-broken.length)*4+(easy ? 12 : 0)
   return { level: finished, score, bad, easy, odd: [oddness(solved.index),oddness(opening)] }
 }
-const tidy = (value: unknown) => {
-  let text = JSON.stringify(value,null,2), before = ''
-  while (before !== text) {
-    before = text
-    text = text.replace(/([[{])\n\s+([^[\]{}]{1,110}?)\n\s*([\]}])/g,(_,open: string,body: string,close: string) => open+body.replace(/\s*\n\s*/g,' ')+close)
-  }
-  return text+'\n'
-}
 
 const [from = 1,to = all.length] = (process.argv.find(arg => /^\d+-\d+$/.test(arg)) ?? '').split('-').filter(Boolean).map(Number)
 const budget = Number(process.argv.find(arg => arg.startsWith('seconds='))?.slice(8) ?? 25)*1000
 const folder = sampling ? 'data/community/' : 'data/levels/home/'
 await mkdir(folder,{ recursive: true })
 for (let n = from; n <= to; n++) {
-  if (drawn.has(n)) continue
+  if (drawn.has(levelId(n))) { console.log(levelId(n)+' is drawn by hand, left alone'); continue }
   const commission = all[n-1], reasons = new Map<string,number>()
   let best: Extract<ReturnType<typeof attempt>,{ level: Level }> | undefined, tries = 0, found = 0
   for (const began = Date.now(); Date.now()-began < budget || !best && Date.now()-began < budget*4;) {

@@ -55,7 +55,7 @@ rule.ent-04.why	rule	門口是納氣的地方。傳統把屋高分三段，|鞋�
 rule.ent-04.how	rule	沿著兩側門框看，櫃子能往哪裡挪？|把屋高分成三等份，櫃頂落在哪一段？		Look along both door jambs. Which way could it move?|Divide the room height in thirds. Where does the top land?
 rule.ent-04.master	rule	鞋櫃也想當門神？請它靠邊站！		The shoe cabinet wants to guard the door? Shoo it aside!
 rule.ent-04.concept	rule	玄關納氣		Welcoming qi at the entry
-rule.ent-05.label	提點列，3 字內	門鏡		Mirror
+rule.ent-05.label	提點列，3 字內	門鏡		Entry mirror
 rule.ent-05.good	吉名，5 字內	避開大門		Mirror Turned Away
 rule.ent-05.bad	rule	鏡照大門		Mirror Faces Front Door
 rule.ent-05.bad_caption	rule	正照大門		Reflects front door
@@ -83,7 +83,7 @@ rule.liv-01.why	rule	風水把身後的依靠比作「靠山」。|背後有人�
 rule.liv-01.how	rule	沿著椅背看，哪一段還空著？|挪沙發或調整窗位，哪裡靠得穩？		Look along the sofa back. Where's the gap?|Could moving the sofa or window give it solid support?
 rule.liv-01.master	rule	人要有靠山，沙發也不例外！		Everyone needs something to lean on. Even the sofa!
 rule.liv-01.concept	rule	靠山		A mountain of support
-rule.liv-02.label	提點列，3 字內	沖座		Door
+rule.liv-02.label	提點列，3 字內	沖座		Sofa path
 rule.liv-02.good	吉名，5 字內	座位錯開		Seats Off to the Side
 rule.liv-02.bad	rule	沙發沖門		Sofa Faces Front Door
 rule.liv-02.bad_caption	rule	大門直沖		Draft hits the sofa
@@ -97,7 +97,7 @@ rule.liv-02.why	rule	風水稱這種直線關係為「對沖」。|門口人來�
 rule.liv-02.how	rule	延伸兩側門框，哪些座位落在線內？|若沙發挪不開，怎麼讓風繞個彎？		Trace both sides of the doorway. Which seats are in line?|If the sofa has to stay, how could the draft take a turn?
 rule.liv-02.master	rule	風一進門就搶座，客人坐哪兒？		The draft's already grabbed a seat. Where do guests sit?
 rule.liv-02.concept	rule	門氣對沖		Front door clash
-rule.liv-03.label	提點列，3 字內	背鏡		Mirror
+rule.liv-03.label	提點列，3 字內	背鏡		Back mirror
 rule.liv-03.good	吉名，5 字內	鏡面錯開		Mirror Away From Sofa
 rule.liv-03.bad	rule	沙發背鏡		Mirror Behind Sofa
 rule.liv-03.bad_caption	rule	鏡照椅背		Sofa back reflected
@@ -153,7 +153,7 @@ rule.liv-06.why	rule	風水把沙發比作主山，茶几比作賓水。|山宜�
 rule.liv-06.how	rule	坐下比一比，桌面和坐墊誰比較高？|試著起身走兩步，哪裡還能騰出空間？		Sit down. Is the tabletop higher than the seat cushion?|Now get up and take two steps. Where could you make room?
 rule.liv-06.master	rule	請茶几來作客，怎麼讓它當家啦！		We invited the table as a guest. Who put it in charge?
 rule.liv-06.concept	rule	主山賓水		Mountain hosts, water visits
-rule.liv-07.label	提點列，3 字內	靜財		Wealth
+rule.liv-07.label	提點列，3 字內	靜財		Quiet
 rule.liv-07.good	吉名，5 字內	財位清靜		Quiet Wealth Corner
 rule.liv-07.bad	rule	電視置於財位		TV in the Wealth Corner
 rule.liv-07.bad_caption	rule	聲光擾財		TV disturbs corner
@@ -181,7 +181,7 @@ rule.liv-08.why	rule	風水把尖端直指座位稱為沖射。|看電視時一�
 rule.liv-08.how	rule	順著尖角往前看，會碰到誰的座位？|固定的屋角不能動，還能調整什麼？		Follow the point. Whose seat does it aim at?|If the corner can't move, what else could you adjust?
 rule.liv-08.master	rule	一家人看戲，別讓牆角搶戲！		We're here to watch the show. The wall can stop auditioning!
 rule.liv-08.concept	rule	尖角沖射		Sharp corner clash
-rule.bed-01.label	提點列，3 字內	房門		Door
+rule.bed-01.label	提點列，3 字內	房門		Bed door
 rule.bed-01.good	吉名，5 字內	床位避沖		Bed Clear of the Door
 rule.bed-01.bad	rule	床沖房門		Bed in the Doorway Line
 rule.bed-01.bad_caption	rule	房門沖床		Door in line with bed
@@ -223,7 +223,7 @@ rule.bed-03.why	rule	民俗以廚房為火燥之地、廁所為濕地。|兩處�
 rule.bed-03.how	rule	從枕頭往後看，隔壁是哪個房間？|若把床轉個方向，床頭又會靠著哪裡？		Look past the pillow. What's the room next door?|If you turn the bed, what will the headboard rest against?
 rule.bed-03.master	rule	枕頭只管做夢，別讓它顧爐火！		Pillows are for dreaming. Leave the cooking to the stove!
 rule.bed-03.concept	rule	床頭共牆		Wall shared by the headboard
-rule.bed-04.label	提點列，3 字內	床鏡		Mirror
+rule.bed-04.label	提點列，3 字內	床鏡		Bed mirror
 rule.bed-04.good	吉名，5 字內	鏡面側放		Mirror Turned Aside
 rule.bed-04.bad	rule	床對鏡子		Mirror Faces Bed
 rule.bed-04.bad_caption	rule	鏡子照床		Bed in the mirror
@@ -251,7 +251,7 @@ rule.bed-05.why	rule	風水講究臥處上方開闊。|躺下時頭頂多一道�
 rule.bed-05.how	rule	想像樑的影子落在地上，會碰到床哪裡？|調整床位後，還有哪些角落在樑下？		Picture the beam's shadow. Where does it fall on the bed?|After moving the bed, are any corners still under it?
 rule.bed-05.master	rule	睡覺蓋被子就好，不用再蓋根樑！		A blanket's all you need. Leave the beam off the bed!
 rule.bed-05.concept	rule	橫樑壓床		Beam pressing down on a bed
-rule.bed-06.label	提點列，3 字內	暗鏡		Screen
+rule.bed-06.label	提點列，3 字內	暗鏡		TV
 rule.bed-06.good	吉名，5 字內	螢幕錯開		Screen Turned Aside
 rule.bed-06.bad	rule	電視暗鏡沖床		Dark Screen Faces Bed
 rule.bed-06.bad_caption	rule	螢幕照床		Bed reflected in TV
@@ -279,7 +279,7 @@ rule.bed-07.why	rule	民俗認為廁所的濕氣會沿門口直沖床鋪。|睡�
 rule.bed-07.how	rule	沿廁所門框看出去，哪一段床還在眼前？|若不搬床，怎麼把兩處隔開又保留走道？		Look out along the bathroom door jambs. Where's the bed?|With the bed in place, can you screen it and keep a path?
 rule.bed-07.master	rule	廁所再近，也別跟枕頭打照面！		Even an en suite can give your pillow a little privacy!
 rule.bed-07.concept	rule	廁門沖床		Bathroom door clash
-rule.bed-08a.label	提點列，3 字內	鏡子		Mirror
+rule.bed-08a.label	提點列，3 字內	鏡子		Vanity
 rule.bed-08a.good	吉名，5 字內	鏡面側開		Mirror Angled Aside
 rule.bed-08a.bad	rule	梳妝鏡對門或床		Mirror Faces Door or Bed
 rule.bed-08a.bad_caption	rule	鏡面沖門		Mirror faces door
@@ -349,7 +349,7 @@ rule.kit-01.why	rule	五行裡爐火屬火，水槽和冰箱屬水。|水能剋�
 rule.kit-01.how	rule	繞著爐灶看一圈，哪條邊還貼著水？|換誰的位置，能讓水火各有空間？		Look around the stove. Which edge still touches water?|What could you move to give water and fire some space?
 rule.kit-01.master	rule	都是來幫忙煮飯的，別吵架呀！		You're all here to help with dinner. No squabbling!
 rule.kit-01.concept	rule	五行水火		Water and fire in five elements
-rule.kit-02.label	提點列，3 字內	廚廁		Doors
+rule.kit-02.label	提點列，3 字內	廚廁		Kitchen
 rule.kit-02.good	吉名，5 字內	各自進出		Separate Doorways
 rule.kit-02.bad	rule	廚廁門相對		Kitchen and Bathroom Clash
 rule.kit-02.bad_caption	rule	廚廁對門		Facing doorways
@@ -363,7 +363,7 @@ rule.kit-02.why	rule	民俗把廚房比作火，廁所比作水。|料理與如�
 rule.kit-02.how	rule	兩扇門開在哪裡，才不會正對？|兩邊能各自進出，不必借道嗎？		Where could the doors go so they miss each other?|Can you get to each room without cutting through the other?
 rule.kit-02.master	rule	廚師上菜，別讓人借道啦！		Chef coming through! This is no shortcut to the bathroom!
 rule.kit-02.concept	rule	廚廁門向		Kitchen and bathroom doors
-rule.kit-03a.label	提點列，3 字內	灶靠		Stove
+rule.kit-03a.label	提點列，3 字內	灶靠		Stove wall
 rule.kit-03a.good	吉名，5 字內	爐灶靠實牆		Stove Against a Solid Wall
 rule.kit-03a.bad	rule	瓦斯爐無靠		Unsupported Stove
 rule.kit-03a.bad_caption	rule	爐背留空		Gap behind stove
@@ -391,7 +391,7 @@ rule.kit-03b.why	rule	爐灶象徵食祿，屬火，西方屬金。|民俗講火
 rule.kit-03b.how	rule	沿著午後的光線看，哪裡最亮？|若窗戶不能動，爐灶還能往哪邊挪？		Follow the afternoon sun. Where is it brightest?|If the window stays, where else could the stove go?
 rule.kit-03b.master	rule	晚餐要加菜，不必加一顆太陽！		Add a side dish to dinner. We're full up on suns!
 rule.kit-03b.concept	rule	斜陽直射		Direct light from the west
-rule.kit-04.label	提點列，3 字內	灶頂		Beam
+rule.kit-04.label	提點列，3 字內	灶頂		Cabinet
 rule.kit-04.good	吉名，5 字內	灶上開闊		Clear Above the Stove
 rule.kit-04.bad	rule	橫樑壓頂		Weight Over the Stove
 rule.kit-04.bad_caption	rule	橫樑壓灶		Beam over stove
@@ -405,7 +405,7 @@ rule.kit-04.why	rule	爐灶象徵家中食祿，傳統忌重物壓灶。|頭頂�
 rule.kit-04.how	rule	把樑和吊櫃的輪廓往下對，壓到哪裡？|若樑不能搬，還能調整哪一件？		Trace down from the beam and cabinet. What do they cover?|If the beam has to stay, what else could you move?
 rule.kit-04.master	rule	別忙著拆，抽油煙機還要上工！		Easy with the tools. The range hood still has work to do!
 rule.kit-04.concept	rule	樑櫃壓灶		Beam or cabinet over stove
-rule.kit-05.label	提點列，3 字內	灶鏡		Mirror
+rule.kit-05.label	提點列，3 字內	灶鏡		Stove mirror
 rule.kit-05.good	吉名，5 字內	灶前無鏡		Stove Clear of Mirrors
 rule.kit-05.bad	rule	天門火		Fire in the Mirror
 rule.kit-05.bad_caption	rule	鏡照爐火		Flames reflected
@@ -419,7 +419,7 @@ rule.kit-05.why	rule	鏡裡多出一團火，民俗稱為「天門火」。|傳�
 rule.kit-05.how	rule	從鏡面看過去，哪裡映著爐火？|轉個方向或換面牆，還看得見嗎？		Look out from the mirror. Where do the flames show up?|If you turn it or move it to another wall, do they show?
 rule.kit-05.master	rule	一鍋晚餐，怎麼點了兩把火？		One dinner, two fires. Who's been at the matches?
 rule.kit-05.concept	rule	天門火		Heaven's gate fire: doubled flame
-rule.kit-06a.label	提點列，3 字內	角灶		Corner
+rule.kit-06a.label	提點列，3 字內	角灶		Stove edge
 rule.kit-06a.good	吉名，5 字內	爐灶錯開		Stove Clear of the Corner
 rule.kit-06a.bad	rule	尖角沖灶		Sharp Corner at Stove
 rule.kit-06a.bad_caption	rule	尖角沖灶		Corner points at stove
@@ -489,7 +489,7 @@ rule.kit-09.why	rule	傳統配色以紅為火、黑為水。|紅有添火之意�
 rule.kit-09.how	rule	退到門口，哪一種顏色最搶眼？|想讓色調柔和些，會先換哪一片？		Step back to the door. Which color grabs your eye?|Which surface would you change first for a softer look?
 rule.kit-09.master	rule	紅燒留給鍋裡，櫃子就免啦！		Keep the red braise in the pot. Leave the cupboards out of it!
 rule.kit-09.concept	rule	廚房五色		Five-element kitchen colors
-rule.din-01.label	提點列，3 字內	桌樑		Beam
+rule.din-01.label	提點列，3 字內	桌樑		Table
 rule.din-01.good	吉名，5 字內	桌椅避樑		Dining Set Clear of Beam
 rule.din-01.bad	rule	橫樑壓頂		Beam Over the Dining Set
 rule.din-01.bad_caption	rule	樑壓桌椅		Seats under beam
@@ -503,7 +503,7 @@ rule.din-01.why	rule	一家人圍桌吃飯，講求安穩。|頭頂橫著一道�
 rule.din-01.how	rule	想像橫樑在地面投下一條影子，|餐桌往哪邊挪，才能讓整組桌椅都避開？		Picture the beam casting a shadow on the floor.|Where could the whole dining set go to miss it?
 rule.din-01.master	rule	加菜可以，頭上那根大樑就免啦！		Seconds, anyone? Hold the big beam overhead!
 rule.din-01.concept	rule	橫樑壓頂		Beam pressing down from above
-rule.din-02.label	提點列，3 字內	桌廁		Bath door
+rule.din-02.label	提點列，3 字內	桌廁		Table view
 rule.din-02.good	吉名，5 字內	視線錯開		Bathroom Out of View
 rule.din-02.bad	rule	餐桌對廁所門		Table Faces Bathroom Door
 rule.din-02.bad_caption	rule	廁門對桌		Bathroom in view
@@ -531,7 +531,7 @@ rule.din-03.why	rule	風從一扇窗進，立刻從另一扇出去。|民俗認�
 rule.din-03.how	rule	把一邊的窗沿往對牆延伸，|還碰得到另一扇窗嗎？怎麼讓風繞個彎？		Trace the edges of one window across to the opposite wall.|Do they hit the other window? How can you turn the draft?
 rule.din-03.master	rule	飯要細嚼慢嚥，風也別急著走！		Chew slowly. The breeze can take its time, too!
 rule.din-03.concept	rule	對窗散氣		Facing windows scatter qi
-rule.din-04.label	提點列，3 字內	神餐		Altar
+rule.din-04.label	提點列，3 字內	神餐		Dining
 rule.din-04.good	吉名，5 字內	分區錯開		Separate Dining and Altar
 rule.din-04.bad	rule	餐桌正對神桌		Table Faces Altar Table
 rule.din-04.bad_caption	rule	兩桌相對		Tables face each other
@@ -545,7 +545,7 @@ rule.din-04.why	rule	祭祀講究莊重清靜。家人圍桌談笑，|飯菜葷�
 rule.din-04.how	rule	沿著神桌正面看，先看到哪個座位？|怎麼留出距離，也讓兩桌錯開？		Look straight out from the altar table. Which seat is first?|Can you leave space and turn the tables away from each other?
 rule.din-04.master	rule	神明有供桌，咱們也各自入座吧！		The gods have their table. Let's take our own seats!
 rule.din-04.concept	rule	敬神有別		Separate spaces for worship
-rule.din-05a.label	提點列，3 字內	角桌		Corner
+rule.din-05a.label	提點列，3 字內	角桌		Table edge
 rule.din-05a.good	吉名，5 字內	避開角尖		Seats Clear of the Corner
 rule.din-05a.bad	rule	尖角沖桌		Sharp Corner at the Table
 rule.din-05a.bad_caption	rule	尖角對座		Corner points at seat
@@ -587,7 +587,7 @@ rule.stu-01.why	rule	座後講究安定。背後有人進出，|總想回頭瞧�
 rule.stu-01.how	rule	桌椅一起轉，哪扇門還在背後？|方向不變，怎麼隔開門口的動靜？		Turn the desk and chair. Is a door still behind you?|If the chair stays, how can you screen off the bustle?
 rule.stu-01.master	rule	別看一頁書，就回一次頭呀！		One page, one look over your shoulder? Settle in, apprentice!
 rule.stu-01.concept	rule	座後有靠		Support behind a seat
-rule.stu-02.label	提點列，3 字內	桌門		Door
+rule.stu-02.label	提點列，3 字內	桌門		Desk door
 rule.stu-02.good	吉名，5 字內	避開門線		Desk Clear of the Door
 rule.stu-02.bad	rule	書桌沖門		Desk Faces the Door
 rule.stu-02.bad_caption	rule	正對房門		Faces the door
@@ -643,7 +643,7 @@ rule.stu-05.why	rule	民俗認為讀書的地方宜清靜。|廚房的燥熱、�
 rule.stu-05.how	rule	椅背後隔著牆，另一側是哪一間？|換個方向，眼前和身後都清靜嗎？		What room is on the other side of the wall behind you?|If you turn the desk, is it quiet in front and behind?
 rule.stu-05.master	rule	翻書之前，先翻翻隔壁的平面圖！		Before you open that book, open the floor plan next door!
 rule.stu-05.concept	rule	文昌喜靜		The god of learning likes quiet
-rule.stu-06.label	提點列，3 字內	桌椅		Beam
+rule.stu-06.label	提點列，3 字內	桌椅		Desk beam
 rule.stu-06.good	吉名，5 字內	桌椅避樑		Desk and Chair Clear
 rule.stu-06.bad	rule	橫樑壓頂		Beam Over the Desk
 rule.stu-06.bad_caption	rule	樑壓書桌		Desk under beam
@@ -671,7 +671,7 @@ rule.dec-01.why	rule	風水講究靠山穩固。水性流動，|用來當靠山�
 rule.dec-01.how	rule	沿著沙發靠背看，背後有整段實牆嗎？|換個角度，哪裡還看得到魚？		Look along the sofa back. Is there a solid wall behind it?|From what other angle could you still see the fish?
 rule.dec-01.master	rule	魚兒愛游動，靠山可得站得穩！		Let the fish swim. Your mountain needs to stand still!
 rule.dec-01.concept	rule	水淋頭		Water pouring over your head
-rule.dec-02.label	提點列，3 字內	魚灶		Fish Tank
+rule.dec-02.label	提點列，3 字內	魚灶		Fish & fire
 rule.dec-02.good	吉名，5 字內	水火錯開		Water and Fire Offset
 rule.dec-02.bad	rule	水火相沖		Water and Fire Clash
 rule.dec-02.bad_caption	rule	魚缸對灶		Tank faces stove
@@ -685,7 +685,7 @@ rule.dec-02.why	rule	魚缸盛水，爐灶生火。五行講水火相剋，|即�
 rule.dec-02.how	rule	沿著爐前一直看，會望見魚缸嗎？|如果爐子不動，哪邊還能賞魚？		Look straight out from the stove. Can you see the fish tank?|If the stove stays, where else can you watch the fish?
 rule.dec-02.master	rule	別讓魚兒天天盯著爐火猜晚餐！		Don't make the fish watch the stove and guess what's for dinner!
 rule.dec-02.concept	rule	水火相沖		Water and fire clash
-rule.dec-03.label	提點列，3 字內	神位		Altar
+rule.dec-03.label	提點列，3 字內	神位		Shrine
 rule.dec-03.good	吉名，5 字內	上下錯開		Altar Clear of the Tank
 rule.dec-03.bad	rule	正神下水		Water Below the Altar
 rule.dec-03.bad_caption	rule	神位下有水		Water under altar
@@ -867,7 +867,7 @@ rule.bth-04.why	rule	五行裡，爐灶屬火，衛浴屬水。|水火隔牆相�
 rule.bth-04.how	rule	看看牆後的淋浴間、馬桶和浴缸，|挪動設備或爐灶，怎麼讓兩邊錯開？		Find the shower, toilet and bathtub across the wall.|What could you move to offset the fixtures and the stove?
 rule.bth-04.master	rule	炒菜和沖澡，別背靠背就好！		Stir-fry and showers can each have their own bit of wall!
 rule.bth-04.concept	rule	水火相剋		Water and fire clash
-rule.bth-05.label	提點列，3 字內	衛口		Bath door
+rule.bth-05.label	提點列，3 字內	衛口		Bath path
 rule.bth-05.good	吉名，5 字內	門前留空		Clear Bathroom Entrance
 rule.bth-05.bad	rule	衛浴門口受阻		Blocked Bathroom Entrance
 rule.bth-05.bad_caption	rule	櫃擋門口		Cabinet blocks entry
@@ -895,7 +895,7 @@ rule.bth-06.why	rule	洗手要站在水盆前，才方便伸手。|隔著台背�
 rule.bth-06.how	rule	順著水龍頭出水的方向，哪裡能站人？|轉一轉或挪一挪，從門口走得到嗎？		Follow the direction of the tap. Where can you stand?|If you turn or move the basin, can you reach it easily?
 rule.bth-06.master	rule	台子轉個身，咱就不用練雜技啦！		Turn the basin around and save the acrobatics for later!
 rule.bth-06.concept	rule	設備使用空間		Space to use a fixture
-rule.ent-06.label	提點列，3 字內	衛門		Bath door
+rule.ent-06.label	提點列，3 字內	衛門		Entry bath
 rule.ent-06.good	吉名，5 字內	門戶錯開		Offset Entry Doors
 rule.ent-06.bad	rule	大門正對衛浴門		Front Door Faces Bathroom
 rule.ent-06.bad_caption	rule	兩門正對		Doors directly facing
@@ -909,7 +909,7 @@ rule.ent-06.why	rule	民俗把相對的門比作兩張嘴，|有爭吵的寓意�
 rule.ent-06.how	rule	衛浴門移到哪裡，能和大門錯開？|若門位不動，怎麼隔開視線又留路？		Where could the bathroom door go to miss the front door?|If the doors stay, how can you block the view and keep a path?
 rule.ent-06.master	rule	打招呼這事，交給主人就好！		Leave the greetings to the host, apprentice!
 rule.ent-06.concept	rule	門戶相對		Two doorways facing off
-rule.ent-07.label	提點列，3 字內	見廁		Toilet
+rule.ent-07.label	提點列，3 字內	見廁		View
 rule.ent-07.good	吉名，5 字內	視線隔開		Toilet Out of View
 rule.ent-07.bad	rule	開門見廁		Toilet Visible From Entry
 rule.ent-07.bad_caption	rule	看見馬桶		Toilet in view

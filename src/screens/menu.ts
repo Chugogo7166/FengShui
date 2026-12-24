@@ -3,7 +3,9 @@ import clipboardArt from '../../assets/ui/title-clipboard.png'
 import mapArt from '../../assets/ui/category.webp'
 import listArt from '../../assets/ui/level-list.webp'
 import seal from '../../assets/ui/seal.png'
-import { campaigns, levels } from '../data/loader'
+import { furnitureNode } from '../board/sprites'
+import { campaigns, furniture, levels } from '../data/loader'
+import { playEffect } from '../effects/audio'
 import { t } from '../i18n'
 import { preferences, progress, savePreferences } from '../state/progress'
 import { applyLocale } from '../i18n'
@@ -106,49 +108,57 @@ export function levelList(nav:Navigation,categoryId:string,initialPage=0):Screen
 export function settings(stage:HTMLElement) {
   const makeRange=(key:'music'|'sound'|'textSize',min:number,max:number)=>{
     const input=el('input');input.type='range';input.min=String(min);input.max=String(max);input.step='.05';input.value=String(preferences[key])
-    input.addEventListener('input',()=>{preferences[key]=Number(input.value);savePreferences();applyLocale()})
+    const fill=()=>input.style.setProperty('--filled',(Number(input.value)-min)/(max-min)*100+'%')
+    input.addEventListener('input',()=>{preferences[key]=Number(input.value);fill();savePreferences();applyLocale()})
+    // The new loudness is heard as soon as the slider is let go.
+    if(key==='sound')input.addEventListener('change',()=>playEffect('good'))
+    fill()
     return el('label','settings-row',[t('settings.'+key),input])
   }
-  const langs=el('select')
-  for(const name of ['zh-Hant','zh-Hans','en'] as const){
-    const option=el('option','',[t('language.'+name)]);option.value=name;option.selected=preferences.language===name;langs.append(option)
-  }
+  const langs=el('div','settings-choice',(['zh-Hant','zh-Hans','en'] as const).map(name=>{
+    const control=button('language.'+name,()=>{
+      if(name===preferences.language)return
+      preferences.language=name
+      savePreferences()
+      applyLocale()
+      dialog.close()
+      stage.dispatchEvent(new Event('locale-changed'))
+      settings(stage)
+    },name===preferences.language?'chosen':'')
+    control.setAttribute('aria-pressed',String(name===preferences.language))
+    return control
+  }))
   const view=button(document.fullscreenElement?'settings.window':'settings.fullscreen',async()=>{
     try { if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen() }
     catch { view.textContent=t('settings.unavailable');return }
     view.textContent=t(document.fullscreenElement?'settings.window':'settings.fullscreen')
   })
   const dialog=modal(stage,'menu.settings',el('div','settings-form',[
-    makeRange('music',0,1),makeRange('sound',0,1),el('label','settings-row',[t('settings.language'),langs]),
-    makeRange('textSize',1,1.4),button('level.display',()=>displayOptions(stage)),el('div','settings-row',[t('settings.display'),view]),
-  ]))
-  langs.onchange=()=>{
-    if(langs.value==='zh-Hant'||langs.value==='zh-Hans'||langs.value==='en'){
-      preferences.language=langs.value
-      savePreferences()
-      applyLocale()
-      dialog.close()
-      stage.dispatchEvent(new Event('locale-changed'))
-      settings(stage)
-    }
-  }
+    makeRange('music',0,1),makeRange('sound',0,1),makeRange('textSize',1,1.4),el('div','settings-row',[t('settings.language'),langs]),
+    el('div','settings-row',[t('level.display'),drawingToggles(stage)]),el('div','settings-row',[t('settings.display'),view]),
+  ]),'settings')
 }
 /** What the floor plan shows. The level listens for `drawing-changed`. */
-export function displayOptions(stage:HTMLElement) {
-  const list=el('div','settings-form')
+function drawingToggles(stage:HTMLElement) {
+  const list=el('div','settings-toggles')
   const update=()=>list.replaceChildren(...(Object.keys(preferences.drawing) as Array<keyof typeof preferences.drawing>).map(key=>{
     const control=button('display.'+key,()=>{
       preferences.drawing[key]=!preferences.drawing[key]
       savePreferences();stage.dispatchEvent(new Event('drawing-changed'));update()
-    },preferences.drawing[key]?'active':'')
+    })
+    control.prepend(el('i','rule-box',preferences.drawing[key]?[glyph('check')]:[]))
     control.setAttribute('aria-pressed',String(preferences.drawing[key]))
     return control
   }))
   update()
-  modal(stage,'level.display',list)
+  return list
+}
+export function displayOptions(stage:HTMLElement) {
+  modal(stage,'level.display',drawingToggles(stage),'settings')
 }
 export function howto(stage:HTMLElement) {
-  modal(stage,'pause.howto',el('ol','howto',Array.from({length:5},(_,i)=>el('li','',[t('howto.step'+(i+1))]))))
+  modal(stage,'pause.howto',el('ol','howto',['card','yard','turn','notes','stamp-it'].map((art,i)=>
+    el('li','',[el('i','howto-art '+art,art==='card'?[furnitureNode(furniture.sofa_small,0,30)]:[]),t('howto.step'+(i+1))]))),'manual')
 }
 export function credits(stage:HTMLElement) {
   modal(stage,'menu.credits',el('div','credits',[el('h3','',[t('credits.production')]),

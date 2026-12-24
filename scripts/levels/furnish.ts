@@ -62,7 +62,10 @@ export function oddness(board: BoardIndex) {
       const others = board.items.filter(other => other !== item && has(other,tag))
       if (others.length) cost += weight*Math.max(0,Math.min(...others.map(other => apart(item,other)))-reach)
     }
-    if (has(item,'hood')) near('fire',1.5,0)
+    const over = (tag: string) => share(item.cells,cell => board.items.some(other => other !== item && has(other,tag) && other.cells.some(at => same(at,cell))))
+    if (has(item,'hood')) { near('fire',1.5,0); cost += 2.5*(1-over('fire')) }
+    if (item.def.id === 'aircon') cost += 3*over('bed')
+    if (has(item,'hanging')) cost += 3*Math.max(over('sofa'),over('tv'))
     if (has(item,'lamp')) near('table',1.5,0)
     if (has(item,'coffee_table')) near('sofa',.8,2)
     if (has(item,'armchair')) near('sofa',.5,3)

@@ -11,7 +11,8 @@ function yard(cells: Point[]): [number,number] | undefined {
   for(const [x,y] of cells)for(let w=3;clear(x,y,w);w++) {
     let h=1
     while(clear(x,y+h,w))h++
-    if(w*h>Math.max(best,5)){best=w*h;spot=[x+w/2,y+h/2]}
+    // A single row is where the front door's own label goes.
+    if(h>1&&w*h>best){best=w*h;spot=[x+w/2,y+h/2]}
   }
   return spot
 }

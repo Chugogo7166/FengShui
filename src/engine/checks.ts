@@ -83,9 +83,12 @@ export function inZone(board: BoardIndex, zone: string, radius: number): (cell: 
   }
   return cell => board.room(cell) === zone
 }
-/** The walls a piece stands against, named by the line they run along. */
-const wallsOf = (board: BoardIndex, item: Item) => new Set(item.cells.flatMap(([x,y]) => sides.flatMap(side =>
-  board.solid([x,y,side]) ? [board.room([x,y])+side+('NS'.includes(side) ? y : x)] : [])))
+/** The walls a piece stands along. Touching one with its short end does not count. */
+function wallsOf(board: BoardIndex, item: Item) {
+  const [w,h] = [item.def.cells[0].length,item.def.cells.length], [across,down] = item.pose.r%2 ? [h,w] : [w,h]
+  const along = sides.filter(side => 'NS'.includes(side) ? across >= down : down >= across)
+  return new Set(item.cells.flatMap(([x,y]) => along.flatMap(side => board.solid([x,y,side]) ? [board.room([x,y])+side+('NS'.includes(side) ? y : x)] : [])))
+}
 
 export function evaluateCheck(board: BoardIndex, check: Check): RuleResult {
   switch (check.type) {
@@ -152,7 +155,8 @@ export function evaluateCheck(board: BoardIndex, check: Check): RuleResult {
             face(seen.item,through).some(([x,y,side]) => side === opposite(line[2]) && same([x,y],seen.cells[seen.cells.length-1]))
           for (const seen of look(board,line,item,blocks)) {
             if (seen.item && b && matches(seen.item,b) && entered(seen)) { bad.add(item).add(seen.item); cells.push(...seen.cells) }
-            if (seen.opening && watchedOpenings.includes(seen.opening)) { bad.add(item); cells.push(...seen.cells) }
+            const near = !check.sameRoom || board.room(seen.cells[seen.cells.length-1]) === board.room(item.cells[0])
+            if (seen.opening && near && watchedOpenings.includes(seen.opening)) { bad.add(item); cells.push(...seen.cells) }
           }
         }
       }

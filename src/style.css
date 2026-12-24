@@ -26,11 +26,6 @@ button.danger{color:var(--red);border-color:#b75848}
 .modal-heading h2{font-size:49px}
 .modal-heading .icon{border:0;background:transparent}
 .notice,.credits,.howto{padding:10px 0 22px;line-height:1.55}
-.credits h3{margin-top:15px;color:var(--teal)}
-.settings-form{display:grid;gap:15px}
-.settings-row{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d0af80;padding:10px 0;gap:20px}
-.settings-row input{width:289px;accent-color:#4b8377}
-.settings-row select,.editor-field input,.editor-field select,.editor-field textarea{border:1px solid var(--line);border-radius:5px;background:#fff7df;padding:5px 12px}
 .dialog-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:11px;margin-top:16px}
 .result{width:990px}
 .result-content h3{display:flex;align-items:center;justify-content:space-between}

@@ -107,7 +107,7 @@ export function communityScreen(nav: CommunityNavigation): Screen {
     image.alt = ''
     return image
   }
-  const postCard = (post: Post) => pinned(post.title,t('community.by',{ name: post.author || t('editor.someone') }) + ' · ' + t('community.playCount',{ n: post.plays }),() => details(post),face(post),
+  const postCard = (post: Post) => pinned(post.title,[post.author || t('editor.someone'),...(post.level ? [t('community.ruleCount',{ n: post.level.rules.length })] : []),t('community.playCount',{ n: post.plays })].join(' · '),() => details(post),face(post),
     ...(post.mine ? [] : [el('b','pin-coins' + (paid(post) ? ' paid' : ''),[el('i'),paid(post) ? t('community.got') : '+' + coinPrize])]))
   const draftCard = (draft: Draft) => pinned(draft.title,t(draft.steamPublished ? 'community.published' : draft.published ? 'community.shared' : draft.level.solution ? 'community.ready' : 'community.unfinished'),
     () => draftDetails(draft),picture(draft.level,320,190))
