@@ -1,0 +1,28 @@
+{
+  "id": "shoe_tall",
+  "name": "furniture.shoe_tall",
+  "room": ["living", "bedroom", "kitchen", "study", "entryway", "bathroom"],
+  "cells": ["XX"],
+  "element": "wood",
+  "tall": true,
+  "edges": {
+    "front": [
+      [0, 0, "S"],
+      [1, 0, "S"]
+    ],
+    "back": [
+      [0, 0, "N"],
+      [1, 0, "N"]
+    ],
+    "left": [
+      [0, 0, "W"]
+    ],
+    "right": [
+      [1, 0, "E"]
+    ]
+  },
+  "useSide": ["S"],
+  "tags": ["shoe", "bulky", "too_tall", "against_wall"],
+  "sprite": "shoe_tall",
+  "hint": "hint.shoe_tall"
+}

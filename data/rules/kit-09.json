@@ -1,0 +1,25 @@
+{
+  "id": "kit-09",
+  "room": "kitchen",
+  "order": 47,
+  "check": {
+    "type": "absent",
+    "a": {"tag": "harsh_color"}
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "bad": {
+      "items": [
+        ["cupboard_red", 0, 0, 0],
+        ["cupboard_red", 2, 0, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["cupboard_light", 0, 0, 0],
+        ["cupboard_light", 2, 0, 0]
+      ]
+    }
+  }
+}

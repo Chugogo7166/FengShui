@@ -1,0 +1,42 @@
+{
+  "id": "bth-03",
+  "room": "bathroom",
+  "order": 58,
+  "check": {
+    "type": "notInSight",
+    "a": {"tag": "toilet"},
+    "from": {"kind": "door", "room": "bathroom"}
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "rooms": {
+      "bathroom": [
+        [0, 0, 5, 3]
+      ],
+      "living": [
+        [0, 3, 5, 1]
+      ]
+    },
+    "doors": [
+      {
+        "id": "d",
+        "x": 2,
+        "y": 2,
+        "side": "S",
+        "len": 1,
+        "swing": "in"
+      }
+    ],
+    "bad": {
+      "items": [
+        ["toilet", 2, 0, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["toilet", 4, 0, 0]
+      ]
+    }
+  }
+}

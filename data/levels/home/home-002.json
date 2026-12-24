@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "floor": "1F",
+  "grid": {"cols": 13, "rows": 9},
+  "north": "up",
+  "rooms": [
+    {
+      "id": "living",
+      "label": "room.living_kitchen",
+      "cells": [
+        [0, 0, 6, 9]
+      ],
+      "labelAt": [3.4, 5.55]
+    },
+    {
+      "id": "bedroom",
+      "label": "room.bedroom",
+      "cells": [
+        [6, 0, 7, 6]
+      ],
+      "labelAt": [8.4, 0.52]
+    }
+  ],
+  "blocked": [
+    [6, 6, 7, 3]
+  ],
+  "entry": {"x": 3, "y": 8, "side": "S", "len": 2},
+  "doors": [
+    {
+      "id": "d1",
+      "x": 6,
+      "y": 3,
+      "side": "W",
+      "len": 2,
+      "swing": "in",
+      "movable": true
+    }
+  ],
+  "windows": [
+    {"id": "w1", "x": 10, "y": 0, "side": "N", "len": 2, "movable": true},
+    {"id": "w2", "x": 0, "y": 1, "side": "W", "len": 2, "movable": true}
+  ],
+  "beams": [
+    {"x": 12, "y": 0, "w": 1, "h": 6}
+  ],
+  "wealthSpot": [0, 0],
+  "fixed": [],
+  "requireAccess": true,
+  "id": "home-002",
+  "title": "level.home-002.title",
+  "drawingNo": "A-02",
+  "tray": [
+    {
+      "furniture": "plant",
+      "start": {"x": 0, "y": 0, "r": 0}
+    },
+    {
+      "furniture": "stove",
+      "start": {"x": 1, "y": 0, "r": 0}
+    },
+    {
+      "furniture": "prep",
+      "start": {"x": 3, "y": 0, "r": 1}
+    },
+    {
+      "furniture": "sink",
+      "start": {"x": 4, "y": 1, "r": 0}
+    },
+    {
+      "furniture": "fridge",
+      "start": {"x": 1, "y": 2, "r": 1}
+    },
+    {
+      "furniture": "dresser",
+      "start": {"x": 6, "y": 1, "r": 0}
+    },
+    {
+      "furniture": "bed_double",
+      "start": {"x": 10, "y": 1, "r": 0}
+    },
+    {
+      "furniture": "sofa",
+      "start": {"x": 0, "y": 5, "r": 3}
+    },
+    {
+      "furniture": "tv_stand",
+      "start": {"x": 5, "y": 5, "r": 1}
+    },
+    {"furniture": "wardrobe"},
+    {"furniture": "aquarium"},
+    {"furniture": "dining_table"}
+  ],
+  "rules": [
+    "bed-05",
+    "kit-01",
+    "kit-10",
+    "bed-01",
+    "liv-01",
+    "plt-01",
+    "bed-02",
+    "bed-08a",
+    "kit-07"
+  ],
+  "solution": {
+    "items": [
+      {"furniture": "plant", "x": 0, "y": 0, "r": 0},
+      {"furniture": "stove", "x": 1, "y": 0, "r": 0},
+      {"furniture": "prep", "x": 3, "y": 0, "r": 1},
+      {"furniture": "sink", "x": 3, "y": 2, "r": 0},
+      {"furniture": "fridge", "x": 0, "y": 2, "r": 0},
+      {"furniture": "dresser", "x": 6, "y": 2, "r": 1},
+      {"furniture": "bed_double", "x": 9, "y": 2, "r": 2},
+      {"furniture": "sofa", "x": 0, "y": 5, "r": 3},
+      {"furniture": "tv_stand", "x": 5, "y": 5, "r": 1},
+      {"furniture": "wardrobe", "x": 8, "y": 0, "r": 0},
+      {"furniture": "aquarium", "x": 2, "y": 3, "r": 0},
+      {"furniture": "dining_table", "x": 3, "y": 3, "r": 0}
+    ],
+    "openings": {
+      "d1": [6, 0]
+    }
+  },
+  "brief": {"client": "level.home-002.client", "text": "level.home-002.brief"}
+}

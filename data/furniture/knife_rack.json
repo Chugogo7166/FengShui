@@ -1,0 +1,26 @@
+{
+  "id": "knife_rack",
+  "name": "furniture.knife_rack",
+  "room": ["living", "bedroom", "kitchen", "study", "entryway", "bathroom"],
+  "cells": ["X"],
+  "element": "metal",
+  "tall": false,
+  "edges": {
+    "front": [
+      [0, 0, "S"]
+    ],
+    "back": [
+      [0, 0, "N"]
+    ],
+    "left": [
+      [0, 0, "W"]
+    ],
+    "right": [
+      [0, 0, "E"]
+    ]
+  },
+  "useSide": [],
+  "tags": ["knife"],
+  "sprite": "knife_rack",
+  "hint": "hint.knife_rack"
+}

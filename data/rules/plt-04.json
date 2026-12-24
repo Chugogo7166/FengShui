@@ -1,0 +1,35 @@
+{
+  "id": "plt-04",
+  "room": "bedroom",
+  "order": 36,
+  "check": {
+    "type": "notInZone",
+    "a": {"tag": "strong_plant"},
+    "zone": "bedroom"
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "rooms": {
+      "living": [
+        [0, 0, 2, 4]
+      ],
+      "bedroom": [
+        [2, 0, 3, 4]
+      ]
+    },
+    "bad": {
+      "items": [
+        ["bed_single", 2, 0, 0],
+        ["lily", 4, 0, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["bed_single", 2, 0, 0],
+        ["lily", 0, 0, 0],
+        ["plant", 4, 0, 0]
+      ]
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "id": "home-060",
+  "version": 1,
+  "title": "level.home-060.title",
+  "brief": {"client": "level.home-060.client", "text": "level.home-060.brief"},
+  "drawingNo": "A-60",
+  "floor": "1F",
+  "grid": {"cols": 13, "rows": 9},
+  "north": "up",
+  "rooms": [
+    {
+      "id": "living",
+      "label": "room.parlor",
+      "cells": [
+        "XXXXXX.......",
+        "XXXXXX.......",
+        "XXXXXX.......",
+        "XXXXXX.......",
+        "XXXXXXXXXXXXX",
+        "XXXXXX.......",
+        "XXXXXX.......",
+        "XXXXXX.......",
+        "XXXXXX......."
+      ]
+    },
+    {
+      "id": "bathroom",
+      "label": "room.bathroom",
+      "cells": [
+        "......XXX....",
+        "......XXX....",
+        "......XXX....",
+        "......XXX....",
+        ".............",
+        ".............",
+        ".............",
+        ".............",
+        "............."
+      ]
+    },
+    {
+      "id": "kitchen",
+      "label": "room.kitchen",
+      "cells": [
+        ".........XXXX",
+        ".........XXXX",
+        ".........XXXX",
+        ".........XXXX",
+        ".............",
+        ".............",
+        ".............",
+        ".............",
+        "............."
+      ]
+    },
+    {
+      "id": "bedroom",
+      "label": "room.bedroom",
+      "cells": [
+        ".............",
+        ".............",
+        ".............",
+        ".............",
+        ".............",
+        "......XXXXXXX",
+        "......XXXXXXX",
+        "......XXXXXXX",
+        "......XXXXXXX"
+      ]
+    }
+  ],
+  "blocked": [],
+  "entry": {"x": 2, "y": 0, "side": "N", "len": 2},
+  "doors": [
+    {
+      "x": 7,
+      "y": 5,
+      "side": "N",
+      "len": 1,
+      "id": "d1",
+      "movable": true,
+      "swing": "in"
+    },
+    {
+      "x": 7,
+      "y": 3,
+      "side": "S",
+      "len": 1,
+      "id": "d2",
+      "movable": true,
+      "swing": "in"
+    },
+    {
+      "x": 12,
+      "y": 3,
+      "side": "S",
+      "len": 1,
+      "id": "d3",
+      "movable": true,
+      "swing": "in"
+    }
+  ],
+  "windows": [
+    {"x": 4, "y": 8, "side": "S", "len": 2, "id": "w1", "movable": true},
+    {"x": 6, "y": 8, "side": "S", "len": 2, "id": "w2", "movable": true},
+    {"x": 0, "y": 1, "side": "W", "len": 2, "id": "w3", "movable": true},
+    {"x": 12, "y": 4, "side": "E", "len": 1, "id": "w4", "movable": true}
+  ],
+  "beams": [],
+  "wealthSpot": "auto",
+  "fixed": [],
+  "tray": [
+    {
+      "furniture": "wardrobe",
+      "start": {"x": 8, "y": 5, "r": 0}
+    },
+    {
+      "furniture": "sofa",
+      "start": {"x": 0, "y": 3, "r": 3}
+    },
+    {
+      "furniture": "toilet",
+      "start": {"x": 6, "y": 0, "r": 0}
+    },
+    {
+      "furniture": "stove",
+      "start": {"x": 9, "y": 0, "r": 3}
+    },
+    {
+      "furniture": "shower",
+      "start": {"x": 7, "y": 0, "r": 0}
+    },
+    {
+      "furniture": "shoe_cabinet",
+      "start": {"x": 1, "y": 8, "r": 2}
+    },
+    {
+      "furniture": "bed_single",
+      "start": {"x": 6, "y": 7, "r": 3}
+    },
+    {
+      "furniture": "sink",
+      "start": {"x": 9, "y": 2, "r": 3}
+    },
+    {
+      "furniture": "hanging_cabinet",
+      "start": {"x": 9, "y": 0, "r": 3}
+    },
+    {
+      "furniture": "range_hood",
+      "start": {"x": 9, "y": 2, "r": 3}
+    }
+  ],
+  "rules": ["bth-02", "bth-03", "bth-04", "bth-05", "bed-01", "kit-01", "kit-04"],
+  "requireAccess": true,
+  "solution": {
+    "items": [
+      {"x": 0, "y": 3, "r": 3, "furniture": "sofa"},
+      {"x": 6, "y": 5, "r": 0, "furniture": "bed_single"},
+      {"x": 8, "y": 8, "r": 2, "furniture": "wardrobe"},
+      {"x": 7, "y": 0, "r": 0, "furniture": "shower"},
+      {"x": 6, "y": 1, "r": 0, "furniture": "toilet"},
+      {"x": 12, "y": 0, "r": 1, "furniture": "stove"},
+      {"x": 3, "y": 8, "r": 2, "furniture": "shoe_cabinet"},
+      {"x": 9, "y": 1, "r": 3, "furniture": "sink"},
+      {"x": 9, "y": 0, "r": 3, "furniture": "hanging_cabinet"},
+      {"x": 11, "y": 0, "r": 0, "furniture": "range_hood"}
+    ],
+    "openings": {
+      "d1": [10, 5],
+      "d2": [8, 3],
+      "w1": [0, 8],
+      "w3": [0, 0]
+    }
+  }
+}

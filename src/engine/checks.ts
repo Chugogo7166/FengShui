@@ -1,34 +1,91 @@
-import type { Check, Edge, Level, Point, Rule } from '../data/schemas'
+import type { Check, Direction, Edge, Level, OpeningSelector, Point, Primitive, Rule } from '../data/schemas'
 import { BoardIndex, instanceId, type Aperture, type Item } from './board'
-import { furnitureEdges, openingEdges, opposite, pointKey, same, sides, step } from './geometry'
+import { edgeKey, furnitureEdges, openingEdges, opposite, pointKey, same, sides, step } from './geometry'
 
 type Selector = { id: string } | { tag: string }
-type Sight = 'entry' | 'doors' | 'doorways'
 export type RuleResult = { pass: boolean; culprits: string[]; cells: Point[] }
 const ok = (): RuleResult => ({ pass: true, culprits: [], cells: [] })
+const unique = (cells: Point[]) => [...new Map(cells.map(cell => [pointKey(cell), cell])).values()]
 const fail = (items: Item[], cells: Point[] = items.flatMap(item => item.cells)): RuleResult => ({
-  pass: false, culprits: [...new Set(items.map(item => item.id))],
-  cells: [...new Map(cells.map(cell => [pointKey(cell), cell])).values()],
+  pass: false, culprits: [...new Set(items.map(item => item.id))], cells: unique(cells),
 })
-const select = (board: BoardIndex, selector: Selector) => board.items.filter(item =>
-  'id' in selector ? item.id === selector.id : item.def.tags.includes(selector.tag))
-const openings = (board: BoardIndex, kind: Sight | 'windows') => board.apertures.filter(a =>
-  kind === 'doorways' ? a.kind !== 'window' : a.kind === (kind === 'doors' ? 'door' : kind === 'windows' ? 'window' : 'entry'))
-const points = (apertures: Aperture[]): Point[] => apertures.flatMap(a => openingEdges(a).flatMap(([x,y,side]) =>
-  a.kind === 'door' ? [[x,y] as Point, step([x,y],side)] : [[x,y] as Point]))
+/** Fails with every offending piece, or passes when there are none. */
+const verdict = (bad: Item[], cells?: Point[]) => bad.length ? fail(bad,cells) : ok()
+const matches = (item: Pick<Item,'id'|'def'>, selector: Selector) => 'id' in selector ? item.id === selector.id : item.def.tags.includes(selector.tag)
+const select = (board: BoardIndex, selector: Selector) => board.items.filter(item => matches(item,selector))
+/** Every single check inside a rule. */
+export const primitives = (check: Check): Primitive[] =>
+  'checks' in check ? check.checks.flatMap(primitives) : 'check' in check ? primitives(check.check) : [check]
 const face = (item: Item, edge: string) => furnitureEdges(item.def,item.pose,edge)
-function projects(board: BoardIndex, [x,y,side]: Edge, targets: Point[], ignored?: Item) {
-  let from: Point = [x,y]
-  if (targets.some(target => same(target,from))) return true
+
+function openings(board: BoardIndex, selector: OpeningSelector) {
+  if (typeof selector === 'string') {
+    const kinds = { entry: ['entry'], doors: ['door'], doorways: ['entry','door'], windows: ['window'] }[selector]
+    return board.apertures.filter(a => kinds.includes(a.kind))
+  }
+  return board.apertures.filter(a => a.kind === selector.kind && (!selector.side || a.side === selector.side) &&
+    (!selector.room || openingCells(a).some(cell => board.room(cell) === selector.room)))
+}
+/** The tiles on either side of an opening that belong to the home. */
+const openingCells = (a: Aperture): Point[] => openingEdges(a).flatMap(([x,y,side]) =>
+  a.kind === 'door' ? [[x,y] as Point, step([x,y],side)] : [[x,y] as Point])
+/** Straight lines through an opening into the home; a door looks both ways. */
+const lookingIn = (a: Aperture): Edge[] => openingEdges(a).flatMap(([x,y,side]): Edge[] =>
+  a.kind === 'door' ? [[x,y,opposite(side)],[...step([x,y],side),side]] : [[x,y,opposite(side)]])
+
+type Seen = { item?: Item; opening?: Aperture; cells: Point[] }
+/**
+ * Walks one straight line and lists what it meets, in order. Walls and tall furniture end the line;
+ * an open door does not.
+ */
+function look(board: BoardIndex, [x,y,side]: Edge, own?: Item, blocks: (item: Item) => boolean = item => item.def.tall): Seen[] {
+  const seen: Seen[] = [], cells: Point[] = []
+  let cell: Point = [x,y]
   for (;;) {
-    if (board.solid([...from,side])) return false
-    const next = step(from,side)
-    if (!board.room(next)) return false
-    if (targets.some(target => same(target,next))) return true
-    if (board.occupancy.get(pointKey(next))?.some(item => item !== ignored && item.def.tall)) return false
-    from = next
+    cells.push(cell)
+    const here = board.occupancy.get(pointKey(cell))?.filter(item => item !== own) ?? []
+    for (const item of here) seen.push({ item, cells: [...cells] })
+    if (here.some(blocks)) return seen
+    const edge: Edge = [...cell,side]
+    const opening = board.openings.get(edgeKey(edge))
+    if (opening) seen.push({ opening, cells: [...cells] })
+    if (board.solid(edge) || !board.room(step(cell,side))) return seen
+    cell = step(cell,side)
   }
 }
+/** Whether a slanted line between two tiles is free of walls and tall furniture. */
+function visible(board: BoardIndex, from: Point, to: Point, target: Item) {
+  const [dx,dy] = [to[0]-from[0], to[1]-from[1]], steps = Math.max(1,Math.ceil(Math.hypot(dx,dy)*24))
+  let cell = from
+  for (let i = 1; i <= steps; i++) {
+    const next: Point = [Math.floor(from[0]+.5+dx*i/steps), Math.floor(from[1]+.5+dy*i/steps)]
+    if (same(next,cell)) continue
+    const across: Direction[] = []
+    if (next[0] !== cell[0]) across.push(next[0] > cell[0] ? 'E' : 'W')
+    if (next[1] !== cell[1]) across.push(next[1] > cell[1] ? 'S' : 'N')
+    // A line through a corner is stopped by a wall on either side of it.
+    if (across.some(side => board.solid([...cell,side]) || !board.room(step(cell,side)))) return false
+    if (board.occupancy.get(pointKey(next))?.some(item => item !== target && item.def.tall)) return false
+    cell = next
+  }
+  return true
+}
+const neighbours = (board: BoardIndex, [x,y,side]: Edge) => board.occupancy.get(pointKey(step([x,y],side))) ?? []
+/** Whether a tile lies in a named part of the home. */
+export function inZone(board: BoardIndex, zone: string, radius: number): (cell: Point) => boolean {
+  const { cols, rows } = board.level.grid
+  const column = (x: number) => Math.abs(x-(cols-1)/2) <= cols/6
+  if (zone === 'center') return ([x,y]) => column(x) && Math.abs(y-(rows-1)/2) <= rows/6
+  if (zone === 'south') return ([x,y]) => column(x) && y >= rows*2/3
+  if (zone === 'entrance') {
+    const doorstep = openings(board,'entry').flatMap(openingCells)
+    return cell => doorstep.some(([x,y]) => Math.max(Math.abs(cell[0]-x),Math.abs(cell[1]-y)) <= radius && board.room(cell) === board.room([x,y]))
+  }
+  return cell => board.room(cell) === zone
+}
+/** The walls a piece stands against, named by the line they run along. */
+const wallsOf = (board: BoardIndex, item: Item) => new Set(item.cells.flatMap(([x,y]) => sides.flatMap(side =>
+  board.solid([x,y,side]) ? [board.room([x,y])+side+('NS'.includes(side) ? y : x)] : [])))
 
 export function evaluateCheck(board: BoardIndex, check: Check): RuleResult {
   switch (check.type) {
@@ -37,7 +94,7 @@ export function evaluateCheck(board: BoardIndex, check: Check): RuleResult {
       const results = check.checks.map(child => evaluateCheck(board,child))
       const failures = results.filter(result => !result.pass)
       if (check.type === 'allOf' ? failures.length === 0 : failures.length < results.length) return ok()
-      return { pass: false, cells: failures.flatMap(r => r.cells), culprits: [...new Set(failures.flatMap(r => r.culprits))] }
+      return { pass: false, cells: unique(failures.flatMap(r => r.cells)), culprits: [...new Set(failures.flatMap(r => r.culprits))] }
     }
     case 'not': {
       const inner = evaluateCheck(board,check.check)
@@ -46,52 +103,82 @@ export function evaluateCheck(board: BoardIndex, check: Check): RuleResult {
     }
     case 'notAdjacent': {
       const others = select(board,check.b)
-      const bad = select(board,check.a).filter(item => others.some(other => item !== other && item.cells.some(cell =>
+      return verdict(select(board,check.a).filter(item => others.some(other => item !== other && item.cells.some(cell =>
         other.cells.some(target => {
           const dx = Math.abs(cell[0]-target[0]), dy = Math.abs(cell[1]-target[1])
           if (dx + dy === 1) return sides.some(side => same(step(cell,side),target) &&
             (check.acrossWall || !board.solid([...cell,side])) &&
             (!check.edge || face(item,check.edge).some(([x,y,dir])=>same(cell,[x,y])&&dir===side)))
-          return !check.diagonalOk && dx === 1 && dy === 1
-        }))))
-      return bad.length ? fail(bad) : ok()
+          return !check.diagonalOk && !check.edge && dx === 1 && dy === 1 && board.room(cell) === board.room(target)
+        })))))
     }
     case 'notUnder': {
-      const items = select(board,check.a)
-      const under = (cell: Point) => board.beams.has(pointKey(cell))
-      const bad = items.filter(item => item.cells.some(under))
-      return bad.length ? fail(bad,bad.flatMap(item => item.cells.filter(under))) : ok()
+      const { by } = check
+      const under = by
+        ? (cell: Point) => Boolean(board.overhead.get(pointKey(cell))?.some(item => matches(item,by)))
+        : (cell: Point) => board.beams.has(pointKey(cell))
+      const bad = select(board,check.a).filter(item => item.cells.some(under))
+      return verdict(bad,bad.flatMap(item => item.cells.filter(under)))
     }
     case 'backAgainstWall': {
-      const bad = select(board,check.a).filter(item => {
-        const edges = face(item,check.edge)
-        return !edges.length || edges.some(([x,y,side]) => !board.solid([x,y,side]) &&
-          !(check.tallOk && board.occupancy.get(pointKey(step([x,y],side)))?.some(other => other !== item && other.def.tall)))
-      })
-      return bad.length ? fail(bad) : ok()
+      const gaps = (item: Item) => face(item,check.edge).filter(edge => !board.solid(edge))
+      const bad = select(board,check.a).filter(item => gaps(item).length)
+      return verdict(bad,bad.flatMap(item => gaps(item).map(([x,y]): Point => [x,y])))
+    }
+    case 'notBacking': {
+      const behind = (item: Item) => face(item,check.edge).filter(([x,y,side]) => board.solid([x,y,side]) &&
+        check.rooms.includes(board.room(step([x,y],side)) ?? ''))
+      const bad = select(board,check.a).filter(item => behind(item).length)
+      return verdict(bad,bad.flatMap(item => behind(item).map(([x,y]): Point => [x,y])))
     }
     case 'notInSight': {
-      const source = check.from ? openings(board,check.from).flatMap(a => openingEdges(a).map(([x,y,side]): Edge => [x,y,opposite(side)])) : []
-      const openingTargets = check.openings ? openings(board,check.openings) : []
-      if (check.from && openingTargets.some(a => source.some(edge => projects(board,edge,points([a]))))) {
-        return { pass:false, culprits:openingTargets.map(a=>a.id), cells:points(openingTargets) }
+      const { from, edge, b, through, openings: watched, softBlocker } = check
+      const watchedOpenings = watched ? openings(board,watched) : []
+      const blocks = (item: Item) => item.def.tall || Boolean(softBlocker && matches(item,softBlocker))
+      const cells: Point[] = [], bad = new Set<Item>()
+      for (const item of select(board,check.a)) {
+        // Seen from an opening.
+        for (const a of from ? openings(board,from) : []) {
+          for (const line of lookingIn(a)) {
+            const hit = look(board,line,undefined,other => other !== item && blocks(other)).find(seen => seen.item === item)
+            if (hit) { bad.add(item); cells.push(...hit.cells) }
+          }
+          if (check.wide) for (const start of openingCells(a)) for (const cell of item.cells)
+            if (visible(board,start,cell,item)) { bad.add(item); cells.push(cell) }
+        }
+        // Looking out along one of its own sides.
+        for (const line of edge ? face(item,edge) : []) {
+          const entered = (seen: Seen) => !through || !seen.item ||
+            face(seen.item,through).some(([x,y,side]) => side === opposite(line[2]) && same([x,y],seen.cells[seen.cells.length-1]))
+          for (const seen of look(board,line,item,blocks)) {
+            if (seen.item && b && matches(seen.item,b) && entered(seen)) { bad.add(item).add(seen.item); cells.push(...seen.cells) }
+            if (seen.opening && watchedOpenings.includes(seen.opening)) { bad.add(item); cells.push(...seen.cells) }
+          }
+        }
       }
-      const targets = [
-        ...(check.b ? select(board,check.b).flatMap(item => item.cells) : []),
-        ...(check.openings ? points(openings(board,check.openings)) : []),
-      ]
-      const bad = select(board,check.a).filter(item => source.some(edge => projects(board,edge,item.cells)) ||
-        (check.edge && face(item,check.edge).some(edge => projects(board,edge,targets,item))))
-      return bad.length ? fail(bad) : ok()
+      return verdict([...bad],cells)
     }
-    case 'facing': {
-      const destinations = check.awayFrom ? points(openings(board, check.awayFrom)) : []
-      const bad = select(board,check.a).filter(item => {
-        const edges = face(item,check.edge)
-        return !edges.length || edges.some(([x,y,side]) => projects(board,[x,y,side],destinations,item) ||
-          (check.towardOpen && (board.solid([x,y,side]) || board.occupancy.has(pointKey(step([x,y],side))))))
-      })
-      return bad.length ? fail(bad) : ok()
+    case 'openingsApart': {
+      const targets = openings(board,check.to)
+      const culprits = new Set<string>(), cells: Point[] = []
+      for (const a of openings(board,check.from)) for (const line of lookingIn(a)) for (const seen of look(board,line)) {
+        if (!seen.opening || seen.opening === a || !targets.includes(seen.opening)) continue
+        culprits.add(a.id).add(seen.opening.id)
+        cells.push(...seen.cells)
+      }
+      return culprits.size ? { pass: false, culprits: [...culprits], cells: unique(cells) } : ok()
+    }
+    case 'faces':
+      return verdict(select(board,check.a).filter(item => !face(item,check.edge).some(edge =>
+        look(board,edge,item).some(seen => seen.item && matches(seen.item,check.b)))))
+    case 'touching': {
+      const bare = (item: Item) => face(item,check.edge).filter(edge => !neighbours(board,edge).some(other => matches(other,check.b)))
+      const bad = select(board,check.a).filter(item => bare(item).length)
+      return verdict(bad,bad.flatMap(item => bare(item).map(([x,y,side]) => step([x,y],side)).filter(cell => board.room(cell))))
+    }
+    case 'notOppositeEntry': {
+      const against = opposite(openings(board,'entry')[0].side)
+      return verdict(select(board,check.a).filter(item => face(item,check.edge).some(([,,side]) => side === against)))
     }
     case 'placeAt': {
       const target = board.wealth
@@ -99,34 +186,44 @@ export function evaluateCheck(board: BoardIndex, check: Check): RuleResult {
       return target && items.some(item => item.cells.some(cell => same(cell,target))) ? ok() : fail(items,target ? [target] : [])
     }
     case 'notInZone': {
-      const inZone = (cell: Point) => {
-        if (check.zone !== 'center') return board.room(cell) === check.zone
-        const { cols, rows } = board.level.grid
-        return Math.abs(cell[0]-(cols-1)/2) <= cols/6 && Math.abs(cell[1]-(rows-1)/2) <= rows/6
-      }
-      const bad = select(board,check.a).filter(item => item.cells.some(inZone))
-      return bad.length ? fail(bad,bad.flatMap(item => item.cells.filter(inZone))) : ok()
+      const within = inZone(board,check.zone,check.radius)
+      const bad = select(board,check.a).filter(item => item.cells.some(within))
+      return verdict(bad,bad.flatMap(item => item.cells.filter(within)))
     }
     case 'keepClear': {
-      const apertures = check.openings === 'windows' ? board.apertures.filter(a => a.kind === 'window') : openings(board,'doorways')
-      const target = apertures.flatMap(a => openingEdges(a).flatMap(([x,y,side]) => {
-        const cells: Point[] = []
-        for (const start of (a.kind === 'door' ? [[x,y] as Point, step([x,y],side)] : [[x,y] as Point])) {
-          let point = start
-          for (let i = 0; i < check.safeDistance && board.room(point) === board.room(start); i++) {
-            cells.push(point)
-            point = step(point,same(start,[x,y]) ? opposite(side) : side)
-          }
+      const target = new Set(openings(board,check.openings).flatMap(a => lookingIn(a).flatMap(([x,y,side]) => {
+        const cells: string[] = []
+        let cell: Point = [x,y]
+        for (let i = 0; i < check.safeDistance && board.room(cell) === board.room([x,y]); i++) {
+          cells.push(pointKey(cell))
+          cell = step(cell,side)
         }
         return cells
-      }))
-      const bad = select(board,check.a).filter(item => (!check.maxHeight || item.def.tall) &&
-        item.cells.some(cell => target.some(point => same(cell,point))))
-      return bad.length ? fail(bad) : ok()
+      })))
+      const blocked = (cell: Point) => target.has(pointKey(cell))
+      const bad = select(board,check.a).filter(item => (!check.maxHeight || item.def.tall) && item.cells.some(blocked))
+      return verdict(bad,bad.flatMap(item => item.cells.filter(blocked)))
     }
+    case 'frontClear': {
+      const taken = (item: Item) => face(item,check.edge).filter(edge => board.solid(edge) || neighbours(board,edge).length)
+      const bad = select(board,check.a).filter(item => taken(item).length)
+      return verdict(bad,bad.flatMap(item => taken(item).map(([x,y,side]) => {
+        const front = step([x,y],side)
+        return board.room(front) && !board.solid([x,y,side]) ? front : [x,y] as Point
+      })))
+    }
+    case 'notSameWall': {
+      const others = select(board,check.b)
+      const bad = select(board,check.a).flatMap(item => {
+        const walls = wallsOf(board,item)
+        return others.filter(other => other !== item && [...wallsOf(board,other)].some(wall => walls.has(wall))).flatMap(other => [item,other])
+      })
+      return verdict(bad)
+    }
+    case 'absent': return verdict(select(board,check.a))
     case 'reachable': {
       const bad = select(board,check.a).filter(item => !board.accessible(item))
-      return bad.length ? fail(bad,bad.flatMap(item => board.accessPoints(item))) : ok()
+      return verdict(bad,bad.flatMap(item => board.accessPoints(item)))
     }
   }
 }
@@ -135,8 +232,16 @@ export function evaluate(board: BoardIndex, rules: Record<string, Rule>) {
   return Object.fromEntries(board.level.rules.map(id => [id,evaluateCheck(board,rules[id].check)]))
 }
 
+/** Tray pieces still to be placed. Alternatives count once, and only until one of them is down. */
+export function missingPieces(board: BoardIndex) {
+  const placed = (item: Level['tray'][number]) => Boolean(board.board.items[instanceId(item)])
+  const settled = new Set(board.level.tray.filter(placed).map(item => item.choice))
+  return board.level.tray.filter((item,i,tray) => !item.optional && !placed(item) &&
+    (!item.choice || !settled.has(item.choice) && tray.findIndex(other => other.choice === item.choice) === i))
+}
+
 export function submit(board: BoardIndex, results: Record<string,RuleResult>) {
-  const missing = board.level.tray.filter(item => !item.optional && !board.board.items[instanceId(item)])
+  const missing = missingPieces(board)
   const inaccessible = board.level.requireAccess ? board.items.filter(item => !board.accessible(item)) : []
   const connectsRooms = !board.level.requireAccess || board.level.rooms.every(room =>
     [...board.reachable].some(cell => board.rooms.get(cell) === room.id))
@@ -146,10 +251,14 @@ export function submit(board: BoardIndex, results: Record<string,RuleResult>) {
   return { pass, legal, missing, inaccessible, connectsRooms }
 }
 
-export function checkpoints(level: Level, board: BoardIndex, results: Record<string,RuleResult>) {
-  return level.checkpoints.map(checkpoint => {
-    const failed = checkpoint.rules.find(id => !results[id].pass)
-    const missing = checkpoint.focus && !board.items.some(item => item.id === checkpoint.focus)
-    return { ...checkpoint, rule: failed ?? checkpoint.rules[0], status: missing ? 'pending' : failed ? 'bad' : 'good' }
+export type Tip = { rule: string; status: 'good' | 'bad' | 'pending' }
+/** One tip per rule. A rule about furniture that is still off the plan has nothing to judge yet. */
+export function tips(board: BoardIndex, rules: Record<string,Rule>, results: Record<string,RuleResult>): Tip[] {
+  const waiting = missingPieces(board).map(item => ({ id: instanceId(item), def: board.catalog[item.furniture] }))
+  return board.level.rules.map(rule => {
+    const subjects = primitives(rules[rule].check).flatMap(check => 'a' in check ? [check.a] : [])
+    const pending = subjects.length > 0 && subjects.every(subject => !select(board,subject).length) &&
+      subjects.some(subject => waiting.some(item => item.def && matches(item,subject)))
+    return { rule, status: pending ? 'pending' : results[rule].pass ? 'good' : 'bad' }
   })
 }

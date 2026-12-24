@@ -1,76 +1,30 @@
 {
   "id": "prep",
   "name": "furniture.prep",
-  "room": [
-    "living",
-    "bedroom",
-    "kitchen",
-    "study",
-    "entryway",
-    "bathroom"
-  ],
-  "cells": [
-    "X",
-    "X"
-  ],
+  "room": ["living", "bedroom", "kitchen", "study", "entryway", "bathroom"],
+  "cells": ["X", "X"],
   "element": "wood",
   "tall": false,
   "edges": {
     "front": [
-      [
-        0,
-        0,
-        "E"
-      ],
-      [
-        0,
-        1,
-        "E"
-      ]
+      [0, 0, "E"],
+      [0, 1, "E"]
     ],
     "back": [
-      [
-        0,
-        0,
-        "W"
-      ],
-      [
-        0,
-        1,
-        "W"
-      ]
+      [0, 0, "W"],
+      [0, 1, "W"]
     ],
     "left": [
-      [
-        0,
-        0,
-        "W"
-      ],
-      [
-        0,
-        1,
-        "W"
-      ]
+      [0, 0, "W"],
+      [0, 1, "W"]
     ],
     "right": [
-      [
-        0,
-        0,
-        "E"
-      ],
-      [
-        0,
-        1,
-        "E"
-      ]
+      [0, 0, "E"],
+      [0, 1, "E"]
     ]
   },
-  "useSide": [
-    "E"
-  ],
-  "tags": [
-    "prep"
-  ],
+  "useSide": ["E"],
+  "tags": ["prep", "against_wall"],
   "sprite": "prep",
   "hint": "hint.prep"
 }

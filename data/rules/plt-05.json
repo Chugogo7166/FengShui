@@ -1,0 +1,26 @@
+{
+  "id": "plt-05",
+  "room": "kitchen",
+  "order": 55,
+  "check": {
+    "type": "notAdjacent",
+    "a": {"tag": "fire"},
+    "b": {"tag": "potted"}
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "bad": {
+      "items": [
+        ["stove", 0, 0, 0],
+        ["plant", 2, 0, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["stove", 0, 0, 0],
+        ["plant", 4, 0, 0]
+      ]
+    }
+  }
+}

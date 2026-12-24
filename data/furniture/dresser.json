@@ -1,103 +1,38 @@
 {
   "id": "dresser",
   "name": "furniture.dresser",
-  "room": [
-    "living",
-    "bedroom",
-    "kitchen",
-    "study",
-    "entryway",
-    "bathroom"
-  ],
-  "cells": [
-    "XX",
-    "XX"
-  ],
+  "room": ["living", "bedroom", "kitchen", "study", "entryway", "bathroom"],
+  "cells": ["XX", "XX"],
   "element": "wood",
   "tall": false,
   "edges": {
     "front": [
-      [
-        1,
-        0,
-        "E"
-      ],
-      [
-        1,
-        1,
-        "E"
-      ]
+      [1, 0, "E"],
+      [1, 1, "E"]
     ],
     "back": [
-      [
-        0,
-        0,
-        "W"
-      ],
-      [
-        0,
-        1,
-        "W"
-      ]
+      [0, 0, "W"],
+      [0, 1, "W"]
     ],
     "left": [
-      [
-        0,
-        0,
-        "W"
-      ],
-      [
-        0,
-        1,
-        "W"
-      ]
+      [0, 0, "W"],
+      [0, 1, "W"]
     ],
     "right": [
-      [
-        1,
-        0,
-        "E"
-      ],
-      [
-        1,
-        1,
-        "E"
-      ]
+      [1, 0, "E"],
+      [1, 1, "E"]
     ],
     "mirror": [
-      [
-        1,
-        0,
-        "E"
-      ],
-      [
-        1,
-        1,
-        "E"
-      ]
+      [1, 0, "E"],
+      [1, 1, "E"]
     ],
     "seat_back": [
-      [
-        1,
-        0,
-        "E"
-      ],
-      [
-        1,
-        1,
-        "E"
-      ]
+      [1, 0, "E"],
+      [1, 1, "E"]
     ]
   },
-  "useSide": [
-    "N",
-    "E",
-    "S"
-  ],
-  "tags": [
-    "dresser",
-    "beam_sensitive"
-  ],
+  "useSide": ["N", "E", "S"],
+  "tags": ["dresser", "against_wall"],
   "sprite": "dresser",
   "hint": "hint.dresser"
 }

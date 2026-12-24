@@ -1,0 +1,28 @@
+{
+  "id": "bed-09a",
+  "room": "bedroom",
+  "order": 34,
+  "check": {
+    "type": "frontClear",
+    "a": {"tag": "cabinet"},
+    "edge": "front"
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "bad": {
+      "items": [
+        ["wardrobe", 0, 0, 0],
+        ["storage_box", 1, 1, 0],
+        ["storage_box", 2, 1, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["wardrobe", 0, 0, 0],
+        ["storage_box", 0, 3, 0],
+        ["storage_box", 1, 3, 0]
+      ]
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "dec-02",
+  "room": "living",
+  "order": 18,
+  "check": {
+    "type": "notInSight",
+    "a": {"tag": "fire"},
+    "edge": "front",
+    "b": {"tag": "aquarium"}
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "bad": {
+      "items": [
+        ["stove", 0, 0, 0],
+        ["aquarium", 0, 2, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["stove", 0, 0, 0],
+        ["aquarium", 3, 1, 0]
+      ]
+    }
+  }
+}

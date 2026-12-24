@@ -22,9 +22,6 @@ export function verifyLevel(level:Level,catalog:Catalog,rules:Record<string,Rule
   if(definitions.some(id=>!Object.hasOwn(catalog,id)))errors.push('Unknown furniture')
   if(new Set(level.rules).size!==level.rules.length||level.rules.some(id=>!Object.hasOwn(rules,id)))errors.push('Duplicate or unknown rule')
   if(new Set(level.rooms.map(r=>r.id)).size!==level.rooms.length)errors.push('Duplicate room id')
-  if(new Set(level.checkpoints.map(cp=>cp.id)).size!==level.checkpoints.length)errors.push('Duplicate checkpoint id')
-  if(level.checkpoints.some(cp=>cp.rules.some(id=>!level.rules.includes(id))||(cp.focus&&!allIds.includes(cp.focus))))errors.push('Invalid checkpoint')
-  if(level.rules.some(id=>!level.checkpoints.some(cp=>cp.rules.includes(id))))errors.push('Rule missing a checkpoint')
   const initial=new BoardIndex(level,initialBoard(level),catalog)
   const roomCells=level.rooms.flatMap(r=>[...new Map(regionCells(r.cells).map(cell=>[pointKey(cell),cell])).values()])
   if(new Set(roomCells.map(pointKey)).size!==roomCells.length||roomCells.some(cell=>!initial.inBounds(cell))||

@@ -1,0 +1,38 @@
+{
+  "id": "dec-05",
+  "room": "living",
+  "order": 21,
+  "check": {
+    "type": "allOf",
+    "checks": [
+      {
+        "type": "backAgainstWall",
+        "a": {"tag": "altar"},
+        "edge": "back"
+      },
+      {
+        "type": "notInSight",
+        "a": {"tag": "altar"},
+        "edge": "front",
+        "openings": "doors"
+      }
+    ]
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "windows": [
+      {"id": "w", "x": 2, "y": 0, "side": "N", "len": 2}
+    ],
+    "bad": {
+      "items": [
+        ["altar", 2, 0, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["altar", 0, 1, 3]
+      ]
+    }
+  }
+}

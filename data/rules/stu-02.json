@@ -1,0 +1,26 @@
+{
+  "id": "stu-02",
+  "room": "study",
+  "order": 63,
+  "check": {
+    "type": "notInSight",
+    "a": {"tag": "desk"},
+    "edge": "gaze",
+    "openings": "doorways"
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "entry": {"x": 1, "y": 3, "side": "S", "len": 1},
+    "bad": {
+      "items": [
+        ["desk", 1, 0, 2]
+      ]
+    },
+    "good": {
+      "items": [
+        ["desk", 3, 0, 2]
+      ]
+    }
+  }
+}

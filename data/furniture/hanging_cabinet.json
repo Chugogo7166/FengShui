@@ -1,0 +1,30 @@
+{
+  "id": "hanging_cabinet",
+  "name": "furniture.hanging_cabinet",
+  "room": ["living", "bedroom", "kitchen", "study", "entryway", "bathroom"],
+  "cells": ["XX"],
+  "element": "wood",
+  "tall": false,
+  "layer": "overhead",
+  "mount": true,
+  "edges": {
+    "front": [
+      [0, 0, "S"],
+      [1, 0, "S"]
+    ],
+    "back": [
+      [0, 0, "N"],
+      [1, 0, "N"]
+    ],
+    "left": [
+      [0, 0, "W"]
+    ],
+    "right": [
+      [1, 0, "E"]
+    ]
+  },
+  "useSide": [],
+  "tags": ["hanging"],
+  "sprite": "hanging_cabinet",
+  "hint": "hint.hanging_cabinet"
+}

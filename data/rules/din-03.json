@@ -1,0 +1,28 @@
+{
+  "id": "din-03",
+  "room": "kitchen",
+  "order": 51,
+  "check": {"type": "openingsApart", "from": "windows", "to": "windows"},
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "bad": {
+      "items": [
+        ["dining_table", 2, 1, 0]
+      ],
+      "windows": [
+        {"id": "a", "x": 2, "y": 0, "side": "N", "len": 1},
+        {"id": "b", "x": 2, "y": 3, "side": "S", "len": 1}
+      ]
+    },
+    "good": {
+      "items": [
+        ["dining_table", 2, 1, 0]
+      ],
+      "windows": [
+        {"id": "a", "x": 0, "y": 1, "side": "W", "len": 1},
+        {"id": "b", "x": 2, "y": 3, "side": "S", "len": 1}
+      ]
+    }
+  }
+}

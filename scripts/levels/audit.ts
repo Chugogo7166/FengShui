@@ -1,0 +1,58 @@
+import type { Level } from '../../src/data/schemas'
+import { campaigns, furniture, levels, rules } from '../../src/data/loader'
+import { solutionBoard, verifyLevel } from '../../src/data/validation'
+import { BoardIndex, initialBoard } from '../../src/engine/board'
+import { evaluate, tips } from '../../src/engine/checks'
+import { chapters } from './commissions'
+import { arrange, blockage, failing, oddness, randomizer } from './furnish'
+
+/** Answers the level questions of docs/design/18-lens-checklist.md. Exits with an error when one fails. */
+const part = process.argv.find(arg => /^\d+\/\d+$/.test(arg))?.split('/').map(Number) ?? [1,1]
+const plan = chapters.flat(), ids = campaigns.categories.find(category => category.id === 'home')!.levels
+const problems: string[] = [], notes: string[] = []
+const layout = (level: Level) => JSON.stringify([level.rooms.map(room => room.cells),level.entry,level.windows.map(({ x, y, side }) => [x,y,side])])
+const seen = new Map<string,string>()
+let before = ''
+for (const [i,id] of ids.entries()) {
+  const level = levels[id], commission = plan[i]
+  if (!level) { problems.push(id+' is missing'); continue }
+  const opening = layout(level)+JSON.stringify(level.tray)
+  if (seen.has(opening)) problems.push('L5 '+id+' repeats '+seen.get(opening))
+  if (before === layout(level)) problems.push('L5 '+id+' has the same home as the level before')
+  seen.set(opening,id); before = layout(level)
+  if (i%part[1] !== part[0]-1) continue
+  const start = new BoardIndex(level,initialBoard(level),furniture)
+  const bad = tips(start,rules,evaluate(start,rules)).filter(tip => tip.status === 'bad').map(tip => tip.rule)
+  const fresh = level.rules.slice(0,commission.fresh)
+  if (!bad.length || fresh.some(rule => !bad.includes(rule))) problems.push('L1 '+id+' starts without its lesson broken: '+fresh.filter(rule => !bad.includes(rule)))
+  for (const error of verifyLevel(level,furniture,rules)) problems.push('L2 '+id+' '+error)
+  if (fresh.length > 2) problems.push('L3 '+id+' teaches '+fresh.length+' rules')
+  // The fewest pieces a quick search has to move from the opening, starting with everything on the plan.
+  const solution = solutionBoard(level), random = randomizer(i+7)
+  const placed = { ...initialBoard(level), items: { ...solution.items, ...initialBoard(level).items } }
+  for (const item of level.tray) if (item.choice && !solution.items[item.instance ?? item.furniture]) delete placed.items[item.instance ?? item.furniture]
+  const moves = (board: BoardIndex) => Object.entries(board.board.items).filter(([name,pose]) => JSON.stringify(placed.items[name]) !== JSON.stringify(pose)).length+Object.keys(board.board.openings).length
+  const legal = new BoardIndex(level,placed,furniture)
+  const from = legal.items.every(item => !legal.placement(item.id,item.def,item.pose)) ? placed : solution
+  const other = arrange(level,from,{ steps: 3500, heat: 5, openings: true, random, target: board => (failing(board).length+blockage(board))*9+moves(board)*.5+.01 })
+  if (failing(other.index).length || blockage(other.index)) notes.push('L6 '+id+' the quick search found no second answer')
+  else if (JSON.stringify(Object.entries(other.board.items).sort()) === JSON.stringify(Object.entries(solution.items).sort()) && !Object.keys(other.board.openings).length) notes.push('L6 '+id+' the quick search came back to the reference answer')
+  console.log([id,commission.title,'pieces '+level.tray.length,'rules '+level.rules.length,'broken '+bad.length,'moves '+moves(other.index),'odd '+oddness(start).toFixed(1)+' > '+oddness(new BoardIndex(level,solution,furniture)).toFixed(1)].join('\t'))
+}
+const taught = plan.flatMap(commission => commission.rules.split(' ').slice(0,commission.fresh))
+for (const rule of Object.keys(rules)) if (!taught.includes(rule) && !levels['home-002'].rules.includes(rule)) problems.push('L3 '+rule+' is never taught')
+const known = new Set<string>()
+for (const [i,commission] of plan.entries()) {
+  const names = commission.rules.split(' ')
+  const early = names.slice(commission.fresh).filter(rule => !known.has(rule))
+  if (early.length && i !== 1) problems.push('L3 '+ids[i]+' reviews what was not taught: '+early)
+  names.forEach(rule => known.add(rule))
+}
+const pictures = new Set<string>(), news: (Set<string> | undefined)[] = []
+for (const [i,id] of ids.entries()) {
+  const chapter = Math.floor(i/10), level = levels[id]
+  for (const item of level?.tray ?? []) if (!pictures.has(item.furniture)) { pictures.add(item.furniture); (news[chapter] ??= new Set()).add(item.furniture) }
+}
+for (const [i,items] of news.entries()) if (!items?.size && i < 9) problems.push('L12 chapter '+(i+1)+' shows no new furniture')
+console.log('\n'+[...notes,...problems].join('\n')+'\n'+problems.length+' problems, '+notes.length+' notes')
+if (problems.length) process.exitCode = 1

@@ -1,0 +1,27 @@
+{
+  "id": "plt-03",
+  "room": "entryway",
+  "order": 8,
+  "check": {
+    "type": "notInZone",
+    "a": {"tag": "thorny"},
+    "zone": "entrance",
+    "radius": 2
+  },
+  "example": {
+    "cols": 7,
+    "rows": 5,
+    "entry": {"x": 3, "y": 4, "side": "S", "len": 1},
+    "bad": {
+      "items": [
+        ["cactus", 2, 3, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["plant", 2, 3, 0],
+        ["cactus", 0, 0, 0]
+      ]
+    }
+  }
+}

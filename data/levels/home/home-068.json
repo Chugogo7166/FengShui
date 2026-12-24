@@ -1,0 +1,187 @@
+{
+  "id": "home-068",
+  "version": 1,
+  "title": "level.home-068.title",
+  "brief": {"client": "level.home-068.client", "text": "level.home-068.brief"},
+  "drawingNo": "A-68",
+  "floor": "1F",
+  "grid": {"cols": 13, "rows": 9},
+  "north": "up",
+  "rooms": [
+    {
+      "id": "kitchen",
+      "label": "room.kitchen",
+      "cells": [
+        "XXXXXX.......",
+        "XXXXXX.......",
+        "XXXXXX.......",
+        ".............",
+        ".............",
+        ".............",
+        ".............",
+        ".............",
+        "............."
+      ]
+    },
+    {
+      "id": "bedroom",
+      "label": "room.bedroom",
+      "cells": [
+        "......XXXXXXX",
+        "......XXXXXXX",
+        "......XXXXXXX",
+        "......XXXXXXX",
+        "......XXXXXXX",
+        ".............",
+        ".............",
+        ".............",
+        "............."
+      ]
+    },
+    {
+      "id": "living",
+      "label": "room.living",
+      "cells": [
+        ".............",
+        ".............",
+        ".............",
+        "XXXXXX.......",
+        "XXXXXX.......",
+        "XXXXXX.......",
+        "XXXXXX.......",
+        "XXXXXX.......",
+        "XXXXXX......."
+      ]
+    },
+    {
+      "id": "bathroom",
+      "label": "room.bathroom",
+      "cells": [
+        ".............",
+        ".............",
+        ".............",
+        ".............",
+        ".............",
+        "......XXX....",
+        "......XXX....",
+        "......XXX....",
+        "......XXX...."
+      ]
+    },
+    {
+      "id": "study",
+      "label": "room.study",
+      "cells": [
+        ".............",
+        ".............",
+        ".............",
+        ".............",
+        ".............",
+        ".........XXXX",
+        ".........XXXX",
+        ".........XXXX",
+        ".........XXXX"
+      ]
+    }
+  ],
+  "blocked": [],
+  "entry": {"x": 2, "y": 8, "side": "S", "len": 2},
+  "doors": [
+    {
+      "x": 1,
+      "y": 2,
+      "side": "S",
+      "len": 2,
+      "id": "d1",
+      "movable": true,
+      "swing": "in"
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "side": "W",
+      "len": 1,
+      "id": "d2",
+      "movable": true,
+      "swing": "in"
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "side": "W",
+      "len": 1,
+      "id": "d3",
+      "movable": true,
+      "swing": "in"
+    },
+    {
+      "x": 11,
+      "y": 4,
+      "side": "S",
+      "len": 1,
+      "id": "d4",
+      "movable": true,
+      "swing": "in"
+    }
+  ],
+  "windows": [
+    {"x": 4, "y": 0, "side": "N", "len": 2, "id": "w1", "movable": true},
+    {"x": 11, "y": 0, "side": "N", "len": 2, "id": "w2", "movable": true},
+    {"x": 0, "y": 7, "side": "W", "len": 2, "id": "w3", "movable": true},
+    {"x": 12, "y": 7, "side": "E", "len": 2, "id": "w4", "movable": true}
+  ],
+  "beams": [],
+  "wealthSpot": "auto",
+  "fixed": [],
+  "tray": [
+    {
+      "furniture": "stove",
+      "start": {"x": 0, "y": 0, "r": 0}
+    },
+    {
+      "furniture": "sink",
+      "start": {"x": 2, "y": 0, "r": 0}
+    },
+    {
+      "furniture": "toilet",
+      "start": {"x": 6, "y": 5, "r": 0}
+    },
+    {
+      "furniture": "bed_double",
+      "start": {"x": 7, "y": 0, "r": 0}
+    },
+    {
+      "furniture": "floor_lamp",
+      "start": {"x": 1, "y": 8, "r": 3}
+    },
+    {
+      "furniture": "desk",
+      "start": {"x": 11, "y": 6, "r": 2}
+    },
+    {
+      "furniture": "sofa_small",
+      "start": {"x": 0, "y": 5, "r": 3}
+    }
+  ],
+  "rules": ["stu-01", "stu-03", "stu-04", "bed-01", "liv-01"],
+  "requireAccess": true,
+  "solution": {
+    "items": [
+      {"x": 6, "y": 1, "r": 3, "furniture": "bed_double"},
+      {"x": 0, "y": 5, "r": 3, "furniture": "sofa_small"},
+      {"x": 11, "y": 5, "r": 3, "furniture": "desk"},
+      {"x": 3, "y": 0, "r": 0, "furniture": "stove"},
+      {"x": 0, "y": 0, "r": 3, "furniture": "sink"},
+      {"x": 6, "y": 5, "r": 0, "furniture": "toilet"},
+      {"x": 0, "y": 3, "r": 0, "furniture": "floor_lamp"}
+    ],
+    "openings": {
+      "d1": [2, 2],
+      "d2": [6, 4],
+      "d4": [10, 4],
+      "w1": [0, 0],
+      "w2": [9, 0],
+      "w3": [0, 3]
+    }
+  }
+}

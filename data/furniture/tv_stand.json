@@ -1,85 +1,32 @@
 {
   "id": "tv_stand",
   "name": "furniture.tv_stand",
-  "room": [
-    "living",
-    "bedroom",
-    "kitchen",
-    "study",
-    "entryway",
-    "bathroom"
-  ],
-  "cells": [
-    "XXXX"
-  ],
+  "room": ["living", "bedroom", "kitchen", "study", "entryway", "bathroom"],
+  "cells": ["XXXX"],
   "element": "wood",
   "tall": false,
   "edges": {
     "front": [
-      [
-        0,
-        0,
-        "S"
-      ],
-      [
-        1,
-        0,
-        "S"
-      ],
-      [
-        2,
-        0,
-        "S"
-      ],
-      [
-        3,
-        0,
-        "S"
-      ]
+      [0, 0, "S"],
+      [1, 0, "S"],
+      [2, 0, "S"],
+      [3, 0, "S"]
     ],
     "back": [
-      [
-        0,
-        0,
-        "N"
-      ],
-      [
-        1,
-        0,
-        "N"
-      ],
-      [
-        2,
-        0,
-        "N"
-      ],
-      [
-        3,
-        0,
-        "N"
-      ]
+      [0, 0, "N"],
+      [1, 0, "N"],
+      [2, 0, "N"],
+      [3, 0, "N"]
     ],
     "left": [
-      [
-        0,
-        0,
-        "W"
-      ]
+      [0, 0, "W"]
     ],
     "right": [
-      [
-        3,
-        0,
-        "E"
-      ]
+      [3, 0, "E"]
     ]
   },
-  "useSide": [
-    "S"
-  ],
-  "tags": [
-    "tv"
-  ],
+  "useSide": ["S"],
+  "tags": ["tv", "against_wall"],
   "sprite": "tv_stand",
   "hint": "hint.tv_stand"
 }

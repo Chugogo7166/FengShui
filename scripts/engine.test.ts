@@ -1,76 +1,72 @@
 import { describe, expect, test } from 'vitest'
 import { furniture, levels, rules } from '../src/data/loader'
-import type { Check, Point, Pose } from '../src/data/schemas'
+import type { Check, Level, Point, Pose } from '../src/data/schemas'
 import { solutionBoard } from '../src/data/validation'
 import { BoardIndex, initialBoard } from '../src/engine/board'
-import { evaluateCheck, submit } from '../src/engine/checks'
+import { evaluate, evaluateCheck, submit, tips } from '../src/engine/checks'
 import { footprint } from '../src/engine/geometry'
-import { rewardsOf, Session } from '../src/state/session'
+import { charmGain, Session } from '../src/state/session'
 
 const second=levels['home-002']
 const solved=solutionBoard(second)
 function moved(id:string,pose:Pose){
   return new BoardIndex(second,{...solved,items:{...solved.items,[id]:pose}},furniture)
 }
-const pass=(id:string)=>evaluateCheck(new BoardIndex(second,solved,furniture),rules[id].check).pass
+const judge=(id:string,pose:Pose,rule:string)=>evaluateCheck(moved(id,pose),rules[rule].check)
 
-describe('rule components',()=>{
-  test('notAdjacent distinguishes a shared side from a diagonal',()=>{
-    expect(pass('water_fire')).toBe(true)
-    expect(evaluateCheck(moved('sink',{x:1,y:1,r:0}),rules.water_fire.check).pass).toBe(false)
-    expect(evaluateCheck(moved('sink',{x:3,y:1,r:0}),rules.water_fire.check).pass).toBe(true)
+describe('rules on a full home',()=>{
+  test('sharing a side counts as touching, meeting at a corner does not',()=>{
+    expect(judge('sink',{x:1,y:1,r:0},'kit-01').pass).toBe(false)
+    expect(judge('sink',{x:3,y:1,r:0},'kit-01').pass).toBe(true)
   })
-  test('notUnder reports actual occupied beam cells',()=>{
-    expect(pass('beam')).toBe(true)
-    const failure=evaluateCheck(moved('bed_double',{x:10,y:1,r:0}),rules.beam.check)
-    expect(failure.pass).toBe(false)
+  test('a beam marks the covered tiles, not the whole bed',()=>{
+    const failure=judge('bed_double',{x:10,y:1,r:0},'bed-05')
+    expect(failure).toMatchObject({pass:false,culprits:['bed_double']})
     expect(failure.cells).toEqual([[12,1],[12,2],[12,3],[12,4]])
   })
-  test('backAgainstWall rejects an otherwise solid wall interrupted by a window',()=>{
-    expect(pass('bed_window')).toBe(true)
-    expect(evaluateCheck(moved('bed_double',{x:9,y:0,r:0}),rules.bed_window.check).pass).toBe(false)
+  test('a wall with a window in it is not a solid back',()=>{
+    expect(judge('bed_double',{x:9,y:0,r:0},'bed-02').pass).toBe(false)
   })
-  test('notInSight distinguishes open sightlines and a full height blocker',()=>{
-    const level=levels['home-001'],solution=solutionBoard(level)
-    const blocked={...solution,openings:{},items:{...solution.items,wardrobe:{x:1,y:2,r:0 as const}}}
-    expect(evaluateCheck(new BoardIndex(level,blocked,furniture),rules.draft.check).pass).toBe(true)
-    const {wardrobe:_,...items}=blocked.items
-    expect(evaluateCheck(new BoardIndex(level,{...blocked,items},furniture),rules.draft.check).pass).toBe(false)
+  test('a tall piece stops a line of sight and a low one does not',()=>{
+    const check:Check={type:'notInSight',a:{tag:'aquarium'},from:'entry',wide:false}
+    const with_=(id:string,pose:Pose)=>new BoardIndex(second,{...solved,items:{aquarium:{x:3,y:2,r:0},[id]:pose}},furniture)
+    expect(evaluateCheck(with_('wardrobe',{x:0,y:0,r:0}),check).pass).toBe(false)
+    expect(evaluateCheck(with_('wardrobe',{x:1,y:5,r:0}),check).pass).toBe(true)
+    expect(evaluateCheck(with_('tv_stand',{x:1,y:5,r:0}),check).pass).toBe(false)
   })
-  test('facing detects a seat directed at a doorway',()=>{
-    expect(pass('desk_backdoor')).toBe(true)
-    const check:Check={type:'facing',a:{tag:'dresser'},edge:'seat_back',awayFrom:'doors'}
-    expect(evaluateCheck(moved('dresser',{x:9,y:0,r:2}),check).pass).toBe(false)
-  })
-  test('placeAt requires the fortune plant to cover the wealth tile',()=>{
-    expect(pass('wealth')).toBe(true)
-    expect(evaluateCheck(moved('plant',{x:1,y:1,r:0}),rules.wealth.check).pass).toBe(false)
-  })
-  test('notInZone evaluates the actual item footprint',()=>{
-    const check:Check={type:'notInZone',a:{tag:'plant'},zone:'center'}
+  test('allOf, anyOf and not combine results',()=>{
     const index=new BoardIndex(second,solved,furniture)
-    expect(evaluateCheck(index,check).pass).toBe(true)
-    expect(evaluateCheck(moved('plant',{x:5,y:4,r:0}),check).pass).toBe(false)
+    const good=rules['plt-01'].check,bad:Check={type:'not',check:good}
+    const passes=(check:Check)=>evaluateCheck(index,check).pass
+    expect([bad,{type:'allOf',checks:[good,bad]},{type:'allOf',checks:[good,good]},{type:'anyOf',checks:[good,bad]},{type:'anyOf',checks:[bad,bad]}].map(check=>passes(check as Check)))
+      .toEqual([false,false,true,true,false])
   })
-  test('keepClear tracks moved openings and tall objects',()=>{
-    const check:Check={type:'keepClear',a:{tag:'large'},openings:'windows',maxHeight:true,safeDistance:1}
-    expect(evaluateCheck(new BoardIndex(second,initialBoard(second),furniture),check).pass).toBe(true)
-    expect(evaluateCheck(moved('wardrobe',{x:8,y:0,r:0}),check).pass).toBe(false)
+  test('a rule about furniture still in the tray waits instead of passing',()=>{
+    const {plant:_,...items}=solved.items
+    const index=new BoardIndex(second,{...solved,items},furniture)
+    expect(tips(index,rules,evaluate(index,rules)).filter(tip=>tip.status!=='good')).toEqual([{rule:'plt-01',status:'pending'}])
   })
-  test('reachable requires at least one open approach',()=>{
-    const check:Check={type:'reachable',a:{tag:'water'}}
-    expect(evaluateCheck(new BoardIndex(second,solved,furniture),check).pass).toBe(true)
-    expect(evaluateCheck(moved('sink',{x:3,y:8,r:0}),check).pass).toBe(false)
+})
+/** An empty room with only the given furniture in the tray. */
+const room=(...tray:Level['tray']):Level=>({...second,id:'test',rooms:[{id:'living',label:'room.living',cells:[[0,0,6,6]]}],blocked:[],doors:[],windows:[],beams:[],
+  entry:{x:2,y:5,side:'S',len:1},grid:{cols:6,rows:6},tray,rules:[],requireAccess:false})
+describe('hanging furniture and alternatives',()=>{
+  const level=room({furniture:'stove'},{furniture:'range_hood'},{furniture:'lamp_candle',choice:'lamp'},{furniture:'lamp_round',choice:'lamp'})
+  test('a hood shares tiles with the stove but needs a solid wall behind it',()=>{
+    const session=new Session(level,furniture,rules)
+    expect(session.place('stove',{x:0,y:0,r:0})).toBeUndefined()
+    expect(session.place('range_hood',{x:0,y:0,r:0})).toBeUndefined()
+    expect(session.place('range_hood',{x:0,y:1,r:0})).toBe('mount')
   })
-  test('allOf, anyOf and not compose results',()=>{
-    const index=new BoardIndex(second,solved,furniture)
-    const good=rules.wealth.check
-    const bad:Check={type:'not',check:good}
-    expect(evaluateCheck(index,bad).pass).toBe(false)
-    expect(evaluateCheck(index,{type:'allOf',checks:[good,bad]}).pass).toBe(false)
-    expect(evaluateCheck(index,{type:'allOf',checks:[good,good]}).pass).toBe(true)
-    expect(evaluateCheck(index,{type:'anyOf',checks:[good,bad]}).pass).toBe(true)
-    expect(evaluateCheck(index,{type:'anyOf',checks:[bad,bad]}).pass).toBe(false)
+  test('choosing one alternative puts the other back, and one is enough to submit',()=>{
+    const session=new Session(level,furniture,rules)
+    session.place('stove',{x:0,y:0,r:0});session.place('range_hood',{x:0,y:0,r:0})
+    expect(submit(session.index,{}).missing).toHaveLength(1)
+    session.place('lamp_candle',{x:3,y:3,r:0});session.place('lamp_round',{x:3,y:3,r:0})
+    expect(new Set(Object.keys(session.save.board.items))).toEqual(new Set(['stove','range_hood','lamp_round']))
+    expect(submit(session.index,{}).pass).toBe(true)
+    session.undo()
+    expect(session.save.board.items.lamp_candle).toBeDefined()
   })
 })
 
@@ -88,11 +84,11 @@ describe('board and state',()=>{
   test('history caps at 40, excludes notes, and clears redo after a new move',()=>{
     const session=new Session(second,furniture,rules,{board:solved,memos:[],cleared:false})
     for(let i=0;i<45;i++){session.returnToTray('plant');session.place('plant',{x:0,y:0,r:0})}
-    session.setMemo('beam',[10,15])
+    session.setMemo('bed-05',[10,15])
     let count=0
     while(session.canUndo){session.undo();count++}
     expect(count).toBe(40)
-    expect(session.save.memos).toEqual([{id:'beam',x:10,y:15}])
+    expect(session.save.memos).toEqual([{id:'bed-05',x:10,y:15}])
     expect(session.canRedo).toBe(true)
     session.returnToTray('plant')
     expect(session.canRedo).toBe(false)
@@ -121,13 +117,11 @@ describe('board and state',()=>{
     session.place('stove',solved.items.stove)
     expect(session.save.board.loose?.stove).toBeUndefined()
   })
-  test('the first clear earns a charm, few levels add coins, and replays earn nothing',()=>{
+  test('each level pays its charm once',()=>{
     const save=(cleared:boolean)=>({cleared,board:solved,memos:[]})
-    const catalog={'home-001':{coins:50},'home-003':{coins:30},'home-004':{}}
-    const saves={'home-001':save(true),'home-003':save(false),'home-004':save(true),'home-002':save(true),removed:save(true)}
-    expect(rewardsOf(catalog,saves,second,false)).toEqual({charm:{from:2,to:3},coins:undefined})
-    expect(rewardsOf(catalog,saves,{...second,coins:100},false)).toEqual({charm:{from:2,to:3},coins:{from:50,to:150}})
-    expect(rewardsOf(catalog,saves,{...second,coins:100},true)).toEqual({charm:{from:3,to:3},coins:{from:150,to:150}})
+    const saves={'home-001':save(true),'home-003':save(false),'home-002':save(true),removed:save(true)}
+    expect(charmGain(levels,saves,'home-002',false)).toEqual({from:1,to:2})
+    expect(charmGain(levels,saves,'home-002',true)).toEqual({from:2,to:2})
   })
   test('rejected plans do not change the pass or fail result',()=>{
     const {stove,...rest}=solved.items

@@ -1,0 +1,44 @@
+{
+  "id": "bed-07",
+  "room": "bedroom",
+  "order": 31,
+  "check": {
+    "type": "notInSight",
+    "a": {"tag": "bed"},
+    "from": {"kind": "door", "room": "bathroom"}
+  },
+  "example": {
+    "cols": 7,
+    "rows": 5,
+    "rooms": {
+      "bathroom": [
+        [0, 0, 2, 5]
+      ],
+      "bedroom": [
+        [2, 0, 5, 5]
+      ]
+    },
+    "doors": [
+      {
+        "id": "d",
+        "x": 2,
+        "y": 2,
+        "side": "W",
+        "len": 1,
+        "swing": "in"
+      }
+    ],
+    "bad": {
+      "items": [
+        ["toilet", 0, 0, 0],
+        ["bed_single", 3, 1, 1]
+      ]
+    },
+    "good": {
+      "items": [
+        ["toilet", 0, 0, 0],
+        ["bed_single", 3, 3, 1]
+      ]
+    }
+  }
+}

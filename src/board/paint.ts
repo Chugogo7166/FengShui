@@ -1,7 +1,7 @@
 import { Application, Container, Graphics, Sprite, type Texture } from 'pixi.js'
 import type { Edge, Furniture, Point, Pose } from '../data/schemas'
 import type { BoardIndex, Aperture } from '../engine/board'
-import { footprint, openingEdges, opposite, pointKey, rect, sides, step, transform } from '../engine/geometry'
+import { edgeLine, footprint, openingEdges, opposite, pointKey, rect, sides, step, transform } from '../engine/geometry'
 import { boardAssets } from './assets'
 import { CELL } from './stage'
 
@@ -14,10 +14,6 @@ const colors: Record<string,number> = {
 }
 /** Room around the board for wall outlines and handles. */
 const PAD = 14
-export function edgeLine([x,y,side]: Edge, size: number): [number,number,number,number] {
-  const l=x*size,t=y*size,r=l+size,b=t+size
-  return side==='N'?[l,t,r,t]:side==='S'?[l,b,r,b]:side==='W'?[l,t,l,b]:[r,t,r,b]
-}
 function line(g: Graphics,x:number,y:number,x1:number,y1:number,color:number,width=2,alpha=1) {
   g.moveTo(x,y).lineTo(x1,y1).stroke({color,width,alpha,cap:'round'})
 }

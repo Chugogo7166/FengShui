@@ -1,0 +1,36 @@
+{
+  "id": "kit-04",
+  "room": "kitchen",
+  "order": 41,
+  "check": {
+    "type": "allOf",
+    "checks": [
+      {
+        "type": "notUnder",
+        "a": {"tag": "fire"}
+      },
+      {
+        "type": "notUnder",
+        "a": {"tag": "fire"},
+        "by": {"tag": "hanging"}
+      }
+    ]
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "bad": {
+      "items": [
+        ["stove", 1, 0, 0],
+        ["hanging_cabinet", 1, 0, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["stove", 1, 0, 0],
+        ["range_hood", 1, 0, 0],
+        ["hanging_cabinet", 3, 0, 0]
+      ]
+    }
+  }
+}

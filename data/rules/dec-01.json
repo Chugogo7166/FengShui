@@ -1,0 +1,27 @@
+{
+  "id": "dec-01",
+  "room": "living",
+  "order": 17,
+  "check": {
+    "type": "notAdjacent",
+    "a": {"tag": "sofa"},
+    "b": {"tag": "aquarium"},
+    "edge": "back"
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "bad": {
+      "items": [
+        ["aquarium", 1, 0, 1],
+        ["sofa_small", 1, 1, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["sofa_small", 1, 0, 0],
+        ["aquarium", 0, 3, 1]
+      ]
+    }
+  }
+}

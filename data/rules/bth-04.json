@@ -1,0 +1,36 @@
+{
+  "id": "bth-04",
+  "room": "bathroom",
+  "order": 59,
+  "check": {
+    "type": "notAdjacent",
+    "a": {"tag": "fire"},
+    "b": {"tag": "wet"},
+    "edge": "back",
+    "acrossWall": true
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "rooms": {
+      "bathroom": [
+        [0, 0, 5, 2]
+      ],
+      "kitchen": [
+        [0, 2, 5, 2]
+      ]
+    },
+    "bad": {
+      "items": [
+        ["shower", 1, 0, 0],
+        ["stove", 1, 2, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["shower", 3, 0, 0],
+        ["stove", 0, 2, 0]
+      ]
+    }
+  }
+}

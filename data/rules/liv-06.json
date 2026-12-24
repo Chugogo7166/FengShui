@@ -1,0 +1,26 @@
+{
+  "id": "liv-06",
+  "room": "living",
+  "order": 14,
+  "check": {
+    "type": "notAdjacent",
+    "a": {"tag": "sofa"},
+    "b": {"tag": "coffee_table"}
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "bad": {
+      "items": [
+        ["sofa_small", 1, 0, 0],
+        ["coffee_table", 1, 2, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["sofa_small", 1, 0, 0],
+        ["coffee_table", 1, 3, 0]
+      ]
+    }
+  }
+}

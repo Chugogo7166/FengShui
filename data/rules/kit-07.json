@@ -1,0 +1,25 @@
+{
+  "id": "kit-07",
+  "room": "kitchen",
+  "order": 45,
+  "check": {
+    "type": "notOppositeEntry",
+    "a": {"tag": "fire"},
+    "edge": "front"
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "entry": {"x": 3, "y": 3, "side": "S", "len": 1},
+    "bad": {
+      "items": [
+        ["stove", 0, 3, 2]
+      ]
+    },
+    "good": {
+      "items": [
+        ["stove", 0, 0, 0]
+      ]
+    }
+  }
+}

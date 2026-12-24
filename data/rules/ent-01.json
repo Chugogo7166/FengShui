@@ -1,0 +1,23 @@
+{
+  "id": "ent-01",
+  "room": "entryway",
+  "order": 1,
+  "check": {"type": "openingsApart", "from": "entry", "to": "windows"},
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "entry": {"x": 2, "y": 3, "side": "S", "len": 1},
+    "bad": {
+      "items": [],
+      "windows": [
+        {"id": "w", "x": 2, "y": 0, "side": "N", "len": 1}
+      ]
+    },
+    "good": {
+      "items": [],
+      "windows": [
+        {"id": "w", "x": 0, "y": 1, "side": "W", "len": 1}
+      ]
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "bed-08a",
+  "room": "bedroom",
+  "order": 32,
+  "check": {
+    "type": "notInSight",
+    "a": {"tag": "dresser"},
+    "edge": "mirror",
+    "b": {"tag": "bed"},
+    "openings": "doorways"
+  },
+  "example": {
+    "cols": 7,
+    "rows": 5,
+    "bad": {
+      "items": [
+        ["dresser", 0, 0, 0],
+        ["bed_single", 5, 0, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["dresser", 0, 0, 1],
+        ["bed_single", 5, 0, 0]
+      ]
+    }
+  }
+}

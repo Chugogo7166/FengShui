@@ -1,78 +1,13 @@
-import type { Pose } from '../../data/schemas'
+import type { Opening, Point, Rule } from '../../data/schemas'
 import { furniture } from '../../data/loader'
 import { spriteUrl } from '../../board/sprites'
+import type { BoardIndex } from '../../engine/board'
+import { inZone, primitives } from '../../engine/checks'
+import { exampleBoard } from '../../engine/example'
+import { opposite, pointKey, rect } from '../../engine/geometry'
 import { t } from '../../i18n'
 
 type Line=[number,number,number,number]
-type Piece=[id:string,x:number,y:number,r?:Pose['r']]
-/** One small floor plan, measured in tiles. */
-type Pane={
-  pieces?:Piece[]
-  /** Extra walls inside the plan. */
-  walls?:Line[]
-  windows?:Line[]
-  /** Door gaps, drawn as a leaf and swing. The last value is the side the leaf opens to. */
-  doors?:[...Line,'N'|'E'|'S'|'W'][]
-  beam?:[number,number,number,number]
-  zone?:[number,number,number,number]
-  /** Arrow showing a line of sight or what touches. */
-  arrows?:Line[]
-  bars?:Line[]
-  spot?:[number,number]
-  check?:[number,number]
-  note?:[number,number,string]
-}
-type Diagram={ size?:[number,number]; around?:boolean; plain?:boolean; bad:Pane; good:Pane }
-const centre:[number,number,number,number]=[1.5,1,2,2]
-/** The bad and good example of every rule. */
-const diagrams:Record<string,Diagram>={
-  draft:{around:true,
-    bad:{windows:[[2,0,4,0]],doors:[[2,4,4,4,'N']],arrows:[[3,2,3,.3]]},
-    good:{windows:[[2,0,4,0]],doors:[[2,4,4,4,'N']],pieces:[['wardrobe',.5,.6]],check:[3,2]}},
-  wealth:{around:true,
-    bad:{doors:[[3,4,5,4,'N']],spot:[0,0]},
-    good:{doors:[[3,4,5,4,'N']],pieces:[['plant',0,0]],check:[1.6,.6]}},
-  door_door:{around:true,
-    bad:{walls:[[0,1.6,2,1.6],[4,1.6,5,1.6]],doors:[[2,1.6,4,1.6,'N'],[2,4,4,4,'N']],arrows:[[1.7,3.6,1.7,1.9]]},
-    good:{walls:[[2,1.6,5,1.6]],doors:[[0,1.6,2,1.6,'N'],[3,4,5,4,'N']],check:[2.2,2.8]}},
-  sofa:{bad:{pieces:[['sofa',.5,1.4]],arrows:[[2.5,.25,2.5,1.25]]},good:{pieces:[['sofa',.5,0]],check:[2.5,2.9]}},
-  center:{around:true,bad:{zone:centre,pieces:[['sofa',.5,1]]},good:{zone:centre,pieces:[['sofa',.5,0]],check:[2.5,2.7]}},
-  bed_window:{around:true,
-    bad:{pieces:[['bed_double',1,0]],windows:[[1.5,0,3.5,0]]},
-    good:{pieces:[['bed_double',1,0]],windows:[[5,1,5,3]],check:[4.5,.6]}},
-  bed_door:{size:[7,5],around:true,
-    bad:{doors:[[0,1,0,3,'W']],pieces:[['bed_double',4,.5]],arrows:[[.4,2,3.8,2]]},
-    good:{doors:[[0,1,0,3,'W']],pieces:[['wardrobe',2,.4,1],['bed_double',4,.5]],check:[1,4]}},
-  beam:{plain:true,bad:{pieces:[['bed_double',2,0]],beam:[4,0,1,4]},good:{pieces:[['bed_double',1,0]],beam:[4,0,1,4]}},
-  mirror:{size:[7,5],
-    bad:{pieces:[['dresser',0,1],['bed_double',4,0]],arrows:[[2.2,2,3.8,2]]},
-    good:{pieces:[['dresser',0,0,1],['bed_double',4,0]],check:[1,3.4]}},
-  stove_entry:{around:true,
-    bad:{pieces:[['stove',2,0]],doors:[[2,4,4,4,'N']],arrows:[[3,2,3,1.1]]},
-    good:{pieces:[['stove',0,0]],doors:[[3,4,5,4,'N']],check:[2.6,.7]}},
-  water_fire:{
-    bad:{pieces:[['stove',0,0],['sink',2,0]],bars:[[2,0,2,1]],arrows:[[2,1.7,2,1.15]],note:[2.05,2.65,'diagram.shared']},
-    good:{pieces:[['stove',0,0],['prep',2,0],['sink',3,0]],bars:[[2,2,3,2]],check:[2.5,2.55]}},
-  kitchen_bath:{around:true,
-    bad:{walls:[[0,2,5,2]],pieces:[['toilet',2,0,2],['stove',1.5,2]],bars:[[1.5,2,3.5,2]]},
-    good:{walls:[[0,2,5,2]],pieces:[['toilet',4,0,2],['stove',0,2]],check:[3,3]}},
-  bath_center:{around:true,bad:{zone:centre,pieces:[['toilet',2,1]]},good:{zone:centre,pieces:[['toilet',4,0]],check:[2.5,2]}},
-  window_block:{around:true,
-    bad:{windows:[[1.5,0,3.5,0]],pieces:[['wardrobe',.5,.1]],arrows:[[2.5,2.3,2.5,1.3]]},
-    good:{windows:[[1.5,0,3.5,0]],pieces:[['wardrobe',.5,2.9,2]],check:[2.5,1.4]}},
-  desk_backdoor:{around:true,
-    bad:{pieces:[['desk',1.5,0]],doors:[[1.5,4,3.5,4,'N']],arrows:[[4,3.5,3,2.2]]},
-    good:{pieces:[['desk',0,0,2]],doors:[[3,4,5,4,'N']],check:[3,1]}},
-  shoe_entry:{around:true,
-    bad:{pieces:[['shoe_cabinet',3,2.9,2]],doors:[[1,4,3,4,'N']],arrows:[[4,1.8,4,2.7]]},
-    good:{pieces:[['shoe_cabinet',3,0]],doors:[[0,4,2,4,'N']],check:[3.9,2]}},
-  bed_noise:{size:[6,6],
-    bad:{walls:[[0,1.2,6,1.2]],pieces:[['tv_stand',1,.1,2],['bed_double',1.5,1.3]],bars:[[1.5,1.2,4.5,1.2]]},
-    good:{walls:[[0,1.2,6,1.2]],pieces:[['tv_stand',1,.1,2],['bed_double',0,2,3]],check:[5,4]}},
-  one_side:{around:true,bad:{pieces:[['desk',1.5,1]],arrows:[[.3,2,1.3,2],[4.7,2,3.7,2]]},good:{pieces:[['desk',0,1]],check:[3.2,2]}},
-}
-export const diagramStyle=(id:string)=>diagrams[id]?.plain?'plain':'full'
-
 const ns='http://www.w3.org/2000/svg'
 function shape(tag:string,attributes:Record<string,string|number>,...content:(Node|string)[]) {
   const node=document.createElementNS(ns,tag)
@@ -87,50 +22,90 @@ function stroke(line:Line,className:string,bow=0) {
   // A slight bow keeps ruled lines looking drawn by hand.
   return shape('path',{class:className,d:`M${a} ${b}Q${(a+c)/2+(d-b)/length*bow} ${(b+d)/2-(c-a)/length*bow} ${c} ${d}`})
 }
-function door([x1,y1,x2,y2,side]:NonNullable<Pane['doors']>[number]) {
-  const [a,b,c,d]=units([x1,y1,x2,y2]),reach=Math.hypot(c-a,d-b)
-  const [dx,dy]={N:[0,-1],S:[0,1],E:[1,0],W:[-1,0]}[side]
+/** Where an opening or a wall runs along the edge of its tiles. */
+const along=({x,y,side,len}:Opening):Line=>side==='N'?[x,y,x+len,y]:side==='S'?[x,y+1,x+len,y+1]:side==='W'?[x,y,x,y+len]:[x+1,y,x+1,y+len]
+function door(opening:Opening&{swing?:'in'|'out'}) {
+  const [a,b,c,d]=units(along(opening)),reach=Math.hypot(c-a,d-b)
+  const [dx,dy]={N:[0,-1],S:[0,1],E:[1,0],W:[-1,0]}[opening.swing==='out'?opening.side:opposite(opening.side)]
   const [ex,ey]=[c+dx*reach,d+dy*reach]
   const sweep=(a-c)*dy-(b-d)*dx>0?1:0
   return [shape('path',{class:'gap',d:`M${a} ${b}L${c} ${d}`}),
     shape('path',{class:'swing',d:`M${c} ${d}L${a} ${b}A${reach} ${reach} 0 0 ${sweep} ${ex} ${ey}Z`}),
     shape('path',{class:'leaf',d:`M${c} ${d}L${ex} ${ey}`})]
 }
-export function drawPane(id:string,good:boolean) {
-  const diagram=diagrams[id]
-  if(!diagram)return shape('svg',{viewBox:'0 0 200 160'})
-  const [w,h]=diagram.size??[5,4],pane=good?diagram.good:diagram.bad
-  const W=w*U,H=h*U
+function walls(board:BoardIndex,around:boolean) {
+  const {cols,rows}=board.level.grid
+  const lines:Line[]=around?[[0,0,cols,0],[0,0,0,rows],[cols,0,cols,rows],[0,rows,cols,rows]]:[[0,0,cols,0]]
+  for(const [x,y] of rect(0,0,cols,rows)){
+    if(x+1<cols&&board.boundary([x,y,'E']))lines.push([x+1,y,x+1,y+1])
+    if(y+1<rows&&board.boundary([x,y,'S']))lines.push([x,y+1,x+1,y+1])
+  }
+  return lines
+}
+/** The line of sight that breaks the rule: the first straight run of marked tiles. */
+function sightline(cells:Point[]):Line|undefined {
+  const [first,second]=cells
+  if(!second)return
+  const [dx,dy]=[second[0]-first[0],second[1]-first[1]]
+  if(Math.abs(dx)+Math.abs(dy)!==1)return
+  let last=first
+  for(const cell of cells.slice(1)){
+    if(cell[0]!==last[0]+dx||cell[1]!==last[1]+dy)break
+    last=cell
+  }
+  return [first[0]+.5-dx*.3,first[1]+.5-dy*.3,last[0]+.5+dx*.3,last[1]+.5+dy*.3]
+}
+/** A free spot for the tick, as near the middle as the furniture allows. */
+function freeSpot(board:BoardIndex):[number,number]|undefined {
+  const {cols,rows}=board.level.grid,away=([x,y]:Point)=>Math.hypot(x+.5-cols/2,y+.5-rows/2)
+  const cell=rect(0,0,cols,rows).filter(point=>{
+    const key=pointKey(point)
+    return !board.occupancy.has(key)&&!board.overhead.has(key)&&!board.clearance.has(key)&&!board.beams.has(key)
+  }).sort((a,b)=>away(a)-away(b))[0]
+  return cell&&[cell[0]+.5,cell[1]+.5]
+}
+/** A beam is shown by the drawing alone, as on the teacher's first note. */
+export const diagramStyle=(rule:Rule)=>rule.example.beams?'plain':'full'
+
+/** Draws one side of a rule's example. The rule itself judges the plan, so the marked tiles are the ones the game marks. */
+export function drawPane(rule:Rule,good:boolean) {
+  const {board,pane,result}=exampleBoard(rule,good,furniture),{cols,rows}=board.level.grid
+  const checks=primitives(rule.check),looks=checks.some(check=>check.type==='notInSight'||check.type==='openingsApart')
+  const W=cols*U,H=rows*U
   const node=shape('svg',{viewBox:`-4 -4 ${W+8} ${H+8}`,class:good?'plan good':'plan bad','aria-hidden':'true'})
   node.append(shape('rect',{class:'floor',x:0,y:0,width:W,height:H}))
-  for(let x=1;x<w;x++)node.append(stroke([x,0,x,h],'grid',.6))
-  for(let y=1;y<h;y++)node.append(stroke([0,y,w,y],'grid',-.6))
-  if(pane.zone)node.append(shape('rect',{class:'zone',x:pane.zone[0]*U,y:pane.zone[1]*U,width:pane.zone[2]*U,height:pane.zone[3]*U}))
-  for(const line of diagram.around?[[0,0,w,0],[0,0,0,h],[w,0,w,h],[0,h,w,h]] as Line[]:[[0,0,w,0]] as Line[])node.append(stroke(line,'wall',1))
-  for(const line of pane.walls??[])node.append(stroke(line,'wall',1))
-  for(const line of pane.windows??[])node.append(stroke(line,'window-edge'),stroke(line,'window'))
-  for(const line of pane.doors??[])node.append(...door(line))
-  for(const [piece,x,y,r=0] of pane.pieces??[]){
-    const def=furniture[piece]
-    if(!def)continue
-    const pw=def.cells[0].length*U,ph=def.cells.length*U,[bw,bh]=r%2?[ph,pw]:[pw,ph]
-    const [cx,cy]=[x*U+bw/2,y*U+bh/2]
-    node.append(shape('image',{href:spriteUrl(def.sprite)??'',x:cx-pw/2,y:cy-ph/2,width:pw,height:ph,preserveAspectRatio:'none',transform:`rotate(${r*90} ${cx} ${cy})`}))
+  const zone=checks.find(check=>check.type==='notInZone')
+  if(zone?.type==='notInZone'&&!pane.rooms?.[zone.zone]){
+    const inside=inZone(board,zone.zone,zone.radius)
+    for(const cell of rect(0,0,cols,rows).filter(inside))node.append(shape('rect',{class:'zone',x:cell[0]*U,y:cell[1]*U,width:U,height:U}))
   }
-  if(pane.beam){
-    const [x,y,bw,bh]=pane.beam.map(value=>value*U)
-    node.append(shape('rect',{class:'beam',x,y,width:bw,height:bh}))
-    for(let i=9;i<bw+bh;i+=9)node.append(shape('path',{class:'beam-line',d:`M${x+Math.max(0,i-bh)} ${y+Math.min(i,bh)}L${x+Math.min(i,bw)} ${y+Math.max(0,i-bw)}`}))
+  for(let x=1;x<cols;x++)node.append(stroke([x,0,x,rows],'grid',.6))
+  for(let y=1;y<rows;y++)node.append(stroke([0,y,cols,y],'grid',-.6))
+  if(!good&&!pane.bars)for(const [x,y] of result.cells)node.append(shape('rect',{class:'fault',x:x*U,y:y*U,width:U,height:U}))
+  const loose=checks.every(check=>check.type==='notAdjacent'||check.type==='notUnder')&&!pane.rooms
+  for(const line of walls(board,!loose))node.append(stroke(line,'wall',1))
+  for(const opening of pane.windows??[])node.append(stroke(along(opening),'window-edge'),stroke(along(opening),'window'))
+  for(const opening of [...pane.entry?[pane.entry]:[],...pane.doors??[]])node.append(...door(opening))
+  for(const {def,pose} of [...board.items].sort((a,b)=>Number(a.def.layer==='overhead')-Number(b.def.layer==='overhead'))){
+    const w=def.cells[0].length*U,h=def.cells.length*U,[across,down]=pose.r%2?[h,w]:[w,h]
+    const [cx,cy]=[pose.x*U+across/2,pose.y*U+down/2]
+    node.append(shape('image',{class:def.layer,href:spriteUrl(def.sprite)??'',x:cx-w/2,y:cy-h/2,width:w,height:h,preserveAspectRatio:'none',transform:`rotate(${pose.r*90} ${cx} ${cy})`}))
   }
-  if(pane.spot)node.append(shape('circle',{class:'spot',cx:(pane.spot[0]+.5)*U,cy:(pane.spot[1]+.5)*U,r:U*.4}))
+  for(const beam of pane.beams??[]){
+    const [x,y,w,h]=[beam.x,beam.y,beam.w,beam.h].map(value=>value*U)
+    node.append(shape('rect',{class:'beam',x,y,width:w,height:h}))
+    for(let i=9;i<w+h;i+=9)node.append(shape('path',{class:'beam-line',d:`M${x+Math.max(0,i-h)} ${y+Math.min(i,h)}L${x+Math.min(i,w)} ${y+Math.max(0,i-w)}`}))
+  }
   for(const line of pane.bars??[])node.append(stroke(line,'bar',.8))
-  for(const line of pane.arrows??[]){
+  const seen=!good&&looks?sightline(result.cells):undefined
+  for(const line of pane.arrows??(seen?[seen]:[])){
     const [a,b,c,d]=units(line),angle=Math.atan2(d-b,c-a)
     const wing=(turn:number)=>`L${c-Math.cos(angle+turn)*11} ${d-Math.sin(angle+turn)*11}`
     node.append(shape('path',{class:'arrow',d:`M${a} ${b}L${c} ${d}M${c} ${d}${wing(.65)}M${c} ${d}${wing(-.65)}`}))
   }
-  if(pane.check){
-    const [x,y]=[pane.check[0]*U,pane.check[1]*U]
+  const check=pane.check??(good&&diagramStyle(rule)==='full'?freeSpot(board):undefined)
+  if(check){
+    const [x,y]=[check[0]*U,check[1]*U]
     node.append(shape('path',{class:'tick',d:`M${x-13} ${y}L${x-3} ${y+11}Q${x+6} ${y-4} ${x+14} ${y-13}`}))
   }
   if(pane.note)node.append(shape('text',{class:'note',x:pane.note[0]*U,y:pane.note[1]*U,'text-anchor':'middle'},t(pane.note[2])))

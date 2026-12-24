@@ -1,0 +1,94 @@
+{
+  "id": "home-051",
+  "version": 1,
+  "title": "level.home-051.title",
+  "brief": {"client": "level.home-051.client", "text": "level.home-051.brief"},
+  "drawingNo": "A-51",
+  "floor": "1F",
+  "grid": {"cols": 13, "rows": 8},
+  "north": "up",
+  "rooms": [
+    {
+      "id": "living",
+      "label": "room.parlor",
+      "cells": [
+        "XXXXXXXXXXXXX",
+        "XXXXXXXXXXXXX",
+        "XXXX.........",
+        "XXXX.........",
+        "XXXX.........",
+        "XXXXXXXXXXXXX",
+        "XXXXXXXXXXXXX",
+        "XXXXXXXXXXXXX"
+      ]
+    },
+    {
+      "id": "bathroom",
+      "label": "room.bathroom",
+      "cells": [
+        ".............",
+        ".............",
+        "....XXXXXXXXX",
+        "....XXXXXXXXX",
+        "....XXXXXXXXX",
+        ".............",
+        ".............",
+        "............."
+      ]
+    }
+  ],
+  "blocked": [],
+  "entry": {"x": 2, "y": 7, "side": "S", "len": 2},
+  "doors": [
+    {
+      "x": 9,
+      "y": 4,
+      "side": "S",
+      "len": 1,
+      "id": "d1",
+      "movable": true,
+      "swing": "in"
+    }
+  ],
+  "windows": [
+    {"x": 9, "y": 0, "side": "N", "len": 2, "id": "w1", "movable": true},
+    {"x": 7, "y": 0, "side": "N", "len": 2, "id": "w2", "movable": true},
+    {"x": 0, "y": 5, "side": "W", "len": 2, "id": "w3", "movable": true},
+    {"x": 12, "y": 4, "side": "E", "len": 1, "id": "w4", "movable": true}
+  ],
+  "beams": [],
+  "wealthSpot": "auto",
+  "fixed": [],
+  "tray": [
+    {"furniture": "basin"},
+    {
+      "furniture": "tv_stand",
+      "start": {"x": 0, "y": 1, "r": 3}
+    },
+    {
+      "furniture": "toilet",
+      "start": {"x": 5, "y": 3, "r": 2}
+    },
+    {
+      "furniture": "sofa",
+      "start": {"x": 2, "y": 1, "r": 1}
+    }
+  ],
+  "rules": ["bth-01", "liv-01"],
+  "requireAccess": true,
+  "solution": {
+    "items": [
+      {"x": 8, "y": 5, "r": 0, "furniture": "sofa"},
+      {"x": 0, "y": 1, "r": 3, "furniture": "tv_stand"},
+      {"x": 9, "y": 4, "r": 2, "furniture": "basin"},
+      {"x": 11, "y": 3, "r": 1, "furniture": "toilet"}
+    ],
+    "openings": {
+      "d1": [5, 4],
+      "w1": [3, 0],
+      "w2": [10, 0],
+      "w3": [0, 6],
+      "w4": [12, 2]
+    }
+  }
+}

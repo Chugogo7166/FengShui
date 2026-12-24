@@ -31,14 +31,11 @@ describe('official data',()=>{
     const keys=new Set(Object.keys(messages))
     const has=(key:string)=>expect(keys.has(key),key).toBe(true)
     for(const item of Object.values(furniture)){has(item.name);has(item.hint)}
-    for(const rule of Object.values(rules)){
-      has(rule.bad.name);has(rule.bad.omen);has(rule.good.name);has(rule.good.omen)
-      for(const field of ['where','how','ok','master'] as const)has(rule.notebook[field])
-    }
+    for(const rule of Object.values(rules))for(const field of ['label','bad','good','bad_caption','good_caption','tip','bad_omen','good_omen','subtitle','where','why','how','master','concept'])has('rule.'+rule.id+'.'+field)
     for(const level of Object.values(levels)){
       has(level.title)
+      if(level.brief){has(level.brief.client);has(level.brief.text)}
       for(const r of level.rooms)has(r.label)
-      for(const cp of level.checkpoints)has(cp.label)
     }
     for(const cat of campaigns.categories)has(cat.label)
     for(const dict of [english,simplified])expect(new Set(Object.keys(dict))).toEqual(keys)

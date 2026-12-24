@@ -1,0 +1,27 @@
+{
+  "id": "bed-06",
+  "room": "bedroom",
+  "order": 30,
+  "check": {
+    "type": "notInSight",
+    "a": {"tag": "tv"},
+    "edge": "front",
+    "b": {"tag": "bed"}
+  },
+  "example": {
+    "cols": 7,
+    "rows": 5,
+    "bad": {
+      "items": [
+        ["tv_stand", 6, 0, 1],
+        ["bed_single", 0, 0, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["tv_stand", 3, 0, 0],
+        ["bed_single", 0, 0, 0]
+      ]
+    }
+  }
+}

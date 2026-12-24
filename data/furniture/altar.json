@@ -1,0 +1,28 @@
+{
+  "id": "altar",
+  "name": "furniture.altar",
+  "room": ["living", "bedroom", "kitchen", "study", "entryway", "bathroom"],
+  "cells": ["XX"],
+  "element": "fire",
+  "tall": false,
+  "edges": {
+    "front": [
+      [0, 0, "S"],
+      [1, 0, "S"]
+    ],
+    "back": [
+      [0, 0, "N"],
+      [1, 0, "N"]
+    ],
+    "left": [
+      [0, 0, "W"]
+    ],
+    "right": [
+      [1, 0, "E"]
+    ]
+  },
+  "useSide": ["S"],
+  "tags": ["altar", "against_wall"],
+  "sprite": "altar",
+  "hint": "hint.altar"
+}

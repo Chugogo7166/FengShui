@@ -1,0 +1,26 @@
+{
+  "id": "money_tree",
+  "name": "furniture.money_tree",
+  "room": ["living", "bedroom", "kitchen", "study", "entryway", "bathroom"],
+  "cells": ["X"],
+  "element": "wood",
+  "tall": false,
+  "edges": {
+    "front": [
+      [0, 0, "S"]
+    ],
+    "back": [
+      [0, 0, "N"]
+    ],
+    "left": [
+      [0, 0, "W"]
+    ],
+    "right": [
+      [0, 0, "E"]
+    ]
+  },
+  "useSide": [],
+  "tags": ["potted", "leafy", "wealth_plant"],
+  "sprite": "money_tree",
+  "hint": "hint.money_tree"
+}

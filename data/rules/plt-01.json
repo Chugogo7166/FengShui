@@ -1,0 +1,24 @@
+{
+  "id": "plt-01",
+  "room": "living",
+  "order": 22,
+  "check": {
+    "type": "placeAt",
+    "a": {"tag": "wealth_plant"}
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "entry": {"x": 4, "y": 3, "side": "S", "len": 1},
+    "bad": {
+      "items": [
+        ["plant", 2, 1, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["plant", 0, 0, 0]
+      ]
+    }
+  }
+}

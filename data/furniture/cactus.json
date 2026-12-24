@@ -1,0 +1,26 @@
+{
+  "id": "cactus",
+  "name": "furniture.cactus",
+  "room": ["living", "bedroom", "kitchen", "study", "entryway", "bathroom"],
+  "cells": ["X"],
+  "element": "wood",
+  "tall": false,
+  "edges": {
+    "front": [
+      [0, 0, "S"]
+    ],
+    "back": [
+      [0, 0, "N"]
+    ],
+    "left": [
+      [0, 0, "W"]
+    ],
+    "right": [
+      [0, 0, "E"]
+    ]
+  },
+  "useSide": [],
+  "tags": ["potted", "thorny", "strong_plant"],
+  "sprite": "cactus",
+  "hint": "hint.cactus"
+}

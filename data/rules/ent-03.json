@@ -1,0 +1,24 @@
+{
+  "id": "ent-03",
+  "room": "entryway",
+  "order": 3,
+  "check": {
+    "type": "absent",
+    "a": {"tag": "poor_screen"}
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "entry": {"x": 2, "y": 3, "side": "S", "len": 1},
+    "bad": {
+      "items": [
+        ["screen_glass", 1, 1, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["screen_half", 1, 1, 0]
+      ]
+    }
+  }
+}

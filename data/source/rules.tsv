@@ -1,0 +1,939 @@
+key	位置與字數上限	zh-Hant	zh-Hans	en
+rule.ent-01.label	提點列，3 字內	穿堂		Draft
+rule.ent-01.good	吉名，5 字內	藏風聚氣		Sheltered Air
+rule.ent-01.bad	rule	穿堂煞		Through Draft
+rule.ent-01.bad_caption	rule	氣流直通		Air rushes through
+rule.ent-01.good_caption	rule	氣流迂迴		Air takes a turn
+rule.ent-01.tip	rule	讓氣進得來，也留得住。		Let qi in and give it a place to stay.
+rule.ent-01.bad_omen	rule	漏財		Money drains
+rule.ent-01.good_omen	rule	聚財		Money stays
+rule.ent-01.subtitle	rule	氣流導引・門窗之間的直線關係		How the front door and window guide the air
+rule.ent-01.where	rule	大門和對面的窗戶連成一線，|一開門，就能從屋前望到屋後。		The front door lines up with a window across the room.|Open the door and you can see right through the house.
+rule.ent-01.why	rule	風水講究藏風聚氣。氣若直穿而出，|便有「前通後通，人財兩空」的說法。		Tradition says to shelter qi so it can gather.|If it rushes straight out, wealth goes with it.
+rule.ent-01.how	rule	哪扇窗正對大門，能往哪邊挪？|窗戶不動時，怎麼讓風轉個彎？		Which window faces the front door? Where could it go?|If the window stays, how could you turn the draft?
+rule.ent-01.master	rule	財神才進門，怎麼就被風吹走啦！		The god of wealth just got here. Who blew him out the door?
+rule.ent-01.concept	rule	藏風聚氣		Sheltered wind, gathered qi
+rule.ent-02.label	提點列，3 字內	明堂		Entry
+rule.ent-02.good	吉名，5 字內	明堂開闊		Open Entry
+rule.ent-02.bad	rule	內明堂阻塞		Blocked Entry
+rule.ent-02.bad_caption	rule	入口受阻		Blocked entry
+rule.ent-02.good_caption	rule	明堂開闊		Open entry
+rule.ent-02.tip	rule	開門留餘地，進屋好轉身。		Leave room for the door to swing and for you to turn.
+rule.ent-02.bad_omen	rule	漏財		Money drains
+rule.ent-02.good_omen	rule	聚財		Money stays
+rule.ent-02.subtitle	rule	玄關動線・大門內側的內明堂		Room to move just inside the front door
+rule.ent-02.where	rule	大門內側堆滿東西，門扇打不開，|人一進屋，連轉個身都得側著走。		Clutter just inside stops the front door from opening wide.|You have to turn sideways just to get around it.
+rule.ent-02.why	rule	門內這塊空地叫「內明堂」。|民俗把它比作接住財氣的地方。		The clear space inside the door is the open entry.|Tradition says it's where the house catches good fortune.
+rule.ent-02.how	rule	想像提著兩袋菜回家，門能開多大？|哪一塊地方空出來，轉身就方便了？		Picture two bags of groceries. How far can the door open?|What could you clear away to make room to turn?
+rule.ent-02.master	rule	好運來敲門，別讓它先跨欄！		When luck knocks, spare it the obstacle course!
+rule.ent-02.concept	rule	內明堂		Open space inside the door
+rule.ent-03.label	提點列，3 字內	屏風		Screen
+rule.ent-03.good	吉名，5 字內	下實上透		Screen Open at the Top
+rule.ent-03.bad	rule	屏風過透或過高		See-Through or Tall Screen
+rule.ent-03.bad_caption	rule	遮擋不足		Too little cover
+rule.ent-03.good_caption	rule	下實上透		Solid base, open top
+rule.ent-03.tip	rule	下半擋風，上半透光，頂上留空。		Block drafts below. Let light and air in above.
+rule.ent-03.bad_omen	rule	氣悶		Stuffy air
+rule.ent-03.good_omen	rule	氣順		Easy airflow
+rule.ent-03.subtitle	rule	玄關屏風・遮擋與透光		How an entry screen gives cover and lets in light
+rule.ent-03.where	rule	有的屏風一眼就能看穿，|有的從地面封到頂，連光都透不進來。		Some screens let you see straight through.|Others reach the ceiling and shut out the light.
+rule.ent-03.why	rule	玄關講究氣能迴旋，也要明亮。|太透留不住氣，封得太密又顯得沉悶。		Tradition says qi needs room to turn in a bright entry.|Too open lets it slip away. Too closed feels stuffy.
+rule.ent-03.how	rule	站在門口，哪一段需要遮住視線？|再抬頭看看，哪裡能留光、留風？		Stand at the door. Where do you need to block the view?|Now look up. Where can light and air get through?
+rule.ent-03.master	rule	擋得住目光，還得請得進陽光！		Keep out prying eyes and invite the sunshine in!
+rule.ent-03.concept	rule	上透下實		Solid below, open above
+rule.ent-04.label	提點列，3 字內	鞋櫃		Shoes
+rule.ent-04.good	吉名，5 字內	鞋櫃靠側		Shoe Cabinet to the Side
+rule.ent-04.bad	rule	鞋櫃沖門與過高		Tall or Facing the Door
+rule.ent-04.bad_caption	rule	鞋櫃正沖		Shoes face the door
+rule.ent-04.good_caption	rule	鞋櫃靠側		Shoes to the side
+rule.ent-04.tip	rule	鞋櫃靠側不沖門，高度也要量一量。		Set the shoe cabinet to one side and check its height.
+rule.ent-04.bad_omen	rule	不穩		Unsteady
+rule.ent-04.good_omen	rule	安穩		Steady
+rule.ent-04.subtitle	rule	玄關擺設・鞋櫃的位置與高度		Where the shoe cabinet goes and how tall it can be
+rule.ent-04.where	rule	鞋櫃擺在大門正前方，|或是櫃頂高過屋高的三分之一。		The shoe cabinet sits right in front of the front door.|Or it's taller than a third of the room.
+rule.ent-04.why	rule	門口是納氣的地方。傳統把屋高分三段，|鞋櫃宜留在最下方的「地」位。		Tradition says qi enters here and room height has thirds.|Keep the cabinet in the bottom third, the earth zone.
+rule.ent-04.how	rule	沿著兩側門框看，櫃子能往哪裡挪？|把屋高分成三等份，櫃頂落在哪一段？		Look along both door jambs. Which way could it move?|Divide the room height in thirds. Where does the top land?
+rule.ent-04.master	rule	鞋櫃也想當門神？請它靠邊站！		The shoe cabinet wants to guard the door? Shoo it aside!
+rule.ent-04.concept	rule	玄關納氣		Welcoming qi at the entry
+rule.ent-05.label	提點列，3 字內	門鏡		Mirror
+rule.ent-05.good	吉名，5 字內	避開大門		Mirror Turned Away
+rule.ent-05.bad	rule	鏡照大門		Mirror Faces Front Door
+rule.ent-05.bad_caption	rule	正照大門		Reflects front door
+rule.ent-05.good_caption	rule	避開大門		Faces away from door
+rule.ent-05.tip	rule	看看鏡子裡，會不會照見大門。		Check whether the front door shows up in the mirror.
+rule.ent-05.bad_omen	rule	耗財		Money spent
+rule.ent-05.good_omen	rule	守財		Money saved
+rule.ent-05.subtitle	rule	玄關鏡子・鏡面朝向與倒影		Where the entry mirror faces and what it reflects
+rule.ent-05.where	rule	從大門往裡看，鏡子正好朝著門口，|門一開，鏡裡就看見進屋的人。		From the front door, you can see the mirror facing you.|Open the door and it reflects whoever comes in.
+rule.ent-05.why	rule	風水把大門看作財氣進來的地方。|鏡子正對門，便有把財氣送走的說法。		Tradition says wealth comes in through the front door.|A mirror facing it is said to send wealth right back out.
+rule.ent-05.how	rule	順著鏡面中央往前看，會碰到大門嗎？|換個朝向，還能在出門前整理儀容嗎？		Look straight out from the mirror. Do you hit the door?|Can you turn it and still check your hair on the way out?
+rule.ent-05.master	rule	客人剛到，鏡子就想送客啦！		The guests just got here and the mirror's waving goodbye!
+rule.ent-05.concept	rule	鏡面與納氣		Mirrors and incoming qi
+rule.liv-01.label	提點列，3 字內	沙發		Sofa
+rule.liv-01.good	吉名，5 字內	沙發有靠		Sofa With Support
+rule.liv-01.bad	rule	沙發無靠		Sofa Without Support
+rule.liv-01.bad_caption	rule	背後留空		Gap behind sofa
+rule.liv-01.good_caption	rule	背靠實牆		Solid wall behind
+rule.liv-01.tip	rule	從頭到尾，整排椅背都要有靠。		Give the sofa support all the way across its back.
+rule.liv-01.bad_omen	rule	無靠		No support
+rule.liv-01.good_omen	rule	有靠		Solid support
+rule.liv-01.subtitle	rule	沙發擺位・椅背與實牆的關係		How the sofa backs onto a solid wall
+rule.liv-01.where	rule	沙發背後留了一條走道，|或是整排靠背中，有一段正好對著窗。		There's a walkway behind the sofa.|Or part of the sofa back lines up with a window.
+rule.liv-01.why	rule	風水把身後的依靠比作「靠山」。|背後有人來來去去，也讓人難以安心。		Tradition says support at your back is like a mountain.|People passing behind you can make it hard to settle in.
+rule.liv-01.how	rule	沿著椅背看，哪一段還空著？|挪沙發或調整窗位，哪裡靠得穩？		Look along the sofa back. Where's the gap?|Could moving the sofa or window give it solid support?
+rule.liv-01.master	rule	人要有靠山，沙發也不例外！		Everyone needs something to lean on. Even the sofa!
+rule.liv-01.concept	rule	靠山		A mountain of support
+rule.liv-02.label	提點列，3 字內	沖座		Door
+rule.liv-02.good	吉名，5 字內	座位錯開		Seats Off to the Side
+rule.liv-02.bad	rule	沙發沖門		Sofa Faces Front Door
+rule.liv-02.bad_caption	rule	大門直沖		Draft hits the sofa
+rule.liv-02.good_caption	rule	座位錯開		Seats out of line
+rule.liv-02.tip	rule	門口的風，別直往座位上吹。		Keep the draft from the front door off the seats.
+rule.liv-02.bad_omen	rule	不安		Uneasy
+rule.liv-02.good_omen	rule	安穩		Settled
+rule.liv-02.subtitle	rule	沙發擺位・大門與座位的直線關係		The line from the front door to the sofa
+rule.liv-02.where	rule	沙發正對大門，門一開，|從門口往前看就能直望座位。		The sofa faces the front door. Open it up|and you can see the seats straight ahead.
+rule.liv-02.why	rule	風水稱這種直線關係為「對沖」。|門口人來人往，休息的地方也跟著忙。		Tradition says this straight line creates a clash.|With people coming and going, it's harder to rest.
+rule.liv-02.how	rule	延伸兩側門框，哪些座位落在線內？|若沙發挪不開，怎麼讓風繞個彎？		Trace both sides of the doorway. Which seats are in line?|If the sofa has to stay, how could the draft take a turn?
+rule.liv-02.master	rule	風一進門就搶座，客人坐哪兒？		The draft's already grabbed a seat. Where do guests sit?
+rule.liv-02.concept	rule	門氣對沖		Front door clash
+rule.liv-03.label	提點列，3 字內	背鏡		Mirror
+rule.liv-03.good	吉名，5 字內	鏡面錯開		Mirror Away From Sofa
+rule.liv-03.bad	rule	沙發背鏡		Mirror Behind Sofa
+rule.liv-03.bad_caption	rule	鏡照椅背		Sofa back reflected
+rule.liv-03.good_caption	rule	鏡面錯開		Mirror clear of sofa
+rule.liv-03.tip	rule	鏡子避開椅背，坐著更自在。		Keep the mirror clear of the sofa so you can sit easy.
+rule.liv-03.bad_omen	rule	心煩		On edge
+rule.liv-03.good_omen	rule	安定		At ease
+rule.liv-03.subtitle	rule	鏡面位置・沙發正後方的牆面		The mirror on the wall right behind the sofa
+rule.liv-03.where	rule	沙發背後牆上掛著鏡子，|坐下來，後腦勺正好映在鏡裡。		A mirror hangs on the wall behind the sofa.|When you sit down, it reflects the back of your head.
+rule.liv-03.why	rule	人看不見身後，旁人卻能看見鏡中背影。|傳統認為這樣的座位難讓人安心。		Others can see your back in the mirror, but you can't.|Tradition says that makes it harder to feel at ease.
+rule.liv-03.how	rule	換個座位看看，誰的背影還會入鏡？|鏡子移到哪裡，才照不到整排椅背？		Try another seat. Whose back still shows in the mirror?|Where could the mirror go to miss the whole sofa back?
+rule.liv-03.master	rule	後腦勺又不梳頭，照什麼鏡子？		Does the back of your head need a mirror to comb its hair?
+rule.liv-03.concept	rule	鏡照後腦		Reflection behind your seat
+rule.liv-04.label	提點列，3 字內	頂燈		Light
+rule.liv-04.good	吉名，5 字內	光斑移開		Light Off the Seats
+rule.liv-04.bad	rule	沙發頂燈直射		Spotlight on the Sofa
+rule.liv-04.bad_caption	rule	強光直射		Harsh light overhead
+rule.liv-04.good_caption	rule	光斑移開		Light off the seats
+rule.liv-04.tip	rule	客廳要亮，頭頂的光要柔。		Keep the living room bright and the light overhead soft.
+rule.liv-04.bad_omen	rule	焦躁		Restless
+rule.liv-04.good_omen	rule	放鬆		Relaxed
+rule.liv-04.subtitle	rule	客廳照明・頂燈的光落在哪裡		Where the overhead light lands in the living room
+rule.liv-04.where	rule	沙發正上方裝了射燈或筒燈，|光斑正落在坐著的人的頭頂。		A spotlight or downlight hangs right above the sofa.|Its bright spot lands on someone's head as they sit.
+rule.liv-04.why	rule	休息區講究安定。強光集中在頭頂，|容易讓人覺得刺眼，坐著也難放鬆。		A sitting area should feel restful. A beam from above|can be glaring and make it hard to relax.
+rule.liv-04.how	rule	看看光斑，哪個座位被照得最亮？|若沙發不動，能改變燈光的方向嗎？		Look at the bright spot. Which seat gets the most light?|If the sofa stays, can you aim the light somewhere else?
+rule.liv-04.master	rule	才坐下歇腳，怎麼像上台獨唱？		I sat down for a rest. Who booked me to sing a solo?
+rule.liv-04.concept	rule	頂燈直射		Direct overhead light
+rule.liv-05.label	提點列，3 字內	山水		Height
+rule.liv-05.good	吉名，5 字內	高低相襯		High and Low in Balance
+rule.liv-05.bad	rule	有水無山		Water Without a Mountain
+rule.liv-05.bad_caption	rule	兩邊都低		Low on both sides
+rule.liv-05.good_caption	rule	高低相襯		High meets low
+rule.liv-05.tip	rule	風水裡，高為山，低為水。		Tradition says high is mountain and low is water.
+rule.liv-05.bad_omen	rule	失衡		Imbalance
+rule.liv-05.good_omen	rule	平衡		Balance
+rule.liv-05.subtitle	rule	高低搭配・沙發與對面的電視櫃		Balancing the height of the sofa and the TV stand
+rule.liv-05.where	rule	沙發很矮，對面的電視櫃也很矮，|再往上望，整面牆都是空的。		The sofa sits low. So does the TV stand opposite it.|Look up and the whole wall is bare.
+rule.liv-05.why	rule	風水以高處為山、低處為水。|兩邊都低，就少了象徵依靠的「山」。		Tradition says high is mountain and low is water.|When both sides sit low, there's no mountain for support.
+rule.liv-05.how	rule	從沙發望向對面，哪裡能添點高度？|保留低櫃的話，櫃子上方還能怎麼用？		Look across from the sofa. Where could you add height?|If the stand stays low, what could go above it?
+rule.liv-05.master	rule	滿屋都是水，山跑哪兒去啦？		Water everywhere. Where did you put the mountain?
+rule.liv-05.concept	rule	高為山，低為水		High is mountain, low is water
+rule.liv-06.label	提點列，3 字內	茶几		Table
+rule.liv-06.good	吉名，5 字內	主客相宜		Table in Proportion
+rule.liv-06.bad	rule	茶几喧賓奪主		Oversized Coffee Table
+rule.liv-06.bad_caption	rule	茶几搶位		Table crowds sofa
+rule.liv-06.good_caption	rule	主客相宜		Room around table
+rule.liv-06.tip	rule	沙發為主，茶几為賓。		Let the sofa play host and the coffee table be its guest.
+rule.liv-06.bad_omen	rule	失序		Crowded
+rule.liv-06.good_omen	rule	有序		In order
+rule.liv-06.subtitle	rule	主客之分・茶几大小、高度與間距		Coffee table size, height and room to move
+rule.liv-06.where	rule	茶几又高又大，幾乎貼住沙發，|坐下伸不開腿，起身也不好走動。		The coffee table is tall and bulky and hugs the sofa.|You can barely stretch your legs or get up and walk.
+rule.liv-06.why	rule	風水把沙發比作主山，茶几比作賓水。|山宜高，水宜低，主客才分得清。		Tradition says the sofa is mountain and the table water.|Keep the host high and the guest low to tell them apart.
+rule.liv-06.how	rule	坐下比一比，桌面和坐墊誰比較高？|試著起身走兩步，哪裡還能騰出空間？		Sit down. Is the tabletop higher than the seat cushion?|Now get up and take two steps. Where could you make room?
+rule.liv-06.master	rule	請茶几來作客，怎麼讓它當家啦！		We invited the table as a guest. Who put it in charge?
+rule.liv-06.concept	rule	主山賓水		Mountain hosts, water visits
+rule.liv-07.label	提點列，3 字內	靜財		Wealth
+rule.liv-07.good	吉名，5 字內	財位清靜		Quiet Wealth Corner
+rule.liv-07.bad	rule	電視置於財位		TV in the Wealth Corner
+rule.liv-07.bad_caption	rule	聲光擾財		TV disturbs corner
+rule.liv-07.good_caption	rule	財位清靜		Quiet wealth corner
+rule.liv-07.tip	rule	電視有聲有光，財位喜靜。		Keep the bright, noisy TV out of the quiet wealth corner.
+rule.liv-07.bad_omen	rule	擾財		Wealth disturbed
+rule.liv-07.good_omen	rule	旺財		Wealth thrives
+rule.liv-07.subtitle	rule	財位布置・電視聲光的影響範圍		How far the TV's sound and light reach
+rule.liv-07.where	rule	客廳的電視和電視櫃占了財位，|一開機，聲音和閃動的畫面都集中在這裡。		The TV and its stand take up the wealth corner.|Turn it on and sound and flickering light fill the spot.
+rule.liv-07.why	rule	民俗把財位當作財氣停留的角落。|這裡取靜，電視的聲光卻讓它一直在動。		Tradition says wealth likes to settle in this corner.|It's meant to be still. A TV keeps it buzzing.
+rule.liv-07.how	rule	找出財位，看看電視占了哪一部分？|換個位置，怎麼兼顧觀賞和角落的清靜？		Find the wealth corner. How much of it does the TV take up?|Where could you still see the TV and keep the corner quiet?
+rule.liv-07.master	rule	財神想歇會兒，別催他追劇啦！		The god of wealth needs a nap. Stop queuing up episodes!
+rule.liv-07.concept	rule	財位宜靜		A quiet wealth corner
+rule.liv-08.label	提點列，3 字內	尖角		Corners
+rule.liv-08.good	吉名，5 字內	牆面平順		Smooth Wall
+rule.liv-08.bad	rule	背景牆尖角		Sharp Corner Aimed at Sofa
+rule.liv-08.bad_caption	rule	尖角正沖		Corner aimed at seat
+rule.liv-08.good_caption	rule	牆面平順		Smooth wall
+rule.liv-08.tip	rule	牆面平順，座位避開尖角。		Keep walls smooth and seats clear of sharp corners.
+rule.liv-08.bad_omen	rule	緊張		Tense
+rule.liv-08.good_omen	rule	放鬆		Relaxed
+rule.liv-08.subtitle	rule	牆角朝向・電視背景牆與座位		Where the corners of the TV wall point
+rule.liv-08.where	rule	電視背景牆做了突出的三角造型，|或有一處屋角，尖端正指向沙發。		A triangle juts out from the wall behind the TV.|Or a sharp corner of the room points at the sofa.
+rule.liv-08.why	rule	風水把尖端直指座位稱為沖射。|看電視時一直面對尖角，也容易覺得緊繃。		Tradition says a point aimed at a seat creates a clash.|Staring at a sharp corner can put you on edge, too.
+rule.liv-08.how	rule	順著尖角往前看，會碰到誰的座位？|固定的屋角不能動，還能調整什麼？		Follow the point. Whose seat does it aim at?|If the corner can't move, what else could you adjust?
+rule.liv-08.master	rule	一家人看戲，別讓牆角搶戲！		We're here to watch the show. The wall can stop auditioning!
+rule.liv-08.concept	rule	尖角沖射		Sharp corner clash
+rule.bed-01.label	提點列，3 字內	房門		Door
+rule.bed-01.good	吉名，5 字內	床位避沖		Bed Clear of the Door
+rule.bed-01.bad	rule	床沖房門		Bed in the Doorway Line
+rule.bed-01.bad_caption	rule	房門沖床		Door in line with bed
+rule.bed-01.good_caption	rule	床位錯開		Bed out of line
+rule.bed-01.tip	rule	沿著門框往裡看，別漏了床角。		Look past both door jambs. Check the corners of the bed.
+rule.bed-01.bad_omen	rule	難眠		Restless sleep
+rule.bed-01.good_omen	rule	安眠		Sound sleep
+rule.bed-01.subtitle	rule	臥室床位・房門正前方的視線		What you can see straight through the bedroom door
+rule.bed-01.where	rule	沿著房門兩側的門框往前看，|床的一角還在門口正前方。		Look into the room along both sides of the doorway.|One corner of the bed is still right in front of it.
+rule.bed-01.why	rule	門口是進出的地方，床鋪講究安靜。|少了遮蔽，人躺下也容易惦記門外的動靜。		Doors are busy places and beds are for quiet.|With no cover, you may listen for every sound outside.
+rule.bed-01.how	rule	床或房門挪到哪裡，兩邊能錯開？|如果不挪床，怎麼遮住視線又留路？		Could you move the bed or door to break the line?|If the bed stays, how could you screen it and leave a path?
+rule.bed-01.master	rule	睡前數羊，別讓門外的人幫忙數！		Count sheep yourself. The folks outside needn't count along!
+rule.bed-01.concept	rule	房門直沖		Bedroom door clash
+rule.bed-02.label	提點列，3 字內	床頭		Headboard
+rule.bed-02.good	吉名，5 字內	床頭有靠		Headboard With Support
+rule.bed-02.bad	rule	床頭懸空或靠窗		Unsupported Headboard
+rule.bed-02.bad_caption	rule	床頭懸空		Gap behind headboard
+rule.bed-02.good_caption	rule	背靠實牆		Solid wall behind
+rule.bed-02.tip	rule	床頭靠實牆，窗台別當床。		Give the headboard a solid wall. A window won't do.
+rule.bed-02.bad_omen	rule	緊張		Uneasy
+rule.bed-02.good_omen	rule	踏實		Secure
+rule.bed-02.subtitle	rule	床頭擺位・枕頭後方有沒有靠		What supports the headboard behind your pillow
+rule.bed-02.where	rule	床頭與牆壁之間留了一道空隙，|或有一部分床頭靠著窗戶、門洞。		There's a gap between the headboard and the wall.|Or part of it backs onto a window or doorway.
+rule.bed-02.why	rule	傳統把床頭後方的實牆視為靠山。|窗戶是風進出的地方，和實牆的作用不同。		Tradition says a solid wall is a mountain at your back.|A window lets in wind and gives you less shelter.
+rule.bed-02.how	rule	沿著床頭看，哪一段還沒有靠？|轉動床鋪或挪動窗戶，哪邊能靠穩？		Look along the headboard. Where is it missing support?|Could you turn the bed or move the window to fix it?
+rule.bed-02.master	rule	枕頭再厚，也補不了牆上的洞！		Even a plump pillow can't plug a hole in the wall!
+rule.bed-02.concept	rule	床頭有靠		Solid headboard support
+rule.bed-03.label	提點列，3 字內	背廚		Shared
+rule.bed-03.good	吉名，5 字內	避開廚衛		Away From Kitchen or Bath
+rule.bed-03.bad	rule	床頭背廚衛		Headboard on Shared Wall
+rule.bed-03.bad_caption	rule	背靠廚房		Kitchen behind bed
+rule.bed-03.good_caption	rule	避開廚衛		Quiet room behind
+rule.bed-03.tip	rule	看完床頭這面牆，再看牆的另一邊。		Check the headboard wall, then check what's behind it.
+rule.bed-03.bad_omen	rule	恍惚		Foggy
+rule.bed-03.good_omen	rule	清明		Clearheaded
+rule.bed-03.subtitle	rule	相鄰空間・床頭一牆之隔是什麼		Which room shares the wall behind the headboard
+rule.bed-03.where	rule	床頭已經貼著實牆，|牆的另一面卻正好是廚房或廁所。		The headboard rests against a solid wall.|The kitchen or bathroom is right on the other side.
+rule.bed-03.why	rule	民俗以廚房為火燥之地、廁所為濕地。|兩處都和臥室追求的安靜舒適有別。		Tradition says kitchens are hot and bathrooms are damp.|A bedroom calls for quiet and comfort.
+rule.bed-03.how	rule	從枕頭往後看，隔壁是哪個房間？|若把床轉個方向，床頭又會靠著哪裡？		Look past the pillow. What's the room next door?|If you turn the bed, what will the headboard rest against?
+rule.bed-03.master	rule	枕頭只管做夢，別讓它顧爐火！		Pillows are for dreaming. Leave the cooking to the stove!
+rule.bed-03.concept	rule	床頭共牆		Wall shared by the headboard
+rule.bed-04.label	提點列，3 字內	床鏡		Mirror
+rule.bed-04.good	吉名，5 字內	鏡面側放		Mirror Turned Aside
+rule.bed-04.bad	rule	床對鏡子		Mirror Faces Bed
+rule.bed-04.bad_caption	rule	鏡子照床		Bed in the mirror
+rule.bed-04.good_caption	rule	鏡面錯開		Mirror misses bed
+rule.bed-04.tip	rule	沿鏡面正前方看，床角也別入鏡。		Look straight out from the mirror. Check every bed corner.
+rule.bed-04.bad_omen	rule	驚神		Startled
+rule.bed-04.good_omen	rule	安神		At ease
+rule.bed-04.subtitle	rule	鏡面朝向・從鏡子看向睡眠區		What the mirror reflects in the sleeping area
+rule.bed-04.where	rule	鏡子朝向床鋪，人在床上翻個身，|鏡子裡的身影也跟著動。		The mirror faces the bed. When you roll over,|someone in the mirror rolls over too.
+rule.bed-04.why	rule	半夢半醒時突然看見人影，容易受驚。|民俗便把鏡子照床和睡不安穩聯想在一起。		A moving figure can give you a fright when half asleep.|Tradition says a mirror facing the bed disturbs sleep.
+rule.bed-04.how	rule	從鏡面直直往前看，照到床哪裡？|不能移鏡時，怎麼遮住這段視線？		Look straight out from the mirror. What part of the bed shows?|If the mirror stays, how could you block that view?
+rule.bed-04.master	rule	半夜那位不速之客，原來是自己！		That midnight intruder? It was you all along!
+rule.bed-04.concept	rule	鏡照睡床		Bed reflected in a mirror
+rule.bed-05.label	提點列，3 字內	橫樑		Beam
+rule.bed-05.good	吉名，5 字內	樑下留白		Clear Space Over the Bed
+rule.bed-05.bad	rule	橫樑壓頂		Beam Over the Bed
+rule.bed-05.bad_caption	rule	橫樑壓床		Beam crosses bed
+rule.bed-05.good_caption	rule	避開橫樑		Bed clear of beam
+rule.bed-05.tip	rule	順著樑往下看，床尾也別漏掉。		Look straight down from the beam. Check the foot, too.
+rule.bed-05.bad_omen	rule	壓迫		Pressed in
+rule.bed-05.good_omen	rule	舒暢		At ease
+rule.bed-05.subtitle	rule	上方空間・橫樑正下方的床位		Where the bed sits under a ceiling beam
+rule.bed-05.where	rule	抬頭看天花板，一道橫樑越過床鋪，|樑下可能是枕頭，也可能是床尾。		Look up. A beam crosses the ceiling above the bed.|It might be over your pillow or over your feet.
+rule.bed-05.why	rule	風水講究臥處上方開闊。|躺下時頭頂多一道凸起，容易有壓迫感。		Tradition says to keep space open above where you sleep.|A beam jutting out overhead can feel oppressive.
+rule.bed-05.how	rule	想像樑的影子落在地上，會碰到床哪裡？|調整床位後，還有哪些角落在樑下？		Picture the beam's shadow. Where does it fall on the bed?|After moving the bed, are any corners still under it?
+rule.bed-05.master	rule	睡覺蓋被子就好，不用再蓋根樑！		A blanket's all you need. Leave the beam off the bed!
+rule.bed-05.concept	rule	橫樑壓床		Beam pressing down on a bed
+rule.bed-06.label	提點列，3 字內	暗鏡		Screen
+rule.bed-06.good	吉名，5 字內	螢幕錯開		Screen Turned Aside
+rule.bed-06.bad	rule	電視暗鏡沖床		Dark Screen Faces Bed
+rule.bed-06.bad_caption	rule	螢幕照床		Bed reflected in TV
+rule.bed-06.good_caption	rule	螢幕錯開		Screen misses bed
+rule.bed-06.tip	rule	關掉電視，再看看螢幕裡有什麼。		Turn off the TV and see what shows up on the screen.
+rule.bed-06.bad_omen	rule	失和		Discord
+rule.bed-06.good_omen	rule	和睦		Harmony
+rule.bed-06.subtitle	rule	臥室電視・關機後的螢幕反光		What the bedroom TV reflects when it's off
+rule.bed-06.where	rule	電視關了，黑色的螢幕朝著床，|從枕頭到床尾，仍能在螢幕裡看見倒影。		The TV is off and its dark screen faces the bed.|The reflection can stretch from pillow to foot.
+rule.bed-06.why	rule	風水把映出人影的黑螢幕稱為暗鏡。|暗鏡照床，有伴侶失和的寓意。		Tradition says a reflecting screen acts as a dark mirror.|Facing the bed, it's said to bring couples discord.
+rule.bed-06.how	rule	把螢幕當作一面鏡子，能轉向哪裡？|如果電視不能挪，關機後怎麼遮住反光？		Treat the TV as a mirror. Which way could you turn it?|If it has to stay, how could you cover it when it's off?
+rule.bed-06.master	rule	電視都關了，怎麼還在播你睡覺？		The TV's off. Why's it still showing you asleep?
+rule.bed-06.concept	rule	暗鏡		Dark screen acting as a mirror
+rule.bed-07.label	提點列，3 字內	廁門		Bath door
+rule.bed-07.good	吉名，5 字內	廁門錯開		Bathroom Door Offset
+rule.bed-07.bad	rule	床沖廁所門		Bathroom Door Faces Bed
+rule.bed-07.bad_caption	rule	廁門沖床		Door points at bed
+rule.bed-07.good_caption	rule	廁門錯開		Door misses bed
+rule.bed-07.tip	rule	床前看一遍，床頭兩側也要看。		Check the foot of the bed and both sides of the headboard.
+rule.bed-07.bad_omen	rule	欠安		Unwell
+rule.bed-07.good_omen	rule	安康		Well
+rule.bed-07.subtitle	rule	套房擺位・廁所門與床鋪的關係		How the bathroom door lines up with the bed
+rule.bed-07.where	rule	套房裡的廁所門一開，|正前方就是床前或床頭的側邊。		Open the door to the adjoining bathroom.|It faces the foot of the bed or the side of the headboard.
+rule.bed-07.why	rule	民俗認為廁所的濕氣會沿門口直沖床鋪。|睡眠區講究乾爽，因而忌諱兩者相對。		Tradition says damp air rushes to the bed from the door.|Keep the sleeping area dry by offsetting the two.
+rule.bed-07.how	rule	沿廁所門框看出去，哪一段床還在眼前？|若不搬床，怎麼把兩處隔開又保留走道？		Look out along the bathroom door jambs. Where's the bed?|With the bed in place, can you screen it and keep a path?
+rule.bed-07.master	rule	廁所再近，也別跟枕頭打照面！		Even an en suite can give your pillow a little privacy!
+rule.bed-07.concept	rule	廁門沖床		Bathroom door clash
+rule.bed-08a.label	提點列，3 字內	鏡子		Mirror
+rule.bed-08a.good	吉名，5 字內	鏡面側開		Mirror Angled Aside
+rule.bed-08a.bad	rule	梳妝鏡對門或床		Mirror Faces Door or Bed
+rule.bed-08a.bad_caption	rule	鏡面沖門		Mirror faces door
+rule.bed-08a.good_caption	rule	鏡面錯開		Mirror turned aside
+rule.bed-08a.tip	rule	梳妝先看鏡，鏡裡少見門和床。		Check the dressing mirror for doors and the bed.
+rule.bed-08a.bad_omen	rule	漏財		Money drains
+rule.bed-08a.good_omen	rule	聚財		Money stays
+rule.bed-08a.subtitle	rule	梳妝鏡正前方的視線		What you see straight ahead in the dressing mirror
+rule.bed-08a.where	rule	坐到梳妝台前，抬眼一看，|鏡裡照到了床、房門或廁所門。		Sit at the dressing table and look up.|The mirror shows the bed, bedroom door or bathroom door.
+rule.bed-08a.why	rule	傳統把梳妝台當作收存私房錢的地方。|鏡子直迎門口，便有財氣外露的寓意。		Tradition says the dressing table holds private savings.|A mirror facing a door is said to put wealth on display.
+rule.bed-08a.how	rule	從鏡面正前方看，哪些物件會入鏡？|換個方向，能同時避開門和床嗎？		Look straight out from the mirror. What gets reflected?|Can you turn it to miss both the doors and the bed?
+rule.bed-08a.master	rule	鏡子忙著照門，誰來照你的眉毛？		Who's checking your eyebrows if the mirror's on door duty?
+rule.bed-08a.concept	rule	梳妝鏡朝向		Dressing mirror direction
+rule.bed-08b.label	提點列，3 字內	妝台		Dresser
+rule.bed-08b.good	吉名，5 字內	上方淨空		Clear Space Overhead
+rule.bed-08b.bad	rule	梳妝台位置		Crowded Dressing Table
+rule.bed-08b.bad_caption	rule	桌在樑下		Table under beam
+rule.bed-08b.good_caption	rule	上方淨空		Clear space overhead
+rule.bed-08b.tip	rule	梳妝看四周，也抬頭看一看。		Check around the dressing table, then look up.
+rule.bed-08b.bad_omen	rule	不安		Uneasy
+rule.bed-08b.good_omen	rule	安穩		Settled
+rule.bed-08b.subtitle	rule	梳妝台周圍與上方		Space around and above the dressing table
+rule.bed-08b.where	rule	梳妝台緊挨著廁所門，|或是桌面上方有窗、橫樑或冷氣機。		The dressing table sits right by the bathroom door.|Or there's a window, beam or AC unit above it.
+rule.bed-08b.why	rule	梳妝講究安穩。門邊有人進出，|上方有風或重物，也容易讓人分心。		People passing through can interrupt you as you get ready.|Drafts and heavy objects overhead can put you on edge.
+rule.bed-08b.how	rule	桌邊哪裡不會被開門的人打擾？|抬頭看看，哪個位置上方也空著？		Where could you sit clear of the opening door?|Look up. Which spot is clear overhead too?
+rule.bed-08b.master	rule	畫眉要手穩，座位也得選穩！		Steady brows take a steady hand. Pick a quiet seat!
+rule.bed-08b.concept	rule	桌邊與桌頂		Space around a dressing table
+rule.bed-09a.label	提點列，3 字內	櫃前		Closet
+rule.bed-09a.good	吉名，5 字內	整潔通風		Tidy and Airy
+rule.bed-09a.bad	rule	衣櫃收納與通風		Cluttered Closet
+rule.bed-09a.bad_caption	rule	衣物堆滿		Clothes piled up
+rule.bed-09a.good_caption	rule	整潔通風		Tidy with airflow
+rule.bed-09a.tip	rule	衣物要收好，通風也要顧到。		Put the clothes away and leave room for air to move.
+rule.bed-09a.bad_omen	rule	鬱悶		Stifled
+rule.bed-09a.good_omen	rule	舒心		Comfortable
+rule.bed-09a.subtitle	rule	衣帽間的收納與通風		Storage and airflow in the dressing area
+rule.bed-09a.where	rule	衣櫃塞得滿滿的，門口也堆著東西，|衣帽間裡幾乎沒有空氣流動的餘地。		The wardrobe is stuffed and things pile up by the door.|There's hardly any room for air to move.
+rule.bed-09a.why	rule	風水講究氣能流通。衣物密密疊在一起，|濕氣散不出去，角落就容易悶住。		Tradition says qi should keep moving. Pack clothes tight|and damp air gets trapped in stuffy corners.
+rule.bed-09a.how	rule	想像打開櫃門，哪裡最難拿取衣物？|先騰出哪一塊，空氣才有路可走？		Open the wardrobe in your mind. What's hardest to reach?|What could you clear first to give the air a path?
+rule.bed-09a.master	rule	衣櫃也要喘口氣，別塞到打嗝！		Give the wardrobe a breath before it starts to hiccup!
+rule.bed-09a.concept	rule	收納與通風		Storage and airflow
+rule.bed-09b.label	提點列，3 字內	龍虎		Sides
+rule.bed-09b.good	吉名，5 字內	左高右低		High Left, Low Right
+rule.bed-09b.bad	rule	衣櫃與龍虎位置		Tall Wardrobe on Right
+rule.bed-09b.bad_caption	rule	右側受壓		Crowded on the right
+rule.bed-09b.good_caption	rule	左高右低		High left, low right
+rule.bed-09b.tip	rule	坐在床頭看床尾，左青龍右白虎。		Face the foot. Azure Dragon left, White Tiger right.
+rule.bed-09b.bad_omen	rule	失衡		Imbalance
+rule.bed-09b.good_omen	rule	平衡		Balance
+rule.bed-09b.subtitle	rule	衣櫃與床的左右關係		Which side of the bed the wardrobe sits on
+rule.bed-09b.where	rule	坐在床頭面向床尾，高衣櫃緊貼右側，|櫃角還朝著枕頭。		Sit at the headboard and face the foot. A tall wardrobe|hugs the right side, with a corner aimed at your pillow.
+rule.bed-09b.why	rule	民俗稱床左為青龍，右為白虎。|講究龍高虎低，右邊過高就顯得壓迫。		Tradition says Azure Dragon left and White Tiger right.|Keep the dragon high. A tall tiger can feel oppressive.
+rule.bed-09b.how	rule	先分清床的左右，高櫃在哪一側？|沿著櫃角看，尖端會指向床頭嗎？		Find the bed's left and right. Which side is taller?|Follow the sharp corner. Does it point at the headboard?
+rule.bed-09b.master	rule	先坐好再認龍虎，別站反啦！		Sit down to find the dragon and tiger. No swapping sides!
+rule.bed-09b.concept	rule	左青龍右白虎		Dragon left, tiger right
+rule.kit-01.label	提點列，3 字內	水火		Water
+rule.kit-01.good	吉名，5 字內	水火相濟		Water and Fire in Balance
+rule.kit-01.bad	rule	水火相沖		Water and Fire Clash
+rule.kit-01.bad_caption	rule	水火相鄰		Water next to fire
+rule.kit-01.good_caption	rule	水火分隔		Water and fire apart
+rule.kit-01.tip	rule	水火各有位，相安又相宜。		Give water and fire room to get along.
+rule.kit-01.bad_omen	rule	失和		Discord
+rule.kit-01.good_omen	rule	和諧		Harmony
+rule.kit-01.subtitle	rule	五行相剋與廚具間距		The five elements and space between kitchen fixtures
+rule.kit-01.where	rule	瓦斯爐緊挨著水槽或冰箱，|兩件廚具的邊線有一段貼在一起。		The stove is right up against the sink or fridge.|Part of their edges touch.
+rule.kit-01.why	rule	五行裡爐火屬火，水槽和冰箱屬水。|水能剋火，傳統用水火交戰比喻失和。		Tradition says stove is fire and sink and fridge are water.|Water quells fire, an old image for discord.
+rule.kit-01.how	rule	繞著爐灶看一圈，哪條邊還貼著水？|換誰的位置，能讓水火各有空間？		Look around the stove. Which edge still touches water?|What could you move to give water and fire some space?
+rule.kit-01.master	rule	都是來幫忙煮飯的，別吵架呀！		You're all here to help with dinner. No squabbling!
+rule.kit-01.concept	rule	五行水火		Water and fire in five elements
+rule.kit-02.label	提點列，3 字內	廚廁		Doors
+rule.kit-02.good	吉名，5 字內	各自進出		Separate Doorways
+rule.kit-02.bad	rule	廚廁門相對		Kitchen and Bathroom Clash
+rule.kit-02.bad_caption	rule	廚廁對門		Facing doorways
+rule.kit-02.good_caption	rule	各自進出		Separate entrances
+rule.kit-02.tip	rule	廚廁分開走，兩門巧錯開。		Give the kitchen and bathroom separate, offset doors.
+rule.kit-02.bad_omen	rule	欠安		Unwell
+rule.kit-02.good_omen	rule	安康		Well
+rule.kit-02.subtitle	rule	水火相沖與廚廁出入口		Water and fire clash at the kitchen and bathroom doors
+rule.kit-02.where	rule	廚房門一開就對著廁所門，|有的格局甚至得穿過一間才能進另一間。		The kitchen door opens straight onto the bathroom door.|Some layouts even make you go through one to reach the other.
+rule.kit-02.why	rule	民俗把廚房比作火，廁所比作水。|料理與如廁共用門口，也容易互相干擾。		Tradition says kitchen is fire and bathroom is water.|Cooking and bathroom traffic get in the way of each other.
+rule.kit-02.how	rule	兩扇門開在哪裡，才不會正對？|兩邊能各自進出，不必借道嗎？		Where could the doors go so they miss each other?|Can you get to each room without cutting through the other?
+rule.kit-02.master	rule	廚師上菜，別讓人借道啦！		Chef coming through! This is no shortcut to the bathroom!
+rule.kit-02.concept	rule	廚廁門向		Kitchen and bathroom doors
+rule.kit-03a.label	提點列，3 字內	灶靠		Stove
+rule.kit-03a.good	吉名，5 字內	爐灶靠實牆		Stove Against a Solid Wall
+rule.kit-03a.bad	rule	瓦斯爐無靠		Unsupported Stove
+rule.kit-03a.bad_caption	rule	爐背留空		Gap behind stove
+rule.kit-03a.good_caption	rule	爐背靠實		Solid wall behind
+rule.kit-03a.tip	rule	看爐背也看牆後，兩邊都要顧。		Check behind the stove and the other side of the wall.
+rule.kit-03a.bad_omen	rule	漏財		Money drains
+rule.kit-03a.good_omen	rule	守財		Money stays
+rule.kit-03a.subtitle	rule	爐背的支撐與鄰牆		Support behind the stove and what's across the wall
+rule.kit-03a.where	rule	瓦斯爐背後留空或開了窗，|爐背有一段找不到可以緊靠的牆。		There's a gap or window behind the stove.|Part of the back has no wall to sit against.
+rule.kit-03a.why	rule	風水把爐灶看作家中食祿的根本。|背後有風穿過，便有財氣難留的寓意。		Tradition says the stove keeps the household fed.|With a draft behind it, wealth is said to slip away.
+rule.kit-03a.how	rule	哪面牆能讓整排爐背都靠穩？|牆後可有馬桶、淋浴間或浴缸？		Which solid wall fits the whole back of the stove?|Is there a toilet, shower or bathtub behind that wall?
+rule.kit-03a.master	rule	掌勺的有靠山，爐子也想要！		The cook could use backup. So could the stove!
+rule.kit-03a.concept	rule	灶背有靠		Solid support behind stove
+rule.kit-03b.label	提點列，3 字內	西曬		West Sun
+rule.kit-03b.good	吉名，5 字內	避開西曬		Out of the Western Sun
+rule.kit-03b.bad	rule	爐灶西曬		Stove in the Western Sun
+rule.kit-03b.bad_caption	rule	西曬直射		Sun hits the stove
+rule.kit-03b.good_caption	rule	避開西曬		Out of direct sun
+rule.kit-03b.tip	rule	午後看看光，別讓斜陽直照灶。		Check the afternoon light. Keep it off the stove.
+rule.kit-03b.bad_omen	rule	漏財		Money drains
+rule.kit-03b.good_omen	rule	守財		Money stays
+rule.kit-03b.subtitle	rule	西窗與爐灶的相對位置		How a west-facing window lights the stove
+rule.kit-03b.where	rule	傍晚準備晚餐時，西邊的陽光|剛好從窗戶斜照到爐灶上。		You're getting dinner ready as the western sun|slants in through the window and lands on the stove.
+rule.kit-03b.why	rule	爐灶象徵食祿，屬火，西方屬金。|民俗講火剋金，忌斜陽直曬爐灶。		Tradition says the stove is fire and the west is metal.|Fire melts metal, so keep the setting sun off the stove.
+rule.kit-03b.how	rule	沿著午後的光線看，哪裡最亮？|若窗戶不能動，爐灶還能往哪邊挪？		Follow the afternoon sun. Where is it brightest?|If the window stays, where else could the stove go?
+rule.kit-03b.master	rule	晚餐要加菜，不必加一顆太陽！		Add a side dish to dinner. We're full up on suns!
+rule.kit-03b.concept	rule	斜陽直射		Direct light from the west
+rule.kit-04.label	提點列，3 字內	灶頂		Beam
+rule.kit-04.good	吉名，5 字內	灶上開闊		Clear Above the Stove
+rule.kit-04.bad	rule	橫樑壓頂		Weight Over the Stove
+rule.kit-04.bad_caption	rule	橫樑壓灶		Beam over stove
+rule.kit-04.good_caption	rule	灶上開闊		Clear over stove
+rule.kit-04.tip	rule	灶上抬頭看，分清吊櫃和煙機。		Look up. A range hood and a cabinet do different jobs.
+rule.kit-04.bad_omen	rule	壓迫		Pressed in
+rule.kit-04.good_omen	rule	舒暢		At ease
+rule.kit-04.subtitle	rule	橫樑和吊櫃下的爐灶		Beams and hanging cabinets over the stove
+rule.kit-04.where	rule	抬頭看看，瓦斯爐上方有一道凸樑，|或有一座吊櫃懸在鍋子上頭。		Look up. A beam sticks out right above the stove.|Or a hanging cabinet looms over the pots.
+rule.kit-04.why	rule	爐灶象徵家中食祿，傳統忌重物壓灶。|頭頂懸著一大塊櫃體，掌廚時也有壓迫感。		Tradition says a stove feeds the home and needs open space.|A bulky cabinet overhead can loom over the cook.
+rule.kit-04.how	rule	把樑和吊櫃的輪廓往下對，壓到哪裡？|若樑不能搬，還能調整哪一件？		Trace down from the beam and cabinet. What do they cover?|If the beam has to stay, what else could you move?
+rule.kit-04.master	rule	別忙著拆，抽油煙機還要上工！		Easy with the tools. The range hood still has work to do!
+rule.kit-04.concept	rule	樑櫃壓灶		Beam or cabinet over stove
+rule.kit-05.label	提點列，3 字內	灶鏡		Mirror
+rule.kit-05.good	吉名，5 字內	灶前無鏡		Stove Clear of Mirrors
+rule.kit-05.bad	rule	天門火		Fire in the Mirror
+rule.kit-05.bad_caption	rule	鏡照爐火		Flames reflected
+rule.kit-05.good_caption	rule	灶前無鏡		No flames reflected
+rule.kit-05.tip	rule	爐火留在灶上，鏡子另找地方。		Keep the fire on the stove. Find the mirror another spot.
+rule.kit-05.bad_omen	rule	招災		Calamity
+rule.kit-05.good_omen	rule	平安		Peace
+rule.kit-05.subtitle	rule	廚房鏡面與爐火		Kitchen mirrors and reflected stove flames
+rule.kit-05.where	rule	廚房裡掛了一面鏡子，|爐火和鍋裡的食物都能在鏡中看見。		A mirror hangs in the kitchen.|It reflects the flames and the food in the pots.
+rule.kit-05.why	rule	鏡裡多出一團火，民俗稱為「天門火」。|傳統以火象加倍，寓意火氣過盛。		Tradition calls the second flame 'heaven's gate fire'.|Doubling the image of fire is said to make it excessive.
+rule.kit-05.how	rule	從鏡面看過去，哪裡映著爐火？|轉個方向或換面牆，還看得見嗎？		Look out from the mirror. Where do the flames show up?|If you turn it or move it to another wall, do they show?
+rule.kit-05.master	rule	一鍋晚餐，怎麼點了兩把火？		One dinner, two fires. Who's been at the matches?
+rule.kit-05.concept	rule	天門火		Heaven's gate fire: doubled flame
+rule.kit-06a.label	提點列，3 字內	角灶		Corner
+rule.kit-06a.good	吉名，5 字內	爐灶錯開		Stove Clear of the Corner
+rule.kit-06a.bad	rule	尖角沖灶		Sharp Corner at Stove
+rule.kit-06a.bad_caption	rule	尖角沖灶		Corner points at stove
+rule.kit-06a.good_caption	rule	爐灶錯開		Stove out of line
+rule.kit-06a.tip	rule	順著牆角看，別讓尖端指向灶。		Follow the sharp corner. Keep its point off the stove.
+rule.kit-06a.bad_omen	rule	傷身		Harm
+rule.kit-06a.good_omen	rule	平安		Safety
+rule.kit-06a.subtitle	rule	廚房尖角的指向		Where sharp corners point in the kitchen
+rule.kit-06a.where	rule	廚房一處牆角向外突出，|順著尖端看去，正好指向瓦斯爐。		A sharp corner juts out from a kitchen wall.|Follow the point and it aims right at the stove.
+rule.kit-06a.why	rule	傳統把尖端直指物件看作沖射。|灶是全家備飯的地方，因而格外講究。		Tradition says a sharp point aimed at something clashes.|Take extra care with the stove that feeds the family.
+rule.kit-06a.how	rule	把牆角的方向往前延伸，先碰到什麼？|換個位置，能讓爐灶離開這條線嗎？		Trace the line from the sharp corner. What does it hit?|Where could the stove go to get out of that line?
+rule.kit-06a.master	rule	今天切菜，牆角就別來插手啦！		We're chopping vegetables. The wall can keep out of it!
+rule.kit-06a.concept	rule	尖角沖灶		Sharp corner clash at the stove
+rule.kit-06b.label	提點列，3 字內	刀具		Knives
+rule.kit-06b.good	吉名，5 字內	刀具收妥		Knives Put Away
+rule.kit-06b.bad	rule	刀具外露		Exposed Knives
+rule.kit-06b.bad_caption	rule	刀鋒外露		Blades showing
+rule.kit-06b.good_caption	rule	刀具收妥		Knives put away
+rule.kit-06b.tip	rule	用完刀歸位，檯面留給下一餐。		Put the knives away. Save the counter for the next meal.
+rule.kit-06b.bad_omen	rule	傷身		Harm
+rule.kit-06b.good_omen	rule	平安		Safety
+rule.kit-06b.subtitle	rule	料理後的刀具收納		Where the knives go when you're done cooking
+rule.kit-06b.where	rule	料理結束，刀具仍掛在牆上，|或插在檯面的刀架上，刀身露在外頭。		After cooking, knives still hang on the wall|or sit in a rack on the counter with their blades showing.
+rule.kit-06b.why	rule	傳統把外露的刀鋒看成銳氣。|刀刃一眼可見，備料時也讓人心裡不安。		Tradition says exposed blades give off sharp qi.|Seeing all those blades can put you on edge while cooking.
+rule.kit-06b.how	rule	站在門口看，哪些刀鋒還露在外面？|哪個地方能收得好，又方便下回取用？		Stand at the door. Which blades are still showing?|Where can you tuck them away and still reach them easily?
+rule.kit-06b.master	rule	刀工好不好，不靠掛滿一面牆！		Good knife skills don't need a wall full of trophies!
+rule.kit-06b.concept	rule	刀具收納		Knife storage
+rule.kit-07.label	提點列，3 字內	座向		Controls
+rule.kit-07.good	吉名，5 字內	灶宅同向		Stove Faces With the Home
+rule.kit-07.bad	rule	背宅反向		Stove Faces Opposite Way
+rule.kit-07.bad_caption	rule	朝向相反		Opposite directions
+rule.kit-07.good_caption	rule	避開反向		Directions in step
+rule.kit-07.tip	rule	認清開關面，再比對住宅朝向。		Find the stove controls and compare with the home's facing.
+rule.kit-07.bad_omen	rule	不順		Mishaps
+rule.kit-07.good_omen	rule	順遂		Smooth sailing
+rule.kit-07.subtitle	rule	住宅朝向與爐灶開關		Which way the house and the stove controls face
+rule.kit-07.where	rule	房子朝北，瓦斯爐的開關卻朝南。|兩個方向剛好相反。		The house faces north, but the stove controls face south.|They point in opposite directions.
+rule.kit-07.why	rule	風水看灶向，認的是開關那一面。|灶向與宅向相反，有家運不順的寓意。		Tradition says the controls tell you which way a stove faces.|Facing opposite the house is said to bring bad luck.
+rule.kit-07.how	rule	先找出住宅朝向，再找爐灶開關。|轉一轉爐子，兩個方向還相反嗎？		Find the way the house faces, then find the controls.|Turn the stove. Do they still point in opposite directions?
+rule.kit-07.master	rule	看灶向找開關，別盯著鍋把看！		Looking for the stove's direction? Try the knobs, apprentice!
+rule.kit-07.concept	rule	背宅反向		Stove faces opposite the home
+rule.kit-08.label	提點列，3 字內	廚位		Kitchen
+rule.kit-08.good	吉名，5 字內	廚避中央		Kitchen Away From Center
+rule.kit-08.bad	rule	廚房居中或正南		Kitchen at Center or South
+rule.kit-08.bad_caption	rule	廚在屋心		Kitchen at the center
+rule.kit-08.good_caption	rule	廚避中央		Center kept clear
+rule.kit-08.tip	rule	先找屋心和南方，再考慮廚房。		Find the center and due south before placing the kitchen.
+rule.kit-08.bad_omen	rule	失和		Discord
+rule.kit-08.good_omen	rule	和睦		Harmony
+rule.kit-08.subtitle	rule	全屋方位與廚房位置		Where the kitchen sits in the house as a whole
+rule.kit-08.where	rule	從整間屋子的平面圖看，|廚房占了住宅正中央，或落在正南方。		Look at the floor plan of the whole home.|The kitchen takes up the center or sits due south.
+rule.kit-08.why	rule	民俗講究屋心安定，忌爐火擾動。|南方和廚房都屬火，又有火過旺之意。		Tradition says stove fire disturbs the home's center.|South and kitchen are both fire, so that's too much heat.
+rule.kit-08.how	rule	先找出屋心和正南方，廚房在哪裡？|避開這兩處，哪裡備餐也方便？		Find the center and due south. Where's the kitchen?|Where else could you put it and still cook comfortably?
+rule.kit-08.master	rule	火候交給廚師，別勞煩整間屋子！		Leave the heat to the cook. The whole house needn't simmer!
+rule.kit-08.concept	rule	廚房方位		Kitchen placement by direction
+rule.kit-09.label	提點列，3 字內	廚色		Colors
+rule.kit-09.good	吉名，5 字內	淺色為主		Light Kitchen Colors
+rule.kit-09.bad	rule	廚房配色忌紅黑		Red or Black Kitchen
+rule.kit-09.bad_caption	rule	紅黑為主		Mostly red or black
+rule.kit-09.good_caption	rule	淺色為主		Mostly light colors
+rule.kit-09.tip	rule	先看整體配色，再看爐具外觀。		Check the overall colors, then look at the appliances.
+rule.kit-09.bad_omen	rule	暴躁		Short temper
+rule.kit-09.good_omen	rule	平和		Even temper
+rule.kit-09.subtitle	rule	廚房的主色與五行		Main kitchen colors and the five elements
+rule.kit-09.where	rule	走進廚房，整排櫥櫃和爐具|都用上大面積的鮮紅或黑色。		Step into the kitchen. A whole row of cupboards|and appliances is bright red or black.
+rule.kit-09.why	rule	傳統配色以紅為火、黑為水。|紅有添火之意，黑又與灶火相剋。		Tradition says red is fire and black is water.|Red feeds the fire. Black clashes with the stove flame.
+rule.kit-09.how	rule	退到門口，哪一種顏色最搶眼？|想讓色調柔和些，會先換哪一片？		Step back to the door. Which color grabs your eye?|Which surface would you change first for a softer look?
+rule.kit-09.master	rule	紅燒留給鍋裡，櫃子就免啦！		Keep the red braise in the pot. Leave the cupboards out of it!
+rule.kit-09.concept	rule	廚房五色		Five-element kitchen colors
+rule.din-01.label	提點列，3 字內	桌樑		Beam
+rule.din-01.good	吉名，5 字內	桌椅避樑		Dining Set Clear of Beam
+rule.din-01.bad	rule	橫樑壓頂		Beam Over the Dining Set
+rule.din-01.bad_caption	rule	樑壓桌椅		Seats under beam
+rule.din-01.good_caption	rule	桌椅避樑		Set clear of beam
+rule.din-01.tip	rule	桌邊坐的人，也別漏看了。		Remember to check the people sitting at the table, too.
+rule.din-01.bad_omen	rule	不安		Uneasy
+rule.din-01.good_omen	rule	安穩		Settled
+rule.din-01.subtitle	rule	橫樑投影與用餐範圍		Where the beam hangs over the dining area
+rule.din-01.where	rule	桌心已經離開橫樑，|靠牆那排座位卻還在樑下。		The middle of the table is clear of the beam.|The seats along the wall are still right under it.
+rule.din-01.why	rule	一家人圍桌吃飯，講求安穩。|頭頂橫著一道樑，坐久了難免有壓迫感。		A family meal should feel comfortable.|A beam looming overhead can feel oppressive after a while.
+rule.din-01.how	rule	想像橫樑在地面投下一條影子，|餐桌往哪邊挪，才能讓整組桌椅都避開？		Picture the beam casting a shadow on the floor.|Where could the whole dining set go to miss it?
+rule.din-01.master	rule	加菜可以，頭上那根大樑就免啦！		Seconds, anyone? Hold the big beam overhead!
+rule.din-01.concept	rule	橫樑壓頂		Beam pressing down from above
+rule.din-02.label	提點列，3 字內	桌廁		Bath door
+rule.din-02.good	吉名，5 字內	視線錯開		Bathroom Out of View
+rule.din-02.bad	rule	餐桌對廁所門		Table Faces Bathroom Door
+rule.din-02.bad_caption	rule	廁門對桌		Bathroom in view
+rule.din-02.good_caption	rule	視線錯開		Bathroom out of view
+rule.din-02.tip	rule	坐下來看看，廁所門在眼前嗎？		Sit down. Is the bathroom door in front of you?
+rule.din-02.bad_omen	rule	煩躁		Irritated
+rule.din-02.good_omen	rule	愉悅		Cheerful
+rule.din-02.subtitle	rule	廁所門與餐桌的視線		The view between the dining table and the bathroom door
+rule.din-02.where	rule	端著碗一抬頭，正對敞開的廁所門，|中間連一點遮擋都沒有。		You look up from your bowl and the bathroom is wide open.|There's nothing in between to block the view.
+rule.din-02.why	rule	民俗重視飲食潔淨，忌穢氣直入。|用餐時聞到異味，也容易壞了胃口。		Tradition says to keep unclean air away from food.|A bad smell over dinner can spoil your appetite, too.
+rule.din-02.how	rule	從廁所門往外看，哪些座位看得見？|餐桌不挪，怎麼隔開兩邊的視線？		Look out from the bathroom. Which seats can you see?|If the table stays, how can you block that view?
+rule.din-02.master	rule	這頓飯，只想聞到菜香！		I'd like to smell dinner and leave it at that!
+rule.din-02.concept	rule	廁門沖桌		Bathroom door clash at the table
+rule.din-03.label	提點列，3 字內	對窗		Windows
+rule.din-03.good	吉名，5 字內	窗位錯開		Offset Windows
+rule.din-03.bad	rule	餐廳窗戶對沖		Facing Dining Room Windows
+rule.din-03.bad_caption	rule	兩窗對穿		Windows face off
+rule.din-03.good_caption	rule	窗位錯開		Windows offset
+rule.din-03.tip	rule	留住通風，也讓風轉個彎。		Keep the fresh air coming and give it a turn to take.
+rule.din-03.bad_omen	rule	散氣		Qi disperses
+rule.din-03.good_omen	rule	聚氣		Qi gathers
+rule.din-03.subtitle	rule	兩扇窗之間的氣流		Airflow between the two dining room windows
+rule.din-03.where	rule	餐桌兩側各有一扇窗，|兩扇窗的開口恰好面對面。		There's a window on each side of the dining table.|The two openings face each other exactly.
+rule.din-03.why	rule	風從一扇窗進，立刻從另一扇出去。|民俗認為氣來得快、去得快，就難聚氣。		Air rushes in one window and straight out the other.|Tradition says qi can't gather when it goes by that fast.
+rule.din-03.how	rule	把一邊的窗沿往對牆延伸，|還碰得到另一扇窗嗎？怎麼讓風繞個彎？		Trace the edges of one window across to the opposite wall.|Do they hit the other window? How can you turn the draft?
+rule.din-03.master	rule	飯要細嚼慢嚥，風也別急著走！		Chew slowly. The breeze can take its time, too!
+rule.din-03.concept	rule	對窗散氣		Facing windows scatter qi
+rule.din-04.label	提點列，3 字內	神餐		Altar
+rule.din-04.good	吉名，5 字內	分區錯開		Separate Dining and Altar
+rule.din-04.bad	rule	餐桌正對神桌		Table Faces Altar Table
+rule.din-04.bad_caption	rule	兩桌相對		Tables face each other
+rule.din-04.good_caption	rule	分區錯開		Tables are offset
+rule.din-04.tip	rule	留點距離，也留一分敬意。		Give the altar table a little space and a little respect.
+rule.din-04.bad_omen	rule	不敬		Disrespect
+rule.din-04.good_omen	rule	恭敬		Respect
+rule.din-04.subtitle	rule	神桌朝向與用餐區		Where the altar table faces in the dining area
+rule.din-04.where	rule	神桌緊挨著餐桌，|吃飯的人還正對著神位。		The altar table sits right up against the dining table.|People eating look directly at the place set for the gods.
+rule.din-04.why	rule	祭祀講究莊重清靜。家人圍桌談笑，|飯菜葷素各異，傳統上講究兩處有別。		Tradition says worship calls for quiet and solemnity.|Family chatter and dishes with or without meat belong apart.
+rule.din-04.how	rule	沿著神桌正面看，先看到哪個座位？|怎麼留出距離，也讓兩桌錯開？		Look straight out from the altar table. Which seat is first?|Can you leave space and turn the tables away from each other?
+rule.din-04.master	rule	神明有供桌，咱們也各自入座吧！		The gods have their table. Let's take our own seats!
+rule.din-04.concept	rule	敬神有別		Separate spaces for worship
+rule.din-05a.label	提點列，3 字內	角桌		Corner
+rule.din-05a.good	吉名，5 字內	避開角尖		Seats Clear of the Corner
+rule.din-05a.bad	rule	尖角沖桌		Sharp Corner at the Table
+rule.din-05a.bad_caption	rule	尖角對座		Corner points at seat
+rule.din-05a.good_caption	rule	避開角尖		Seats out of line
+rule.din-05a.tip	rule	順著角尖看，別只量桌邊。		Follow the sharp corner all the way to the seats.
+rule.din-05a.bad_omen	rule	緊張		Tense
+rule.din-05a.good_omen	rule	放鬆		Relaxed
+rule.din-05a.subtitle	rule	牆柱尖角與用餐區		Where a sharp wall or pillar corner points at dinner
+rule.din-05a.where	rule	牆柱突出一個角，|角尖剛好朝向用餐的位置。		A pillar sticks out at the wall.|Its sharp corner points straight at a dining seat.
+rule.din-05a.why	rule	餐桌取一家團圓之意，講究圓融。|民俗將尖角看作迎面而來的銳氣。		A family table is a place for togetherness.|Tradition says a sharp corner sends sharp qi your way.
+rule.din-05a.how	rule	沿柱角往外比一比，指向哪張椅子？|桌椅怎麼挪，才能避開這道線？		Trace out from the pillar's corner. Which chair is in line?|How could you move the table and chairs clear of that line?
+rule.din-05a.master	rule	菜要有滋味，牆角別來插嘴！		Dinner has enough spice. The wall can hold its tongue!
+rule.din-05a.concept	rule	尖角沖射		Sharp corner clash
+rule.din-05b.label	提點列，3 字內	吊燈		Pendant
+rule.din-05b.good	吉名，5 字內	圓罩造型		Round Pendant Shades
+rule.din-05b.bad	rule	餐桌燭形吊燈		Candle-Shaped Pendants
+rule.din-05b.bad_caption	rule	白燭造型		White candle shapes
+rule.din-05b.good_caption	rule	圓罩造型		Round shades
+rule.din-05b.tip	rule	挑餐燈，除了亮度也看造型。		When you pick a table light, check the shape too.
+rule.din-05b.bad_omen	rule	哀傷		Grief
+rule.din-05b.good_omen	rule	喜悅		Joy
+rule.din-05b.subtitle	rule	餐桌上方的吊燈造型		The shape of the lights over the dining table
+rule.din-05b.where	rule	餐桌上方垂著一排吊燈，|一盞盞白色燈管看起來像蠟燭。		A row of pendant lights hangs over the dining table.|Each white tube looks like a candle.
+rule.din-05b.why	rule	在傳統習俗裡，白燭讓人想到喪事，|與家人相聚用餐的喜氣不相襯。		Tradition says white candles call funerals to mind.|They feel out of place at a cheerful family meal.
+rule.din-05b.how	rule	先想想燈亮起來像什麼。|同樣的光線，還能換成哪種造型？		Picture the lights switched on. What do they look like?|What other shape would give you the same light?
+rule.din-05b.master	rule	燈光要有氣氛，別挑錯了場合！		A little atmosphere is lovely. Pick the right occasion!
+rule.din-05b.concept	rule	燭形寓意		White candles recall funerals
+rule.stu-01.label	提點列，3 字內	椅背		Chair
+rule.stu-01.good	吉名，5 字內	坐實朝空		Seat Backed by a Wall
+rule.stu-01.bad	rule	書桌背門		Desk With Back to Door
+rule.stu-01.bad_caption	rule	背對房門		Back to the door
+rule.stu-01.good_caption	rule	避開背門		Back clear of door
+rule.stu-01.tip	rule	看椅背的方向，才知道人背對哪裡。		Check the chair back to see what you'll be facing away from.
+rule.stu-01.bad_omen	rule	不安		Uneasy
+rule.stu-01.good_omen	rule	安心		At ease
+rule.stu-01.subtitle	rule	座位朝向・椅背與門口		How the chair back lines up with the door
+rule.stu-01.where	rule	坐到桌前，門口就在椅背後方。|有人推門進來，得回頭才看得見。		Sit at the desk and the door is behind your chair.|If someone enters, you have to turn to see them.
+rule.stu-01.why	rule	座後講究安定。背後有人進出，|總想回頭瞧一眼，做事也容易分心。		It's easier to settle with a quiet spot behind you.|People coming and going make you want to look around.
+rule.stu-01.how	rule	桌椅一起轉，哪扇門還在背後？|方向不變，怎麼隔開門口的動靜？		Turn the desk and chair. Is a door still behind you?|If the chair stays, how can you screen off the bustle?
+rule.stu-01.master	rule	別看一頁書，就回一次頭呀！		One page, one look over your shoulder? Settle in, apprentice!
+rule.stu-01.concept	rule	座後有靠		Support behind a seat
+rule.stu-02.label	提點列，3 字內	桌門		Door
+rule.stu-02.good	吉名，5 字內	避開門線		Desk Clear of the Door
+rule.stu-02.bad	rule	書桌沖門		Desk Faces the Door
+rule.stu-02.bad_caption	rule	正對房門		Faces the door
+rule.stu-02.good_caption	rule	避開門線		Desk out of line
+rule.stu-02.tip	rule	從房門往內看，找出直沖的位置。		Look in from the door. See what lies straight ahead.
+rule.stu-02.bad_omen	rule	分神		Distracted
+rule.stu-02.good_omen	rule	專注		Focused
+rule.stu-02.subtitle	rule	房門與書桌正面		The line from the study door to the front of the desk
+rule.stu-02.where	rule	書桌正面對著房門，|一抬眼就看見門外有人經過。		The desk faces the study door.|Look up and you'll see who's passing outside.
+rule.stu-02.why	rule	房門是人和氣進出的地方。|動靜迎面而來，心思容易跟著跑。		People come and go through the door, and so does air.|When all that bustle faces you, your mind can wander.
+rule.stu-02.how	rule	想像門口有一束光直直照進來，|桌面往哪裡挪，能讓光從旁邊經過？		Imagine a beam of light coming straight in the door.|Where could the desk go so the light passes by its side?
+rule.stu-02.master	rule	眼睛看書，別忙著替大家點名！		Eyes on the book. You're excused from taking attendance!
+rule.stu-02.concept	rule	書桌沖門		Study door clash
+rule.stu-03.label	提點列，3 字內	望空		Window
+rule.stu-03.good	吉名，5 字內	側面採光		Light From the Side
+rule.stu-03.bad	rule	書桌望空		Desk Faces the Window
+rule.stu-03.bad_caption	rule	正面望窗		Faces the window
+rule.stu-03.good_caption	rule	側面採光		Light from the side
+rule.stu-03.tip	rule	讓窗光照到書，視線留在桌上。		Let the window light your book. Keep your eyes on the desk.
+rule.stu-03.bad_omen	rule	分心		Distracted
+rule.stu-03.good_omen	rule	靜心		Focused
+rule.stu-03.subtitle	rule	書桌朝向與窗戶		Which way the desk faces by a window
+rule.stu-03.where	rule	窗戶就在書桌正前方，|讀書時一抬頭，窗外風景盡收眼底。		The window is right in front of the desk.|Look up from your book and you can see the whole view.
+rule.stu-03.why	rule	民俗把這種朝向叫作「望空」。|窗外稍有動靜，視線就容易離開書本。		Tradition calls this setup 'looking into empty space'.|Any movement outside can draw your eyes off the page.
+rule.stu-03.how	rule	想保留窗邊的亮光，又少看點熱鬧，|能讓光從哪一側照進來？		How could you keep the light and see less of the bustle?|Which side could the light come from?
+rule.stu-03.master	rule	風景留到下課，現在先看這一頁！		The view can wait till class is over. Back to the page!
+rule.stu-03.concept	rule	望空		Looking into empty space
+rule.stu-04.label	提點列，3 字內	座後		Support
+rule.stu-04.good	吉名，5 字內	座後靠牆		Wall Behind the Seat
+rule.stu-04.bad	rule	書桌居中孤立		Isolated Desk in Center
+rule.stu-04.bad_caption	rule	四面懸空		Open on all sides
+rule.stu-04.good_caption	rule	座後靠牆		Wall behind the seat
+rule.stu-04.tip	rule	看桌子在哪裡，也看人坐在哪一邊。		Check where the desk goes and where you'll sit.
+rule.stu-04.bad_omen	rule	孤立		Isolated
+rule.stu-04.good_omen	rule	得助		Supported
+rule.stu-04.subtitle	rule	房間中央與座後靠山		The center of the study and support behind the seat
+rule.stu-04.where	rule	書桌孤零零地放在房間正中，|人一坐下，四面都是空隙。		The desk sits all alone in the center of the study.|When you sit, there's open space on every side.
+rule.stu-04.why	rule	風水把座後的依靠比作靠山。|四面空蕩，便有遇事少人相助的寓意。		Tradition says support at your back is like a mountain.|With space all around, help is said to be hard to find.
+rule.stu-04.how	rule	先選出能當靠山的牆段，|再想想坐下時，椅背能朝哪一面？		Pick a stretch of wall that could support your seat.|Now sit down in your mind. Which wall can you back onto?
+rule.stu-04.master	rule	埋頭苦讀，也得給自己找個靠山！		Study hard, apprentice. Even you need something to lean on!
+rule.stu-04.concept	rule	四方孤立無援格		Isolated on all four sides
+rule.stu-05.label	提點列，3 字內	鄰廁		Next Door
+rule.stu-05.good	吉名，5 字內	避開廚衛		Away From Kitchen or Bath
+rule.stu-05.bad	rule	書桌緊鄰廚衛		Desk by Kitchen or Bath
+rule.stu-05.bad_caption	rule	背靠廁牆		Bathroom behind desk
+rule.stu-05.good_caption	rule	避開廚衛		Away from both rooms
+rule.stu-05.tip	rule	隔牆是哪一間，也要瞧一眼。		Take a peek at what's on the other side of the wall.
+rule.stu-05.bad_omen	rule	昏沉		Foggy
+rule.stu-05.good_omen	rule	清明		Clearheaded
+rule.stu-05.subtitle	rule	讀書位置與相鄰空間		How the study space sits next to other rooms
+rule.stu-05.where	rule	座椅背後那面牆，另一邊就是廁所。|從書桌往前看，還正對廚房。		The bathroom is just across the wall behind your seat.|Ahead of your desk, you're looking straight at the kitchen.
+rule.stu-05.why	rule	民俗認為讀書的地方宜清靜。|廚房的燥熱、廁所的濕氣，都與此相悖。		Tradition says a place for study should be quiet and calm.|Kitchen heat and bathroom damp make it hard to settle.
+rule.stu-05.how	rule	椅背後隔著牆，另一側是哪一間？|換個方向，眼前和身後都清靜嗎？		What room is on the other side of the wall behind you?|If you turn the desk, is it quiet in front and behind?
+rule.stu-05.master	rule	翻書之前，先翻翻隔壁的平面圖！		Before you open that book, open the floor plan next door!
+rule.stu-05.concept	rule	文昌喜靜		The god of learning likes quiet
+rule.stu-06.label	提點列，3 字內	桌椅		Beam
+rule.stu-06.good	吉名，5 字內	桌椅避樑		Desk and Chair Clear
+rule.stu-06.bad	rule	橫樑壓頂		Beam Over the Desk
+rule.stu-06.bad_caption	rule	樑壓書桌		Desk under beam
+rule.stu-06.good_caption	rule	桌椅避樑		Desk and chair clear
+rule.stu-06.tip	rule	樑影底下，桌和椅都要看。		Check the desk and chair against the beam's shadow.
+rule.stu-06.bad_omen	rule	受阻		Held back
+rule.stu-06.good_omen	rule	順遂		Smooth progress
+rule.stu-06.subtitle	rule	橫樑投影與讀書位置		Where the beam hangs over the study area
+rule.stu-06.where	rule	書桌橫跨樑下，往旁邊挪了半張桌，|坐下時頭頂仍然是樑。		The desk was under the beam, so you moved it halfway out.|Sit down and the beam is still over your head.
+rule.stu-06.why	rule	樑從頭頂橫過，讓人覺得受壓。|在書房裡，民俗把它比作學業受阻。		A beam across the ceiling can feel oppressive.|Tradition says a beam over a desk can hold back learning.
+rule.stu-06.how	rule	沿著樑的兩邊往地面看，|桌子和座位一起移，哪裡放得下？		Trace both edges of the beam down to the floor.|Where could the desk and chair fit together?
+rule.stu-06.master	rule	功課已經夠重，別再加一根樑！		Homework's heavy enough without piling on a beam!
+rule.stu-06.concept	rule	橫樑壓頂		Beam pressing down from above
+rule.dec-01.label	提點列，3 字內	水靠		Fish Tank
+rule.dec-01.good	吉名，5 字內	背有實靠		Solid Wall Behind the Sofa
+rule.dec-01.bad	rule	水淋頭		Water Overhead
+rule.dec-01.bad_caption	rule	背靠魚缸		Fish tank behind sofa
+rule.dec-01.good_caption	rule	背有實靠		Solid wall behind
+rule.dec-01.tip	rule	把看魚的位置和靠背分開想。		Give the sofa a solid back and find a spot to watch fish.
+rule.dec-01.bad_omen	rule	動盪		Unsteady
+rule.dec-01.good_omen	rule	安穩		Steady
+rule.dec-01.subtitle	rule	沙發靠背與魚缸		Where the fish tank sits behind the sofa
+rule.dec-01.where	rule	沙發背後緊挨著魚缸，|人坐下來，身後就是流動的水。		The fish tank sits right behind the sofa.|Sit down and there's moving water at your back.
+rule.dec-01.why	rule	風水講究靠山穩固。水性流動，|用來當靠山，便有「水淋頭」的說法。		Tradition says the support behind you should be steady.|Water moves, so it feels like water pouring over your head.
+rule.dec-01.how	rule	沿著沙發靠背看，背後有整段實牆嗎？|換個角度，哪裡還看得到魚？		Look along the sofa back. Is there a solid wall behind it?|From what other angle could you still see the fish?
+rule.dec-01.master	rule	魚兒愛游動，靠山可得站得穩！		Let the fish swim. Your mountain needs to stand still!
+rule.dec-01.concept	rule	水淋頭		Water pouring over your head
+rule.dec-02.label	提點列，3 字內	魚灶		Fish Tank
+rule.dec-02.good	吉名，5 字內	水火錯開		Water and Fire Offset
+rule.dec-02.bad	rule	水火相沖		Water and Fire Clash
+rule.dec-02.bad_caption	rule	魚缸對灶		Tank faces stove
+rule.dec-02.good_caption	rule	水火錯開		Water and fire offset
+rule.dec-02.tip	rule	隔了房間，也要看看中間通不通。		Even across rooms, check the line between tank and stove.
+rule.dec-02.bad_omen	rule	傷身		Harm
+rule.dec-02.good_omen	rule	安康		Well
+rule.dec-02.subtitle	rule	魚缸與爐灶・隔著門洞的視線		The line from the fish tank to the stove through a doorway
+rule.dec-02.where	rule	魚缸擺在客廳，瓦斯爐在廚房，|隔著開口，兩者仍在同一直線上。		The fish tank is in the living room, the stove in the kitchen.|Across the doorway, the two still line up.
+rule.dec-02.why	rule	魚缸盛水，爐灶生火。五行講水火相剋，|即使分處兩間房，仍忌彼此直沖。		Tradition says the tank's water clashes with the stove's fire.|Even in different rooms, keep them from facing each other.
+rule.dec-02.how	rule	沿著爐前一直看，會望見魚缸嗎？|如果爐子不動，哪邊還能賞魚？		Look straight out from the stove. Can you see the fish tank?|If the stove stays, where else can you watch the fish?
+rule.dec-02.master	rule	別讓魚兒天天盯著爐火猜晚餐！		Don't make the fish watch the stove and guess what's for dinner!
+rule.dec-02.concept	rule	水火相沖		Water and fire clash
+rule.dec-03.label	提點列，3 字內	神位		Altar
+rule.dec-03.good	吉名，5 字內	上下錯開		Altar Clear of the Tank
+rule.dec-03.bad	rule	正神下水		Water Below the Altar
+rule.dec-03.bad_caption	rule	神位下有水		Water under altar
+rule.dec-03.good_caption	rule	上下錯開		Altar clear of tank
+rule.dec-03.tip	rule	先看上下，再看兩者占的地方。		Check what's underneath, then compare the two footprints.
+rule.dec-03.bad_omen	rule	破財		Money lost
+rule.dec-03.good_omen	rule	旺財		Wealth thrives
+rule.dec-03.subtitle	rule	神桌與魚缸的上下關係		How the altar table sits above the fish tank
+rule.dec-03.where	rule	從上方看，神桌和魚缸看似只占一處。|細看才發現，魚缸就在神位下方。		From above, the altar table and fish tank share one spot.|Look closer. The tank sits right under the place of worship.
+rule.dec-03.why	rule	民俗忌把財神安在水上，|稱為「正神下水」，有財隨水去的寓意。		Tradition says to keep the god of wealth off the water.|Put water under the altar and wealth is said to drift away.
+rule.dec-03.how	rule	把神桌的輪廓描到地上，|魚缸移向哪裡，兩道輪廓才會分開？		Trace the outline of the altar table on the floor.|Where could the fish tank go so the outlines don't overlap?
+rule.dec-03.master	rule	財神來坐鎮，可沒打算下水！		The god of wealth came to watch over us. Hold the swim lesson!
+rule.dec-03.concept	rule	正神下水		Water below the god of wealth
+rule.dec-04.label	提點列，3 字內	魚視		Tank
+rule.dec-04.good	吉名，5 字內	分牆留路		Separate Walls, Clear Path
+rule.dec-04.bad	rule	魚缸與電視並排		Fish Tank Beside TV
+rule.dec-04.bad_caption	rule	並排擋路		Tank blocks walkway
+rule.dec-04.good_caption	rule	分牆留路		Separate walls
+rule.dec-04.tip	rule	先留走道，再看兩面牆的夾角。		Clear the path first, then check the angle of the walls.
+rule.dec-04.bad_omen	rule	損財		Money lost
+rule.dec-04.good_omen	rule	納財		Wealth gathers
+rule.dec-04.subtitle	rule	魚缸與電視的位置		Where the fish tank and the TV sit
+rule.dec-04.where	rule	魚缸和電視沿著同一面牆排開，|缸角還伸進常走的通道。		The fish tank and TV sit along the same wall.|A corner of the tank sticks out into a busy path.
+rule.dec-04.why	rule	民俗用水象徵財，講究安穩。|通道常有人走動，魚缸擺在這裡容易被碰到。		Tradition says water stands for wealth and should be steady.|In a busy walkway, the fish tank is easy to bump into.
+rule.dec-04.how	rule	順著走道走一遍，哪裡會碰到缸角？|魚缸移到哪面牆，才不和電視並排？		Walk the path. Where would you bump the tank's corner?|Which wall gets the fish tank away from the TV?
+rule.dec-04.master	rule	讓魚游牠的，咱們走咱們的！		Let the fish swim their way and we'll walk ours!
+rule.dec-04.concept	rule	魚缸擺位		Fish tank placement
+rule.dec-05.label	提點列，3 字內	神桌		Altar
+rule.dec-05.good	吉名，5 字內	神桌靠牆		Altar Against a Solid Wall
+rule.dec-05.bad	rule	神桌無靠與朝向		Poor Altar Placement
+rule.dec-05.bad_caption	rule	神桌背窗		Window behind altar
+rule.dec-05.good_caption	rule	神桌靠牆		Altar against wall
+rule.dec-05.tip	rule	替神桌看靠山，也看它面向何處。		Give the altar table support and check where it faces.
+rule.dec-05.bad_omen	rule	不安		Uneasy
+rule.dec-05.good_omen	rule	平安		Peace
+rule.dec-05.subtitle	rule	神桌背後與正前方		The space behind and in front of the altar table
+rule.dec-05.where	rule	神桌背後是一扇窗，|正面又對著廚房的出入口。		There's a window behind the altar table.|The table faces the kitchen entrance, too.
+rule.dec-05.why	rule	神位寄託家人的敬意，講究安定清靜。|背後透空、眼前忙亂，都少了安穩感。		An altar is a place to show respect. It calls for quiet.|An open back and a busy view can make it feel less settled.
+rule.dec-05.how	rule	試著找一段完整的牆，再向前看，|哪個位置既有依靠，視野也清靜？		Find an unbroken stretch of wall and look straight out.|Where could the altar have support and a quiet view?
+rule.dec-05.master	rule	背後站得穩，眼前也得清靜！		Steady at the back, quiet at the front. Even gods need a rest!
+rule.dec-05.concept	rule	神位有靠		Solid support behind the altar
+rule.plt-01.label	提點列，3 字內	財位		Wealth
+rule.plt-01.good	吉名，5 字內	明財生旺		Thriving Wealth Corner
+rule.plt-01.bad	rule	財位與發財盆栽		Unsupported Money Plant
+rule.plt-01.bad_caption	rule	盆栽無靠		Plant has no support
+rule.plt-01.good_caption	rule	兩側有靠		Support on two sides
+rule.plt-01.tip	rule	幫發財盆栽找個有靠又能走近的角落。		Find the money plant a sheltered corner you can reach.
+rule.plt-01.bad_omen	rule	漏財		Money drains
+rule.plt-01.good_omen	rule	聚財		Money stays
+rule.plt-01.subtitle	rule	發財盆栽與角落		The money plant and the wealth corner
+rule.plt-01.where	rule	發財盆栽孤零零地擺在屋子中間，|四周空空的，哪一邊都沒靠著。		The money plant sits all alone in the middle of the room.|There's open space all around it, with no support.
+rule.plt-01.why	rule	民俗把枝葉茂盛比作財氣生長，|角落兩側有靠，也有聚氣的意思。		Tradition says lush leaves stand for growing wealth.|A sheltered corner is said to help qi gather.
+rule.plt-01.how	rule	進門往前看，哪個角落兩側都有靠？|獨立的發財盆栽，放哪裡不擋路？		Look in from the door. Which corner has two solid sides?|Where can the money plant stand without blocking a path?
+rule.plt-01.master	rule	財神也得走得到，才好替你澆水！		Leave the god of wealth a path so he can water the plant!
+rule.plt-01.concept	rule	財位生旺		Growing wealth in a corner
+rule.plt-02.label	提點列，3 字內	大葉		Leaves
+rule.plt-02.good	吉名，5 字內	走道留白		Clear Walkway
+rule.plt-02.bad	rule	植物過多過大		Overgrown Plants
+rule.plt-02.bad_caption	rule	枝葉擋路		Leaves block the path
+rule.plt-02.good_caption	rule	走道留白		Walkway clear
+rule.plt-02.tip	rule	量走道時，別忘了伸出來的葉子。		When you measure a walkway, count the leaves too.
+rule.plt-02.bad_omen	rule	陰沉		Gloomy
+rule.plt-02.good_omen	rule	明朗		Bright
+rule.plt-02.subtitle	rule	客廳盆栽與通行空間		Living room plants and room to walk
+rule.plt-02.where	rule	客廳裡大盆栽一盆接著一盆，|枝葉伸進走道，人得側身才能過。		Big pots line the living room one after another.|Leaves spread into the path. You have to turn sideways.
+rule.plt-02.why	rule	綠意象徵生氣，但枝葉過於密集，|光線和風都進不來，反而顯得陰沉。		Green leaves stand for life. When they grow too dense,|they block light and air and make the place feel gloomy.
+rule.plt-02.how	rule	沿著沙發走到門口，哪裡最擠？|換個位置或大小，能多留多少空間？		Walk from the sofa to the door. Where is it tightest?|Could moving or choosing a smaller plant leave more space?
+rule.plt-02.master	rule	咱們布置客廳，還沒要開森林！		We're doing up the living room. The forest can wait!
+rule.plt-02.concept	rule	生氣與通風		Plant life and airflow
+rule.plt-03.label	提點列，3 字內	迎客		Thorns
+rule.plt-03.good	吉名，5 字內	柔葉迎人		Welcoming Soft Leaves
+rule.plt-03.bad	rule	玄關忌帶刺植物		Thorny Plant at the Entry
+rule.plt-03.bad_caption	rule	尖刺迎人		Thorns greet guests
+rule.plt-03.good_caption	rule	柔葉迎人		Soft leaves welcome
+rule.plt-03.tip	rule	進門第一眼，留意葉緣的形狀。		Notice the leaf edges as soon as you walk in.
+rule.plt-03.bad_omen	rule	傷緣		Guests recoil
+rule.plt-03.good_omen	rule	結緣		Guests welcome
+rule.plt-03.subtitle	rule	玄關植物的外形		Plant shapes at the entry
+rule.plt-03.where	rule	大門一開，伸手就碰得到盆栽，|朝著來客的葉緣還長滿尖刺。		Open the front door and the plant is within arm's reach.|The leaves facing guests are covered in prickles.
+rule.plt-03.why	rule	玄關是迎客納氣的地方。|民俗把向外的尖刺比作拒人於門外。		The entry welcomes guests and, tradition says, qi too.|Tradition says outward thorns turn guests away.
+rule.plt-03.how	rule	想像朋友伸手推開門，會碰到哪裡？|希望他先看見什麼樣的枝葉？		Imagine a friend pushing open the door. What do they touch?|What kind of leaves would you like them to see first?
+rule.plt-03.master	rule	迎客要招手，可別先扎人一針！		Give your guests a wave. Skip the prickly handshake!
+rule.plt-03.concept	rule	迎賓納氣		Welcoming guests and qi
+rule.plt-04.label	提點列，3 字內	睡植		Bed Plant
+rule.plt-04.good	吉名，5 字內	柔葉清淡		Soft Leaves and Mild Scent
+rule.plt-04.bad	rule	臥室植物選擇		Spiky, Heady Plant by Bed
+rule.plt-04.bad_caption	rule	帶刺濃香		Spikes, strong scent
+rule.plt-04.good_caption	rule	柔葉清淡		Soft, lightly scented
+rule.plt-04.tip	rule	選臥室植物，也留意氣味和特性。		Check the scent and leaves when you pick a bedroom plant.
+rule.plt-04.bad_omen	rule	難眠		Restless sleep
+rule.plt-04.good_omen	rule	安眠		Sound sleep
+rule.plt-04.subtitle	rule	睡床周圍的植物特性		What to look for in plants around the bed
+rule.plt-04.where	rule	盆栽就靠在枕邊，葉尖帶刺，|躺下還能聞到很濃的花香。		A potted plant with prickly leaves sits by the pillow.|Lying down, you can smell its strong flowers.
+rule.plt-04.why	rule	臥室講究安靜舒適。尖刺讓人有戒心，|太強的氣味也可能讓人難以放鬆。		A bedroom should feel quiet and comfortable. Spikes can|put you on guard, and strong scents can keep you alert.
+rule.plt-04.how	rule	睡前翻個身，手會碰到哪些枝葉？|換盆花或挪個位置，哪樣更自在？		Roll over in your mind. Which leaves would you touch?|Would a different plant or another spot feel better?
+rule.plt-04.master	rule	要陪你入夢，先得讓你睡得著！		Your plant can join you in dreamland once you get to sleep!
+rule.plt-04.concept	rule	臥室宜靜		A quiet bedroom
+rule.plt-05.label	提點列，3 字內	灶植		Pot Plant
+rule.plt-05.good	吉名，5 字內	避開油煙		Plant Clear of Smoke
+rule.plt-05.bad	rule	盆栽緊鄰爐灶		Plant Beside the Stove
+rule.plt-05.bad_caption	rule	葉受煙燻		Smoke coats leaves
+rule.plt-05.good_caption	rule	避開油煙		Plant clear of smoke
+rule.plt-05.tip	rule	先找油煙經過的地方，再替綠葉安家。		Find where cooking fumes go before you place the plant.
+rule.plt-05.bad_omen	rule	枯敗		Wilting
+rule.plt-05.good_omen	rule	茂盛		Thriving
+rule.plt-05.subtitle	rule	灶口與植物的距離		How far the plant sits from the stove
+rule.plt-05.where	rule	盆栽緊挨著瓦斯爐，|一開火，油煙就往葉面上飄。		A potted plant sits right up against the stove.|Turn on the stove and oily fumes drift onto the leaves.
+rule.plt-05.why	rule	綠葉在風水裡象徵生機。|長期受熱沾油，枝葉就難保持茂盛。		Tradition says green leaves stand for life and growth.|Too much heat and grease make it hard for leaves to thrive.
+rule.plt-05.how	rule	從爐面想像熱氣往哪裡升，|廚房哪一角有光，又少沾油煙？		Picture hot air rising from the stove. Where does it go?|Which bright kitchen corner stays clear of most fumes?
+rule.plt-05.master	rule	這盆是要養的，可別順手清炒啦！		That plant's for growing. Hands off the stir-fry pan!
+rule.plt-05.concept	rule	灶火與生機		Stove heat and plant growth
+rule.plt-06.label	提點列，3 字內	化角		Corner
+rule.plt-06.good	吉名，5 字內	綠葉緩衝		Leaves Soften the Corner
+rule.plt-06.bad	rule	尖角與植栽		Exposed Sharp Corner
+rule.plt-06.bad_caption	rule	尖角直指		Sharp corner in line
+rule.plt-06.good_caption	rule	綠葉緩衝		Leaves soften corner
+rule.plt-06.tip	rule	先看角尖朝哪裡，再想綠意放哪裡。		Check where the sharp corner points, then place the plant.
+rule.plt-06.bad_omen	rule	尖銳		Harsh
+rule.plt-06.good_omen	rule	圓融		Softened
+rule.plt-06.subtitle	rule	尖角方向與植栽位置		Where the sharp corner points and where the plant goes
+rule.plt-06.where	rule	牆柱凸出一個尖角，正指著座位。|旁邊的綠意卻全擠在另一端。		A sharp corner sticks out from a pillar and points at a seat.|All the plants are crowded over at the other end.
+rule.plt-06.why	rule	民俗用枝葉的柔和化解尖角的銳氣，|也用植物生長的意象替冷清角落添生氣。		Tradition says soft leaves ease the clash of a sharp corner.|Plants can also bring a lonely corner to life.
+rule.plt-06.how	rule	沿牆角往座位看，哪段最顯突兀？|綠葉放在哪裡，能讓輪廓柔和些？		Look from the corner toward the seat. What looks harshest?|Where could a plant soften that outline?
+rule.plt-06.master	rule	讓牆角收收鋒芒，綠葉正好幫忙！		That corner can take the edge off with a little leafy help!
+rule.plt-06.concept	rule	木氣與尖角		Plant qi softens sharp corners
+rule.bth-01.label	提點列，3 字內	中宮		Center
+rule.bth-01.good	吉名，5 字內	衛浴靠邊		Bathroom at the Edge
+rule.bth-01.bad	rule	衛浴居中		Bathroom at the Center
+rule.bth-01.bad_caption	rule	衛浴居中		Bathroom at center
+rule.bth-01.good_caption	rule	衛浴靠邊		Bathroom at edge
+rule.bth-01.tip	rule	先找屋子的中心，再看衛浴落在哪裡。		Find the center of the home and check where the bathroom is.
+rule.bth-01.bad_omen	rule	不安		Uneasy
+rule.bth-01.good_omen	rule	安穩		Settled
+rule.bth-01.subtitle	rule	住宅中心與衛浴位置		Where the bathroom sits in relation to the home's center
+rule.bth-01.where	rule	從屋子的四邊往中間看，|衛浴正好占了全家的中心。		Look in from the four sides of the home.|The bathroom takes up the exact center of the plan.
+rule.bth-01.why	rule	風水把屋子中央叫作「中宮」，|講究清爽安定，忌諱濕氣聚在這裡。		Tradition calls the center the 'central palace'.|Keep it calm and fresh, with damp air somewhere else.
+rule.bth-01.how	rule	沿著外牆找一找，哪裡容得下衛浴？|移過去以後，門口的路還好走嗎？		Look along the outer walls. Where could the bathroom fit?|After moving it, is the path by the door easy to use?
+rule.bth-01.master	rule	家裡的正中央，留給誰當主角好呢？		Who gets the starring role at the very center of the home?
+rule.bth-01.concept	rule	中宮宜清靜		Keep the central palace clear
+rule.bth-02.label	提點列，3 字內	鬥口		Doors
+rule.bth-02.good	吉名，5 字內	門戶錯開		Offset Doors
+rule.bth-02.bad	rule	鬥口煞		Doorway Clash
+rule.bth-02.bad_caption	rule	兩門相對		Doors face each other
+rule.bth-02.good_caption	rule	門位錯開		Doors offset
+rule.bth-02.tip	rule	站在房門口，看看對面是哪扇門。		Stand in the bedroom doorway. Which door is across from it?
+rule.bth-02.bad_omen	rule	口舌		Quarrels
+rule.bth-02.good_omen	rule	和睦		Harmony
+rule.bth-02.subtitle	rule	臥室房門與衛浴門的朝向		Which way the bedroom and bathroom doors face
+rule.bth-02.where	rule	房門和衛浴門隔著走道，|兩扇門一開，彼此看得一清二楚。		The bedroom and bathroom doors face across the hall.|Open both and you can see right into the other room.
+rule.bth-02.why	rule	民俗把兩門相對比作兩張嘴爭吵。|門裡的動靜，也容易打擾對面的人。		Tradition says facing doors are like two mouths arguing.|Whatever's happening inside can bother people across the hall.
+rule.bth-02.how	rule	順著房門往外看，視線會落在哪裡？|衛浴門開在哪一段，能多留點隱私？		Look out from the bedroom door. Where does your eye land?|Where could the bathroom door go to give more privacy?
+rule.bth-02.master	rule	兩扇門面對面，誰先開口呀？		Two doors face to face. Which one will speak up first?
+rule.bth-02.concept	rule	門戶相對		Two doorways facing off
+rule.bth-03.label	提點列，3 字內	馬桶		Toilet
+rule.bth-03.good	吉名，5 字內	馬桶偏側		Toilet to One Side
+rule.bth-03.bad	rule	衛浴門正對馬桶		Door Faces the Toilet
+rule.bth-03.bad_caption	rule	開門直見		Toilet straight ahead
+rule.bth-03.good_caption	rule	馬桶偏側		Toilet to the side
+rule.bth-03.tip	rule	門一開，先看看視線落在哪裡。		Open the door and see where your eye lands first.
+rule.bth-03.bad_omen	rule	不安		Uneasy
+rule.bth-03.good_omen	rule	安心		At ease
+rule.bth-03.subtitle	rule	衛浴入口與馬桶的位置		How the toilet lines up with the bathroom door
+rule.bth-03.where	rule	推開衛浴門，從走道往裡看，|一眼就看見正前方的馬桶。		Push open the bathroom door and look in from the hall.|The toilet is the very first thing you see.
+rule.bth-03.why	rule	衛浴講究隱私。門外有人經過時，|坐在門口正前方，難免有些不自在。		A bathroom calls for privacy. When people pass outside,|sitting in plain view of the doorway can feel awkward.
+rule.bth-03.how	rule	從衛浴門外往裡看，哪一側較隱密？|換個門位或挪動馬桶，視線會怎麼變？		Look in from the hall. Which side is more private?|How would moving the door or toilet change the view?
+rule.bth-03.master	rule	客人來了，馬桶就別搶著迎賓啦！		Company's here. The toilet can sit out the welcome!
+rule.bth-03.concept	rule	衛浴隱私		Bathroom privacy
+rule.bth-04.label	提點列，3 字內	灶背		Wet Zone
+rule.bth-04.good	吉名，5 字內	濕區錯開		Wet Zone Clear of Stove
+rule.bth-04.bad	rule	濕區緊貼灶背		Wet Zone Behind Stove
+rule.bth-04.bad_caption	rule	隔牆相貼		Backs share a wall
+rule.bth-04.good_caption	rule	濕區錯開		Wet zone offset
+rule.bth-04.tip	rule	沿著爐背看，別忘了牆的另一面。		Look behind the stove, then on the other side of the wall.
+rule.bth-04.bad_omen	rule	失和		Discord
+rule.bth-04.good_omen	rule	和睦		Harmony
+rule.bth-04.subtitle	rule	爐灶與衛浴共用的隔牆		The wall shared by the stove and the bathroom
+rule.bth-04.where	rule	爐灶背後明明有一面實牆，|牆的另一面卻緊貼著淋浴間。		There's a solid wall behind the stove, all right.|The shower is up against the other side of it.
+rule.bth-04.why	rule	五行裡，爐灶屬火，衛浴屬水。|水火隔牆相貼，有家人失和的寓意。		Tradition says the stove is fire and the bathroom is water.|Sharing a wall back to back is said to bring family discord.
+rule.bth-04.how	rule	看看牆後的淋浴間、馬桶和浴缸，|挪動設備或爐灶，怎麼讓兩邊錯開？		Find the shower, toilet and bathtub across the wall.|What could you move to offset the fixtures and the stove?
+rule.bth-04.master	rule	炒菜和沖澡，別背靠背就好！		Stir-fry and showers can each have their own bit of wall!
+rule.bth-04.concept	rule	水火相剋		Water and fire clash
+rule.bth-05.label	提點列，3 字內	衛口		Bath door
+rule.bth-05.good	吉名，5 字內	門前留空		Clear Bathroom Entrance
+rule.bth-05.bad	rule	衛浴門口受阻		Blocked Bathroom Entrance
+rule.bth-05.bad_caption	rule	櫃擋門口		Cabinet blocks entry
+rule.bth-05.good_caption	rule	門前留空		Clear way in
+rule.bth-05.tip	rule	門能打開，也得讓人走得到。		Leave room to open the door and to walk up to it.
+rule.bth-05.bad_omen	rule	受阻		Blocked
+rule.bth-05.good_omen	rule	通暢		Clear
+rule.bth-05.subtitle	rule	衛浴門外的通路		The path outside the bathroom door
+rule.bth-05.where	rule	試著把鞋櫃擺在衛浴門外，|門能往裡開，人卻走不進去。		Try putting a shoe cabinet outside the bathroom door.|The door opens inward, but you can't reach it to get in.
+rule.bth-05.why	rule	門口是人進出的地方，也是氣口。|人在門外就被擋住，動線自然不順。		Both people and air come and go through a doorway.|If you're stuck outside, the path needs clearing.
+rule.bth-05.how	rule	門往裡開，哪一塊得先空出來？|再從外面走一趟，哪裡還得讓路？		The door swings in. What area do you need to clear first?|Walk up to it from outside. Where else do you need room?
+rule.bth-05.master	rule	鞋櫃，師父沒請你來堵門呀！		Shoe cabinet, I asked you to hold shoes. Let go of the door!
+rule.bth-05.concept	rule	門口動線		Clear paths through doorways
+rule.bth-06.label	提點列，3 字內	洗手台		Basin
+rule.bth-06.good	吉名，5 字內	正面留空		Clear in Front of Basin
+rule.bth-06.bad	rule	洗手台前受阻		Blocked Washbasin
+rule.bth-06.bad_caption	rule	正面貼牆		Basin faces wall
+rule.bth-06.good_caption	rule	正面留空		Standing room clear
+rule.bth-06.tip	rule	順著出水的方向看，洗手的人站哪裡？		Follow the flow from the tap. Where would you stand?
+rule.bth-06.bad_omen	rule	不便		Awkward
+rule.bth-06.good_omen	rule	便利		Convenient
+rule.bth-06.subtitle	rule	洗手台的朝向與站位		Which way the washbasin faces and where to stand
+rule.bth-06.where	rule	走進衛浴，洗手台就在眼前。|水龍頭卻朝著牆，台前沒地方站。		Walk into the bathroom and the basin is right there.|The tap faces the wall with no room to stand in front.
+rule.bth-06.why	rule	洗手要站在水盆前，才方便伸手。|隔著台背伸手，衣袖都快泡進水裡了。		Stand in front of the basin to reach the water easily.|Reach over the back and you'll give your sleeves a soak.
+rule.bth-06.how	rule	順著水龍頭出水的方向，哪裡能站人？|轉一轉或挪一挪，從門口走得到嗎？		Follow the direction of the tap. Where can you stand?|If you turn or move the basin, can you reach it easily?
+rule.bth-06.master	rule	台子轉個身，咱就不用練雜技啦！		Turn the basin around and save the acrobatics for later!
+rule.bth-06.concept	rule	設備使用空間		Space to use a fixture
+rule.ent-06.label	提點列，3 字內	衛門		Bath door
+rule.ent-06.good	吉名，5 字內	門戶錯開		Offset Entry Doors
+rule.ent-06.bad	rule	大門正對衛浴門		Front Door Faces Bathroom
+rule.ent-06.bad_caption	rule	兩門正對		Doors directly facing
+rule.ent-06.good_caption	rule	門位錯開		Doors offset
+rule.ent-06.tip	rule	沿著門框看，兩扇門有沒有對上？		Trace both sides of the doorway. Do the doors line up?
+rule.ent-06.bad_omen	rule	口舌		Quarrels
+rule.ent-06.good_omen	rule	和睦		Harmony
+rule.ent-06.subtitle	rule	大門與衛浴門的相對位置		How the front door lines up with the bathroom door
+rule.ent-06.where	rule	站在大門口，正前方就是衛浴門。|兩扇門一開，進出的人便打了照面。		Stand at the front door. The bathroom door is right ahead.|Open both and people coming and going see each other.
+rule.ent-06.why	rule	民俗把相對的門比作兩張嘴，|有爭吵的寓意，進出也少了些隱私。		Tradition says facing doors are like two mouths arguing.|People coming and going also get less privacy.
+rule.ent-06.how	rule	衛浴門移到哪裡，能和大門錯開？|若門位不動，怎麼隔開視線又留路？		Where could the bathroom door go to miss the front door?|If the doors stay, how can you block the view and keep a path?
+rule.ent-06.master	rule	打招呼這事，交給主人就好！		Leave the greetings to the host, apprentice!
+rule.ent-06.concept	rule	門戶相對		Two doorways facing off
+rule.ent-07.label	提點列，3 字內	見廁		Toilet
+rule.ent-07.good	吉名，5 字內	視線隔開		Toilet Out of View
+rule.ent-07.bad	rule	開門見廁		Toilet Visible From Entry
+rule.ent-07.bad_caption	rule	看見馬桶		Toilet in view
+rule.ent-07.good_caption	rule	視線隔開		View screened
+rule.ent-07.tip	rule	站在大門兩側看，別漏了斜角。		Look from both sides of the front door, even at an angle.
+rule.ent-07.bad_omen	rule	不安		Uneasy
+rule.ent-07.good_omen	rule	安心		At ease
+rule.ent-07.subtitle	rule	從住家大門望向馬桶		The view of the toilet from the front door
+rule.ent-07.where	rule	推開家裡的大門，從門邊斜著看，|透過衛浴門，竟能看見裡面的馬桶。		Open the front door and look in at an angle from the jamb.|You can see the toilet right through the bathroom door.
+rule.ent-07.why	rule	大門是迎客的地方，衛浴講究隱私。|客人一進屋就看見馬桶，彼此都尷尬。		The front door welcomes guests. The bathroom needs privacy.|A toilet in full view can make everyone feel awkward.
+rule.ent-07.how	rule	從大門兩側看，哪裡還看得見馬桶？|挪動馬桶或改變門位，視線會怎麼變？		Look in from both sides. Where can you still see the toilet?|How does moving the toilet or door change that view?
+rule.ent-07.master	rule	客人剛到，先請他看客廳吧！		Your guests just got here. Show them the living room first!
+rule.ent-07.concept	rule	衛浴隱私		Bathroom privacy
+rule.kit-10.label	提點列，3 字內	灶位		Stove
+rule.kit-10.good	吉名，5 字內	財庫隱密		Stove Out of View
+rule.kit-10.bad	rule	開門見灶		Stove Visible From Entry
+rule.kit-10.bad_caption	rule	入門見灶		Stove in view
+rule.kit-10.good_caption	rule	爐灶錯開		Stove out of line
+rule.kit-10.tip	rule	順著兩側門框往裡看，別漏了灶角。		Look in past both door jambs. Check the stove corners too.
+rule.kit-10.bad_omen	rule	漏財		Money drains
+rule.kit-10.good_omen	rule	守財		Money stays
+rule.kit-10.subtitle	rule	大門正前方的爐灶		The stove in the line of sight from the front door
+rule.kit-10.where	rule	站在大門口，順著門框往屋裡看，|爐灶有一角正好露了出來。		Stand at the front door and look in along the jambs.|One corner of the stove peeks out into view.
+rule.kit-10.why	rule	民俗把爐灶比作家裡的財庫。|開門就能看見灶，有財氣外露的寓意。		Tradition says the stove is the household treasury.|A stove in view is said to put your wealth on display.
+rule.kit-10.how	rule	爐灶挪到哪裡，能避開門口正前方？|若灶不動，怎麼遮得住又走得過？		Where could the stove go to stay out of the doorway line?|If the stove stays, can you block the view and keep a path?
+rule.kit-10.master	rule	財庫可別搶在主人前頭迎客呀！		The treasury can wait. Let the host greet the guests first!
+rule.kit-10.concept	rule	財庫宜藏		Keep the treasury out of sight

@@ -1,0 +1,29 @@
+{
+  "id": "lamp_round",
+  "name": "furniture.lamp_round",
+  "room": ["living", "bedroom", "kitchen", "study", "entryway", "bathroom"],
+  "cells": ["XX"],
+  "element": "fire",
+  "tall": false,
+  "layer": "overhead",
+  "edges": {
+    "front": [
+      [0, 0, "S"],
+      [1, 0, "S"]
+    ],
+    "back": [
+      [0, 0, "N"],
+      [1, 0, "N"]
+    ],
+    "left": [
+      [0, 0, "W"]
+    ],
+    "right": [
+      [1, 0, "E"]
+    ]
+  },
+  "useSide": [],
+  "tags": ["lamp"],
+  "sprite": "lamp_round",
+  "hint": "hint.lamp_round"
+}

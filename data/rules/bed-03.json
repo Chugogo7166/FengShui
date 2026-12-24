@@ -1,0 +1,35 @@
+{
+  "id": "bed-03",
+  "room": "bedroom",
+  "order": 27,
+  "check": {
+    "type": "notBacking",
+    "a": {"tag": "bed"},
+    "edge": "head",
+    "rooms": ["kitchen", "bathroom"]
+  },
+  "example": {
+    "cols": 5,
+    "rows": 5,
+    "rooms": {
+      "kitchen": [
+        [0, 0, 5, 1]
+      ],
+      "bedroom": [
+        [0, 1, 5, 4]
+      ]
+    },
+    "bad": {
+      "items": [
+        ["stove", 1, 0, 0],
+        ["bed_single", 1, 1, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["stove", 1, 0, 0],
+        ["bed_single", 0, 2, 3]
+      ]
+    }
+  }
+}

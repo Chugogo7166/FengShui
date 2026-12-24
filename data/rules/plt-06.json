@@ -1,0 +1,27 @@
+{
+  "id": "plt-06",
+  "room": "living",
+  "order": 24,
+  "check": {
+    "type": "touching",
+    "a": {"tag": "spike"},
+    "edge": "tip",
+    "b": {"tag": "leafy"}
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "bad": {
+      "items": [
+        ["corner_post", 2, 0, 0],
+        ["plant", 0, 0, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["corner_post", 2, 0, 0],
+        ["plant", 2, 1, 0]
+      ]
+    }
+  }
+}

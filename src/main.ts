@@ -52,7 +52,7 @@ if (scenario) {
 }
 applyLocale()
 let categoryId=entryRoute?entryCategory?.id??'home':'home'
-let levelId=entryLevel&&entryCategory?entryLevel:scenario==='completeCoins'?'home-005':scenario?'home-002':'home-001'
+let levelId=entryLevel&&entryCategory?entryLevel:scenario?'home-002':'home-001'
 let listPage=Number.isInteger(entryPage)?entryPage:0
 let carry:Session|undefined
 document.addEventListener('pointerdown',enableAudio,{once:true})
@@ -84,7 +84,8 @@ const router:Router=new Router(root,route=>{
     return new LevelScreen(stage,level,{
       list:()=>nav.go('levelList'),title:()=>nav.go('title'),quit:nav.quit,
       next:next?()=>nav.level(next):undefined,howto:()=>howto(stage),settings:()=>settings(stage),preview:Boolean(scenario),
-      completePreview:scenario?{pet:scenario==='completeDog'?'dog':scenario==='completeCatRight'?'catRight':'catTop',again:scenario==='completeAgain'}:undefined,
+      completePreview:scenario?{again:scenario==='completeAgain'}:undefined,
+      community:scenario==='completeCoins'?'layout-preview':undefined,
       name:englishScenario?t('layout.scenario.longName'):undefined,
       solution:practice?()=>{}:undefined,
     },prior)
@@ -109,7 +110,7 @@ if (scenario) {
   const level=router.current instanceof LevelScreen?router.current:undefined
   if (scenario==='openings'||params.has('layout-openings')) level?.previewState('openings')
   const previewDialogs: Partial<Record<typeof scenario,string>> = {
-    failed:'S04.review',complete:'S04.complete',completeCoins:'S04.complete',completeDog:'S04.complete',completeCatRight:'S04.complete',completeAgain:'S04.complete',completeLast:'S04.complete',completeEnglish:'S04.complete',
+    failed:'S04.review',complete:'S04.complete',completeCoins:'S04.complete',completeAgain:'S04.complete',completeLast:'S04.complete',completeEnglish:'S04.complete',
     notes:'S05',notePage:'S05',pause:'S06',howto:'S07',settings:'S08',credits:'S09',
   }
   const confirmationControls: Record<string,string> = {

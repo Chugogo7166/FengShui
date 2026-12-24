@@ -1,128 +1,47 @@
 {
   "id": "bed_double",
   "name": "furniture.bed_double",
-  "room": [
-    "living",
-    "bedroom",
-    "kitchen",
-    "study",
-    "entryway",
-    "bathroom"
-  ],
-  "cells": [
-    "XXX",
-    "XXX",
-    "XXX",
-    "XXX"
-  ],
+  "room": ["living", "bedroom", "kitchen", "study", "entryway", "bathroom"],
+  "cells": ["XXX", "XXX", "XXX", "XXX"],
   "element": "wood",
   "tall": false,
   "edges": {
     "front": [
-      [
-        0,
-        0,
-        "N"
-      ],
-      [
-        1,
-        0,
-        "N"
-      ],
-      [
-        2,
-        0,
-        "N"
-      ]
+      [0, 0, "N"],
+      [1, 0, "N"],
+      [2, 0, "N"]
     ],
     "back": [
-      [
-        0,
-        3,
-        "S"
-      ],
-      [
-        1,
-        3,
-        "S"
-      ],
-      [
-        2,
-        3,
-        "S"
-      ]
+      [0, 3, "S"],
+      [1, 3, "S"],
+      [2, 3, "S"]
     ],
     "left": [
-      [
-        0,
-        0,
-        "W"
-      ],
-      [
-        0,
-        1,
-        "W"
-      ],
-      [
-        0,
-        2,
-        "W"
-      ],
-      [
-        0,
-        3,
-        "W"
-      ]
+      [0, 0, "W"],
+      [0, 1, "W"],
+      [0, 2, "W"],
+      [0, 3, "W"]
     ],
     "right": [
-      [
-        2,
-        0,
-        "E"
-      ],
-      [
-        2,
-        1,
-        "E"
-      ],
-      [
-        2,
-        2,
-        "E"
-      ],
-      [
-        2,
-        3,
-        "E"
-      ]
+      [2, 0, "E"],
+      [2, 1, "E"],
+      [2, 2, "E"],
+      [2, 3, "E"]
     ],
     "head": [
-      [
-        0,
-        0,
-        "N"
-      ],
-      [
-        1,
-        0,
-        "N"
-      ],
-      [
-        2,
-        0,
-        "N"
-      ]
+      [0, 0, "N"],
+      [1, 0, "N"],
+      [2, 0, "N"]
+    ],
+    "tiger": [
+      [0, 0, "W"],
+      [0, 1, "W"],
+      [0, 2, "W"],
+      [0, 3, "W"]
     ]
   },
-  "useSide": [
-    "E",
-    "W"
-  ],
-  "tags": [
-    "bed",
-    "beam_sensitive",
-    "large"
-  ],
+  "useSide": ["E", "W"],
+  "tags": ["bed", "large"],
   "sprite": "bed_double",
   "hint": "hint.bed_double"
 }

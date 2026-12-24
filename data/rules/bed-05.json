@@ -1,0 +1,26 @@
+{
+  "id": "bed-05",
+  "room": "bedroom",
+  "order": 29,
+  "check": {
+    "type": "notUnder",
+    "a": {"tag": "bed"}
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "beams": [
+      {"x": 4, "y": 0, "w": 1, "h": 4}
+    ],
+    "bad": {
+      "items": [
+        ["bed_double", 2, 0, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["bed_double", 1, 0, 0]
+      ]
+    }
+  }
+}

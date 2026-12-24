@@ -1,0 +1,27 @@
+{
+  "id": "bed-02",
+  "room": "bedroom",
+  "order": 26,
+  "check": {
+    "type": "backAgainstWall",
+    "a": {"tag": "bed"},
+    "edge": "head"
+  },
+  "example": {
+    "cols": 5,
+    "rows": 5,
+    "windows": [
+      {"id": "w", "x": 1, "y": 0, "side": "N", "len": 2}
+    ],
+    "bad": {
+      "items": [
+        ["bed_single", 1, 0, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["bed_single", 3, 0, 0]
+      ]
+    }
+  }
+}

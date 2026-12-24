@@ -1,0 +1,32 @@
+{
+  "id": "sofa_small",
+  "name": "furniture.sofa_small",
+  "room": ["living", "bedroom", "kitchen", "study", "entryway", "bathroom"],
+  "cells": ["XXX", "XXX"],
+  "element": "wood",
+  "tall": false,
+  "edges": {
+    "front": [
+      [0, 1, "S"],
+      [1, 1, "S"],
+      [2, 1, "S"]
+    ],
+    "back": [
+      [0, 0, "N"],
+      [1, 0, "N"],
+      [2, 0, "N"]
+    ],
+    "left": [
+      [0, 0, "W"],
+      [0, 1, "W"]
+    ],
+    "right": [
+      [2, 0, "E"],
+      [2, 1, "E"]
+    ]
+  },
+  "useSide": ["S"],
+  "tags": ["sofa", "large"],
+  "sprite": "sofa_small",
+  "hint": "hint.sofa_small"
+}

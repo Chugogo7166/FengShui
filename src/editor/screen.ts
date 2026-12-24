@@ -16,7 +16,7 @@ import { layoutItem } from '../layout/runtime'
 export interface CommunityNavigation { stage:HTMLElement; go(route:Route):void; quit():void; preview?:boolean }
 export function editorBatch(stage: HTMLElement) {
   modal(stage,'editor.batch',el('div','review-scroll',Object.values(levels).map(l=>
-    el('p','',[t(l.title),' · ',t(verifyLevel(l,furniture,rules).length?'editor.batchFail':'editor.batchPass'),' · ',l.rules.map(id=>t(rules[id].bad.name)).join('、')]))))
+    el('p','',[t(l.title),' · ',t(verifyLevel(l,furniture,rules).length?'editor.batchFail':'editor.batchPass'),' · ',l.rules.map(id=>t('rule.'+id+'.bad')).join('、')]))))
 }
 let active:Draft|undefined
 export function setDraft(draft:Draft|undefined) { active=draft?structuredClone(draft):undefined }
@@ -29,7 +29,7 @@ function blank():Draft {
     id,version:1,title:'editor.untitled',drawingNo:'A-00',floor:'1F',grid:{cols:8,rows:6},north:'up',
     rooms:[{id:'living',label:'room.living',cells:[[0,0,8,6]]}],blocked:[],
     entry:{x:3,y:5,side:'S',len:1},doors:[],windows:[],beams:[],wealthSpot:'auto',
-    fixed:[],tray:[],rules:[],checkpoints:[],requireAccess:true,
+    fixed:[],tray:[],rules:[],requireAccess:true,
   }
   return {id,title:t('editor.untitled'),level,author:'',description:'',goal:'',updated:Date.now(),plays:0,subscribed:false}
 }
@@ -225,21 +225,19 @@ export function editor(nav:CommunityNavigation):Screen {
     }else{
       const result=evaluate(index,rules)
       box.append(flag('editor.access',level().requireAccess,v=>{level().requireAccess=v;changed()}))
-      for(const rule of Object.values(rules).sort((a,b)=>a.notebook.order-b.notebook.order)){
+      for(const rule of Object.values(rules).sort((a,b)=>a.order-b.order)){
         const pass=result[rule.id]?.pass
         const check=input('','checkbox');check.checked=Boolean(result[rule.id])
-        check.setAttribute('aria-label',t(rule.bad.name))
+        check.setAttribute('aria-label',t('rule.'+rule.id+'.bad'))
         check.onchange=()=>{
           if(check.checked){
             level().rules.push(rule.id)
-            level().checkpoints.push({id:rule.id,label:rule.bad.name,rules:[rule.id]})
           }else{
             level().rules=level().rules.filter(id=>id!==rule.id)
-            level().checkpoints=level().checkpoints.map(cp=>({...cp,rules:cp.rules.filter(id=>id!==rule.id)})).filter(cp=>cp.rules.length)
           }
           changed()
         }
-        box.append(el('label','editor-field',[t(rule.bad.name)+(pass===undefined?'':' · '+t(pass?'status.good':'status.bad')),check]))
+        box.append(el('label','editor-field',[t('rule.'+rule.id+'.bad')+(pass===undefined?'':' · '+t(pass?'status.good':'status.bad')),check]))
       }
     }
     const name=input(draft.title)

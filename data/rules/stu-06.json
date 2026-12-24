@@ -1,0 +1,26 @@
+{
+  "id": "stu-06",
+  "room": "study",
+  "order": 67,
+  "check": {
+    "type": "notUnder",
+    "a": {"tag": "desk"}
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "beams": [
+      {"x": 2, "y": 0, "w": 1, "h": 4}
+    ],
+    "bad": {
+      "items": [
+        ["desk", 1, 0, 2]
+      ]
+    },
+    "good": {
+      "items": [
+        ["desk", 3, 0, 2]
+      ]
+    }
+  }
+}

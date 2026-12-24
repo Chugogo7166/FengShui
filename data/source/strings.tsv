@@ -4,24 +4,6 @@ category.office	category	 辦公		Office
 category.site	category	 選址		Site
 category.soon	category	 即將開放		Coming soon
 category.title	category	 選擇委託		Choose a Commission
-checkpoint.bath_center	checkpoint	 廁所居中		Bathroom in the Center
-checkpoint.beam	checkpoint	 橫樑		Beam
-checkpoint.bed_door	checkpoint	 房門		Door
-checkpoint.bed_noise	checkpoint	 床頭靠電視牆或灶牆		Headboard Against a Noisy Wall
-checkpoint.bed_window	checkpoint	 床頭		Headboard
-checkpoint.center	checkpoint	 中宮受壓		Crowded Center
-checkpoint.desk_backdoor	checkpoint	 座向		Seat
-checkpoint.door_door	checkpoint	 門對門		Aligned Doors
-checkpoint.draft	checkpoint	 穿堂煞		Through Draft
-checkpoint.kitchen_bath	checkpoint	 廚廁同牆		Stove Shares a Bathroom Wall
-checkpoint.mirror	checkpoint	 鏡子		Mirror
-checkpoint.one_side	checkpoint	 單邊無靠		Unsupported Sides
-checkpoint.shoe_entry	checkpoint	 鞋櫃擋門或過高		Shoe Cabinet Blocks Entry
-checkpoint.sofa	checkpoint	 沙發		Sofa
-checkpoint.stove_entry	checkpoint	 灶位		Stove
-checkpoint.water_fire	checkpoint	 水火		Water & Fire
-checkpoint.wealth	checkpoint	 財位		Wealth
-checkpoint.window_block	checkpoint	 雜物堵窗		Cluttered Window
 community.author	community	 作者		Author
 community.browse	community	 探索關卡		Explore Levels
 community.create	community	 ＋ 製作關卡		＋ Create Level
@@ -122,7 +104,6 @@ furniture.bed_double	furniture	 雙人床		Double Bed
 furniture.desk	furniture	 書桌椅		Desk and Chair
 furniture.dresser	furniture	 梳妝台		Dressing Table
 furniture.fridge	furniture	 冰箱		Refrigerator
-furniture.office_screen	furniture	 辦公屏風		Office Screen
 furniture.plant	furniture	 發財盆栽		Fortune Plant
 furniture.prep	furniture	備餐檯		Prep Counter
 furniture.shoe_cabinet	furniture	 鞋櫃		Shoe Cabinet
@@ -139,15 +120,14 @@ hint.bed_double	hint	床頭靠實牆，避開橫樑		Headboard to a wall, clear 
 hint.desk	hint	 椅背別朝門。		Turn the back away from doors.
 hint.dresser	hint	 轉開鏡面，座位別背對門。		Turn the mirror and keep the chair back out of line with doors.
 hint.fridge	hint	 冰箱和爐灶不要共邊。		Keep away from the stove.
-hint.office_screen	hint	 阻隔門口視線。		Use the screen to block direct sightlines.
-hint.plant	hint	 把盆栽放到財位。		Place the plant in the wealth corner.
+hint.plant	hint，18 字內	葉片圓厚，適合放在財位。		Round thick leaves, good for the wealth corner.
 hint.prep	hint	 可用來隔開水火。		Use it to separate fire and water.
-hint.shoe_cabinet	hint	 入口留出通路。		Leave the entrance clear.
+hint.shoe_cabinet	hint，18 字內	放在門側，把入口讓出來。		Set it beside the door and keep the way in clear.
 hint.sink	hint	 別與爐灶共邊。		Keep away from the stove.
 hint.sofa	hint	 讓靠背貼實牆。		Set the entire back against a solid wall.
 hint.stove	hint	 避開大門直線，也別貼著水槽或冰箱。		Keep clear of the entry sightline and water furniture.
 hint.toilet	hint	 避開屋內中央。		Keep away from the center.
-hint.tv_stand	hint	 櫃前留空。		Leave the front clear.
+hint.tv_stand	hint，18 字內	會發光發聲，先看它對著誰。		It glows and makes noise; see who it faces.
 hint.wardrobe	hint	 高櫃可以遮擋直線視線。		A tall cabinet blocks a direct sightline.
 howto.step1	howto	從左側拖出家具卡，放到平面圖上。點一下家具再點格子也可以。		Drag a furniture card from the left onto the plan, or tap it and then a tile.
 howto.step2	howto	家具可以先放在屋外的桌面上；扔出畫面才會變回小卡。		Furniture can wait on the desk outside. Throw it off the screen to turn it back into a card.
@@ -164,18 +144,7 @@ level.drawingNo	level	 圖號		Drawing
 level.entry	level	大門		Entry
 level.fortune	level	 標示財位		Wealth Corner
 level.held	level	已拿起{name}，點格子放下。		Holding {name}. Tap a tile to put it down.
-level.home-001.title	level	 一室好風水		One Room, Good Feng Shui
-level.home-002.title	level	 廚居有序		Kitchen in Order
-level.home-003.title	level	 樑下留白		Under the Beam
-level.home-004.title	level	 玄關藏風		Sheltered Entry
-level.home-005.title	level	 明鏡安放		Mirror Placement
-level.home-006.title	level	 安床有靠		A Solid Headboard
-level.home-007.title	level	 廊道轉彎		Turning the Corner
-level.home-008.title	level	 灶前留步		Room at the Stove
-level.home-009.title	level	 客廳聚氣		A Welcoming Living Room
-level.home-010.title	level	 小宅納福		Fortune in a Small Home
 level.number	level	第{n}關		Level {n}
-level.office-001.title	level	 座向有靠		A Well Placed Seat
 level.outside	level	 屋外・不可擺放		Outdoors · No placement
 level.pick	level	 拿起		Pick up
 level.placeAt	level	 放在第 {x} 欄、第 {y} 列		Place at column {x}, row {y}
@@ -213,7 +182,6 @@ notebook.index	notebook	 目錄		Index
 notebook.master	notebook	 師父說		The master says
 notebook.move	notebook	 移動小抄		Move Note
 notebook.next	notebook	下一頁		Next
-notebook.ok	notebook	怎樣才算吉？		When is it resolved?
 notebook.omen	notebook	 民俗寓意		Folk Meaning
 notebook.pin	notebook	 貼到桌面		Pin to Desk
 notebook.prev	notebook	上一頁		Previous
@@ -268,150 +236,6 @@ room.entryway	room	 玄關		Entryway
 room.kitchen	room	 廚房		Kitchen
 room.living	room	 客餐廳		Living Room
 room.study	room	 書房		Study
-rule.bath_center.bad	rule	 廁所居中		Bathroom in the Center
-rule.bath_center.bad_omen	rule	穢氣		Foul air
-rule.bath_center.good	rule	 衛浴靠邊		Bathroom at the Edge
-rule.bath_center.good_omen	rule	清爽		Fresh
-rule.bath_center.how	rule	把馬桶移到靠外牆的位置。|離中央越遠越好。		Move the toilet to an outer wall.|The farther from the center, the better.
-rule.bath_center.master	rule	廁所靠邊站，屋子才清爽。		Keep the toilet to the side, and the air stays clean.
-rule.bath_center.ok	rule	中央那幾格沒有馬桶。|壓到一格也不行。		No toilet on the central tiles.|Not even one tile of it.
-rule.bath_center.where	rule	馬桶放在屋子正中央。|穢氣會往四面八方散開。		The toilet sits in the middle of the home.|Foul air spreads in every direction.
-rule.beam.bad	rule	 橫樑壓頂		Furniture Under a Beam
-rule.beam.bad_omen	rule	壓迫		Pressure
-rule.beam.good	rule	 樑下留白		Clear Beam
-rule.beam.good_omen	rule	自在		At ease
-rule.beam.how	rule	床、沙發、梳妝台、書桌移開。|整件都要離開斜線區。		Move beds, sofas, dressers and desks away.|The whole piece must leave the hatched strip.
-rule.beam.master	rule	樑壓在頭上，睡不安、坐不穩。		A beam overhead: poor sleep, poor sitting.
-rule.beam.ok	rule	斜線區裡沒有床和座位。|衣櫃放在樑下沒關係。		No beds or seats in the hatched strip.|A wardrobe under the beam is fine.
-rule.beam.where	rule	天花板的橫樑壓在頭上。|睡覺、久坐的地方最怕它。		A ceiling beam presses down from above.|It is worst over beds and seats.
-rule.bed_door.bad	rule	 門沖床		Bed in the Doorway’s Sight
-rule.bed_door.bad_omen	rule	驚擾		Startled
-rule.bed_door.good	rule	 床位避沖		Offset Bed
-rule.bed_door.good_omen	rule	安穩		Calm
-rule.bed_door.how	rule	把床移開門口那條直線。|或用衣櫃、冰箱整個擋住。		Move the bed off the doorway’s line.|Or block the line with a tall cabinet.
-rule.bed_door.master	rule	門一開就衝著床，氣太急。		A door aimed at the bed is far too hasty.
-rule.bed_door.ok	rule	從房門往內看，看不到床。|門有兩格寬，兩格都要看。		The bed cannot be seen from the doorway.|Check both tiles of the door’s width.
-rule.bed_door.where	rule	房門一開，直直沖到床。|氣太急，睡覺容易受驚。		The bedroom door opens straight at the bed.|The rush of energy disturbs sleep.
-rule.bed_noise.bad	rule	 床頭靠電視牆或灶牆		Headboard Against a Noisy Wall
-rule.bed_noise.bad_omen	rule	頭疼		Headaches
-rule.bed_noise.good	rule	 床頭清靜		Quiet Headboard
-rule.bed_noise.good_omen	rule	好眠		Good sleep
-rule.bed_noise.how	rule	把床頭換到另一段實牆。|或把電視、爐灶移走。		Move the headboard to another solid wall.|Or move the TV or stove.
-rule.bed_noise.master	rule	枕頭邊要靜，才睡得香。		A quiet pillow makes for sweet dreams.
-rule.bed_noise.ok	rule	床頭整排貼著實牆。|牆後沒有電視，也沒有爐灶。		The whole headboard touches solid wall.|No TV or stove right behind it.
-rule.bed_noise.where	rule	床頭那面牆，隔壁是電視或爐灶。|聲音和熱氣都往頭上來。		A TV or stove is behind the headboard’s wall.|Noise and heat go straight to your head.
-rule.bed_window.bad	rule	 床頭無靠		Unsupported Headboard
-rule.bed_window.bad_omen	rule	淺眠		Light sleep
-rule.bed_window.good	rule	 床頭有靠		Supported Headboard
-rule.bed_window.good_omen	rule	安睡		Sound sleep
-rule.bed_window.how	rule	把床頭推到實牆邊。|也可以把窗移到別段牆。		Push the headboard to a solid wall.|Or slide the window elsewhere.
-rule.bed_window.master	rule	頭要靠得住，背後是窗睡不沉。		Rest your head on something that will not move.
-rule.bed_window.ok	rule	床頭整排都貼著實牆。|貼到窗或門口都不算。		The whole headboard touches solid wall.|Windows and doorways do not count.
-rule.bed_window.where	rule	放枕頭那端是床頭。|後面是窗或懸空，睡不安穩。		The pillow end is the headboard.|A window or a gap behind it disturbs sleep.
-rule.center.bad	rule	 中宮受壓		Crowded Center
-rule.center.bad_omen	rule	氣悶		Stifled
-rule.center.good	rule	 明堂開闊		Open Center
-rule.center.good_omen	rule	開闊		Open
-rule.center.how	rule	把大型家具移到牆邊。|中央留給人走動。		Move bulky pieces to the walls.|Leave the center for people.
-rule.center.master	rule	心口別壓大石頭，屋子也一樣。		No one likes a rock on their chest. Nor does a house.
-rule.center.ok	rule	中央那幾格沒有大型家具。|壓到一格也不行。		No bulky furniture on the central tiles.|Not even one tile of it.
-rule.center.where	rule	屋子正中央叫中宮。|被大型家具壓住，全家都悶。		The middle of a home is its heart.|Bulky furniture there weighs on everyone.
-rule.desk_backdoor.bad	rule	 背門而坐		Seat Back Facing Door
-rule.desk_backdoor.bad_omen	rule	犯小人		Backstabbing
-rule.desk_backdoor.good	rule	 坐實朝空		Open Seating
-rule.desk_backdoor.good_omen	rule	安心		Peace of mind
-rule.desk_backdoor.how	rule	把桌椅或梳妝台轉個方向。|或用高櫃把背後擋住。		Turn the desk or dressing table.|Or screen your back with a tall cabinet.
-rule.desk_backdoor.master	rule	背對門坐，有人進來都不知道。		Sit with your back to the door and anyone may walk in.
-rule.desk_backdoor.ok	rule	椅背那一側看不到任何門。|大門和房門都要避開。		No doorway behind the chair.|Check both the entry and room doors.
-rule.desk_backdoor.where	rule	坐下來，背後正對著門。|有人進來都不知道，坐不安。		Sitting down, your back faces a door.|You never see who comes in.
-rule.door_door.bad	rule	 門對門		Aligned Doors
-rule.door_door.bad_omen	rule	爭執		Quarrels
-rule.door_door.good	rule	 門戶錯開		Offset Doors
-rule.door_door.good_omen	rule	和睦		Peace
-rule.door_door.how	rule	沿著隔牆，把房門往旁邊移。|大門固定，動的是房門。		Slide the room door along its wall.|The entry is fixed; move the other one.
-rule.door_door.master	rule	門對門，嘴對嘴，錯開就沒事。		Doors that face each other bicker. Offset them.
-rule.door_door.ok	rule	從大門直看，看不到房門口。|錯開一格也要完全錯開。		No room doorway in line with the entry.|They must be completely offset.
-rule.door_door.where	rule	大門和房門開在同一條線上。|兩門相對，氣沖來沖去。		The entry and a room door share one line.|Facing doors push against each other.
-rule.draft.bad	rule	 穿堂煞		Through Draft
-rule.draft.bad_omen	rule	漏財		Money drains
-rule.draft.good	rule	 藏風聚氣		Sheltered Air
-rule.draft.good_omen	rule	聚氣		Energy stays
-rule.draft.how	rule	把窗沿著牆移開，錯開大門。|或用衣櫃、冰箱把直線擋住。		Slide the window out of line with the door.|Or block the line with a tall cabinet.
-rule.draft.master	rule	矮櫃擋不住視線，別偷懶！		Low cabinets will not block the view!
-rule.draft.ok	rule	從大門往內直看，看不到窗。|高櫃要把整條線都擋滿才算。		No window in a straight line from the entry.|A tall cabinet must cover the whole line.
-rule.draft.where	rule	大門一開，直直就看到窗。|氣進來沒停，就從窗口走了。		The front door looks straight out a window.|Energy rushes in and right back out.
-rule.kitchen_bath.bad	rule	 廚廁同牆		Stove Shares a Bathroom Wall
-rule.kitchen_bath.bad_omen	rule	病氣		Ill health
-rule.kitchen_bath.good	rule	 爐灶靠實牆		Stove Against Solid Wall
-rule.kitchen_bath.good_omen	rule	康健		Good health
-rule.kitchen_bath.how	rule	把爐灶換到另一段實牆。|或把馬桶移開那面牆。		Move the stove to another solid wall.|Or move the toilet off that wall.
-rule.kitchen_bath.master	rule	吃的跟拉的，別共用一面牆。		Food and toilets should not share a wall.
-rule.kitchen_bath.ok	rule	爐灶背後整排是實牆。|牆的另一邊不能貼著馬桶。		Solid wall behind the whole stove.|No toilet right on the other side.
-rule.kitchen_bath.where	rule	爐灶背後那面牆，隔壁是馬桶。|煮食的火沾了穢氣。		A toilet sits right behind the stove’s wall.|The cooking fire picks up foul air.
-rule.mirror.bad	rule	 鏡子對床或門		Mirror Facing Bed or Door
-rule.mirror.bad_omen	rule	心神不寧		Uneasy
-rule.mirror.good	rule	 鏡面側放		Offset Mirror
-rule.mirror.good_omen	rule	寧靜		Tranquil
-rule.mirror.how	rule	把梳妝台轉個方向。|或換到照不到床的位置。		Turn the dressing table another way.|Or move it where it cannot see the bed.
-rule.mirror.master	rule	鏡子照床，半夜醒來嚇到自己。		A mirror at the bed is a midnight fright.
-rule.mirror.ok	rule	鏡面前方看不到床和門口。|中間有高櫃擋住也可以。		No bed or doorway in front of the mirror.|A tall cabinet in between also works.
-rule.mirror.where	rule	鏡子跟著梳妝台轉。|照到床或房門，半夜嚇自己。		The mirror turns with the dressing table.|Facing a bed or door, it startles you at night.
-rule.one_side.bad	rule	 單邊無靠		Unsupported Sides
-rule.one_side.bad_omen	rule	孤立		Isolated
-rule.one_side.good	rule	 左右環抱		Supported Sides
-rule.one_side.good_omen	rule	得助		Helped along
-rule.one_side.how	rule	把書桌往側邊的牆推。|左邊或右邊貼到就可以。		Push the desk toward a side wall.|Either the left or the right will do.
-rule.one_side.master	rule	左青龍、右白虎，至少要有一邊。		Dragon on the left, tiger on the right: have at least one.
-rule.one_side.ok	rule	左側或右側整排貼實牆。|窗戶和門口都不算。		One whole side touches solid wall.|Windows and doorways do not count.
-rule.one_side.where	rule	書桌左右兩邊都懸空。|沒有依靠，做事少人幫。		Both sides of the desk are exposed.|With no support, help is hard to find.
-rule.shoe_entry.bad	rule	 鞋櫃擋門或過高		Shoe Cabinet Blocks Entry
-rule.shoe_entry.bad_omen	rule	絆腳		Stumbling
-rule.shoe_entry.good	rule	鞋櫃隱穢		Clear Entry
-rule.shoe_entry.good_omen	rule	順遂		Smooth going
-rule.shoe_entry.how	rule	把鞋櫃往旁邊移。|離門口至少兩格。		Move the shoe cabinet aside.|Leave two tiles to any doorway.
-rule.shoe_entry.master	rule	鞋子收好收遠，福氣才走得進來。		Tuck the shoes away so luck can walk in.
-rule.shoe_entry.ok	rule	門口兩格內沒有鞋櫃。|大門和房門都要算。		No shoe cabinet within two tiles of a door.|That includes room doors.
-rule.shoe_entry.where	rule	鞋櫃緊挨著門口。|進出卡腳，鞋味也迎面來。		The shoe cabinet crowds the doorway.|You trip on it, and smell it first thing.
-rule.sofa.bad	rule	 沙發無靠		Unsupported Sofa
-rule.sofa.bad_omen	rule	坐不穩		Restless
-rule.sofa.good	rule	 沙發有靠		Supported Sofa
-rule.sofa.good_omen	rule	有靠山		Well supported
-rule.sofa.how	rule	把沙發轉個方向，靠背貼牆。|整條靠背都要貼到實牆。		Turn the sofa so its back meets a wall.|The entire back must touch solid wall.
-rule.sofa.master	rule	坐要有靠山，背後空空坐不住。		Every seat needs a mountain behind it.
-rule.sofa.ok	rule	靠背後面整排都是實牆。|窗戶、門口、矮櫃都不算。		Solid wall behind the whole back.|Windows, doorways and low units do not count.
-rule.sofa.where	rule	沙發厚的那一邊是靠背。|背後空著或是門窗，坐不安穩。		The thick edge of the sofa is its back.|With nothing solid behind, no one can relax.
-rule.stove_entry.bad	rule	 開門見灶		Stove Visible From Entry
-rule.stove_entry.bad_omen	rule	財露白		Wealth exposed
-rule.stove_entry.good	rule	 財庫隱密		Screened Stove
-rule.stove_entry.good_omen	rule	藏財		Wealth kept
-rule.stove_entry.how	rule	把爐灶移開大門那條直線。|或用冰箱、高櫃擋住視線。		Move the stove off the entry’s line.|Or screen it with a fridge or tall cabinet.
-rule.stove_entry.master	rule	灶是財庫，要藏，不能一進門就露。		A treasury should not greet every visitor.
-rule.stove_entry.ok	rule	從大門往內直看，看不到灶。|門有兩格寬，兩格都要看。		The stove cannot be seen from the entry.|Check both tiles of the door’s width.
-rule.stove_entry.where	rule	灶是一家的財庫。|大門一開就看見，財露了白。		The stove is the family treasury.|Seen from the entry, its wealth is exposed.
-rule.water_fire.bad	rule	 水火相沖		Water and Fire Clash
-rule.water_fire.bad_omen	rule	口角		Quarrels
-rule.water_fire.good	rule	 水火相濟		Water and Fire Apart
-rule.water_fire.good_omen	rule	家和		Harmony
-rule.water_fire.how	rule	把爐灶移開，至少隔一格。|中間放備餐檯，洗、切、炒更順手。		Leave at least one tile beside the stove.|A prep counter between them helps you cook, too.
-rule.water_fire.master	rule	轉了方向還共邊，就不算喔！		Turning a piece does not help if it still shares an edge!
-rule.water_fire.ok	rule	檢查爐灶四周，別讓水槽或冰箱貼邊。|只碰到斜角也算過關。		No sink or fridge may share an edge with it.|Touching at a corner is fine.
-rule.water_fire.where	rule	爐灶屬火，廚房水槽和冰箱屬水。|兩者緊貼，傳統上稱為水火相沖。		The stove is fire; the sink and fridge are water.|Side by side, tradition says they clash.
-rule.wealth.bad	rule	 財位空虛		Empty Wealth Corner
-rule.wealth.bad_omen	rule	守不住財		Money slips away
-rule.wealth.good	rule	 明財生旺		Flourishing Wealth
-rule.wealth.good_omen	rule	生財		Prosperity
-rule.wealth.how	rule	把發財盆栽放到財位那一格。|點「財位」提點會標出位置。		Put the fortune plant on that corner tile.|The Wealth tip marks the spot for you.
-rule.wealth.master	rule	財位要穩、要有靠，再放點生氣。		A wealth corner needs shelter and something alive.
-rule.wealth.ok	rule	盆栽剛好放在財位格上。|旁邊一格也不算喔。		The plant sits exactly on the wealth tile.|One tile away does not count.
-rule.wealth.where	rule	大門斜對角的角落是財位。|空著沒東西，財氣就留不住。		The corner diagonal to the entry is the wealth spot.|Left empty, good fortune will not settle.
-rule.window_block.bad	rule	 雜物堵窗		Cluttered Window
-rule.window_block.bad_omen	rule	陰暗		Gloomy
-rule.window_block.good	rule	 採光通透		Clear Window
-rule.window_block.good_omen	rule	明亮		Bright
-rule.window_block.how	rule	把衣櫃、冰箱移離窗前。|換矮的家具放窗邊。		Move wardrobes and fridges from the window.|Use low furniture there instead.
-rule.window_block.master	rule	窗是屋子的眼睛，別遮住。		Windows are the eyes of a home. Do not cover them.
-rule.window_block.ok	rule	窗前那一格沒有高櫃。|矮家具放窗邊沒關係。		No tall piece on the tile before a window.|Low furniture there is fine.
-rule.window_block.where	rule	窗前擺了高櫃。|光和風都進不來。		A tall cabinet stands at the window.|Neither light nor air can come in.
 settings.display	settings	 視窗模式		Window Mode
 settings.fullscreen	settings	 切換全螢幕		Go Fullscreen
 settings.language	settings	 語言		Language
@@ -498,8 +322,6 @@ layout.scenario.openings	layout	S04 門窗模式		S04 Door and Window Mode
 layout.scenario.failed	layout	S04 送審未通過		S04 Review Failed
 layout.scenario.complete	layout	S04 通過・有下一關		S04 Passed · Next Available
 layout.scenario.completeCoins	layout	S04 通過・有銅錢		S04 Passed · With Coins
-layout.scenario.completeDog	layout	S04 通過・小狗		S04 Passed · Dog
-layout.scenario.completeCatRight	layout	S04 通過・花貓		S04 Passed · Calico Cat
 layout.scenario.completeAgain	layout	S04 通過・再次通關		S04 Passed · Cleared Again
 layout.scenario.completeLast	layout	S04 通過・無下一關		S04 Passed · Final Level
 layout.scenario.english	layout	S04 長英文・大字級		S04 Long English · Large Text
@@ -628,60 +450,6 @@ layout.keysSpread	layout	水平等距、垂直等距		Distribute horizontally or
 layout.keysOrder	layout	上移、下移一層；加 Shift 移到最上或最下層		Forward or backward; add Shift for front or back
 layout.keysRotate	layout	拖曳旋轉把手時每 15° 一格		Snap the rotation handle to 15°
 layout.keysNudge	layout	移動 1 px；加 Shift 移動 10 px		Move 1 px; add Shift for 10 px
-rule.draft.bad_caption	rule	大門直通窗		Door faces window
-rule.draft.good_caption	rule	高櫃擋直線		Cabinet blocks it
-rule.draft.tip	rule	[大門和窗]別排成一直線。		Keep [door and window] out of line.
-rule.wealth.bad_caption	rule	財位空著		Empty corner
-rule.wealth.good_caption	rule	盆栽進財位		Plant in place
-rule.wealth.tip	rule	[發財盆栽]放進財位。		Put the [fortune plant] in the wealth corner.
-rule.door_door.bad_caption	rule	兩門相對		Doors aligned
-rule.door_door.good_caption	rule	房門錯開		Doors offset
-rule.door_door.tip	rule	[房門]跟大門錯開。		Offset the [room door] from the entry.
-rule.sofa.bad_caption	rule	背後懸空		Back exposed
-rule.sofa.good_caption	rule	靠背貼牆		Back to wall
-rule.sofa.tip	rule	[沙發靠背]整排貼實牆。		Set the [sofa back] against solid wall.
-rule.center.bad_caption	rule	大家具壓中央		Center blocked
-rule.center.good_caption	rule	中央留空		Center clear
-rule.center.tip	rule	[屋子中央]要留空。		Keep the [center] of the home clear.
-rule.bed_window.bad_caption	rule	床頭靠窗		Head at window
-rule.bed_window.good_caption	rule	床頭靠牆		Head at wall
-rule.bed_window.tip	rule	[床頭]整排貼實牆。		Set the [headboard] against solid wall.
-rule.bed_door.bad_caption	rule	房門沖床		Door hits bed
-rule.bed_door.good_caption	rule	高櫃擋住		Cabinet blocks it
-rule.bed_door.tip	rule	[床]別對著房門。		Keep the [bed] out of the door’s line.
-rule.beam.bad_caption	rule	床壓在樑下		Bed under beam
-rule.beam.good_caption	rule	床離開橫樑		Bed clear of beam
-rule.beam.tip	rule	床往[左移一格]，避開橫樑		Shift the bed [one tile left], off the beam
-rule.mirror.bad_caption	rule	鏡子照到床		Mirror sees bed
-rule.mirror.good_caption	rule	鏡面轉開		Mirror turned
-rule.mirror.tip	rule	[鏡面]避開床和門。		Turn the [mirror] from bed and doors.
-rule.stove_entry.bad_caption	rule	開門就見灶		Stove in sight
-rule.stove_entry.good_caption	rule	爐灶藏一旁		Stove tucked away
-rule.stove_entry.tip	rule	[爐灶]別正對大門。		Keep the [stove] out of the entry’s line.
-rule.water_fire.bad_caption	rule	爐灶貼水槽		Stove by sink
-rule.water_fire.good_caption	rule	備餐檯隔開		Counter between
-rule.water_fire.tip	rule	[爐灶別緊貼水槽或冰箱。]		[Keep the stove off the sink and fridge.]
-rule.kitchen_bath.bad_caption	rule	隔牆是馬桶		Toilet behind
-rule.kitchen_bath.good_caption	rule	錯開靠實牆		Moved apart
-rule.kitchen_bath.tip	rule	[爐灶]別跟馬桶共牆。		Do not share the [stove] wall with a toilet.
-rule.bath_center.bad_caption	rule	馬桶居中		Toilet in center
-rule.bath_center.good_caption	rule	馬桶靠邊		Toilet at edge
-rule.bath_center.tip	rule	[馬桶]移到牆邊。		Move the [toilet] to the edge.
-rule.window_block.bad_caption	rule	高櫃擋窗		Window covered
-rule.window_block.good_caption	rule	窗前留空		Window clear
-rule.window_block.tip	rule	[窗前一格]不放高櫃。		No tall cabinet on [the tile by a window].
-rule.desk_backdoor.bad_caption	rule	背對著門		Back to door
-rule.desk_backdoor.good_caption	rule	背後是牆		Back to wall
-rule.desk_backdoor.tip	rule	[椅背]別朝著門。		Turn the [chair back] from doors.
-rule.shoe_entry.bad_caption	rule	鞋櫃擋門口		Cabinet at door
-rule.shoe_entry.good_caption	rule	離門兩格		Two tiles away
-rule.shoe_entry.tip	rule	[鞋櫃]離門口兩格。		Keep the [shoe cabinet] two tiles from doors.
-rule.bed_noise.bad_caption	rule	牆後有電視		TV behind wall
-rule.bed_noise.good_caption	rule	換一面靜牆		A quiet wall
-rule.bed_noise.tip	rule	[床頭]別靠電視牆或灶牆。		No TV or stove behind the [headboard].
-rule.one_side.bad_caption	rule	兩側懸空		Both sides open
-rule.one_side.good_caption	rule	一側貼牆		One side at wall
-rule.one_side.tip	rule	[書桌一側]貼實牆。		Set [one side of the desk] on a wall.
 diagram.shared	diagram	共邊		Touching
 furniture.dining_table	furniture	餐桌		Dining Table
 hint.dining_table	hint	靠牆放，別擋住走道。		Keep one side open and the way clear.
@@ -700,8 +468,84 @@ notebook.returned	notebook	小抄收回筆記本了。		The note is back in your
 notebook.pinned	notebook	貼到桌上了。拖出桌面就會收回筆記本。		Pinned. Drag it off the desk to put it back.
 notebook.dragOut	notebook	拖到桌面貼上		Drag to the desk to pin
 result.coins	result	銅錢		Coins
-result.charm	result	平安屋吊飾		House charm
+result.charm	result	玉珮		Jade charm
 result.rewardFirst	result	首次通關獎勵		First-Clear Reward
 result.rewardAgain	result	再次通關		Cleared Again
 result.gain	result	+{n}		+{n}
 result.held	result	持有 {from} → {to}		Held {from} → {to}
+result.already	result，第二次完成	已經領過		Already earned
+result.heldSame	result	持有 {to}		Held {to}
+notebook.why	notebook	為什麼忌諱？		Why is it avoided?
+notebook.concept	notebook，便條下方	民俗概念		Folk concept
+furniture.coffee_table	furniture，6 字內	茶几		Coffee Table
+hint.coffee_table	hint，18 字內	沙發前面留一點走道。		Leave a little walkway in front of the sofa.
+furniture.floor_mirror	furniture，6 字內	立鏡		Standing Mirror
+hint.floor_mirror	hint，18 字內	先看鏡面照著什麼。		See what the mirror is looking at.
+furniture.screen_half	furniture，6 字內	半透屏風		Lattice Screen
+hint.screen_half	hint，18 字內	下半實、上半透，擋住視線也透光。		Solid below, open above: it hides the view and lets light in.
+furniture.screen_glass	furniture，6 字內	全透屏風		Glass Screen
+hint.screen_glass	hint，18 字內	整面透明，視線還是穿得過去。		Clear all over, so eyes still pass through.
+furniture.screen_full	furniture，6 字內	實木屏風		Solid Screen
+hint.screen_full	hint，18 字內	整面實心，玄關會變暗。		Solid all over, so the entry turns dark.
+furniture.shoe_tall	furniture，6 字內	頂天鞋櫃		Tall Shoe Cabinet
+hint.shoe_tall	hint，18 字內	高過人頭，進門容易覺得壓迫。		Taller than a person; it looms over the entry.
+furniture.shower	furniture，6 字內	淋浴間		Shower
+hint.shower	hint，18 字內	濕氣重，留意牆後面是什麼。		Damp, so mind what sits behind its wall.
+furniture.bathtub	furniture，6 字內	浴缸		Bathtub
+hint.bathtub	hint，18 字內	靠牆放，一側留出進出的空間。		Set it by a wall with room to step out.
+furniture.basin	furniture，6 字內	洗手台		Washbasin
+hint.basin	hint，18 字內	正面要站得下人。		Leave room to stand in front.
+furniture.bookshelf	furniture，6 字內	書櫃		Bookshelf
+hint.bookshelf	hint，18 字內	高大厚實，可以當靠山。		Tall and solid, it can stand in for a mountain.
+furniture.altar	furniture，6 字內	供桌		Altar Table
+hint.altar	hint，18 字內	靠實牆，正前方保持清靜。		Back to a solid wall, with calm in front.
+furniture.shrine	furniture，6 字內	壁掛神龕		Wall Shrine
+hint.shrine	hint，18 字內	掛在實牆上，下方別放魚缸。		Hang it on a solid wall with no tank below.
+furniture.hanging_cabinet	furniture，6 字內	吊櫃		Hanging Cabinet
+hint.hanging_cabinet	hint，18 字內	掛在實牆上，別懸在爐灶正上方。		Hang it on a solid wall, never right over the stove.
+furniture.range_hood	furniture，6 字內	抽油煙機		Range Hood
+hint.range_hood	hint，18 字內	掛在爐灶正上方排油煙。		Hang it right over the stove to draw the smoke.
+furniture.aircon	furniture，6 字內	冷氣		Air Conditioner
+hint.aircon	hint，18 字內	掛在實牆上，別讓風直吹座位。		Hang it on a solid wall, away from any seat.
+furniture.spotlight	furniture，6 字內	射燈		Spotlight
+hint.spotlight	hint，18 字內	光束正下方別坐人。		Do not sit right under the beam.
+furniture.lamp_candle	furniture，6 字內	蠟燭吊燈		Candle Lamp
+hint.lamp_candle	hint，18 字內	長條燈管懸在餐桌上方。		Long tubes hang over the table.
+furniture.lamp_round	furniture，6 字內	圓罩吊燈		Round Lamp
+hint.lamp_round	hint，18 字內	圓潤燈罩，光線柔和。		Round shades and a soft light.
+furniture.cactus	furniture，6 字內	仙人掌		Cactus
+hint.cactus	hint，18 字內	帶刺，別擺在迎接客人的地方。		Prickly; keep it away from where guests arrive.
+furniture.lily	furniture，6 字內	百合花		Lilies
+hint.lily	hint，18 字內	香氣濃，別放進臥室。		Strongly scented; keep it out of the bedroom.
+furniture.money_tree	furniture，6 字內	發財樹		Money Tree
+hint.money_tree	hint，18 字內	葉片圓厚，適合放在財位。		Round thick leaves, good for the wealth corner.
+furniture.big_plant	furniture，6 字內	大型盆栽		Large Plant
+hint.big_plant	hint，18 字內	占兩格寬，別擠住走道與座位。		Two tiles wide; keep paths and seats clear.
+furniture.knife_rack	furniture，6 字內	刀架		Knife Rack
+hint.knife_rack	hint，18 字內	從門口最好看不見它。		Best not seen from a doorway.
+furniture.storage_box	furniture，6 字內	雜物箱		Storage Box
+hint.storage_box	hint，18 字內	收到角落，別擋住出入口。		Tuck it in a corner, clear of the doors.
+furniture.cupboard_red	furniture，6 字內	紅黑櫥櫃		Red Cupboard
+hint.cupboard_red	hint，18 字內	紅黑配色，廚房裡火氣更重。		Red and black add heat to a kitchen.
+furniture.cupboard_light	furniture，6 字內	淺色櫥櫃		Light Cupboard
+hint.cupboard_light	hint，18 字內	原木與米白，看起來清爽。		Natural wood and cream look fresh.
+furniture.bed_single	furniture，6 字內	單人床		Single Bed
+hint.bed_single	hint，18 字內	床頭靠實牆，床側留走道。		Head to a solid wall, with space beside it.
+furniture.armchair	furniture，6 字內	單人沙發		Armchair
+hint.armchair	hint，18 字內	給來作客的人坐。		A seat for guests.
+furniture.sofa_small	furniture，6 字內	小沙發		Loveseat
+hint.sofa_small	hint，18 字內	讓靠背貼實牆。		Set its back against a solid wall.
+furniture.corner_post	furniture，6 字內	牆角尖		Wall Corner
+hint.corner_post	hint，18 字內	尖角正對的地方不好坐。綠葉能緩和它。		No one sits well facing the point. Green leaves soften it.
+furniture.dining_set	furniture，6 字內	餐桌椅		Dining Set
+hint.dining_set	hint，18 字內	椅子要拉得開，上方別有橫樑。		Leave room to pull out chairs, with no beam above.
+room.parlor	room	客廳		Living Room
+room.studio	room	套房		Studio
+furniture.piano	furniture，6 字內	直立鋼琴		Upright Piano
+hint.piano	hint，18 字內	靠牆放，彈琴的人才坐得下。		Set it by a wall with room for the player.
+furniture.cat_tree	furniture，6 字內	貓跳台		Cat Tree
+hint.cat_tree	hint，18 字內	貓喜歡看得到大家的位置。		Cats like a spot where they can watch everyone.
+furniture.washing_machine	furniture，6 字內	洗衣機		Washing Machine
+hint.washing_machine	hint，18 字內	靠牆放，前面留空好拿衣服。		By a wall, with room to unload the washing.
+furniture.floor_lamp	furniture，6 字內	立燈		Floor Lamp
+hint.floor_lamp	hint，18 字內	照亮暗角，坐著看書剛好。		Lights a dark corner, just right for reading.

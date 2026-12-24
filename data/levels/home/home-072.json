@@ -1,0 +1,73 @@
+{
+  "id": "home-072",
+  "version": 1,
+  "title": "level.home-072.title",
+  "brief": {"client": "level.home-072.client", "text": "level.home-072.brief"},
+  "drawingNo": "A-72",
+  "floor": "1F",
+  "grid": {"cols": 10, "rows": 8},
+  "north": "up",
+  "rooms": [
+    {
+      "id": "living",
+      "label": "room.living",
+      "cells": [
+        "XXXXXXXXXX",
+        "XXXXXXXXXX",
+        "XXXXXXXXXX",
+        "XXXXXXXXXX",
+        "XXXXXXXXXX",
+        "XXXXXXXXXX",
+        "XXXXXXXXXX",
+        "XXXXXXXXXX"
+      ]
+    }
+  ],
+  "blocked": [],
+  "entry": {"x": 4, "y": 7, "side": "S", "len": 2},
+  "doors": [],
+  "windows": [
+    {"x": 2, "y": 0, "side": "N", "len": 2, "id": "w1", "movable": true},
+    {"x": 0, "y": 4, "side": "W", "len": 2, "id": "w2", "movable": true},
+    {"x": 9, "y": 0, "side": "E", "len": 2, "id": "w3", "movable": true}
+  ],
+  "beams": [
+    {"x": 6, "y": 0, "w": 1, "h": 8}
+  ],
+  "wealthSpot": "auto",
+  "fixed": [],
+  "tray": [
+    {
+      "furniture": "tv_stand",
+      "start": {"x": 5, "y": 0, "r": 0}
+    },
+    {
+      "furniture": "dining_set",
+      "start": {"x": 5, "y": 2, "r": 2}
+    },
+    {
+      "furniture": "sofa",
+      "start": {"x": 6, "y": 6, "r": 2}
+    },
+    {
+      "furniture": "lamp_candle",
+      "start": {"x": 4, "y": 4, "r": 0},
+      "choice": "din-05b"
+    },
+    {"furniture": "lamp_round", "choice": "din-05b"}
+  ],
+  "rules": ["din-05b", "din-01", "liv-01"],
+  "requireAccess": true,
+  "solution": {
+    "items": [
+      {"x": 8, "y": 2, "r": 1, "furniture": "sofa"},
+      {"x": 0, "y": 1, "r": 2, "furniture": "dining_set"},
+      {"x": 5, "y": 0, "r": 0, "furniture": "tv_stand"},
+      {"x": 1, "y": 0, "r": 1, "furniture": "lamp_round"}
+    ],
+    "openings": {
+      "w1": [3, 0],
+      "w2": [0, 2]
+    }
+  }
+}

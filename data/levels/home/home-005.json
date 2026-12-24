@@ -1,0 +1,108 @@
+{
+  "id": "home-005",
+  "version": 1,
+  "title": "level.home-005.title",
+  "brief": {"client": "level.home-005.client", "text": "level.home-005.brief"},
+  "drawingNo": "A-05",
+  "floor": "1F",
+  "grid": {"cols": 13, "rows": 7},
+  "north": "up",
+  "rooms": [
+    {
+      "id": "living",
+      "label": "room.living",
+      "cells": [
+        "XXXXXXX......",
+        "XXXXXXX......",
+        "XXXXXXX......",
+        "XXXXXXX......",
+        "XXXXXXX......",
+        "XXXXXXX......",
+        "XXXXXXX......"
+      ]
+    },
+    {
+      "id": "bedroom",
+      "label": "room.bedroom",
+      "cells": [
+        ".......XXXXXX",
+        ".......XXXXXX",
+        ".......XXXXXX",
+        ".......XXXXXX",
+        ".......XXXXXX",
+        ".......XXXXXX",
+        ".......XXXXXX"
+      ]
+    }
+  ],
+  "blocked": [],
+  "entry": {"x": 2, "y": 6, "side": "S", "len": 2},
+  "doors": [
+    {
+      "x": 7,
+      "y": 0,
+      "side": "W",
+      "len": 1,
+      "id": "d1",
+      "movable": true,
+      "swing": "in"
+    }
+  ],
+  "windows": [
+    {"x": 6, "y": 0, "side": "N", "len": 2, "id": "w1", "movable": true},
+    {"x": 9, "y": 0, "side": "N", "len": 2, "id": "w2", "movable": true},
+    {"x": 0, "y": 4, "side": "W", "len": 2, "id": "w3", "movable": true}
+  ],
+  "beams": [],
+  "wealthSpot": "auto",
+  "fixed": [],
+  "tray": [
+    {
+      "furniture": "floor_mirror",
+      "start": {"x": 2, "y": 0, "r": 0}
+    },
+    {
+      "furniture": "floor_mirror",
+      "instance": "floor_mirror-2",
+      "start": {"x": 3, "y": 0, "r": 3}
+    },
+    {
+      "furniture": "wardrobe",
+      "start": {"x": 8, "y": 6, "r": 2}
+    },
+    {
+      "furniture": "tv_stand",
+      "start": {"x": 6, "y": 2, "r": 1}
+    },
+    {
+      "furniture": "bed_double",
+      "start": {"x": 9, "y": 0, "r": 1}
+    },
+    {
+      "furniture": "dresser",
+      "start": {"x": 11, "y": 3, "r": 2}
+    },
+    {
+      "furniture": "sofa",
+      "start": {"x": 0, "y": 1, "r": 3}
+    }
+  ],
+  "rules": ["bed-04", "ent-05", "bed-08a", "liv-01"],
+  "requireAccess": true,
+  "solution": {
+    "items": [
+      {"x": 9, "y": 0, "r": 1, "furniture": "bed_double"},
+      {"x": 1, "y": 0, "r": 0, "furniture": "sofa"},
+      {"x": 8, "y": 6, "r": 2, "furniture": "wardrobe"},
+      {"x": 6, "y": 0, "r": 1, "furniture": "tv_stand"},
+      {"x": 7, "y": 3, "r": 0, "furniture": "dresser"},
+      {"x": 0, "y": 4, "r": 0, "furniture": "floor_mirror"},
+      {"x": 0, "y": 3, "r": 2, "furniture": "floor_mirror-2"}
+    ],
+    "openings": {
+      "d1": [7, 6],
+      "w2": [11, 0],
+      "w3": [0, 1]
+    }
+  }
+}

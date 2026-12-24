@@ -1,0 +1,64 @@
+{
+  "id": "home-016",
+  "version": 1,
+  "title": "level.home-016.title",
+  "brief": {"client": "level.home-016.client", "text": "level.home-016.brief"},
+  "drawingNo": "A-16",
+  "floor": "1F",
+  "grid": {"cols": 10, "rows": 8},
+  "north": "up",
+  "rooms": [
+    {
+      "id": "living",
+      "label": "room.living",
+      "cells": [
+        "XXXXXXXXXX",
+        "XXXXXXXXXX",
+        "XXXXXXXXXX",
+        "XXXXXXXXXX",
+        "XXXXXXXXXX",
+        "XXXXXXXXXX",
+        "XXXXXXXXXX",
+        "XXXXXXXXXX"
+      ]
+    }
+  ],
+  "blocked": [],
+  "entry": {"x": 4, "y": 0, "side": "N", "len": 2},
+  "doors": [],
+  "windows": [
+    {"x": 5, "y": 7, "side": "S", "len": 2, "id": "w1", "movable": true},
+    {"x": 0, "y": 6, "side": "W", "len": 2, "id": "w2", "movable": true},
+    {"x": 9, "y": 5, "side": "E", "len": 2, "id": "w3", "movable": true}
+  ],
+  "beams": [
+    {"x": 6, "y": 0, "w": 1, "h": 8}
+  ],
+  "wealthSpot": "auto",
+  "fixed": [],
+  "tray": [
+    {
+      "furniture": "sofa",
+      "start": {"x": 8, "y": 1, "r": 1}
+    },
+    {"furniture": "dining_set"},
+    {
+      "furniture": "cactus",
+      "start": {"x": 6, "y": 0, "r": 1}
+    }
+  ],
+  "rules": ["din-03", "ent-01", "din-01", "plt-03"],
+  "requireAccess": true,
+  "solution": {
+    "items": [
+      {"x": 8, "y": 4, "r": 1, "furniture": "sofa"},
+      {"x": 3, "y": 2, "r": 3, "furniture": "dining_set"},
+      {"x": 0, "y": 0, "r": 0, "furniture": "cactus"}
+    ],
+    "openings": {
+      "w1": [6, 7],
+      "w2": [0, 4],
+      "w3": [9, 0]
+    }
+  }
+}

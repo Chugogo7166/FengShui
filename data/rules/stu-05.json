@@ -1,0 +1,35 @@
+{
+  "id": "stu-05",
+  "room": "study",
+  "order": 66,
+  "check": {
+    "type": "notBacking",
+    "a": {"tag": "desk"},
+    "edge": "seat_back",
+    "rooms": ["kitchen", "bathroom"]
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "rooms": {
+      "bathroom": [
+        [0, 0, 5, 1]
+      ],
+      "study": [
+        [0, 1, 5, 3]
+      ]
+    },
+    "bad": {
+      "items": [
+        ["toilet", 1, 0, 1],
+        ["desk", 1, 1, 2]
+      ]
+    },
+    "good": {
+      "items": [
+        ["toilet", 1, 0, 1],
+        ["desk", 2, 2, 0]
+      ]
+    }
+  }
+}

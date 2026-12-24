@@ -1,0 +1,30 @@
+{
+  "id": "bookshelf",
+  "name": "furniture.bookshelf",
+  "room": ["living", "bedroom", "kitchen", "study", "entryway", "bathroom"],
+  "cells": ["XXX"],
+  "element": "wood",
+  "tall": true,
+  "edges": {
+    "front": [
+      [0, 0, "S"],
+      [1, 0, "S"],
+      [2, 0, "S"]
+    ],
+    "back": [
+      [0, 0, "N"],
+      [1, 0, "N"],
+      [2, 0, "N"]
+    ],
+    "left": [
+      [0, 0, "W"]
+    ],
+    "right": [
+      [2, 0, "E"]
+    ]
+  },
+  "useSide": ["S"],
+  "tags": ["bookshelf", "bulky", "mountain", "against_wall"],
+  "sprite": "bookshelf",
+  "hint": "hint.bookshelf"
+}

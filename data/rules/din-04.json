@@ -1,0 +1,37 @@
+{
+  "id": "din-04",
+  "room": "kitchen",
+  "order": 52,
+  "check": {
+    "type": "allOf",
+    "checks": [
+      {
+        "type": "notInSight",
+        "a": {"tag": "altar"},
+        "edge": "front",
+        "b": {"tag": "table"}
+      },
+      {
+        "type": "notAdjacent",
+        "a": {"tag": "altar"},
+        "b": {"tag": "table"}
+      }
+    ]
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "bad": {
+      "items": [
+        ["altar", 1, 0, 0],
+        ["dining_table", 1, 2, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["altar", 1, 0, 0],
+        ["dining_table", 4, 2, 0]
+      ]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "stu-04",
+  "room": "study",
+  "order": 65,
+  "check": {
+    "type": "backAgainstWall",
+    "a": {"tag": "desk"},
+    "edge": "seat_back"
+  },
+  "example": {
+    "cols": 6,
+    "rows": 5,
+    "bad": {
+      "items": [
+        ["desk", 2, 1, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["desk", 2, 0, 2]
+      ]
+    }
+  }
+}

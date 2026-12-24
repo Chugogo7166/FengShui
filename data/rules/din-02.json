@@ -1,0 +1,44 @@
+{
+  "id": "din-02",
+  "room": "kitchen",
+  "order": 50,
+  "check": {
+    "type": "notInSight",
+    "a": {"tag": "table"},
+    "from": {"kind": "door", "room": "bathroom"}
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "rooms": {
+      "bathroom": [
+        [0, 0, 2, 4]
+      ],
+      "living": [
+        [2, 0, 3, 4]
+      ]
+    },
+    "doors": [
+      {
+        "id": "d",
+        "x": 2,
+        "y": 1,
+        "side": "W",
+        "len": 1,
+        "swing": "in"
+      }
+    ],
+    "bad": {
+      "items": [
+        ["toilet", 0, 2, 2],
+        ["dining_table", 4, 1, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["toilet", 0, 2, 2],
+        ["dining_table", 4, 2, 0]
+      ]
+    }
+  }
+}

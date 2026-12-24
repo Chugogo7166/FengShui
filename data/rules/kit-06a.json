@@ -1,0 +1,28 @@
+{
+  "id": "kit-06a",
+  "room": "kitchen",
+  "order": 43,
+  "check": {
+    "type": "notInSight",
+    "a": {"tag": "spike"},
+    "edge": "tip",
+    "b": {"tag": "fire"},
+    "softBlocker": {"tag": "leafy"}
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "bad": {
+      "items": [
+        ["corner_post", 2, 0, 0],
+        ["stove", 2, 3, 2]
+      ]
+    },
+    "good": {
+      "items": [
+        ["corner_post", 2, 0, 0],
+        ["stove", 0, 3, 2]
+      ]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "dec-03",
+  "room": "living",
+  "order": 19,
+  "check": {
+    "type": "notUnder",
+    "a": {"tag": "aquarium"},
+    "by": {"tag": "shrine"}
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "bad": {
+      "items": [
+        ["aquarium", 1, 0, 1],
+        ["shrine", 1, 0, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["aquarium", 1, 3, 1],
+        ["shrine", 1, 0, 0]
+      ]
+    }
+  }
+}

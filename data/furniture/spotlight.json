@@ -1,0 +1,27 @@
+{
+  "id": "spotlight",
+  "name": "furniture.spotlight",
+  "room": ["living", "bedroom", "kitchen", "study", "entryway", "bathroom"],
+  "cells": ["X"],
+  "element": "fire",
+  "tall": false,
+  "layer": "overhead",
+  "edges": {
+    "front": [
+      [0, 0, "S"]
+    ],
+    "back": [
+      [0, 0, "N"]
+    ],
+    "left": [
+      [0, 0, "W"]
+    ],
+    "right": [
+      [0, 0, "E"]
+    ]
+  },
+  "useSide": [],
+  "tags": ["spotlight"],
+  "sprite": "spotlight",
+  "hint": "hint.spotlight"
+}

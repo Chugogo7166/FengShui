@@ -1,0 +1,91 @@
+{
+  "id": "home-006",
+  "version": 1,
+  "title": "level.home-006.title",
+  "brief": {"client": "level.home-006.client", "text": "level.home-006.brief"},
+  "drawingNo": "A-06",
+  "floor": "1F",
+  "grid": {"cols": 13, "rows": 7},
+  "north": "up",
+  "rooms": [
+    {
+      "id": "bedroom",
+      "label": "room.bedroom",
+      "cells": [
+        "XXXXXX.......",
+        "XXXXXX.......",
+        "XXXXXX.......",
+        "XXXXXX.......",
+        "XXXXXX.......",
+        "XXXXXX.......",
+        "XXXXXX......."
+      ]
+    },
+    {
+      "id": "living",
+      "label": "room.living",
+      "cells": [
+        "......XXXXXXX",
+        "......XXXXXXX",
+        "......XXXXXXX",
+        "......XXXXXXX",
+        "......XXXXXXX",
+        "......XXXXXXX",
+        "......XXXXXXX"
+      ]
+    }
+  ],
+  "blocked": [],
+  "entry": {"x": 9, "y": 6, "side": "S", "len": 2},
+  "doors": [
+    {
+      "x": 5,
+      "y": 5,
+      "side": "E",
+      "len": 1,
+      "id": "d1",
+      "movable": true,
+      "swing": "in"
+    }
+  ],
+  "windows": [
+    {"x": 11, "y": 0, "side": "N", "len": 2, "id": "w1", "movable": true},
+    {"x": 0, "y": 0, "side": "N", "len": 2, "id": "w2", "movable": true},
+    {"x": 12, "y": 0, "side": "E", "len": 2, "id": "w3", "movable": true}
+  ],
+  "beams": [
+    {"x": 3, "y": 0, "w": 1, "h": 7}
+  ],
+  "wealthSpot": "auto",
+  "fixed": [],
+  "tray": [
+    {"furniture": "sofa"},
+    {
+      "furniture": "wardrobe",
+      "start": {"x": 2, "y": 0, "r": 0}
+    },
+    {
+      "furniture": "bed_double",
+      "start": {"x": 1, "y": 3, "r": 2}
+    },
+    {
+      "furniture": "tv_stand",
+      "start": {"x": 12, "y": 3, "r": 1}
+    }
+  ],
+  "rules": ["bed-06", "bed-02", "bed-01", "bed-05"],
+  "requireAccess": true,
+  "solution": {
+    "items": [
+      {"x": 0, "y": 0, "r": 0, "furniture": "bed_double"},
+      {"x": 6, "y": 0, "r": 3, "furniture": "sofa"},
+      {"x": 2, "y": 6, "r": 2, "furniture": "wardrobe"},
+      {"x": 12, "y": 1, "r": 1, "furniture": "tv_stand"}
+    ],
+    "openings": {
+      "w1": [6, 0],
+      "w2": [3, 0],
+      "w3": [12, 5]
+    }
+  }
+}

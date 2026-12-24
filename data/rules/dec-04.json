@@ -1,0 +1,26 @@
+{
+  "id": "dec-04",
+  "room": "living",
+  "order": 20,
+  "check": {
+    "type": "notSameWall",
+    "a": {"tag": "aquarium"},
+    "b": {"tag": "tv"}
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "bad": {
+      "items": [
+        ["tv_stand", 1, 0, 0],
+        ["aquarium", 0, 0, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["tv_stand", 1, 0, 0],
+        ["aquarium", 0, 2, 0]
+      ]
+    }
+  }
+}

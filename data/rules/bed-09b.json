@@ -1,0 +1,27 @@
+{
+  "id": "bed-09b",
+  "room": "bedroom",
+  "order": 35,
+  "check": {
+    "type": "notAdjacent",
+    "a": {"tag": "bed"},
+    "b": {"tag": "cabinet"},
+    "edge": "tiger"
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "bad": {
+      "items": [
+        ["bed_single", 1, 0, 0],
+        ["wardrobe", 0, 0, 3]
+      ]
+    },
+    "good": {
+      "items": [
+        ["bed_single", 0, 0, 0],
+        ["wardrobe", 4, 0, 1]
+      ]
+    }
+  }
+}

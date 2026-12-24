@@ -1,0 +1,73 @@
+{
+  "id": "kit-02",
+  "room": "kitchen",
+  "order": 38,
+  "check": {
+    "type": "openingsApart",
+    "from": {"kind": "door", "room": "kitchen"},
+    "to": {"kind": "door", "room": "bathroom"}
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "rooms": {
+      "kitchen": [
+        [0, 0, 2, 4]
+      ],
+      "living": [
+        [2, 0, 1, 4]
+      ],
+      "bathroom": [
+        [3, 0, 2, 4]
+      ]
+    },
+    "bad": {
+      "items": [
+        ["stove", 0, 0, 0],
+        ["toilet", 4, 2, 2]
+      ],
+      "doors": [
+        {
+          "id": "a",
+          "x": 2,
+          "y": 1,
+          "side": "W",
+          "len": 1,
+          "swing": "in"
+        },
+        {
+          "id": "b",
+          "x": 2,
+          "y": 1,
+          "side": "E",
+          "len": 1,
+          "swing": "in"
+        }
+      ]
+    },
+    "good": {
+      "items": [
+        ["stove", 0, 0, 0],
+        ["toilet", 4, 1, 2]
+      ],
+      "doors": [
+        {
+          "id": "a",
+          "x": 2,
+          "y": 1,
+          "side": "W",
+          "len": 1,
+          "swing": "in"
+        },
+        {
+          "id": "b",
+          "x": 2,
+          "y": 3,
+          "side": "E",
+          "len": 1,
+          "swing": "in"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "id": "home-038",
+  "version": 1,
+  "title": "level.home-038.title",
+  "brief": {"client": "level.home-038.client", "text": "level.home-038.brief"},
+  "drawingNo": "A-38",
+  "floor": "1F",
+  "grid": {"cols": 13, "rows": 9},
+  "north": "up",
+  "rooms": [
+    {
+      "id": "bedroom",
+      "label": "room.bedroom",
+      "cells": [
+        "XXXXX........",
+        "XXXXX........",
+        "XXXXX........",
+        "XXXXX........",
+        "XXXXX........",
+        ".............",
+        ".............",
+        ".............",
+        "............."
+      ]
+    },
+    {
+      "id": "kitchen",
+      "label": "room.kitchen",
+      "cells": [
+        "........XXXXX",
+        "........XXXXX",
+        "........XXXXX",
+        "........XXXXX",
+        "........XXXXX",
+        ".............",
+        ".............",
+        ".............",
+        "............."
+      ]
+    },
+    {
+      "id": "living",
+      "label": "room.living",
+      "cells": [
+        ".............",
+        ".............",
+        ".............",
+        ".............",
+        ".............",
+        "XXXXXXXXXXXXX",
+        "XXXXXXXXXXXXX",
+        "XXXXXXXXXXXXX",
+        "XXXXXXXXXXXXX"
+      ]
+    }
+  ],
+  "blocked": [
+    ".....XXX.....",
+    ".....XXX.....",
+    ".....XXX.....",
+    ".....XXX.....",
+    ".....XXX.....",
+    ".............",
+    ".............",
+    ".............",
+    "............."
+  ],
+  "entry": {"x": 7, "y": 8, "side": "S", "len": 2},
+  "doors": [
+    {
+      "x": 12,
+      "y": 4,
+      "side": "S",
+      "len": 1,
+      "id": "d1",
+      "movable": true,
+      "swing": "in"
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "side": "S",
+      "len": 1,
+      "id": "d2",
+      "movable": true,
+      "swing": "in"
+    }
+  ],
+  "windows": [
+    {"x": 8, "y": 0, "side": "N", "len": 2, "id": "w1", "movable": true},
+    {"x": 1, "y": 0, "side": "N", "len": 2, "id": "w2", "movable": true},
+    {"x": 6, "y": 5, "side": "N", "len": 2, "id": "w3", "movable": true},
+    {"x": 12, "y": 5, "side": "E", "len": 2, "id": "w4", "movable": true},
+    {"x": 0, "y": 7, "side": "W", "len": 2, "id": "w5", "movable": true},
+    {"x": 8, "y": 3, "side": "W", "len": 2, "id": "w6", "movable": true}
+  ],
+  "beams": [],
+  "wealthSpot": "auto",
+  "fixed": [],
+  "tray": [
+    {
+      "furniture": "sink",
+      "start": {"x": 9, "y": 4, "r": 2}
+    },
+    {
+      "furniture": "sofa",
+      "start": {"x": 4, "y": 5, "r": 0}
+    },
+    {
+      "furniture": "bed_single",
+      "start": {"x": 1, "y": 2, "r": 1}
+    },
+    {
+      "furniture": "stove",
+      "start": {"x": 8, "y": 5, "r": 0}
+    },
+    {
+      "furniture": "floor_mirror",
+      "start": {"x": 2, "y": 5, "r": 3}
+    },
+    {
+      "furniture": "cupboard_red",
+      "start": {"x": 8, "y": 1, "r": 3},
+      "choice": "kit-09"
+    },
+    {"furniture": "cupboard_light", "choice": "kit-09"}
+  ],
+  "rules": ["kit-03b", "kit-10", "kit-05", "kit-09", "liv-01"],
+  "requireAccess": true,
+  "solution": {
+    "items": [
+      {"x": 3, "y": 7, "r": 2, "furniture": "sofa"},
+      {"x": 2, "y": 0, "r": 0, "furniture": "bed_single"},
+      {"x": 9, "y": 4, "r": 2, "furniture": "sink"},
+      {"x": 12, "y": 2, "r": 1, "furniture": "stove"},
+      {"x": 8, "y": 3, "r": 3, "furniture": "cupboard_light"},
+      {"x": 8, "y": 5, "r": 3, "furniture": "floor_mirror"}
+    ],
+    "openings": {
+      "w1": [11, 0],
+      "w2": [0, 0],
+      "w3": [5, 5],
+      "w4": [12, 6],
+      "w5": [0, 5],
+      "w6": [8, 0]
+    }
+  }
+}

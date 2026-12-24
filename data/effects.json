@@ -1,4 +1,4 @@
 {
-  "ruleChanged": { "wealth": { "pass": "fortune" } },
+  "ruleChanged": { "plt-01": { "pass": "fortune" } },
   "levelCleared": "approval"
 }

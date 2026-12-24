@@ -1,0 +1,126 @@
+{
+  "id": "home-083",
+  "version": 1,
+  "title": "level.home-083.title",
+  "brief": {"client": "level.home-083.client", "text": "level.home-083.brief"},
+  "drawingNo": "A-83",
+  "floor": "1F",
+  "grid": {"cols": 12, "rows": 8},
+  "north": "up",
+  "rooms": [
+    {
+      "id": "bathroom",
+      "label": "room.bathroom",
+      "cells": [
+        "XXXX........",
+        "XXXX........",
+        "XXXX........",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............"
+      ]
+    },
+    {
+      "id": "living",
+      "label": "room.living_kitchen",
+      "cells": [
+        "....XXXXXXXX",
+        "....XXXXXXXX",
+        "....XXXXXXXX",
+        "....XXXXXXXX",
+        "....XXXXXXXX",
+        "....XXXXXXXX",
+        "....XXXXXXXX",
+        "....XXXXXXXX"
+      ]
+    },
+    {
+      "id": "bedroom",
+      "label": "room.bedroom",
+      "cells": [
+        "............",
+        "............",
+        "............",
+        "XXXX........",
+        "XXXX........",
+        "XXXX........",
+        "XXXX........",
+        "XXXX........"
+      ]
+    }
+  ],
+  "blocked": [],
+  "entry": {"x": 7, "y": 7, "side": "S", "len": 2},
+  "doors": [
+    {
+      "x": 3,
+      "y": 1,
+      "side": "E",
+      "len": 1,
+      "id": "d1",
+      "movable": true,
+      "swing": "in"
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "side": "E",
+      "len": 1,
+      "id": "d2",
+      "movable": true,
+      "swing": "in"
+    }
+  ],
+  "windows": [
+    {"x": 10, "y": 0, "side": "N", "len": 2, "id": "w1", "movable": true},
+    {"x": 11, "y": 1, "side": "E", "len": 2, "id": "w2", "movable": true},
+    {"x": 2, "y": 0, "side": "N", "len": 2, "id": "w3", "movable": true},
+    {"x": 0, "y": 3, "side": "W", "len": 2, "id": "w4", "movable": true}
+  ],
+  "beams": [],
+  "wealthSpot": "auto",
+  "fixed": [],
+  "tray": [
+    {
+      "furniture": "aquarium",
+      "start": {"x": 4, "y": 4, "r": 2}
+    },
+    {
+      "furniture": "shrine",
+      "start": {"x": 4, "y": 4, "r": 3}
+    },
+    {
+      "furniture": "sofa",
+      "start": {"x": 6, "y": 0, "r": 0}
+    },
+    {
+      "furniture": "stove",
+      "start": {"x": 11, "y": 4, "r": 1}
+    },
+    {
+      "furniture": "toilet",
+      "start": {"x": 0, "y": 1, "r": 2}
+    },
+    {"furniture": "bed_single"}
+  ],
+  "rules": ["dec-03", "dec-01", "dec-02"],
+  "requireAccess": true,
+  "solution": {
+    "items": [
+      {"x": 10, "y": 0, "r": 1, "furniture": "sofa"},
+      {"x": 1, "y": 3, "r": 0, "furniture": "bed_single"},
+      {"x": 6, "y": 0, "r": 3, "furniture": "aquarium"},
+      {"x": 4, "y": 1, "r": 3, "furniture": "shrine"},
+      {"x": 11, "y": 4, "r": 1, "furniture": "stove"},
+      {"x": 0, "y": 1, "r": 2, "furniture": "toilet"}
+    ],
+    "openings": {
+      "d1": [3, 0],
+      "w2": [11, 6],
+      "w3": [3, 0],
+      "w4": [0, 6]
+    }
+  }
+}

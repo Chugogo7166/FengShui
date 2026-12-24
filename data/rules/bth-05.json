@@ -1,0 +1,45 @@
+{
+  "id": "bth-05",
+  "room": "bathroom",
+  "order": 60,
+  "check": {
+    "type": "keepClear",
+    "a": {"tag": "bulky"},
+    "openings": {"kind": "door", "room": "bathroom"},
+    "safeDistance": 3
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "rooms": {
+      "bathroom": [
+        [0, 0, 2, 4]
+      ],
+      "living": [
+        [2, 0, 3, 4]
+      ]
+    },
+    "doors": [
+      {
+        "id": "d",
+        "x": 2,
+        "y": 1,
+        "side": "W",
+        "len": 1,
+        "swing": "in"
+      }
+    ],
+    "bad": {
+      "items": [
+        ["toilet", 0, 2, 2],
+        ["shoe_cabinet", 3, 1, 1]
+      ]
+    },
+    "good": {
+      "items": [
+        ["toilet", 0, 2, 2],
+        ["shoe_cabinet", 3, 3, 2]
+      ]
+    }
+  }
+}

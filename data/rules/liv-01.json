@@ -1,0 +1,24 @@
+{
+  "id": "liv-01",
+  "room": "living",
+  "order": 9,
+  "check": {
+    "type": "backAgainstWall",
+    "a": {"tag": "sofa"},
+    "edge": "back"
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "bad": {
+      "items": [
+        ["sofa_small", 1, 1, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["sofa_small", 1, 0, 0]
+      ]
+    }
+  }
+}

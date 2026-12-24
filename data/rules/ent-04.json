@@ -1,0 +1,34 @@
+{
+  "id": "ent-04",
+  "room": "entryway",
+  "order": 4,
+  "check": {
+    "type": "allOf",
+    "checks": [
+      {
+        "type": "notInSight",
+        "a": {"tag": "shoe"},
+        "from": "entry"
+      },
+      {
+        "type": "absent",
+        "a": {"tag": "too_tall"}
+      }
+    ]
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "entry": {"x": 2, "y": 3, "side": "S", "len": 1},
+    "bad": {
+      "items": [
+        ["shoe_tall", 1, 0, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["shoe_cabinet", 0, 1, 3]
+      ]
+    }
+  }
+}

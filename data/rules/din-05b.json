@@ -1,0 +1,25 @@
+{
+  "id": "din-05b",
+  "room": "kitchen",
+  "order": 54,
+  "check": {
+    "type": "absent",
+    "a": {"tag": "candle_lamp"}
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "bad": {
+      "items": [
+        ["dining_table", 1, 1, 1],
+        ["lamp_candle", 1, 1, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["dining_table", 1, 1, 1],
+        ["lamp_round", 1, 1, 0]
+      ]
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "kit-06b",
+  "room": "kitchen",
+  "order": 44,
+  "check": {
+    "type": "notInSight",
+    "a": {"tag": "knife"},
+    "from": "doorways",
+    "wide": true
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "entry": {"x": 2, "y": 3, "side": "S", "len": 1},
+    "bad": {
+      "items": [
+        ["knife_rack", 0, 0, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["knife_rack", 0, 0, 0],
+        ["fridge", 0, 1, 1]
+      ]
+    }
+  }
+}

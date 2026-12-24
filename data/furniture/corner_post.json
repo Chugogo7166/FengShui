@@ -1,0 +1,29 @@
+{
+  "id": "corner_post",
+  "name": "furniture.corner_post",
+  "room": ["living", "bedroom", "kitchen", "study", "entryway", "bathroom"],
+  "cells": ["X"],
+  "element": "earth",
+  "tall": true,
+  "edges": {
+    "front": [
+      [0, 0, "S"]
+    ],
+    "back": [
+      [0, 0, "N"]
+    ],
+    "left": [
+      [0, 0, "W"]
+    ],
+    "right": [
+      [0, 0, "E"]
+    ],
+    "tip": [
+      [0, 0, "S"]
+    ]
+  },
+  "useSide": [],
+  "tags": ["spike"],
+  "sprite": "corner_post",
+  "hint": "hint.corner_post"
+}

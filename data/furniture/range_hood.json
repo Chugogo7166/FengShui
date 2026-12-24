@@ -1,0 +1,30 @@
+{
+  "id": "range_hood",
+  "name": "furniture.range_hood",
+  "room": ["living", "bedroom", "kitchen", "study", "entryway", "bathroom"],
+  "cells": ["XX"],
+  "element": "metal",
+  "tall": false,
+  "layer": "overhead",
+  "mount": true,
+  "edges": {
+    "front": [
+      [0, 0, "S"],
+      [1, 0, "S"]
+    ],
+    "back": [
+      [0, 0, "N"],
+      [1, 0, "N"]
+    ],
+    "left": [
+      [0, 0, "W"]
+    ],
+    "right": [
+      [1, 0, "E"]
+    ]
+  },
+  "useSide": [],
+  "tags": ["hood"],
+  "sprite": "range_hood",
+  "hint": "hint.range_hood"
+}

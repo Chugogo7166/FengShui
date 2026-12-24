@@ -1,0 +1,25 @@
+{
+  "id": "liv-02",
+  "room": "living",
+  "order": 10,
+  "check": {
+    "type": "notInSight",
+    "a": {"tag": "sofa"},
+    "from": "entry"
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "entry": {"x": 2, "y": 3, "side": "S", "len": 1},
+    "bad": {
+      "items": [
+        ["sofa_small", 1, 0, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["sofa_small", 0, 0, 3]
+      ]
+    }
+  }
+}

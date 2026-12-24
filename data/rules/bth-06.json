@@ -1,0 +1,24 @@
+{
+  "id": "bth-06",
+  "room": "bathroom",
+  "order": 61,
+  "check": {
+    "type": "frontClear",
+    "a": {"tag": "basin"},
+    "edge": "front"
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "bad": {
+      "items": [
+        ["basin", 1, 0, 2]
+      ]
+    },
+    "good": {
+      "items": [
+        ["basin", 1, 0, 0]
+      ]
+    }
+  }
+}

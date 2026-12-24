@@ -1,0 +1,26 @@
+{
+  "id": "din-01",
+  "room": "kitchen",
+  "order": 49,
+  "check": {
+    "type": "notUnder",
+    "a": {"tag": "table"}
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "beams": [
+      {"x": 3, "y": 0, "w": 1, "h": 4}
+    ],
+    "bad": {
+      "items": [
+        ["dining_set", 2, 0, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["dining_set", 0, 0, 0]
+      ]
+    }
+  }
+}

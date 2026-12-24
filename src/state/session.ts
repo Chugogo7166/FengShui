@@ -1,20 +1,18 @@
 import type { Level, Point, Pose, Rule } from '../data/schemas'
-import { BoardIndex, initialBoard, instanceId, type Aperture, type Board, type Catalog } from '../engine/board'
+import { BoardIndex, initialBoard, instanceId, rivals, type Aperture, type Board, type Catalog } from '../engine/board'
 import { evaluate, submit } from '../engine/checks'
 
 export type Memo = { id: string; x: number; y: number }
 export type LevelSave = { cleared: boolean; board: Board; memos: Memo[] }
+/** What the player held before and after passing a level. */
+export type Gain = { from: number; to: number }
 /**
- * What the player holds before and after passing `level`: one charm per cleared level, plus the coins of the few levels
- * that carry some. Both follow from which levels are cleared, so nothing extra is saved and a replay earns nothing.
+ * Every level of the master's pays one charm, the first time it is passed. The cleared levels say how many there are,
+ * so nothing extra is saved.
  */
-export function rewardsOf(levels: Record<string,{ coins?: number }>, saves: Record<string,LevelSave>, level: Level, again: boolean) {
-  const others = Object.keys(saves).filter(id => id !== level.id && saves[id].cleared && levels[id])
-  const change = (value: (level: { coins?: number }) => number) => {
-    const rest = others.reduce((sum,id) => sum + value(levels[id]),0)
-    return { from: rest + (again ? value(level) : 0), to: rest + value(level) }
-  }
-  return { charm: change(() => 1), coins: level.coins ? change(item => item.coins ?? 0) : undefined }
+export function charmGain(levels: Record<string,Level>, saves: Record<string,LevelSave>, id: string, again: boolean): Gain {
+  const others = Object.keys(saves).filter(other => other !== id && saves[other].cleared && levels[other]).length
+  return { from: others + Number(again), to: others + 1 }
 }
 export type SessionEvent =
   | { type: 'pickedUp' | 'placed' | 'rotated' | 'returnedToTray' | 'putAside' | 'openingMoved'; id: string }
@@ -74,7 +72,11 @@ export class Session {
     const board = this.save.board
     const prior = board.items[id]
     if (!prior || prior.x !== pose.x || prior.y !== pose.y || prior.r !== pose.r)
-      this.commit({ ...board, items: { ...board.items, [id]: pose }, loose: without(board.loose,id) },{ type: rotation ? 'rotated' : 'placed', id })
+{
+      const own = rivals(this.level,id)
+      const others = (poses: Record<string,Pose> = {}) => Object.fromEntries(Object.entries(poses).filter(([other]) => !own.includes(other)))
+      this.commit({ ...board, items: { ...others(board.items), [id]: pose }, loose: others(board.loose) },{ type: rotation ? 'rotated' : 'placed', id })
+    }
   }
   returnToTray(id: string) {
     const { items, loose } = this.save.board

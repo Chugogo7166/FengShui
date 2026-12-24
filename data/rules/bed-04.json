@@ -1,0 +1,27 @@
+{
+  "id": "bed-04",
+  "room": "bedroom",
+  "order": 28,
+  "check": {
+    "type": "notInSight",
+    "a": {"tag": "mirror"},
+    "edge": "mirror",
+    "b": {"tag": "bed"}
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "bad": {
+      "items": [
+        ["floor_mirror", 4, 1, 1],
+        ["bed_single", 0, 0, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["floor_mirror", 3, 0, 0],
+        ["bed_single", 0, 0, 0]
+      ]
+    }
+  }
+}

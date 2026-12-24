@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { coordinate, rotation } from '../data/schemas'
 import { platform } from '../platform'
-import type { LevelSave } from './session'
+import type { Gain, LevelSave } from './session'
 
 const levelSave = z.object({
   cleared: z.boolean(),
@@ -19,6 +19,9 @@ export const progressSchema = z.object({
     const result = levelSave.safeParse(value)
     return result.success ? [[id,result.data as LevelSave]] : []
   }))),
+  coins: z.number().int().nonnegative().default(0),
+  /** Levels by other players that have already paid out. */
+  visited: z.array(z.string()).default([]),
 })
 export const languages = ['zh-Hant','zh-Hans','en'] as const
 const settings = z.object({
@@ -33,10 +36,21 @@ function read<T>(schema: z.ZodType<T>, key: string): T | undefined {
     if (result.success) return result.data
   } catch { /* Unreadable saves start fresh. */ }
 }
-export const progress = read(progressSchema,'progress') ?? { version: 1 as const, levels: {} }
+export const progress = read(progressSchema,'progress') ?? progressSchema.parse({ version: 1, levels: {} })
 export function saveLevel(id: string, value: LevelSave) {
   progress.levels[id] = value
   return platform.write('progress',JSON.stringify(progress))
+}
+/** Coins for passing another player's level. Each one pays once, so replaying it cannot be farmed. */
+export const coinPrize = 100
+export function earnCoins(id: string): Gain {
+  const from = progress.coins
+  if (!progress.visited.includes(id)) {
+    progress.visited.push(id)
+    progress.coins += coinPrize
+    platform.write('progress',JSON.stringify(progress))
+  }
+  return { from, to: progress.coins }
 }
 export const preferences = read(settings,'settings') ?? {
   language: (/^en/i.test(platform.language()) ? 'en' : /^zh-(CN|SG|Hans)/i.test(platform.language()) ? 'zh-Hans' : 'zh-Hant') as 'en' | 'zh-Hans' | 'zh-Hant',

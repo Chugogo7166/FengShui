@@ -1,0 +1,26 @@
+{
+  "id": "washing_machine",
+  "name": "furniture.washing_machine",
+  "room": ["living", "bedroom", "kitchen", "study", "entryway", "bathroom"],
+  "cells": ["X"],
+  "element": "metal",
+  "tall": false,
+  "edges": {
+    "front": [
+      [0, 0, "S"]
+    ],
+    "back": [
+      [0, 0, "N"]
+    ],
+    "left": [
+      [0, 0, "W"]
+    ],
+    "right": [
+      [0, 0, "E"]
+    ]
+  },
+  "useSide": ["S"],
+  "tags": ["laundry", "against_wall"],
+  "sprite": "washing_machine",
+  "hint": "hint.washing_machine"
+}

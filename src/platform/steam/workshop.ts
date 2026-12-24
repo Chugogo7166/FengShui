@@ -1,8 +1,7 @@
 import type { Level } from '../../data/schemas'
 import { furniture } from '../../data/loader'
 import { BoardIndex, initialBoard } from '../../engine/board'
-import { edgeLine } from '../../board/paint'
-import { rect, sides } from '../../engine/geometry'
+import { edgeLine, rect, sides } from '../../engine/geometry'
 import type { Draft } from '../../editor/drafts'
 import { steam, type Publication } from './index'
 

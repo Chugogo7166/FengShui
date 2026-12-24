@@ -1,0 +1,39 @@
+{
+  "id": "kit-03a",
+  "room": "kitchen",
+  "order": 39,
+  "check": {
+    "type": "allOf",
+    "checks": [
+      {
+        "type": "backAgainstWall",
+        "a": {"tag": "fire"},
+        "edge": "back"
+      },
+      {
+        "type": "notAdjacent",
+        "a": {"tag": "fire"},
+        "b": {"tag": "wet"},
+        "edge": "back",
+        "acrossWall": true
+      }
+    ]
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "windows": [
+      {"id": "w", "x": 1, "y": 0, "side": "N", "len": 2}
+    ],
+    "bad": {
+      "items": [
+        ["stove", 1, 0, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["stove", 3, 0, 0]
+      ]
+    }
+  }
+}

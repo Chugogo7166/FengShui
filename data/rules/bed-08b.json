@@ -1,0 +1,41 @@
+{
+  "id": "bed-08b",
+  "room": "bedroom",
+  "order": 33,
+  "check": {
+    "type": "allOf",
+    "checks": [
+      {
+        "type": "notUnder",
+        "a": {"tag": "dresser"}
+      },
+      {
+        "type": "notUnder",
+        "a": {"tag": "dresser"},
+        "by": {"tag": "aircon"}
+      },
+      {
+        "type": "keepClear",
+        "a": {"tag": "dresser"},
+        "openings": "windows",
+        "safeDistance": 1
+      }
+    ]
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "bad": {
+      "items": [
+        ["dresser", 0, 0, 1],
+        ["aircon", 0, 0, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["dresser", 3, 0, 1],
+        ["aircon", 0, 0, 0]
+      ]
+    }
+  }
+}

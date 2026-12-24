@@ -1,0 +1,38 @@
+{
+  "id": "plt-02",
+  "room": "living",
+  "order": 23,
+  "check": {
+    "type": "allOf",
+    "checks": [
+      {
+        "type": "keepClear",
+        "a": {"tag": "big_plant"},
+        "openings": "doorways",
+        "safeDistance": 3
+      },
+      {
+        "type": "notAdjacent",
+        "a": {"tag": "big_plant"},
+        "b": {"tag": "sofa"}
+      }
+    ]
+  },
+  "example": {
+    "cols": 7,
+    "rows": 5,
+    "entry": {"x": 3, "y": 4, "side": "S", "len": 1},
+    "bad": {
+      "items": [
+        ["sofa_small", 0, 0, 0],
+        ["big_plant", 3, 2, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["sofa_small", 0, 0, 0],
+        ["big_plant", 5, 0, 0]
+      ]
+    }
+  }
+}

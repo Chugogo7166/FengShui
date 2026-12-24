@@ -1,0 +1,53 @@
+{
+  "id": "ent-06",
+  "room": "entryway",
+  "order": 6,
+  "check": {
+    "type": "openingsApart",
+    "from": "entry",
+    "to": {"kind": "door", "room": "bathroom"}
+  },
+  "example": {
+    "cols": 5,
+    "rows": 5,
+    "entry": {"x": 2, "y": 4, "side": "S", "len": 1},
+    "rooms": {
+      "living": [
+        [0, 2, 5, 3]
+      ],
+      "bathroom": [
+        [0, 0, 5, 2]
+      ]
+    },
+    "bad": {
+      "items": [
+        ["toilet", 4, 0, 0]
+      ],
+      "doors": [
+        {
+          "id": "d",
+          "x": 2,
+          "y": 1,
+          "side": "S",
+          "len": 1,
+          "swing": "in"
+        }
+      ]
+    },
+    "good": {
+      "items": [
+        ["toilet", 4, 0, 0]
+      ],
+      "doors": [
+        {
+          "id": "d",
+          "x": 0,
+          "y": 1,
+          "side": "S",
+          "len": 1,
+          "swing": "in"
+        }
+      ]
+    }
+  }
+}

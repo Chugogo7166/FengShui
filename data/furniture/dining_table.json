@@ -1,76 +1,30 @@
 {
   "id": "dining_table",
   "name": "furniture.dining_table",
-  "room": [
-    "living",
-    "bedroom",
-    "kitchen",
-    "study",
-    "entryway",
-    "bathroom"
-  ],
-  "cells": [
-    "X",
-    "X"
-  ],
+  "room": ["living", "bedroom", "kitchen", "study", "entryway", "bathroom"],
+  "cells": ["X", "X"],
   "element": "wood",
   "tall": false,
   "edges": {
     "front": [
-      [
-        0,
-        0,
-        "E"
-      ],
-      [
-        0,
-        1,
-        "E"
-      ]
+      [0, 0, "E"],
+      [0, 1, "E"]
     ],
     "back": [
-      [
-        0,
-        0,
-        "W"
-      ],
-      [
-        0,
-        1,
-        "W"
-      ]
+      [0, 0, "W"],
+      [0, 1, "W"]
     ],
     "left": [
-      [
-        0,
-        0,
-        "W"
-      ],
-      [
-        0,
-        1,
-        "W"
-      ]
+      [0, 0, "W"],
+      [0, 1, "W"]
     ],
     "right": [
-      [
-        0,
-        0,
-        "E"
-      ],
-      [
-        0,
-        1,
-        "E"
-      ]
+      [0, 0, "E"],
+      [0, 1, "E"]
     ]
   },
-  "useSide": [
-    "E"
-  ],
-  "tags": [
-    "table"
-  ],
+  "useSide": ["E"],
+  "tags": ["table"],
   "sprite": "dining_table",
   "hint": "hint.dining_table"
 }

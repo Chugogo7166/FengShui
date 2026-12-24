@@ -1,4 +1,4 @@
-import { BoardPainter, cellSize, edgeLine } from '../../board/paint'
+import { BoardPainter, cellSize } from '../../board/paint'
 import { furnitureNode } from '../../board/sprites'
 import { flyOff, slide, toss, visible, type Box, type Velocity } from '../../board/toss'
 import { pointerDrag } from '../../board/pointer'
@@ -6,14 +6,14 @@ import { toLogical } from '../../board/stage'
 import { furniture, levels, rules } from '../../data/loader'
 import type { Furniture, Level, Point, Pose, Rule } from '../../data/schemas'
 import { instanceId, type Aperture } from '../../engine/board'
-import { checkpoints } from '../../engine/checks'
-import { footprint, openingEdges, opposite, rect, regionCells, step, turn } from '../../engine/geometry'
+import { primitives, tips } from '../../engine/checks'
+import { edgeLine, footprint, openingEdges, opposite, rect, regionCells, step, turn } from '../../engine/geometry'
 import { t } from '../../i18n'
 import { playEffect } from '../../effects/audio'
 import { platform } from '../../platform'
 import effects from '../../../data/effects.json'
-import { preferences, progress, saveLevel } from '../../state/progress'
-import { rewardsOf, Session, type LevelSave } from '../../state/session'
+import { earnCoins, preferences, progress, saveLevel } from '../../state/progress'
+import { charmGain, Session, type LevelSave } from '../../state/session'
 import { button, buttonText, el, glyph, icon, position } from '../dom'
 import { displayOptions } from '../menu'
 import { noteCard, notebook, type PinPlace } from '../notebook'
@@ -32,10 +32,9 @@ function levelNumber(n:number) {
 /** Over the closed notebook in the corner of the desk. */
 const overCover=([x,y]:Point)=>x<262&&y>748
 type Held={ id:string; r:Pose['r']; grab:Point; at:Point; node:HTMLElement }
-/** One of these, picked at random, looks in on each finished commission. */
-export const pets=['catTop','dog','catRight'] as const
-export type Pet=typeof pets[number]
-export type LevelActions = { list():void; next?:()=>void; title():void; quit():void; howto():void; settings():void; solution?:(session:Session)=>void; name?:string; preview?:boolean; completePreview?:{ pet:Pet; again:boolean } }
+export type LevelActions = { list():void; next?:()=>void; title():void; quit():void; howto():void; settings():void; solution?:(session:Session)=>void; name?:string; preview?:boolean;
+  /** Set on a level by another player: the id its coins are paid under. */
+  community?:string; completePreview?:{ again:boolean } }
 
 const completeArt=(name:string)=>import.meta.env.BASE_URL+'layout-art/complete-'+name+'.png'
 export const completeImages=['paper','confetti','cat-top','dog','cat-right','stamp','label','charm','coins','button','button-primary'].map(completeArt)
@@ -116,8 +115,8 @@ export class LevelScreen implements Screen {
       else if(event.key.toLowerCase()==='m')this.pause()
       else if(event.key==='?')this.actions.howto()
       else if(/^[1-9]$/.test(event.key)){
-        const cp=checkpoints(this.level,this.session.index,this.session.results)[Number(event.key)-1]
-        if(cp){this.mark(cp.rule);this.pin(cp.rule);this.point(cp.rule,2600)}
+        const rule=this.level.rules[Number(event.key)-1]
+        if(rule){this.mark(rule);this.pin(rule);this.point(rule,2600)}
       }
       else if(event.key.toLowerCase()==='y'&&(event.ctrlKey||event.metaKey)){event.preventDefault();this.rewind(true)}
       else if(event.key.toLowerCase()==='r')this.rotate()
@@ -297,7 +296,7 @@ export class LevelScreen implements Screen {
       return [
         ...(preferences.drawing.names?[position(el('span','room-label furniture-name',[t(item.def.name)]),x+6,y+3)]:[]),
         ...(side&&preferences.drawing.facing?[position(el('b','room-label facing-mark',[mark]),x+c*.73,y+4)]:[]),
-        ...(faulty&&this.pointed?[position(el('small','room-label fault-label',[t(rules[this.pointed].bad.name)]),x+5,y-27)]:[]),
+        ...(faulty&&this.pointed?[position(el('small','room-label fault-label',[t('rule.'+this.pointed+'.bad')]),x+5,y-27)]:[]),
       ]
     })
     // Axis marks sit on the outer walls and on every long inner wall.
@@ -313,7 +312,7 @@ export class LevelScreen implements Screen {
       ...axes(true).map((x,i)=>position(el('span','axis top',[String(i+1)]),x*c,-28)),
       ...axes(false).map((y,i)=>position(el('span','axis side',[String.fromCharCode(65+i)]),-27,y*c)),
       ...(label?[label]:[]),
-      ...(wealth&&this.fortune?[at(el('span','room-label fortune-label',[t('checkpoint.wealth')]),wealth[0]+.5,wealth[1]+.5)]:[]))
+      ...(wealth&&this.fortune?[at(el('span','room-label fortune-label',[t('rule.plt-01.label')]),wealth[0]+.5,wealth[1]+.5)]:[]))
   }
   private drawControls() {
     const c=this.cell,{cols,rows}=this.level.grid
@@ -610,15 +609,15 @@ export class LevelScreen implements Screen {
     this.refresh()
   }
   private drawTips() {
-    const checks=checkpoints(this.level,this.session.index,this.session.results)
+    const checks=tips(this.session.index,rules,this.session.results)
     const count=el('small','',[el('b','',[String(checks.filter(c=>c.status==='good').length)]),' / '+checks.length])
     this.tips.replaceChildren(el('h3','tip-count',[t('level.tips'),count]))
-    for(const cp of checks){
-      const status=t('status.'+cp.status)
-      const control=buttonText('',()=>this.openNotes(cp.rule),'tip '+cp.status+(cp.rule===this.markedRule?' marked':''))
-      control.setAttribute('aria-label',t(cp.label)+' '+status)
-      control.append(el('span','tip-label pen',[t(cp.label)]),el('strong','stamp '+cp.status,[status]))
-      control.onpointerenter=()=>this.point(cp.rule)
+    for(const {rule,status} of checks){
+      const label=t('rule.'+rule+'.label')
+      const control=buttonText('',()=>this.openNotes(rule),'tip '+status+(rule===this.markedRule?' marked':''))
+      control.setAttribute('aria-label',label+' '+t('status.'+status))
+      control.append(el('span','tip-label pen',[label]),el('strong','stamp '+status,[t('status.'+status)]))
+      control.onpointerenter=()=>this.point(rule)
       control.onpointerleave=()=>this.point()
       this.tips.append(control)
     }
@@ -701,13 +700,12 @@ export class LevelScreen implements Screen {
   }
   private openNotes(id?:string, tab?:string) {
     if(id)this.mark(id)
-    const tips=checkpoints(this.level,this.session.index,this.session.results).map(cp=>cp.rule)
-    const dialog=notebook(this.stage,Object.values(rules),this.level.rules,id,(rule,place)=>this.pin(rule,place),rule=>this.mark(rule),tips,tab)
+    const dialog=notebook(this.stage,Object.values(rules),this.level.rules,id,(rule,place)=>this.pin(rule,place),rule=>this.mark(rule),tab)
     dialog.addEventListener('close',()=>{if(this.markedRule&&!this.session.results[this.markedRule]?.pass)this.point(this.markedRule,2600)},{once:true})
   }
   private mark(id?:string) {
     this.markedRule=id
-    this.fortune=preferences.drawing.fortune||id==='wealth'
+    this.fortune=preferences.drawing.fortune||Boolean(id&&primitives(rules[id].check).some(check=>check.type==='placeAt'))
     this.drawTips();this.drawLabels();this.paint()
   }
   /** Circles the pieces breaking a rule, for as long as it is pointed at or for `time` ms. */
@@ -801,11 +799,12 @@ export class LevelScreen implements Screen {
     const result=this.session.submit()
     if(result.pass)this.actions.solution?.(this.session)
     if(result.pass&&!this.actions.solution){this.complete(before);return}
-    const groups=this.level.checkpoints.map(cp=>el('section','review-group',[el('h3','',[t(cp.label)]),...cp.rules.map(id=>{
-      const rule:Rule=rules[id],pass=this.session.results[id].pass
-      const text=t(pass?rule.good.name:rule.bad.name)+'　'+t(pass?'status.good':'status.bad')
-      return pass?el('p','good',[text]):buttonText(text,()=>{dialog.close();this.openNotes(id)},'bad result-rule')
-    })]))
+    const groups=this.level.rules.map(id=>{
+      const pass=this.session.results[id].pass
+      const text=t('rule.'+id+(pass?'.good':'.bad'))+'　'+t(pass?'status.good':'status.bad')
+      return el('section','review-group',[el('h3','',[t('rule.'+id+'.label')]),
+        pass?el('p','good',[text]):buttonText(text,()=>{dialog.close();this.openNotes(id)},'bad result-rule')])
+    })
     const access=result.connectsRooms&&!result.inaccessible.length
     const overall=el('section','review-group',[el('h3','',[t('result.overall')]),
       button(access?'result.accessYes':'result.accessNo',()=>{
@@ -837,11 +836,9 @@ export class LevelScreen implements Screen {
     }
   }
   private complete(saved:LevelSave) {
-    const { next, completePreview } = this.actions
-    const again=completePreview?.again??saved.cleared
-    const pet=completePreview?.pet??pets[Math.floor(Math.random()*pets.length)]
-    const petArt:Record<Pet,string>={catTop:'cat-top',dog:'dog',catRight:'cat-right'}
-    const art=(id:string,name:string)=>{
+    const { next, completePreview, community } = this.actions
+    const again=completePreview?.again??(community?progress.visited.includes(community):saved.cleared)
+    const art=(id:string,name=id)=>{
       const node=layoutItem('result.'+id,el('div','complete-art complete-'+id))
       node.style.backgroundImage='url("'+completeArt(name)+'")'
       return node
@@ -852,30 +849,28 @@ export class LevelScreen implements Screen {
       return node
     }
     const levelName=this.actions.name??t(this.level.title)
-    const number=this.level.id.match(/-(\d+)$/)?.[1]
-    const caption=number?t('result.levelCaption',{category:t('category.'+this.level.id.split('-')[0]),n:String(Number(number)).padStart(2,'0'),name:levelName}):levelName
-    const earned=rewardsOf(levels,progress.levels,this.level,again)
-    const reward=(id:'charm'|'coins')=>{
-      const change=earned[id]
-      if(!change)return []
-      const {from,to}=change
-      const picture=art(id,id)
-      picture.setAttribute('role','img')
-      picture.setAttribute('aria-label',t('result.'+id))
-      return [picture,
-        layoutItem('result.'+id+'Gain',el('p','complete-gain complete-'+id+'Gain',[t('result.gain',{n:to-from})])),
-        layoutItem('result.'+id+'Held',el('p','complete-held complete-'+id+'Held',[t('result.held',{from,to})]))]
-    }
-    const content=el('div','complete-content'+(earned.coins?'':' charm-only'),[
-      art('paper','paper'),art('confetti','confetti'),art(pet,petArt[pet]),
+    const number=this.level.id.match(/^home-(\d+)$/)?.[1]
+    const caption=number&&!community?t('result.levelCaption',{category:t('category.home'),n:String(Number(number)).padStart(2,'0'),name:levelName}):levelName
+    // The master's levels pay in charms, other players' levels in coins.
+    const prize=community?'coins':'charm'
+    const {from,to}=community?completePreview?{from:360,to:460}:earnCoins(community):charmGain(levels,progress.levels,this.level.id,again)
+    const picture=art('prize',prize)
+    picture.setAttribute('role','img')
+    picture.setAttribute('aria-label',t('result.'+prize))
+    const content=el('div','complete-content '+(again?'again':'first'),[
+      art('paper'),art('confetti'),art('catTop','cat-top'),art('dog'),art('catRight','cat-right'),
       layoutItem('result.level',el('p','complete-level',[caption])),
       layoutItem('result.title',el('h2','complete-title',[t('result.complete')])),
-      art('stamp','stamp'),
+      art('stamp'),
       layoutItem('result.reward',el('p','complete-reward',[t(again?'result.rewardAgain':'result.rewardFirst')])),
-      ...reward('charm'),
-      ...(earned.coins?[layoutItem('result.divider',el('i','complete-divider')),...reward('coins')]:[]),
+      picture,
+      layoutItem('result.gain',el('p','complete-gain '+prize+(from===to?' already':''),[from===to?t('result.already'):t('result.gain',{n:to-from})])),
+      layoutItem('result.held',el('p','complete-held',[t(from===to?'result.heldSame':'result.held',{from,to})])),
       layoutItem('result.actions',el('footer','complete-actions',[
-        control('mainMenu','pause.titleReturn',()=>confirmation(this.stage,'title',()=>{dialog.close();this.actions.title()})),
+        control('mainMenu',community?'result.list':'pause.titleReturn',()=>{
+          if(community){dialog.close();this.actions.list()}
+          else confirmation(this.stage,'title',()=>{dialog.close();this.actions.title()})
+        }),
         control('restart','pause.reset',()=>confirmation(this.stage,'reset',()=>{dialog.close();this.session.reset();this.toolsOpen=false;this.cancel()})),
         ...(next?[control('next','result.next',()=>{dialog.close();next()},true)]:[]),
       ])),

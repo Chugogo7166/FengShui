@@ -1,0 +1,29 @@
+{
+  "id": "lamp_candle",
+  "name": "furniture.lamp_candle",
+  "room": ["living", "bedroom", "kitchen", "study", "entryway", "bathroom"],
+  "cells": ["XX"],
+  "element": "fire",
+  "tall": false,
+  "layer": "overhead",
+  "edges": {
+    "front": [
+      [0, 0, "S"],
+      [1, 0, "S"]
+    ],
+    "back": [
+      [0, 0, "N"],
+      [1, 0, "N"]
+    ],
+    "left": [
+      [0, 0, "W"]
+    ],
+    "right": [
+      [1, 0, "E"]
+    ]
+  },
+  "useSide": [],
+  "tags": ["lamp", "candle_lamp"],
+  "sprite": "lamp_candle",
+  "hint": "hint.lamp_candle"
+}

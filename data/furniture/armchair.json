@@ -1,0 +1,30 @@
+{
+  "id": "armchair",
+  "name": "furniture.armchair",
+  "room": ["living", "bedroom", "kitchen", "study", "entryway", "bathroom"],
+  "cells": ["XX", "XX"],
+  "element": "wood",
+  "tall": false,
+  "edges": {
+    "front": [
+      [0, 1, "S"],
+      [1, 1, "S"]
+    ],
+    "back": [
+      [0, 0, "N"],
+      [1, 0, "N"]
+    ],
+    "left": [
+      [0, 0, "W"],
+      [0, 1, "W"]
+    ],
+    "right": [
+      [1, 0, "E"],
+      [1, 1, "E"]
+    ]
+  },
+  "useSide": ["S"],
+  "tags": ["armchair"],
+  "sprite": "armchair",
+  "hint": "hint.armchair"
+}

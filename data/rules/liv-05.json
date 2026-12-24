@@ -1,0 +1,27 @@
+{
+  "id": "liv-05",
+  "room": "living",
+  "order": 13,
+  "check": {
+    "type": "faces",
+    "a": {"tag": "sofa"},
+    "edge": "front",
+    "b": {"tag": "mountain"}
+  },
+  "example": {
+    "cols": 5,
+    "rows": 5,
+    "bad": {
+      "items": [
+        ["sofa_small", 1, 0, 0],
+        ["tv_stand", 0, 4, 2]
+      ]
+    },
+    "good": {
+      "items": [
+        ["sofa_small", 1, 0, 0],
+        ["bookshelf", 1, 4, 2]
+      ]
+    }
+  }
+}

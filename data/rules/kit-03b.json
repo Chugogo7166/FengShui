@@ -1,0 +1,27 @@
+{
+  "id": "kit-03b",
+  "room": "kitchen",
+  "order": 40,
+  "check": {
+    "type": "notInSight",
+    "a": {"tag": "fire"},
+    "from": {"kind": "window", "side": "W"}
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "windows": [
+      {"id": "w", "x": 0, "y": 1, "side": "W", "len": 1}
+    ],
+    "bad": {
+      "items": [
+        ["stove", 4, 1, 1]
+      ]
+    },
+    "good": {
+      "items": [
+        ["stove", 3, 0, 0]
+      ]
+    }
+  }
+}

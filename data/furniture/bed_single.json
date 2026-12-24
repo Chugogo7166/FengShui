@@ -1,0 +1,44 @@
+{
+  "id": "bed_single",
+  "name": "furniture.bed_single",
+  "room": ["living", "bedroom", "kitchen", "study", "entryway", "bathroom"],
+  "cells": ["XX", "XX", "XX", "XX"],
+  "element": "wood",
+  "tall": false,
+  "edges": {
+    "front": [
+      [0, 0, "N"],
+      [1, 0, "N"]
+    ],
+    "back": [
+      [0, 3, "S"],
+      [1, 3, "S"]
+    ],
+    "left": [
+      [0, 0, "W"],
+      [0, 1, "W"],
+      [0, 2, "W"],
+      [0, 3, "W"]
+    ],
+    "right": [
+      [1, 0, "E"],
+      [1, 1, "E"],
+      [1, 2, "E"],
+      [1, 3, "E"]
+    ],
+    "head": [
+      [0, 0, "N"],
+      [1, 0, "N"]
+    ],
+    "tiger": [
+      [0, 0, "W"],
+      [0, 1, "W"],
+      [0, 2, "W"],
+      [0, 3, "W"]
+    ]
+  },
+  "useSide": ["E", "W"],
+  "tags": ["bed", "large"],
+  "sprite": "bed_single",
+  "hint": "hint.bed_single"
+}

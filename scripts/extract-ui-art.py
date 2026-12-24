@@ -344,7 +344,6 @@ drawn("bed_double", bed, (3, 4), 12)
 plan = cv.imread(str(GEN / "wardrobe.webp"))
 half = plan.shape[0] // 2
 drawn("wardrobe", plan[:half], (4, 1), 8)
-drawn("office_screen", cv.rotate(plan[half:], cv.ROTATE_90_CLOCKWISE), (1, 3), 8)
 drawn("toilet", sheet[560:980, 720:990], (1, 2), 12)
 
 # S05 ---------------------------------------------------------------------------------------

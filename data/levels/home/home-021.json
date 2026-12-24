@@ -1,0 +1,67 @@
+{
+  "id": "home-021",
+  "version": 1,
+  "title": "level.home-021.title",
+  "brief": {"client": "level.home-021.client", "text": "level.home-021.brief"},
+  "drawingNo": "A-21",
+  "floor": "1F",
+  "grid": {"cols": 10, "rows": 8},
+  "north": "up",
+  "rooms": [
+    {
+      "id": "living",
+      "label": "room.living",
+      "cells": [
+        "XXXXXXXXXX",
+        "XXXXXXXXXX",
+        "XXXXXXXXXX",
+        "XXXXXXXXXX",
+        "XXXXXXXXXX",
+        "XXXXXXXXXX",
+        "XXXXXXXXXX",
+        "XXXXXXXXXX"
+      ]
+    }
+  ],
+  "blocked": [],
+  "entry": {"x": 4, "y": 7, "side": "S", "len": 2},
+  "doors": [],
+  "windows": [
+    {"x": 7, "y": 0, "side": "N", "len": 2, "id": "w1", "movable": true},
+    {"x": 0, "y": 6, "side": "W", "len": 2, "id": "w2", "movable": true},
+    {"x": 9, "y": 4, "side": "E", "len": 2, "id": "w3", "movable": true}
+  ],
+  "beams": [],
+  "wealthSpot": "auto",
+  "fixed": [],
+  "tray": [
+    {
+      "furniture": "tv_stand",
+      "start": {"x": 0, "y": 1, "r": 3}
+    },
+    {"furniture": "coffee_table"},
+    {
+      "furniture": "sofa",
+      "start": {"x": 4, "y": 0, "r": 1}
+    },
+    {
+      "furniture": "floor_mirror",
+      "start": {"x": 9, "y": 2, "r": 1}
+    }
+  ],
+  "rules": ["liv-03", "liv-01"],
+  "requireAccess": true,
+  "solution": {
+    "items": [
+      {"x": 0, "y": 3, "r": 3, "furniture": "sofa"},
+      {"x": 9, "y": 1, "r": 1, "furniture": "tv_stand"},
+      {"x": 2, "y": 2, "r": 0, "furniture": "coffee_table"},
+      {"x": 4, "y": 0, "r": 1, "furniture": "floor_mirror"}
+    ],
+    "openings": {
+      "w1": [8, 0],
+      "w2": [0, 0],
+      "w3": [9, 5]
+    }
+  }
+}

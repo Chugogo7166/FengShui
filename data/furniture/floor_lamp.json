@@ -1,0 +1,26 @@
+{
+  "id": "floor_lamp",
+  "name": "furniture.floor_lamp",
+  "room": ["living", "bedroom", "kitchen", "study", "entryway", "bathroom"],
+  "cells": ["X"],
+  "element": "fire",
+  "tall": false,
+  "edges": {
+    "front": [
+      [0, 0, "S"]
+    ],
+    "back": [
+      [0, 0, "N"]
+    ],
+    "left": [
+      [0, 0, "W"]
+    ],
+    "right": [
+      [0, 0, "E"]
+    ]
+  },
+  "useSide": [],
+  "tags": ["light"],
+  "sprite": "floor_lamp",
+  "hint": "hint.floor_lamp"
+}

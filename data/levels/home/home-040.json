@@ -1,0 +1,172 @@
+{
+  "id": "home-040",
+  "version": 1,
+  "title": "level.home-040.title",
+  "brief": {"client": "level.home-040.client", "text": "level.home-040.brief"},
+  "drawingNo": "A-40",
+  "floor": "1F",
+  "grid": {"cols": 13, "rows": 9},
+  "north": "up",
+  "rooms": [
+    {
+      "id": "kitchen",
+      "label": "room.kitchen",
+      "cells": [
+        "XXXXXXX......",
+        "XXXXXXX......",
+        "XXXXXXX......",
+        ".............",
+        ".............",
+        ".............",
+        ".............",
+        ".............",
+        "............."
+      ]
+    },
+    {
+      "id": "living",
+      "label": "room.parlor",
+      "cells": [
+        ".......XXXXXX",
+        ".......XXXXXX",
+        ".......XXXXXX",
+        "XXXXXXXXXXXXX",
+        ".......XXXXXX",
+        ".......XXXXXX",
+        ".......XXXXXX",
+        ".......XXXXXX",
+        ".......XXXXXX"
+      ]
+    },
+    {
+      "id": "bedroom",
+      "label": "room.bedroom",
+      "cells": [
+        ".............",
+        ".............",
+        ".............",
+        ".............",
+        "XXXX.........",
+        "XXXX.........",
+        "XXXX.........",
+        "XXXX.........",
+        "XXXX........."
+      ]
+    },
+    {
+      "id": "bathroom",
+      "label": "room.bathroom",
+      "cells": [
+        ".............",
+        ".............",
+        ".............",
+        ".............",
+        "....XXX......",
+        "....XXX......",
+        "....XXX......",
+        "....XXX......",
+        "....XXX......"
+      ]
+    }
+  ],
+  "blocked": [],
+  "entry": {"x": 9, "y": 8, "side": "S", "len": 2},
+  "doors": [
+    {
+      "x": 2,
+      "y": 2,
+      "side": "S",
+      "len": 1,
+      "id": "d1",
+      "movable": true,
+      "swing": "in"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "side": "N",
+      "len": 1,
+      "id": "d2",
+      "movable": true,
+      "swing": "in"
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "side": "N",
+      "len": 1,
+      "id": "d3",
+      "movable": true,
+      "swing": "in"
+    }
+  ],
+  "windows": [
+    {"x": 11, "y": 0, "side": "N", "len": 2, "id": "w1", "movable": true},
+    {"x": 0, "y": 0, "side": "N", "len": 2, "id": "w2", "movable": true},
+    {"x": 12, "y": 2, "side": "E", "len": 2, "id": "w3", "movable": true},
+    {"x": 0, "y": 5, "side": "W", "len": 2, "id": "w4", "movable": true}
+  ],
+  "beams": [],
+  "wealthSpot": "auto",
+  "fixed": [],
+  "tray": [
+    {
+      "furniture": "stove",
+      "start": {"x": 3, "y": 0, "r": 1}
+    },
+    {
+      "furniture": "sink",
+      "start": {"x": 4, "y": 0, "r": 0}
+    },
+    {
+      "furniture": "hanging_cabinet",
+      "start": {"x": 2, "y": 0, "r": 0}
+    },
+    {"furniture": "range_hood"},
+    {
+      "furniture": "floor_mirror",
+      "start": {"x": 7, "y": 5, "r": 1}
+    },
+    {
+      "furniture": "sofa",
+      "start": {"x": 8, "y": 0, "r": 0}
+    },
+    {
+      "furniture": "bed_single",
+      "start": {"x": 2, "y": 5, "r": 2}
+    },
+    {
+      "furniture": "toilet",
+      "start": {"x": 6, "y": 7, "r": 2}
+    },
+    {
+      "furniture": "cupboard_red",
+      "start": {"x": 6, "y": 0, "r": 1},
+      "choice": "kit-09"
+    },
+    {"furniture": "cupboard_light", "choice": "kit-09"}
+  ],
+  "rules": ["kit-01", "kit-02", "kit-03a", "kit-04", "kit-05", "kit-09", "kit-10", "liv-01"],
+  "requireAccess": true,
+  "solution": {
+    "items": [
+      {"x": 11, "y": 4, "r": 1, "furniture": "sofa"},
+      {"x": 2, "y": 5, "r": 2, "furniture": "bed_single"},
+      {"x": 2, "y": 0, "r": 0, "furniture": "stove"},
+      {"x": 0, "y": 0, "r": 3, "furniture": "sink"},
+      {"x": 0, "y": 0, "r": 3, "furniture": "hanging_cabinet"},
+      {"x": 2, "y": 0, "r": 0, "furniture": "range_hood"},
+      {"x": 5, "y": 6, "r": 1, "furniture": "toilet"},
+      {"x": 6, "y": 0, "r": 1, "furniture": "cupboard_light"},
+      {"x": 7, "y": 4, "r": 1, "furniture": "floor_mirror"}
+    ],
+    "openings": {
+      "d1": [3, 2],
+      "d2": [5, 4],
+      "w1": [8, 0],
+      "w2": [6, 0],
+      "w3": [12, 0],
+      "w4": [0, 4]
+    }
+  }
+}

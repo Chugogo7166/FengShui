@@ -1,41 +1,22 @@
 {
   "id": "plant",
   "name": "furniture.plant",
-  "room": [
-    "living",
-    "bedroom",
-    "kitchen",
-    "study",
-    "entryway",
-    "bathroom"
-  ],
-  "cells": [
-    "X"
-  ],
+  "room": ["living", "bedroom", "kitchen", "study", "entryway", "bathroom"],
+  "cells": ["X"],
   "element": "wood",
   "tall": false,
   "edges": {
     "front": [],
     "back": [],
     "left": [
-      [
-        0,
-        0,
-        "W"
-      ]
+      [0, 0, "W"]
     ],
     "right": [
-      [
-        0,
-        0,
-        "E"
-      ]
+      [0, 0, "E"]
     ]
   },
   "useSide": [],
-  "tags": [
-    "plant"
-  ],
+  "tags": ["potted", "leafy", "wealth_plant"],
   "sprite": "plant",
   "hint": "hint.plant"
 }

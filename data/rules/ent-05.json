@@ -1,0 +1,26 @@
+{
+  "id": "ent-05",
+  "room": "entryway",
+  "order": 5,
+  "check": {
+    "type": "notInSight",
+    "a": {"tag": "mirror"},
+    "edge": "mirror",
+    "openings": "entry"
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "entry": {"x": 2, "y": 3, "side": "S", "len": 1},
+    "bad": {
+      "items": [
+        ["floor_mirror", 2, 0, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["floor_mirror", 0, 1, 3]
+      ]
+    }
+  }
+}

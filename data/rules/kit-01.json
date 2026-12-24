@@ -1,0 +1,38 @@
+{
+  "id": "kit-01",
+  "room": "kitchen",
+  "order": 37,
+  "check": {
+    "type": "notAdjacent",
+    "a": {"tag": "fire"},
+    "b": {"tag": "water"}
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "bad": {
+      "items": [
+        ["stove", 0, 0, 0],
+        ["sink", 2, 0, 0]
+      ],
+      "bars": [
+        [2, 0, 2, 1]
+      ],
+      "arrows": [
+        [2, 1.7, 2, 1.15]
+      ],
+      "note": [2.05, 2.65, "diagram.shared"]
+    },
+    "good": {
+      "items": [
+        ["stove", 0, 0, 0],
+        ["prep", 2, 0, 0],
+        ["sink", 3, 0, 0]
+      ],
+      "bars": [
+        [2, 2, 3, 2]
+      ],
+      "check": [2.5, 2.55]
+    }
+  }
+}

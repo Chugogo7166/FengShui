@@ -1,0 +1,27 @@
+{
+  "id": "liv-07",
+  "room": "living",
+  "order": 15,
+  "check": {
+    "type": "not",
+    "check": {
+      "type": "placeAt",
+      "a": {"tag": "tv"}
+    }
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "entry": {"x": 4, "y": 3, "side": "S", "len": 1},
+    "bad": {
+      "items": [
+        ["tv_stand", 0, 0, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["tv_stand", 0, 3, 2]
+      ]
+    }
+  }
+}

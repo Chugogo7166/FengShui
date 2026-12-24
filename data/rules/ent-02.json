@@ -1,0 +1,28 @@
+{
+  "id": "ent-02",
+  "room": "entryway",
+  "order": 2,
+  "check": {
+    "type": "notInZone",
+    "a": {"tag": "clutter"},
+    "zone": "entrance",
+    "radius": 2
+  },
+  "example": {
+    "cols": 7,
+    "rows": 5,
+    "entry": {"x": 3, "y": 4, "side": "S", "len": 1},
+    "bad": {
+      "items": [
+        ["storage_box", 2, 3, 0],
+        ["storage_box", 4, 3, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["storage_box", 0, 0, 0],
+        ["storage_box", 1, 0, 0]
+      ]
+    }
+  }
+}

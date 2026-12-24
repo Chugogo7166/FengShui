@@ -1,0 +1,71 @@
+{
+  "id": "home-081",
+  "version": 1,
+  "title": "level.home-081.title",
+  "brief": {"client": "level.home-081.client", "text": "level.home-081.brief"},
+  "drawingNo": "A-81",
+  "floor": "1F",
+  "grid": {"cols": 10, "rows": 8},
+  "north": "up",
+  "rooms": [
+    {
+      "id": "living",
+      "label": "room.living",
+      "cells": [
+        "XXXXXXXXXX",
+        "XXXXXXXXXX",
+        "XXXXXXXXXX",
+        "XXXXXXXXXX",
+        "XXXXXXXXXX",
+        "XXXXXXXXXX",
+        "XXXXXXXXXX",
+        "XXXXXXXXXX"
+      ]
+    }
+  ],
+  "blocked": [],
+  "entry": {"x": 4, "y": 7, "side": "S", "len": 2},
+  "doors": [],
+  "windows": [
+    {"x": 4, "y": 0, "side": "N", "len": 2, "id": "w1", "movable": true},
+    {"x": 0, "y": 5, "side": "W", "len": 2, "id": "w2", "movable": true},
+    {"x": 9, "y": 3, "side": "E", "len": 2, "id": "w3", "movable": true}
+  ],
+  "beams": [],
+  "wealthSpot": "auto",
+  "fixed": [],
+  "tray": [
+    {
+      "furniture": "tv_stand",
+      "start": {"x": 0, "y": 0, "r": 3}
+    },
+    {
+      "furniture": "coffee_table",
+      "start": {"x": 3, "y": 3, "r": 2}
+    },
+    {
+      "furniture": "sofa",
+      "start": {"x": 6, "y": 2, "r": 1}
+    },
+    {
+      "furniture": "aquarium",
+      "start": {"x": 8, "y": 2, "r": 1}
+    },
+    {"furniture": "plant"}
+  ],
+  "rules": ["dec-01", "liv-01", "plt-01"],
+  "requireAccess": true,
+  "solution": {
+    "items": [
+      {"x": 0, "y": 3, "r": 3, "furniture": "sofa"},
+      {"x": 9, "y": 1, "r": 1, "furniture": "tv_stand"},
+      {"x": 3, "y": 3, "r": 2, "furniture": "coffee_table"},
+      {"x": 0, "y": 7, "r": 1, "furniture": "aquarium"},
+      {"x": 9, "y": 0, "r": 2, "furniture": "plant"}
+    ],
+    "openings": {
+      "w2": [0, 1],
+      "w3": [9, 6]
+    }
+  }
+}

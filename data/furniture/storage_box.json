@@ -1,0 +1,26 @@
+{
+  "id": "storage_box",
+  "name": "furniture.storage_box",
+  "room": ["living", "bedroom", "kitchen", "study", "entryway", "bathroom"],
+  "cells": ["X"],
+  "element": "earth",
+  "tall": false,
+  "edges": {
+    "front": [
+      [0, 0, "S"]
+    ],
+    "back": [
+      [0, 0, "N"]
+    ],
+    "left": [
+      [0, 0, "W"]
+    ],
+    "right": [
+      [0, 0, "E"]
+    ]
+  },
+  "useSide": [],
+  "tags": ["clutter", "bulky"],
+  "sprite": "storage_box",
+  "hint": "hint.storage_box"
+}

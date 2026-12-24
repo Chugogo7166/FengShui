@@ -1,0 +1,26 @@
+{
+  "id": "liv-04",
+  "room": "living",
+  "order": 12,
+  "check": {
+    "type": "notUnder",
+    "a": {"tag": "sofa"},
+    "by": {"tag": "spotlight"}
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "bad": {
+      "items": [
+        ["sofa_small", 1, 0, 0],
+        ["spotlight", 2, 0, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["sofa_small", 1, 0, 0],
+        ["spotlight", 2, 2, 0]
+      ]
+    }
+  }
+}

@@ -42,3 +42,8 @@ export function edgeKey([x, y, side]: Edge) {
   return side === 'N' ? 'h' + x + ',' + y : side === 'S' ? 'h' + x + ',' + (y + 1)
     : side === 'W' ? 'v' + x + ',' + y : 'v' + (x + 1) + ',' + y
 }
+/** Where an edge runs when tiles are `size` wide. */
+export function edgeLine([x,y,side]: Edge, size: number): [number,number,number,number] {
+  const l=x*size,t=y*size,r=l+size,b=t+size
+  return side==='N'?[l,t,r,t]:side==='S'?[l,b,r,b]:side==='W'?[l,t,l,b]:[r,t,r,b]
+}

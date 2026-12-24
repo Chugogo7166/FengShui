@@ -1,0 +1,28 @@
+{
+  "id": "liv-08",
+  "room": "living",
+  "order": 16,
+  "check": {
+    "type": "notInSight",
+    "a": {"tag": "spike"},
+    "edge": "tip",
+    "b": {"tag": "sofa"},
+    "softBlocker": {"tag": "leafy"}
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "bad": {
+      "items": [
+        ["corner_post", 2, 0, 0],
+        ["sofa_small", 1, 2, 2]
+      ]
+    },
+    "good": {
+      "items": [
+        ["corner_post", 2, 0, 0],
+        ["sofa_small", 0, 1, 3]
+      ]
+    }
+  }
+}

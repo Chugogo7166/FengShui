@@ -1,0 +1,32 @@
+{
+  "id": "dining_set",
+  "name": "furniture.dining_set",
+  "room": ["living", "bedroom", "kitchen", "study", "entryway", "bathroom"],
+  "cells": ["XX", "XX", "XX"],
+  "element": "wood",
+  "tall": false,
+  "edges": {
+    "front": [
+      [0, 2, "S"],
+      [1, 2, "S"]
+    ],
+    "back": [
+      [0, 0, "N"],
+      [1, 0, "N"]
+    ],
+    "left": [
+      [0, 0, "W"],
+      [0, 1, "W"],
+      [0, 2, "W"]
+    ],
+    "right": [
+      [1, 0, "E"],
+      [1, 1, "E"],
+      [1, 2, "E"]
+    ]
+  },
+  "useSide": ["N", "S"],
+  "tags": ["table", "large"],
+  "sprite": "dining_set",
+  "hint": "hint.dining_set"
+}

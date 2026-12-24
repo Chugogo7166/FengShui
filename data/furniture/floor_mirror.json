@@ -1,0 +1,29 @@
+{
+  "id": "floor_mirror",
+  "name": "furniture.floor_mirror",
+  "room": ["living", "bedroom", "kitchen", "study", "entryway", "bathroom"],
+  "cells": ["X"],
+  "element": "metal",
+  "tall": false,
+  "edges": {
+    "front": [
+      [0, 0, "S"]
+    ],
+    "back": [
+      [0, 0, "N"]
+    ],
+    "left": [
+      [0, 0, "W"]
+    ],
+    "right": [
+      [0, 0, "E"]
+    ],
+    "mirror": [
+      [0, 0, "S"]
+    ]
+  },
+  "useSide": [],
+  "tags": ["mirror"],
+  "sprite": "floor_mirror",
+  "hint": "hint.floor_mirror"
+}

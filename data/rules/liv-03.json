@@ -1,0 +1,28 @@
+{
+  "id": "liv-03",
+  "room": "living",
+  "order": 11,
+  "check": {
+    "type": "notInSight",
+    "a": {"tag": "mirror"},
+    "edge": "mirror",
+    "b": {"tag": "sofa"},
+    "through": "back"
+  },
+  "example": {
+    "cols": 5,
+    "rows": 4,
+    "bad": {
+      "items": [
+        ["floor_mirror", 2, 0, 0],
+        ["sofa_small", 1, 1, 0]
+      ]
+    },
+    "good": {
+      "items": [
+        ["floor_mirror", 4, 0, 1],
+        ["sofa_small", 1, 1, 0]
+      ]
+    }
+  }
+}

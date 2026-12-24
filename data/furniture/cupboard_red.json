@@ -1,0 +1,28 @@
+{
+  "id": "cupboard_red",
+  "name": "furniture.cupboard_red",
+  "room": ["living", "bedroom", "kitchen", "study", "entryway", "bathroom"],
+  "cells": ["XX"],
+  "element": "fire",
+  "tall": false,
+  "edges": {
+    "front": [
+      [0, 0, "S"],
+      [1, 0, "S"]
+    ],
+    "back": [
+      [0, 0, "N"],
+      [1, 0, "N"]
+    ],
+    "left": [
+      [0, 0, "W"]
+    ],
+    "right": [
+      [1, 0, "E"]
+    ]
+  },
+  "useSide": ["S"],
+  "tags": ["cupboard", "harsh_color", "against_wall"],
+  "sprite": "cupboard_red",
+  "hint": "hint.cupboard_red"
+}
