@@ -57,7 +57,7 @@ editor.swing	editor	內外開		In / Out
 editor.template	editor	格局 {n}		Plan {n}
 editor.test	editor	試玩看看		Playtest
 editor.title	editor	製圖進度		Progress
-editor.tray	editor	開局放在桌上		Starts in the tray
+editor.tray	editor	點一下家具，開局就放桌上		Tap a piece to start it here
 editor.untitled	editor	 未命名關卡		Untitled Level
 element.earth	element	 土		Earth
 element.fire	element	 火		Fire
@@ -97,7 +97,7 @@ hint.wardrobe	hint	 高櫃可以遮擋直線視線。		A tall cabinet blocks a d
 howto.step1	howto	從左側拖出家具卡，放到平面圖上。點一下家具再點格子也可以。		Drag a furniture card from the left onto the plan, or tap it and then a tile.
 howto.step2	howto	家具可以先放在屋外的桌面上；扔出畫面才會變回小卡。		Furniture can wait on the desk outside. Throw it off the screen to turn it back into a card.
 howto.step3	howto	點選家具後可以旋轉。平面圖上的門和窗可以直接沿牆拖曳。		Select furniture to rotate it. Doors and windows on the plan can be dragged along their walls.
-howto.step4	howto	點老師提點翻開筆記；圖解可以拖到桌上，扔出桌面就回到筆記本。屬性卡也能扔掉。		Tap a tip to open the notebook. Drag a diagram onto the desk; throw it off to put it back. The furniture card can be tossed, too.
+howto.step4	howto	點老師提點翻開筆記。圖解拖到桌面，或按「貼到桌面」；扔出桌面就收回。		Tap a tip to open the notebook. Drag a diagram onto the desk, or press Pin to Desk. Toss it off to put it back.
 howto.step5	howto	 必放家具到位、規則全吉且動線可走後，按完稿送審。		Submit when all required furniture is placed, the rules pass, and routes are clear.
 language.en	language	 English		English
 language.zh-Hans	language	 简体中文		简体中文
@@ -430,7 +430,7 @@ result.coins	result	銅錢		Coins
 result.charm	result	玉珮		Jade charm
 result.rewardFirst	result	首次通關獎勵		First-Clear Reward
 result.rewardAgain	result	再次通關		Cleared Again
-result.gain	result	+{n}		+{n}
+result.gain	result	+{n} {prize}		+{n} {prize}
 result.held	result	持有 {from} → {to}		Held {from} → {to}
 result.already	result，第二次完成	已經領過		Already earned
 result.heldSame	result	持有 {to}		Held {to}
@@ -620,3 +620,28 @@ community.staff	示範作品的作者	製作組		The Makers
 confirm.sheet.title	confirm	要換一張白紙嗎？		Start a fresh sheet?
 confirm.sheet.body	confirm	房間、門窗、家具和提點都會清掉。反悔可以按上一步。		Rooms, doors, furniture and tips are cleared. Undo brings them back.
 confirm.sheet.action	confirm	換張白紙		Fresh Sheet
+coach.move	第一關指引，貓掌旁	按住家具就能拖，先搬這件看看。		Hold a piece and drag it. Try this one first.
+coach.note	第一關指引，貓掌旁	點「凶」的提點，看老師怎麼說。		Tap a Bad tip to see what the master says.
+coach.card	第一關指引，貓掌旁	還有家具沒放，把小卡拖到圖上。		One piece is waiting. Drag its card onto the plan.
+coach.send	第一關指引，貓掌旁	全都變吉了，蓋章送審吧！		All Good now. Hand it in!
+notebook.current	notebook，目錄列的紙籤	這一關會用到		Used in this home
+notebook.unread	notebook，分頁的紅點	有這一關還沒讀過的格局		Unread notes for this home
+community.level.easy	community，難度章	入門		Easy
+community.level.medium	community，難度章	普通		Medium
+community.level.hard	community，難度章	燒腦		Hard
+community.prize	community，卡片角落	首通 +{n}		First clear +{n}
+community.prizeAbout	community，委託單	第一次通關得 {n} 銅錢		{n} coins for your first clear
+community.prizeTaken	community，委託單	銅錢已經領過了		Coins already collected
+community.hide	community	不想看到		Hide This
+community.showHidden	community	放回藏起來的 {n} 件		Show {n} hidden
+community.checking	community	師父正在看圖…		Checking the plan…
+community.unreadable	community	這個檔案打不開，請再選一次。		This file could not be opened. Choose another.
+editor.needs	editor，試玩鈕小字	還差：{what}		To do: {what}
+editor.faultHint	editor	挑一條現在是「凶」的提點，或回家具那步把東西擺歪。		Pick a tip that is Bad right now, or go back and put a piece out of place.
+editor.noWay	editor	那個方向沒有位置了。		No room that way.
+editor.move.left	editor	往左移		Move left
+editor.move.right	editor	往右移		Move right
+editor.move.up	editor	往上移		Move up
+editor.move.down	editor	往下移		Move down
+editor.levelNameHint	editor，關名欄的提示	替這個家取個名字		Name this home
+result.tips	result，考卷分數下的小字	提點		Tips

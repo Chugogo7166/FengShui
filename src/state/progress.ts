@@ -22,6 +22,10 @@ export const progressSchema = z.object({
   coins: z.number().int().nonnegative().default(0),
   /** Levels by other players that have already paid out. */
   visited: z.array(z.string()).default([]),
+  /** Levels this player has handed out. Clearing one never pays, even after its draft is gone. */
+  made: z.array(z.string()).default([]),
+  /** Levels the player no longer wants to see on the board. */
+  hidden: z.array(z.string()).default([]),
 })
 export const languages = ['zh-Hant','zh-Hans','en'] as const
 const settings = z.object({
@@ -39,8 +43,14 @@ function read<T>(schema: z.ZodType<T>, key: string): T | undefined {
 export const progress = read(progressSchema,'progress') ?? progressSchema.parse({ version: 1, levels: {} })
 export function saveLevel(id: string, value: LevelSave) {
   progress.levels[id] = value
-  return platform.write('progress',JSON.stringify(progress))
+  return keep()
 }
+const keep = () => platform.write('progress',JSON.stringify(progress))
+export function claimLevel(id: string) {
+  if (!progress.made.includes(id)) { progress.made.push(id); keep() }
+}
+export function hideLevel(id: string) { progress.hidden.push(id); keep() }
+export function showHidden() { progress.hidden = []; keep() }
 /** Coins for passing another player's level. Each one pays once, so replaying it cannot be farmed. */
 export const coinPrize = 100
 export function earnCoins(id: string): Gain {
@@ -48,7 +58,7 @@ export function earnCoins(id: string): Gain {
   if (!progress.visited.includes(id)) {
     progress.visited.push(id)
     progress.coins += coinPrize
-    platform.write('progress',JSON.stringify(progress))
+    keep()
   }
   return { from, to: progress.coins }
 }

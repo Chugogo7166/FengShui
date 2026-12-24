@@ -28,6 +28,22 @@ const pokes: Record<ToyId,Move & { also?: ToyId }> = {
   boat: { frames: [{ translate: '0 0',rotate: '0deg' },{ translate: '-24px 5px',rotate: '-5deg',offset: .3 },{ translate: '-46px 0',rotate: '4deg',offset: .55 },{ translate: '0 0',rotate: '0deg' }], time: 3200 },
   ducks: { frames: [{ translate: '0 0',scale: '1 1' },{ translate: '-70px 6px',scale: '1 1',offset: .44 },{ translate: '-70px 6px',scale: '-1 1',offset: .5 },{ translate: '0 0',scale: '-1 1',offset: .95 },{ translate: '0 0',scale: '1 1' }], time: 3600 },
   runners: { frames: dash, time: 2200 },
+  boardDog: { frames: hop, time: 520 },
+  boardCat: { frames: hop, time: 560, also: 'boardDog' },
+}
+const spin: Keyframe[] = [0,760,700,728,714,720].map(angle => ({ rotate: angle+'deg' }))
+function play(node: HTMLElement, frames: Keyframe[], time: number) {
+  if (node.dataset.busy || calm()) return false
+  node.dataset.busy = 'yes'
+  const done = () => { delete node.dataset.busy }
+  node.animate(frames,{ duration: time, easing: 'ease-in-out' }).finished.then(done,done)
+  return true
+}
+/** Makes a decoration answer when poked: an animal hops, a compass needle spins until it finds north again. */
+export function pokeable(node: HTMLElement, move: 'hop' | 'spin' = 'hop') {
+  node.classList.add('pokeable')
+  node.addEventListener('click',() => { playEffect('toy'); play(node,move === 'hop' ? hop : spin,move === 'hop' ? 520 : 1500) })
+  return node
 }
 /** Painted things on a menu picture that answer when poked. They carry no function, so they stay out of the keyboard's way. */
 export function toys(ids: ToyId[]) {
@@ -38,12 +54,8 @@ export function toys(ids: ToyId[]) {
     return [id,node]
   })) as Record<ToyId,HTMLElement>
   const poke = (id: ToyId) => {
-    const node = nodes[id], { frames, time, also } = pokes[id]
-    if (node.dataset.busy || calm()) return
-    node.dataset.busy = 'yes'
-    const done = () => { delete node.dataset.busy }
-    node.animate(frames,{ duration: time, easing: 'ease-in-out' }).finished.then(done,done)
-    if (also) poke(also)
+    const { frames, time, also } = pokes[id]
+    if (play(nodes[id],frames,time) && also) poke(also)
   }
   for (const id of ids) {
     nodes[id].addEventListener('click',() => { playEffect('toy'); poke(id) })

@@ -9,6 +9,7 @@
 .commission-complete>.modal-heading h2{position:absolute;clip-path:inset(50%);white-space:nowrap}
 .complete-content{position:absolute;inset:0;text-align:center}
 .complete-content>*{position:absolute;margin:0}
+.complete-art.pokeable{pointer-events:auto}
 .complete-art{background-size:100% 100%;background-repeat:no-repeat}
 .complete-paper{z-index:0;left:328px;top:242px;width:1235px;height:789px}
 .complete-confetti{left:421px;top:31px;width:887px;height:192px}

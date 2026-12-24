@@ -83,6 +83,15 @@ export function nearestSpot(spots: Opening[], [x,y]: readonly [number,number], w
   const best = spots.reduce<Opening | undefined>((best,spot) => !best || far(spot) < far(best) ? spot : best,undefined)
   return best && far(best) <= within ? best : undefined
 }
+/** The next offered place in a direction, the straightest and closest first. */
+export function spotToward(spots: Opening[], from: Opening, [dx,dy]: Point) {
+  const [x,y] = middle(from)
+  const reach = (spot: Opening) => {
+    const [a,b] = middle(spot), along = (a - x) * dx + (b - y) * dy
+    return along > .2 ? along + Math.abs((a - x) * dy + (b - y) * dx) * 3 + Number(spot.side !== from.side) : Infinity
+  }
+  return spots.filter(spot => reach(spot) < Infinity).sort((a,b) => reach(a) - reach(b))[0]
+}
 function putOpening(level: Level, kind: Openable, id: string, value: Partial<Opening & { swing: 'in' | 'out'; movable: boolean }>): Level {
   if (kind === 'entry') return { ...level, entry: { ...level.entry, ...value } }
   return kind === 'door' ? { ...level, doors: level.doors.map(door => door.id === id ? { ...door, ...value } : door) }

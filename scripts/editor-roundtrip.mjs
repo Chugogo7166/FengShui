@@ -66,6 +66,9 @@ try{
   await button('加寬').click();assert.equal((await draft()).level.windows[0].len,wide+1)
   await drag(await middle(page.locator('.opening-target[aria-label="窗戶"]')),on(11,1.1))
   assert.notEqual((await draft()).level.windows[0].x,level.windows[0].x)
+  const before=(await draft()).level.windows[0].x
+  await button('往左移').click();assert.ok((await draft()).level.windows[0].x<before)
+  await page.keyboard.press('ArrowRight');assert.equal((await draft()).level.windows[0].x,before)
   await button('拿掉').click();assert.equal((await draft()).level.windows.length,0)
   await button('上一步').click()
   await page.locator('.opening-tool.beam').click();await drag(on(1.5,6.5),on(3.5,6.5))
@@ -80,7 +83,9 @@ try{
   assert.deepEqual(level.tray.map(item=>Boolean(item.start)),[true,false,true])
   await button('↻ 旋轉').click()
   assert.equal((await draft()).level.tray[2].start.r,1)
-  await drag(on(7.5,3.5),[1700,700])
+  await button('往下移').click()
+  assert.equal((await draft()).level.tray[2].start.y,level.tray[2].start.y+1)
+  await drag(on(7.5,4.5),[1700,700])
   assert.equal((await draft()).level.tray.length,2)
 
   // Tips: the sofa rule is broken at the start, which is the point of the level.
@@ -89,7 +94,7 @@ try{
   assert.equal((await draft()).level.rules.length,1)
 
   await step(5)
-  await page.getByLabel('關卡名稱').fill('考官的客廳');await page.getByLabel('委託人',{exact:true}).fill('測試員')
+  await page.locator('.title-input').fill('考官的客廳');await page.getByLabel('委託人',{exact:true}).fill('測試員')
   await page.getByLabel('家裡的煩惱').fill('沙發浮在半空中，\n坐著不踏實。');await page.getByLabel('作者').fill('阿測');await page.getByLabel('作者').blur()
   assert.equal(await page.locator('.chore-list .done').count(),5)
   await button('試玩看看',false).click()
@@ -115,11 +120,26 @@ try{
   assert.equal(purse.coins,100)
   assert.equal(Object.values(purse.levels).filter(save=>save.cleared&&!save.community).length>0,true)
 
-  // The maker gets nothing for their own level.
+  // The maker gets nothing for their own level, even once its draft is gone.
   await page.keyboard.press('Escape');await button('製圖選單').click();await button('存檔離開').click()
+  await button('我的作品').click();await page.locator('.pin-card').first().click();await button('刪除草稿').click()
+  await page.locator('dialog[open]').last().getByRole('button',{name:'刪除草稿',exact:true}).click()
+  assert.deepEqual(await maker.stored('drafts'),[])
   await button('輸入關卡碼').click();await page.getByLabel('關卡碼',{exact:true}).fill(code);await button('貼上佈告欄').click()
   await button('接下委託').click();await maker.clear();await page.locator('.commission-complete').waitFor()
   assert.equal((await maker.stored('progress'))?.coins??0,0)
+  await page.locator('.commission-complete .complete-button').first().click()
+
+  // A level the player does not want to see leaves the board until it is called back; the search answers while typing.
+  await button('我的作品').click();await button('大家的').click()
+  await page.waitForFunction(()=>document.querySelectorAll('.pin-card').length>1)
+  const total=await page.locator('.pin-card strong').allTextContents()
+  await page.locator('.pin-card').last().click();await button('不想看到').click()
+  await page.waitForFunction(name=>![...document.querySelectorAll('.pin-card strong')].some(node=>node.textContent===name),total.at(-1))
+  await button('放回藏起來的',false).click()
+  await page.getByRole('searchbox').pressSequentially(total.at(-1),{delay:20})
+  await page.waitForFunction(()=>document.querySelectorAll('.pin-card').length===1)
+  assert.equal(await page.getByRole('searchbox').evaluate(node=>node===document.activeElement),true)
   assert.deepEqual([...maker.errors,...guest.errors],[])
   console.log('A home was drawn, cleared, shared as a code and cleared by another player for 100 coins.')
 }catch(error){

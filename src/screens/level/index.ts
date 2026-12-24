@@ -2,13 +2,13 @@ import { BoardPainter, cellSize } from '../../board/paint'
 import { planLabels } from '../../board/labels'
 import { furnitureNode } from '../../board/sprites'
 import { calm, flyOff, slide, toss, visible, type Box, type Velocity } from '../../board/toss'
-import { pointerDrag } from '../../board/pointer'
+import { arrows, pointerDrag } from '../../board/pointer'
 import { toLogical } from '../../board/stage'
 import { furniture, levels, rules } from '../../data/loader'
 import type { Furniture, Level, Point, Pose, Rule } from '../../data/schemas'
 import { instanceId, type Aperture } from '../../engine/board'
 import { missingPieces, primitives, tips, type Tip } from '../../engine/checks'
-import { edgeLine, footprint, openingEdges, rect, regionCells, turn } from '../../engine/geometry'
+import { edgeLine, footprint, openingEdges, pointKey, rect, regionCells, turn } from '../../engine/geometry'
 import { t } from '../../i18n'
 import { playEffect, type Effect } from '../../effects/audio'
 import { landing, windfall } from '../../effects/marks'
@@ -18,9 +18,11 @@ import { earnCoins, preferences, progress, saveLevel } from '../../state/progres
 import { charmGain, Session, type LevelSave } from '../../state/session'
 import { button, buttonText, el, glyph, icon, letterText, position } from '../dom'
 import { displayOptions } from '../menu'
+import { pokeable } from '../toys'
 import { noteCard, notebook, type PinPlace } from '../notebook'
 import { confirmation, modal, type Screen } from '../router'
 import { layoutItem, layoutSurface } from '../../layout/runtime'
+import { firstHome, nextLesson, pawHint } from './coach'
 
 const rotated=(r:Pose['r'])=>((r+1)%4) as Pose['r']
 const numerals='〇一二三四五六七八九'
@@ -59,6 +61,7 @@ export class LevelScreen implements Screen {
   private sheet=el('div','sheet-grid')
   private loose=el('div','loose-items')
   private hand=el('div','hand')
+  private coach=el('div','coaching')
   private cover=el('button')
   private cell:number
   private origin:Point
@@ -87,6 +90,8 @@ export class LevelScreen implements Screen {
   private pointing?:number
   /** The player has been in this home before, so the letter stays folded. */
   private returning:boolean
+  /** Set while the first home is still being learned. */
+  private learning:{read:boolean;shown?:string}|undefined
   private redraw=()=>{this.fortune=preferences.drawing.fortune;this.refresh()}
   readonly session:Session
   ready?:Promise<unknown>
@@ -95,6 +100,7 @@ export class LevelScreen implements Screen {
     this.returning=Boolean(session??progress.levels[level.id])
     this.session=session??new Session(level,furniture,rules,actions.solution?undefined:progress.levels[level.id])
     this.selected=this.session.index.items.find(item=>item.def.id==='bed_double')?.id
+    if(level.id===firstHome&&!actions.preview&&!actions.solution&&!actions.community&&!this.session.save.cleared)this.learning={read:false}
     this.cell=cellSize(level.grid.cols,level.grid.rows)
     const w=level.grid.cols*this.cell,h=level.grid.rows*this.cell
     this.origin=[Math.round(960-w/2),Math.round(558-h/2)]
@@ -117,6 +123,12 @@ export class LevelScreen implements Screen {
         else if(this.session.save.memos.length){for(const memo of this.session.save.memos)this.session.setMemo(memo.id);this.drawMemos()}
         else this.pause()
       }
+      else if(this.held&&event.key in arrows){
+        event.preventDefault()
+        const [x,y]=arrows[event.key]
+        this.carry([this.held.at[0]+x*this.cell,this.held.at[1]+y*this.cell])
+      }
+      else if(this.held&&event.key==='Enter'&&document.activeElement===document.body){event.preventDefault();this.drop()}
       else if(event.key==='Delete'||event.key==='Backspace'){event.preventDefault();this.returnItem()}
       else if(event.key.toLowerCase()==='h')this.openNotes()
       else if(event.key.toLowerCase()==='m')this.pause()
@@ -153,7 +165,7 @@ export class LevelScreen implements Screen {
       el('span','floor',[this.level.floor]),
       el('span','scale',[t('level.scale'),scale,t('level.unit')]),
       el('span','sheet-no',[this.level.drawingNo]),
-      el('span','compass',[el('small','',[t('level.north')]),el('i')]),
+      el('span','compass',[el('small','',[t('level.north')]),pokeable(el('i'),'spin')]),
     ]),425,908,1068,90)
     this.status.setAttribute('role','status')
     const cover=this.cover=layoutItem('S04.notebook',button('notebook.title',()=>this.openNotes(),'notebook-cover'))
@@ -163,7 +175,7 @@ export class LevelScreen implements Screen {
     send.setAttribute('aria-label',t('level.submit'))
     send.replaceChildren(el('span','',[t('level.submit')]),el('small','',[t('level.submitCaption')]))
     this.root.append(this.sheet,this.surface,this.boardLabels,this.controls,frame,this.tips,this.tools,
-      this.properties,cover,send,this.tray,this.loose,this.letter,this.memoHost,this.hand,this.status)
+      this.properties,cover,send,this.tray,this.loose,this.letter,this.memoHost,this.hand,this.coach,this.status)
     this.letter.hidden=true
     if(this.level.brief&&!this.returning&&!this.actions.preview)this.openLetter()
     this.root.addEventListener('pointermove',event=>{if(this.held&&event.isPrimary)this.carry(toLogical(this.stage,event))})
@@ -189,7 +201,7 @@ export class LevelScreen implements Screen {
       this.lastWheel=performance.now();this.rotate()
     },{passive:false})
     this.refresh()
-    this.ready=Promise.resolve().then(()=>this.root.isConnected?this.painter.start():undefined).catch(()=>this.say('level.renderer'))
+    this.ready=Promise.resolve().then(()=>{this.drawCoach();return this.root.isConnected?this.painter.start():undefined}).catch(()=>this.say('level.renderer'))
     return this.root
   }
   dispose() {
@@ -293,6 +305,19 @@ export class LevelScreen implements Screen {
     settings.classList.add('settings-art')
     this.tools.append(settings)
     this.paint()
+    this.drawCoach()
+  }
+  private drawCoach() {
+    if(!this.learning||!this.root.isConnected)return
+    const lesson=this.held?undefined:nextLesson(this.session,this.learning.read)
+    const wrong=this.session.index.items.find(item=>Object.values(this.session.results).some(result=>result.culprits.includes(item.id)))
+    const target=lesson&&{move:this.controls.querySelector('[data-furniture="'+wrong?.id+'"]'),note:this.tips.querySelector('.tip.bad'),card:this.tray.querySelector('.tray-card'),send:this.send}[lesson]
+    const box=target?.getBoundingClientRect()
+    const spot=box&&toLogical(this.stage,{clientX:box.x+box.width/2,clientY:box.y+box.height/2})
+    const shown=spot?lesson+' '+spot.map(Math.round):''
+    if(shown===this.learning.shown)return
+    this.learning.shown=shown
+    this.coach.replaceChildren(...(lesson&&spot?[pawHint(lesson,spot)]:[]))
   }
   private drawLabels() {
     const c=this.cell,index=this.session.index,wealth=index.wealth
@@ -325,6 +350,7 @@ export class LevelScreen implements Screen {
     if(!this.apertureMode)for(const item of this.session.index.items) {
       item.cells.forEach(([x,y],i)=>{
         const btn=buttonText('',()=>this.select(item.id),'furniture-target')
+        btn.dataset.furniture=item.id
         btn.setAttribute('aria-label',t(item.def.name))
         btn.title=t(item.def.name)
         btn.tabIndex=i===0?0:-1
@@ -620,8 +646,8 @@ export class LevelScreen implements Screen {
       const control=buttonText('',()=>this.openNotes(rule),'tip '+status+(rule===this.markedRule?' marked':'')+(this.turned.has(rule)?' fresh':''))
       control.setAttribute('aria-label',label+' '+t('status.'+status))
       control.append(el('span','tip-label pen',[label]),el('strong','stamp '+status,[t(status==='pending'?'status.pendingMark':'status.'+status)]))
-      control.onpointerenter=()=>this.point(rule)
-      control.onpointerleave=()=>this.point()
+      control.onpointerenter=control.onfocus=()=>this.point(rule)
+      control.onpointerleave=control.onblur=()=>this.point()
       this.tips.append(control)
     }
     this.turned.clear()
@@ -704,6 +730,7 @@ export class LevelScreen implements Screen {
   }
   private openNotes(id?:string, tab?:string) {
     playEffect('page')
+    if(this.learning)this.learning.read=true
     if(id)this.mark(id)
     const dialog=notebook(this.stage,Object.values(rules),this.level.rules,id,(rule,place)=>this.pin(rule,place),rule=>this.mark(rule),tab)
     dialog.addEventListener('close',()=>{if(this.markedRule&&!this.session.results[this.markedRule]?.pass)this.point(this.markedRule,2600)},{once:true})
@@ -711,7 +738,7 @@ export class LevelScreen implements Screen {
   private mark(id?:string) {
     this.markedRule=id
     this.fortune=preferences.drawing.fortune||Boolean(id&&primitives(rules[id].check).some(check=>check.type==='placeAt'))
-    this.drawTips();this.drawLabels();this.paint()
+    this.drawTips();this.drawLabels();this.paint();this.drawCoach()
   }
   /** Circles the pieces breaking a rule, for as long as it is pointed at or for `time` ms. */
   private point(id?:string,time?:number) {
@@ -811,7 +838,9 @@ export class LevelScreen implements Screen {
     const marks:Mark[]=[
       ...checks.map(({rule,status}):Mark=>({status,text:t('rule.'+rule+(status==='good'?'.good':'.bad')),open:()=>this.openNotes(rule)})),
       {status:access?'good':'bad',text:t(access?'result.accessYes':'result.accessNo'),open:()=>{
-        this.highlights=result.inaccessible.flatMap(item=>{const points=this.session.index.accessPoints(item);return points.length?points:item.cells});this.paint()
+        const {index}=this.session,cut=this.level.rooms.filter(room=>!regionCells(room.cells).some(cell=>index.reachable.has(pointKey(cell))))
+        this.highlights=[...result.inaccessible.flatMap(item=>{const points=index.accessPoints(item);return points.length?points:item.cells}),...cut.flatMap(room=>regionCells(room.cells))]
+        this.paint()
       }},
       {status:result.missing.length?'bad':'good',text:t(result.missing.length?'result.missing':'result.trayYes',{n:result.missing.length}),open:()=>this.tray.querySelector('button')?.focus()},
       ...(result.legal?[]:[{status:'bad' as const,text:t('result.illegal'),open:()=>{}}]),
@@ -828,7 +857,7 @@ export class LevelScreen implements Screen {
       [layoutItem('S04.review.edit',button('result.edit',()=>dialog.close(),'primary'))]
     const content=el('div','graded',[
       el('aside','grade',[
-        el('p','grade-score',[el('b','',[String(checks.filter(check=>check.status==='good').length)]),' / '+checks.length]),
+        pokeable(el('p','grade-score',[el('b','',[String(checks.filter(check=>check.status==='good').length)]),' / '+checks.length,el('small','',[t('result.tips')])])),
         el('h3','',[t(result.pass?'result.pass':'result.fail',{n:wrong.length})]),
         el('p','grade-remark',[t(result.pass?'result.approved':wrong.length<3?'result.remarkClose':wrong.length<6?'result.remarkSome':'result.remarkMany')]),
       ]),
@@ -878,7 +907,7 @@ export class LevelScreen implements Screen {
       art('stamp'),
       layoutItem('result.reward',el('p','complete-reward',[t(again?'result.rewardAgain':'result.rewardFirst')])),
       picture,
-      layoutItem('result.gain',el('p','complete-gain '+prize+(from===to?' already':''),[community&&!community.paid?t('result.own'):from===to?t('result.already'):t('result.gain',{n:to-from})])),
+      layoutItem('result.gain',el('p','complete-gain '+prize+(from===to?' already':''),[community&&!community.paid?t('result.own'):from===to?t('result.already'):t('result.gain',{n:to-from,prize:t('result.'+prize)})])),
       layoutItem('result.held',el('p','complete-held',[t(from===to?'result.heldSame':'result.held',{from,to})])),
       layoutItem('result.actions',el('footer','complete-actions',[
         control('mainMenu',community?'result.list':'pause.titleReturn',()=>{
@@ -890,6 +919,7 @@ export class LevelScreen implements Screen {
       ])),
     ])
     const dialog=modal(this.stage,'result.complete',content,'commission-complete')
+    for(const pet of content.querySelectorAll<HTMLElement>('.complete-catTop,.complete-dog,.complete-catRight'))pokeable(pet)
   }
   private pause() {
     const entry=(id:string,art:string,key:string,action:()=>void,className='')=>{

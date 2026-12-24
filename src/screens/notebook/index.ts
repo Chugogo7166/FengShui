@@ -64,7 +64,7 @@ export function notebook(stage:HTMLElement, rules:Rule[], current:string[], star
     const side=layoutItem('S05.tabs',el('nav','book-tabs',[button('notebook.index',()=>{tab='all';sheet=0;select()},'tab '+(tab==='all'&&!rule?'active':''))]))
     for(const id of tabs){
       const control=button(id==='living'?'notebook.room.living':'room.'+id,()=>{tab=id;sheet=0;select()},'tab '+(id===(rule?.room??tab)?'active':''))
-      if(order.some(r=>r.room===id&&current.includes(r.id)&&!preferences.seen.includes(r.id)))control.append(el('i','new-dot'))
+      if(order.some(r=>r.room===id&&current.includes(r.id)&&!preferences.seen.includes(r.id))){control.append(el('i','new-dot'));control.title=t('notebook.unread')}
       side.append(control)
     }
     const pages=layoutItem('S05.pages',el('div','book-spread'))
@@ -97,7 +97,8 @@ export function notebook(stage:HTMLElement, rules:Rule[], current:string[], star
     } else {
       const from=sheet*spread,shown=view.slice(from,from+spread),split=spread/2
       const list=(part:Rule[])=>part.map(r=>{
-        const row=buttonText('',()=>select(r.id),'index-row')
+        const row=buttonText('',()=>select(r.id),'index-row'+(current.includes(r.id)?' current':''))
+        if(current.includes(r.id))row.title=t('notebook.current')
         row.append(el('span','index-number',[String(r.order).padStart(2,'0')]),el('span','index-bad',[text(r,'bad')]),glyph('next'),el('span','index-good',[text(r,'good')]))
         return row
       })
@@ -105,7 +106,8 @@ export function notebook(stage:HTMLElement, rules:Rule[], current:string[], star
       pages.append(el('section','book-page index',[el('h3','',[t(tab==='all'?'notebook.contents':tab==='living'?'notebook.room.living':'room.'+tab)]),heads(),...list(shown.slice(0,split)),
         ...(sheet?[turner(false,()=>{sheet--;update()})]:[])]),
         el('section','book-page index',[el('h3'),...(shown.length>split?[heads(),...list(shown.slice(split))]:[]),
-          turner(true,()=>{if(from+spread<view.length){sheet++;update()}else select(view[0].id)})]))
+          ...(view.length>spread?[el('span','index-sheet',[sheet+1+' / '+Math.ceil(view.length/spread)])]:[]),
+          ...(from+spread<view.length?[turner(true,()=>{sheet++;update()})]:[])]))
     }
     const strip=tipStrip()
     body.replaceChildren(...(strip?[strip]:[]),pages,side)

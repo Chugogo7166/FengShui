@@ -31,17 +31,20 @@ export interface Source {
 }
 export const paid = (post: Post) => progress.visited.includes(post.id)
 
+const own = (id: string) => progress.made.includes(id) || drafts().some(draft => draft.id === id)
+const wanted = (post: Post) => !progress.hidden.includes(post.id)
+
 const samples = Object.values(import.meta.glob<{ id: string; title: string; author: string; description: string; level: unknown }>('../../../data/community/*.json',{ eager: true, import: 'default' }))
   .map(sample => ({ ...sample, level: levelSchema.parse(sample.level) }))
 const local: Source = {
   perPage: 6,
   async list({ text, sort, saved, page }) {
-    const mine = new Set(drafts().map(draft => draft.id)), kept = works(), known = new Map(kept.map(work => [work.id,work]))
+    const kept = works(), known = new Map(kept.map(work => [work.id,work]))
     const posts: Post[] = [
-      ...kept.filter(work => !samples.some(sample => sample.id === work.id)).map(work => ({ ...work, mine: mine.has(work.id), removable: true })),
+      ...kept.filter(work => !samples.some(sample => sample.id === work.id)).map(work => ({ ...work, mine: own(work.id), removable: true })),
       ...samples.map(sample => ({ ...sample, title: t(sample.title), author: t(sample.author), description: t(sample.description), mine: false,
         plays: known.get(sample.id)?.plays ?? 0, saved: known.get(sample.id)?.saved ?? false })),
-    ].filter(post => (!saved || post.saved) && (post.title + ' ' + post.author).toLocaleLowerCase().includes(text.toLocaleLowerCase()))
+    ].filter(wanted).filter(post => (!saved || post.saved) && (post.title + ' ' + post.author).toLocaleLowerCase().includes(text.toLocaleLowerCase()))
     if (sort === 'newest') posts.sort((a,b) => (known.get(b.id)?.added ?? 0) - (known.get(a.id)?.added ?? 0))
     else posts.sort((a,b) => b.plays - a.plays)
     return { posts: posts.slice((page - 1) * 6,page * 6), total: posts.length }
@@ -59,9 +62,9 @@ function keep({ id, title, author, description, level, plays, saved }: Post, cha
 }
 /** Brings in a level from another player's code or file and pins it on the board. */
 export async function bringIn(text: string): Promise<Post> {
-  const parcel = await unpack(text), post = { ...parcel, plays: 0, saved: false, mine: drafts().some(draft => draft.id === parcel.id) }
-  storeWork({ ...parcel, plays: 0, saved: false, added: Date.now() })
-  return post
+  const parcel = await unpack(text), { plays, saved } = works().find(work => work.id === parcel.id) ?? { plays: 0, saved: false }
+  storeWork({ ...parcel, plays, saved, added: Date.now() })
+  return { ...parcel, plays, saved, mine: own(parcel.id), removable: true }
 }
 
 const workshop = (service: NonNullable<typeof steam>): Source => {
@@ -71,7 +74,7 @@ const workshop = (service: NonNullable<typeof steam>): Source => {
     perPage: 50,
     async list({ text, sort, saved, page }) {
       const { items, total } = await service<WorkshopList>('list',{ query: text, sort, subscribed: saved, page })
-      return { posts: items.map(post), total }
+      return { posts: items.map(post).filter(wanted), total }
     },
     async fetch({ id }) {
       const data = await service<{ level?: unknown } | null>('load',{ id })

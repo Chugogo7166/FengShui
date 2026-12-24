@@ -13,7 +13,7 @@ export function mountStage(stage: HTMLElement) {
   window.addEventListener('resize',update)
   update()
 }
-export function toLogical(stage: HTMLElement, event: MouseEvent): [number,number] {
+export function toLogical(stage: HTMLElement, event: Pick<MouseEvent,'clientX' | 'clientY'>): [number,number] {
   const rect = stage.getBoundingClientRect()
   return [(event.clientX-rect.left)*WIDTH/rect.width,(event.clientY-rect.top)*HEIGHT/rect.height]
 }

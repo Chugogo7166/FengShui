@@ -2,7 +2,7 @@ import './editor.css'
 import { planLabels } from '../board/labels'
 import { BoardPainter } from '../board/paint'
 import { levelPicture, roomTints } from '../board/picture'
-import { pointerDrag } from '../board/pointer'
+import { arrows, pointerDrag } from '../board/pointer'
 import { furnitureNode } from '../board/sprites'
 import { CELL, toLogical } from '../board/stage'
 import { furniture, levels, rules } from '../data/loader'
@@ -10,9 +10,9 @@ import { flip, plans, shell, type PlanId } from '../data/plans'
 import { maxRules, type Furniture, type Level, type Opening, type Point, type Pose } from '../data/schemas'
 import { verifyLevel } from '../data/validation'
 import { BoardIndex, initialBoard, instanceId, type Aperture } from '../engine/board'
-import { evaluate, tips, type Tip } from '../engine/checks'
+import { evaluate, idle, tips, type Tip } from '../engine/checks'
 import { addOpening, addPiece, blankLevel, changeOpening, changePiece, chores, cropped, drawingGrid, nearestSpot, openingSpots, paintRoom, recheck, removeOpening,
-  removePiece, roomKinds, spread, tidy, useShell, type Chore, type Openable, type RoomKind } from '../engine/edit'
+  removePiece, roomKinds, spotToward, spread, tidy, useShell, type Chore, type Openable, type RoomKind } from '../engine/edit'
 import { edgeLine, openingEdges, rect, regionCells, turn } from '../engine/geometry'
 import { t } from '../i18n'
 import { layoutItem, layoutSurface } from '../layout/runtime'
@@ -21,6 +21,7 @@ import { LevelScreen } from '../screens/level'
 import { howto, settings } from '../screens/menu'
 import { noteCard, notebook } from '../screens/notebook'
 import { confirmation, modal, type Route, type Screen } from '../screens/router'
+import { pokeable } from '../screens/toys'
 import type { Session } from '../state/session'
 import { storeDraft, type Draft } from './drafts'
 import { shelfNames, shelves, type Shelf } from './shelves'
@@ -45,7 +46,7 @@ export function editorBatch(stage: HTMLElement) {
     t(level.title),' · ',t(verifyLevel(level,furniture,rules).length ? 'editor.batchFail' : 'editor.batchPass'),' · ',level.rules.map(id => t('rule.' + id + '.label')).join('、')]))))
 }
 /** Which step a chore belongs to. */
-const choreStep: Record<Chore,Step> = { rooms: 'rooms', connected: 'openings', furniture: 'furniture', rules: 'rules', fault: 'furniture', solved: 'publish' }
+const choreStep: Record<Chore,Step> = { rooms: 'rooms', connected: 'openings', furniture: 'furniture', rules: 'rules', fault: 'rules', solved: 'publish' }
 const origin: Point = [Math.round(960 - drawingGrid.cols * CELL / 2),Math.round(558 - drawingGrid.rows * CELL / 2)]
 const quarter = (r: Pose['r']) => (r + 1) % 4 as Pose['r']
 const brushRect = ({ from, to }: Brush, thin: boolean): [number,number,number,number] => {
@@ -131,6 +132,7 @@ export class EditorScreen implements Screen {
     else if (key === 'delete' || key === 'backspace') { event.preventDefault(); this.remove() }
     else if (/^[1-5]$/.test(key)) this.go(steps[Number(key) - 1])
     else if (key === 'h') this.openNotes()
+    else if (this.chosen && event.key in arrows) { event.preventDefault(); this.shove(arrows[event.key]) }
     else if (key === 'escape') {
       if (this.tool || this.chosen) { this.tool = undefined; this.chosen = undefined; this.hover = undefined; this.refresh() }
       else this.menu()
@@ -190,7 +192,10 @@ export class EditorScreen implements Screen {
     this.drawControls()
     this.labels.replaceChildren(...(this.level.rooms.length ? planLabels(this.index,CELL) : [this.sheetHint()]))
     this.root.dataset.step = this.step
-    this.send.replaceChildren(el('span','',[t(this.canPublish ? 'editor.publish' : 'editor.test')]),el('small','',[t(this.canPublish ? 'editor.publishCaption' : 'editor.testCaption')]))
+    const missing = this.missing
+    this.send.replaceChildren(el('span','',[t(this.canPublish ? 'editor.publish' : 'editor.test')]),
+      el('small','',[this.canPublish ? t('editor.publishCaption') : missing ? t('editor.needs',{ what: t('editor.chore.' + missing) }) : t('editor.testCaption')]))
+    this.send.classList.toggle('waiting',Boolean(missing))
     this.paint()
   }
   private keepScroll(host: HTMLElement, content: Node[]) {
@@ -231,6 +236,11 @@ export class EditorScreen implements Screen {
     return { rooms: state.rooms, openings: state.connected, furniture: state.furniture, rules: state.rules && state.fault, publish: state.solved }
   }
   private get canPublish() { return this.step === 'publish' && Object.values(chores(this.level,furniture,rules)).every(Boolean) }
+  /** The first thing a trial run still needs. */
+  private get missing() {
+    const state = chores(this.level,furniture,rules)
+    return (Object.keys(state) as Chore[]).find(chore => !state[chore] && chore !== 'solved' && chore !== 'fault')
+  }
   private drawTools() {
     const undo = icon('','level.undo',() => this.rewind(false)), redo = icon('','level.redo',() => this.rewind(true)), menu = icon('','editor.menu',() => this.menu())
     undo.classList.add('undo-art'); redo.classList.add('undo-art','redo-art'); menu.classList.add('settings-art')
@@ -242,11 +252,11 @@ export class EditorScreen implements Screen {
     name.value = this.draft.title === t('editor.untitled') ? '' : this.draft.title
     name.placeholder = t('editor.untitled'); name.maxLength = 12
     name.setAttribute('aria-label',t('editor.levelName'))
-    name.onchange = () => this.describe({ title: name.value.trim() || t('editor.untitled') })
+    name.onchange = () => { this.describe({ title: name.value.trim() || t('editor.untitled') }); this.keepScroll(this.card,this.cardContent()) }
     const { cols, rows } = cropped(this.level).grid
     this.frame.replaceChildren(el('span','number',[t('editor.badge')]),el('span','name',[name]),el('span','sheet-label',[t('editor.size')]),
       el('span','floor',[t('editor.autosaved')]),el('span','scale',[t('editor.stepHint.' + this.step)]),el('span','sheet-no',[this.level.rooms.length ? cols + ' × ' + rows : '—']),
-      el('span','compass',[el('small','',[t('level.north')]),el('i')]))
+      el('span','compass',[el('small','',[t('level.north')]),pokeable(el('i'),'spin')]))
   }
 
   private toolboxContent(): Node[] {
@@ -274,7 +284,7 @@ export class EditorScreen implements Screen {
     if (this.step === 'rules') {
       const order = Object.values(rules).filter(rule => rule.room === this.ruleRoom).sort((a,b) => a.order - b.order)
       const status = this.judge(order.map(rule => rule.id))
-      const rank = (id: string) => this.level.rules.includes(id) ? 0 : status[id] === 'pending' ? 2 : 1
+      const rank = (id: string) => this.level.rules.includes(id) ? 0 : ['bad','good','pending','idle'].indexOf(status[id]) + 1
       return [head('editor.rules',el('b','rule-count',[this.level.rules.length + ' / ' + maxRules])),
         el('nav','shelf-tabs',roomKinds.map(room => {
           const tab = buttonText(t('room.' + room),() => { this.ruleRoom = room; this.refresh() },room === this.ruleRoom ? 'active' : '')
@@ -283,19 +293,23 @@ export class EditorScreen implements Screen {
         })),
         this.scroll('rules-' + this.ruleRoom,'rule-list',[...order].sort((a,b) => rank(a.id) - rank(b.id)).map(rule => {
           const on = this.level.rules.includes(rule.id)
-          const row = buttonText('',() => this.toggleRule(rule.id),'rule-row' + (on ? ' chosen' : '') + (status[rule.id] === 'pending' ? ' idle' : ''))
+          const row = buttonText('',() => this.toggleRule(rule.id),'rule-row' + (on ? ' chosen' : '') + (status[rule.id] === 'idle' ? ' idle' : ''))
           row.setAttribute('aria-pressed',String(on))
           row.onpointerenter = () => this.showRule(rule.id)
           row.onfocus = () => this.showRule(rule.id)
           row.append(el('i','rule-box',on ? [glyph('check')] : []),el('span','',[t('rule.' + rule.id + '.bad')]),
-            el('strong','stamp ' + status[rule.id],[t(status[rule.id] === 'pending' ? 'editor.unused' : 'status.' + status[rule.id])]))
+            el('strong','stamp ' + (status[rule.id] === 'idle' ? 'pending' : status[rule.id]),[t(status[rule.id] === 'idle' ? 'editor.unused' : status[rule.id] === 'pending' ? 'status.pendingMark' : 'status.' + status[rule.id])]))
           return row
         })),
         button('editor.suggest',() => this.suggest(),'editor-wide')]
     }
     const state = chores(this.level,furniture,rules)
     return [head('editor.checklist'),el('ul','chore-list',(Object.keys(state) as Chore[]).map(chore => {
-      const row = buttonText('',() => chore === 'solved' ? this.test() : this.go(choreStep[chore]),state[chore] ? 'done' : '')
+      const row = buttonText('',() => {
+        if (chore === 'solved') { this.test(); return }
+        this.go(choreStep[chore])
+        if (chore === 'fault' && !state.fault) this.say('editor.faultHint')
+      },state[chore] ? 'done' : '')
       row.append(el('i','rule-box',state[chore] ? [glyph('check')] : []),el('span','',[t('editor.chore.' + chore)]))
       return el('li','',[row])
     })),...(import.meta.env.DEV ? [this.workshopBench()] : [])]
@@ -335,7 +349,7 @@ export class EditorScreen implements Screen {
       return control
     })),el('p','card-tip',[t('editor.templatesTip')])]
     if (this.step === 'openings') return [head('editor.openings'),...(chosen?.kind === 'opening' ? this.openingCard(chosen.id) : chosen?.kind === 'beam' ? [
-      el('h3','marker pen opening-name',[t('level.beam')]),el('p','',[t('editor.beamAbout')]),button('editor.remove',() => this.remove(),'danger')]
+      el('h3','marker pen opening-name',[t('level.beam')]),el('p','',[t('editor.beamAbout')]),this.movePad(),button('editor.remove',() => this.remove(),'danger')]
       : [el('p','property-empty',[t('editor.pickOpening')])])]
     if (this.step === 'furniture') return [head('property.title'),...(chosen?.kind === 'piece' ? this.pieceCard(chosen.id) : [el('p','property-empty',[t('editor.pickPiece')])])]
     if (this.step === 'rules') {
@@ -343,6 +357,7 @@ export class EditorScreen implements Screen {
       return [head('editor.rules'),...(rule ? [el('div','rule-note',[noteCard(rule)])] : [el('p','property-empty',[t('editor.pickRule')])])]
     }
     return [head('editor.letter'),this.scroll('letter','letter-form',[
+      this.field('editor.levelName',this.draft.title === t('editor.untitled') ? '' : this.draft.title,12,title => this.describe({ title: title || t('editor.untitled') })),
       this.field('editor.client',this.written('client'),14,client => this.letter({ client })),
       this.field('editor.brief',this.written('text').replace('|','\n'),60,text => this.letter({ text: text.trim().replace(/\n+/,'|').replace(/\n+/g,' ') }),true),
       this.field('community.author',this.draft.author,14,author => this.describe({ author })),
@@ -385,7 +400,7 @@ export class EditorScreen implements Screen {
         ...(kind === 'window' ? [] : [choice('editor.hinge',() => set({ hinge: value.hinge === 'start' ? 'end' : 'start' }))]),
         ...(kind === 'door' ? [choice('editor.swing',() => set({ swing: value.swing === 'out' ? 'in' : 'out' }))] : []),
         ...(kind === 'entry' ? [] : [choice('editor.movable',() => set({ movable: !value.movable }),value.movable),button('editor.remove',() => this.remove(),'danger')]),
-      ]),el('p','card-tip',[t(kind === 'entry' ? 'editor.entryAbout' : value.movable ? 'editor.movableAbout' : 'editor.fixedAbout')])]
+      ]),this.movePad(),el('p','card-tip',[t(kind === 'entry' ? 'editor.entryAbout' : value.movable ? 'editor.movableAbout' : 'editor.fixedAbout')])]
   }
   private pieceCard(id: string): Node[] {
     const item = this.level.tray.find(item => instanceId(item) === id), pinned = this.level.fixed.find(item => item.furniture === id)
@@ -404,7 +419,7 @@ export class EditorScreen implements Screen {
         ...(item ? [choice('editor.optional',() => this.commit(changePiece(this.level,id,{ optional: !item.optional })),Boolean(item.optional)),
           buttonText(t('editor.choice',{ group: t('editor.group.' + (group < 1 ? 'none' : groups[group])) }),() => this.commit(changePiece(this.level,id,{ choice: groups[(group + 1) % 3] })),group > 0 ? 'active' : '')] : []),
         button('editor.remove',() => this.remove(),'danger'),
-      ])]
+      ]),...(pose ? [this.movePad()] : [])]
   }
 
   private drawControls() {
@@ -648,6 +663,33 @@ export class EditorScreen implements Screen {
     if (item?.start) this.commit({ ...this.level, tray: this.level.tray.filter(other => other !== item), fixed: [...this.level.fixed,{ furniture: item.furniture, ...item.start }] })
     else if (pinned) this.commit({ ...this.level, fixed: this.level.fixed.filter(other => other !== pinned), tray: [...this.level.tray,{ furniture: id, start: { x: pinned.x, y: pinned.y, r: pinned.r } }] })
   }
+  /** Moves what is chosen one place over, for keys and for hands that would rather not drag. */
+  private shove([dx,dy]: Point) {
+    const chosen = this.chosen
+    if (chosen?.kind === 'opening') {
+      const value = this.index.apertures.find(opening => opening.id === chosen.id)
+      const spot = value && spotToward(openingSpots(this.level,value.kind,value.len,furniture,value.id),value,[dx,dy])
+      if (value && spot) { this.commit(changeOpening(this.level,value.kind,value.id,spot,furniture)); return }
+    } else if (chosen?.kind === 'beam') {
+      const moved = tidy({ ...this.level, beams: this.level.beams.map((beam,at) => at === chosen.at ? { ...beam, x: beam.x + dx, y: beam.y + dy } : beam) },furniture)
+      const beam = moved.beams[chosen.at]
+      if (moved.beams.length === this.level.beams.length && beam.x >= 0 && beam.y >= 0 && beam.x + beam.w <= drawingGrid.cols && beam.y + beam.h <= drawingGrid.rows) { this.commit(moved); return }
+    } else if (chosen) {
+      const item = this.index.items.find(item => item.id === chosen.id)
+      for (let k = 1; item && k < drawingGrid.cols; k++) {
+        const pose = { x: item.pose.x + dx * k, y: item.pose.y + dy * k, r: item.pose.r }
+        if (!this.index.placement(item.id,item.def,pose)) { this.put(item.def,item.id,pose); return }
+      }
+    }
+    this.say('editor.noWay')
+  }
+  private movePad() {
+    return el('div','move-pad',Object.entries(arrows).map(([key,step]) => {
+      const control = icon('','editor.move.' + key.slice(5).toLowerCase(),() => this.shove(step))
+      control.append(glyph('next'))
+      return control
+    }))
+  }
   private rotate() {
     if (this.held) {
       this.held.r = quarter(this.held.r)
@@ -671,9 +713,9 @@ export class EditorScreen implements Screen {
     else this.refresh()
   }
 
-  private judge(ids: string[]): Record<string,Tip['status']> {
+  private judge(ids: string[]): Record<string,Tip['status'] | 'idle'> {
     const index = new BoardIndex({ ...this.level, rules: ids },this.index.board,furniture)
-    return Object.fromEntries(tips(index,rules,evaluate(index,rules)).map(tip => [tip.rule,tip.status]))
+    return Object.fromEntries(tips(index,rules,evaluate(index,rules)).map(tip => [tip.rule,idle(index,rules[tip.rule]) ? 'idle' : tip.status]))
   }
   private showRule(id: string) {
     if (this.rule === id) return
@@ -705,8 +747,7 @@ export class EditorScreen implements Screen {
   }
   /** Plays the drawing as a real level. Passing it records the answer. */
   private test() {
-    const state = chores(this.level,furniture,rules)
-    const missing = (Object.keys(state) as Chore[]).find(chore => !state[chore] && chore !== 'solved' && chore !== 'fault')
+    const missing = this.missing
     if (missing) { this.go(choreStep[missing]); this.say('editor.chore.' + missing); return }
     const level = cropped(this.level), back = () => {
       this.game?.dispose()

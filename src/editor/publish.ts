@@ -6,12 +6,14 @@ import { button, el, letterText } from '../screens/dom'
 import { modal } from '../screens/router'
 import { pack } from './code'
 import type { Draft } from './drafts'
+import { claimLevel } from '../state/progress'
 
 /** The last step: put the level on the Workshop, or hand it over as a code. */
 export function publishDialog(nav: { stage: HTMLElement }, draft: Draft, change: (draft: Draft) => void) {
   const { level } = draft, picture = levelPicture(level,{ width: 620, height: 420 }).canvas
   const code = el('textarea','level-code'), status = el('p','publish-status')
   code.readOnly = true
+  claimLevel(draft.id)
   code.setAttribute('aria-label',t('editor.code'))
   status.setAttribute('role','status')
   code.onfocus = () => code.select()

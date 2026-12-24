@@ -255,12 +255,18 @@ export function submit(board: BoardIndex, results: Record<string,RuleResult>) {
   return { pass, legal, missing, inaccessible, connectsRooms }
 }
 
+const subjectsOf = (rule: Rule) => primitives(rule.check).flatMap(check => 'a' in check ? [check.a] : [])
+/** True when the level has none of the furniture a rule is about, neither placed nor waiting. */
+export function idle(board: BoardIndex, rule: Rule) {
+  const subjects = subjectsOf(rule)
+  return subjects.length > 0 && ![...board.level.tray,...board.level.fixed].some(item => subjects.some(subject => matches({ id: 'instance' in item ? instanceId(item) : item.furniture, def: board.catalog[item.furniture] },subject)))
+}
 export type Tip = { rule: string; status: 'good' | 'bad' | 'pending' }
 /** One tip per rule. A rule about furniture that is still off the plan has nothing to judge yet. */
 export function tips(board: BoardIndex, rules: Record<string,Rule>, results: Record<string,RuleResult>): Tip[] {
   const waiting = missingPieces(board).map(item => ({ id: instanceId(item), def: board.catalog[item.furniture] }))
   return board.level.rules.map(rule => {
-    const subjects = primitives(rules[rule].check).flatMap(check => 'a' in check ? [check.a] : [])
+    const subjects = subjectsOf(rules[rule])
     const pending = subjects.length > 0 && subjects.every(subject => !select(board,subject).length) &&
       subjects.some(subject => waiting.some(item => item.def && matches(item,subject)))
     return { rule, status: pending ? 'pending' : results[rule].pass ? 'good' : 'bad' }

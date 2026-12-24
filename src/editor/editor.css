@@ -124,3 +124,10 @@
 :lang(en) .rule-row,:lang(en) .chore-list button{font-size:18px}:lang(en) .card-choices button{font-size:18px}
 :lang(en) .editor-screen>.drawing-title .scale{font-size:17px;white-space:normal}
 :lang(en) .toolbox-head h2{font-size:29px;white-space:nowrap}
+/* One step at a time, for keys and for hands that would rather not drag. */
+.move-pad{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.move-pad button{display:grid;place-items:center;width:58px;height:46px;min-height:0;padding:0;border-radius:12px 9px 13px 10px}
+.move-pad .glyph{width:32px;height:26px}
+.move-pad button:nth-child(1) .glyph{rotate:180deg}.move-pad button:nth-child(2) .glyph{rotate:-90deg}.move-pad button:nth-child(3) .glyph{rotate:90deg}
+/* A trial run that cannot start yet steps back. */
+.editor .send.waiting,.editor-screen .send.waiting{filter:saturate(.4) brightness(1.04)}

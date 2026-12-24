@@ -12,7 +12,7 @@ import { applyLocale } from '../i18n'
 import { button, buttonText, el, glyph, position } from './dom'
 import { confirmation, modal, type Route, type Screen } from './router'
 import { layoutItem } from '../layout/runtime'
-import { toyImages, toys } from './toys'
+import { pokeable, toyImages, toys } from './toys'
 
 type Navigation = { stage:HTMLElement; go(route:Route):void; category(id:string):void; level(id:string):void; quit():void; preview?:boolean }
 export const menuImages=[titleArt,clipboardArt,mapArt,listArt,seal,...toyImages]
@@ -61,7 +61,8 @@ export function category(nav:Navigation):Screen {
     const buttons=campaigns.categories.map(cat=>layoutItem('S02.'+cat.id,position(button(cat.label,()=>{
       if(cat.comingSoon)modal(nav.stage,'category.soon',el('p','notice',[t(cat.label),' · ',t('category.soon')]))
       else nav.category(cat.id)
-    },'map-choice'),...boxes[cat.id])))
+    },'map-choice'+(cat.comingSoon?' soon':'')),...boxes[cat.id])))
+    buttons.forEach((control,i)=>{if(campaigns.categories[i].comingSoon)control.append(el('small','',[t('category.soon')]))})
     root.append(...toys(['boat','ducks','runners']),layoutItem('S02.back',position(back(()=>nav.go('title')),66,48,190,74)),
       position(purse('S02.purse'),277,45),
       layoutItem('S02.title',position(el('h1','map-title',[t('category.title'),sealArt()]),730,8,480,116)),...buttons)
@@ -108,12 +109,13 @@ export function levelList(nav:Navigation,categoryId:string,initialPage=0):Screen
 export function settings(stage:HTMLElement) {
   const makeRange=(key:'music'|'sound'|'textSize',min:number,max:number)=>{
     const input=el('input');input.type='range';input.min=String(min);input.max=String(max);input.step='.05';input.value=String(preferences[key])
-    const fill=()=>input.style.setProperty('--filled',(Number(input.value)-min)/(max-min)*100+'%')
+    const shown=el('output')
+    const fill=()=>{input.style.setProperty('--filled',(Number(input.value)-min)/(max-min)*100+'%');shown.textContent=Math.round(Number(input.value)*100)+'%'}
     input.addEventListener('input',()=>{preferences[key]=Number(input.value);fill();savePreferences();applyLocale()})
     // The new loudness is heard as soon as the slider is let go.
     if(key==='sound')input.addEventListener('change',()=>playEffect('good'))
     fill()
-    return el('label','settings-row',[t('settings.'+key),input])
+    return el('label','settings-row',[t('settings.'+key),el('span','slider',[input,shown])])
   }
   const langs=el('div','settings-choice',(['zh-Hant','zh-Hans','en'] as const).map(name=>{
     const control=button('language.'+name,()=>{
@@ -145,7 +147,9 @@ function drawingToggles(stage:HTMLElement) {
     const control=button('display.'+key,()=>{
       preferences.drawing[key]=!preferences.drawing[key]
       savePreferences();stage.dispatchEvent(new Event('drawing-changed'));update()
+      list.querySelector<HTMLElement>('[data-shows='+key+']')?.focus()
     })
+    control.dataset.shows=key
     control.prepend(el('i','rule-box',preferences.drawing[key]?[glyph('check')]:[]))
     control.setAttribute('aria-pressed',String(preferences.drawing[key]))
     return control
@@ -162,7 +166,7 @@ export function howto(stage:HTMLElement) {
 }
 export function credits(stage:HTMLElement) {
   modal(stage,'menu.credits',el('div','credits',[el('h3','',[t('credits.production')]),
-    el('p','',[t('credits.project')]),el('h3','',[t('credits.fonts')]),el('p','',[t('credits.fontNames')])]))
+    el('p','',[t('credits.project')]),el('h3','',[t('credits.fonts')]),el('p','',[t('credits.fontNames')]),pokeable(el('i','credits-dog'))]))
 }
 export function quit(nav:Navigation) {
   nav.go('title')

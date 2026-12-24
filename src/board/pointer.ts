@@ -1,3 +1,7 @@
+import type { Point } from '../data/schemas'
+
+/** The arrow keys, in tiles. */
+export const arrows: Record<string,Point> = { ArrowLeft: [-1,0], ArrowUp: [0,-1], ArrowDown: [0,1], ArrowRight: [1,0] }
 /** Presses a drag has already taken, so a handle inside another handle keeps its own. */
 const taken = new WeakSet<Event>()
 export function pointerDrag(

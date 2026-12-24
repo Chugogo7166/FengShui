@@ -8,11 +8,12 @@ import type { Level } from '../../data/schemas'
 import { t } from '../../i18n'
 import { layoutItem } from '../../layout/runtime'
 import { steam } from '../../platform/steam'
-import { coinPrize } from '../../state/progress'
+import { coinPrize, hideLevel, progress, showHidden } from '../../state/progress'
 import { button, buttonText, el, glyph, letterText, position } from '../dom'
 import { LevelScreen } from '../level'
 import { back, howto, purse, settings } from '../menu'
 import { confirmation, modal, unpublishConfirmation, type Screen } from '../router'
+import { toys } from '../toys'
 import { bringIn, paid, source, type Post, type Sort } from './source'
 
 export const editorScreen = editor
@@ -20,6 +21,11 @@ export const communityImages = [boardArt]
 const views = ['all','saved','mine'] as const
 type View = typeof views[number]
 const cardsPerBoard = 6
+/** How much there is to think about: every tip counts, and every two pieces count as one more. */
+function difficulty(level: Level) {
+  const weight = level.rules.length + level.tray.length / 2
+  return weight < 6 ? 'easy' : weight < 10 ? 'medium' : 'hard'
+}
 /** Where the player left the board; coming back from a level returns there. */
 const place: { view: View; sort: Sort; text: string; page: number } = { view: 'all', sort: 'newest', text: '', page: 0 }
 
@@ -27,7 +33,8 @@ export function communityScreen(nav: CommunityNavigation): Screen {
   const root = layoutItem('S10.background',el('main','board-screen'))
   root.style.backgroundImage = 'url(' + boardArt + ')'
   const wall = layoutItem('S10.board',el('section','pin-board')), menu = layoutItem('S10.menu',el('nav','board-menu'))
-  const status = el('p','board-status')
+  const status = el('p','board-status'), bar = el('header','board-filters'), cardsHost = el('div','pin-cards'), footer = el('footer','board-pages')
+  wall.append(bar,cardsHost,footer)
   status.setAttribute('role','status')
   const say = (key: string) => { status.textContent = key && t(key) }
   let game: LevelScreen | undefined, serial = 0, gone = false
@@ -41,6 +48,7 @@ export function communityScreen(nav: CommunityNavigation): Screen {
       if (view === place.view) tab.setAttribute('aria-current','page')
       return tab
     }),button('community.create',() => { setDraft(undefined); nav.go('editor') },'board-create'),button('community.enterCode',enterCode,'board-code'))
+    drawFilters()
     void fill()
   }
   async function fill() {
@@ -74,25 +82,31 @@ export function communityScreen(nav: CommunityNavigation): Screen {
       control.disabled = place.page + step < 0 || place.page + step >= pages
       return control
     }
-    wall.replaceChildren(...(own ? [] : [filters()]),
-      el('div','pin-cards' + (own ? ' own' : ''),cards.length ? cards : [emptyNote()]),
-      ...(pages > 1 ? [el('footer','board-pages',[turn(-1,'notebook.prev'),el('span','',[place.page + 1 + ' / ' + pages]),turn(1,'notebook.next')])] : []))
+    cardsHost.classList.toggle('own',own)
+    cardsHost.replaceChildren(...(cards.length ? cards : [emptyNote()]))
+    footer.replaceChildren(...(pages > 1 ? [turn(-1,'notebook.prev'),el('span','',[place.page + 1 + ' / ' + pages]),turn(1,'notebook.next')] : []),
+      ...(progress.hidden.length && !own ? [button('community.showHidden',() => { showHidden(); void fill() },'board-hidden',{ n: progress.hidden.length })] : []))
   }
   function emptyNote() {
     const own = place.view === 'mine'
     return el('article','pin-card empty-note',[el('p','',[t(own ? 'community.noDrafts' : place.view === 'saved' ? 'community.noSaved' : 'community.empty')]),
       ...(own ? [button('community.create',() => { setDraft(undefined); nav.go('editor') },'primary')] : [])])
   }
-  function filters() {
+  function drawFilters() {
+    bar.hidden = place.view === 'mine'
+    let typing: number | undefined
     const search = el('input')
     search.type = 'search'; search.value = place.text; search.placeholder = t('community.search')
     search.setAttribute('aria-label',search.placeholder)
-    search.onchange = () => { place.text = search.value.trim(); place.page = 0; void fill() }
-    return el('header','board-filters',[search,...(['newest','popular','plays'] as const).map(sort => {
-      const control = button('community.' + sort,() => { place.sort = sort; place.page = 0; void fill() },sort === place.sort ? 'active' : '')
+    search.oninput = () => {
+      window.clearTimeout(typing)
+      typing = window.setTimeout(() => { place.text = search.value.trim(); place.page = 0; void fill() },260)
+    }
+    bar.replaceChildren(search,...(['newest','popular','plays'] as const).map(sort => {
+      const control = button('community.' + sort,() => { place.sort = sort; place.page = 0; drawFilters(); void fill() },sort === place.sort ? 'active' : '')
       control.setAttribute('aria-pressed',String(sort === place.sort))
       return control
-    })])
+    }))
   }
   function pinned(title: string, note: string, open: () => void, face: Node, ...marks: Node[]) {
     const card = buttonText('',open,'pin-card')
@@ -108,18 +122,21 @@ export function communityScreen(nav: CommunityNavigation): Screen {
     return image
   }
   const postCard = (post: Post) => pinned(post.title,[post.author || t('editor.someone'),...(post.level ? [t('community.ruleCount',{ n: post.level.rules.length })] : []),t('community.playCount',{ n: post.plays })].join(' · '),() => details(post),face(post),
-    ...(post.mine ? [] : [el('b','pin-coins' + (paid(post) ? ' paid' : ''),[el('i'),paid(post) ? t('community.got') : '+' + coinPrize])]))
+    ...(post.mine ? [] : [el('b','pin-coins' + (paid(post) ? ' paid' : ''),[el('i'),paid(post) ? t('community.got') : t('community.prize',{ n: coinPrize })])]),
+    ...(post.level ? [levelMark(post.level)] : []))
+  const levelMark = (level: Level) => el('em','pin-level ' + difficulty(level),[t('community.level.' + difficulty(level))])
   const draftCard = (draft: Draft) => pinned(draft.title,t(draft.steamPublished ? 'community.published' : draft.published ? 'community.shared' : draft.level.solution ? 'community.ready' : 'community.unfinished'),
     () => draftDetails(draft),picture(draft.level,320,190))
 
-  function sheet(title: string, author: string, level: Level | undefined, about: string, art: Node, actions: Node[]) {
+  function sheet(title: string, author: string, level: Level | undefined, about: string, art: Node, actions: Node[], reward: Node | null = null) {
     const brief = level?.brief
     return modal(nav.stage,'community.details',el('div','post-sheet',[
       el('figure','publish-picture',[art]),
       el('section','',[el('h3','marker pen',[title]),el('p','post-author',[t('community.by',{ name: author || t('editor.someone') })]),
         ...(brief ? [el('blockquote','',[letterText(brief.text),el('cite','',['— ' + t(brief.client)])])] : []),
         about ? el('p','post-about',[about]) : null,
-        level ? el('p','post-size',[t('community.size',{ pieces: level.tray.length, rules: level.rules.length })]) : null,
+        level ? el('p','post-size',[levelMark(level),t('community.size',{ pieces: level.tray.length, rules: level.rules.length })]) : null,
+        reward,
         el('footer','post-actions',actions)]),
     ]),'post')
   }
@@ -128,8 +145,9 @@ export function communityScreen(nav: CommunityNavigation): Screen {
       button('community.play',() => { dialog.close(); void play(post) },'primary'),
       button(post.saved ? 'community.unsave' : 'community.save',() => { dialog.close(); void source.save(post,!post.saved).catch(() => say('community.error')).then(fill) }),
       ...(source.visit ? [button('community.steam',() => { void source.visit?.(post).catch(() => say('community.error')) })] : []),
-      ...(post.removable && source.remove ? [button('community.takeDown',() => { dialog.close(); source.remove?.(post); void fill() },'danger')] : []),
-    ])
+      ...(post.removable && source.remove ? [button('community.takeDown',() => { dialog.close(); source.remove?.(post); void fill() },'danger')]
+        : post.mine ? [] : [button('community.hide',() => { dialog.close(); hideLevel(post.id); void fill() })]),
+    ],post.mine ? null : el('p','post-prize',[el('i'),t(paid(post) ? 'community.prizeTaken' : 'community.prizeAbout',{ n: coinPrize })]))
   }
   function draftDetails(draft: Draft) {
     const change = (next: Draft) => { storeDraft(next); void fill() }
@@ -171,19 +189,24 @@ export function communityScreen(nav: CommunityNavigation): Screen {
     problem.setAttribute('role','status')
     const file = el('input')
     file.type = 'file'; file.accept = '.json,.txt'; file.hidden = true
-    file.onchange = async () => { input.value = await file.files?.[0]?.text() ?? '' }
+    file.onchange = async () => {
+      try { input.value = await file.files?.[0]?.text() ?? '' } catch { problem.textContent = t('community.unreadable') }
+    }
+    const pinUp = button('community.pinUp',async () => {
+      pinUp.disabled = true
+      problem.textContent = t('community.checking')
+      try { const post = await bringIn(input.value); dialog.close(); show('all'); details(post) }
+      catch { problem.textContent = t('community.invalid') } finally { pinUp.disabled = false }
+    },'primary')
     const dialog = modal(nav.stage,'community.enterCode',el('div','code-entry',[el('p','',[t('community.codeAbout')]),input,file,problem,el('footer','dialog-actions',[
       button('community.fromFile',() => file.click()),
-      button('community.pinUp',async () => {
-        try { const post = await bringIn(input.value); dialog.close(); show('all'); details(post) }
-        catch { problem.textContent = t('community.invalid') }
-      },'primary'),
+      pinUp,
     ])]),'code-modal')
     input.focus()
   }
   return {
     render() {
-      root.append(layoutItem('S10.back',position(back(() => nav.go('title')),66,48,190,74)),position(purse('S10.purse'),277,45),
+      root.append(...toys(['boardDog','boardCat']),layoutItem('S10.back',position(back(() => nav.go('title')),66,48,190,74)),position(purse('S10.purse'),277,45),
         layoutItem('S10.heading',el('h1','board-title',[t('community.title'),el('i','seal-art')])),menu,wall,status)
       refresh()
       return root
