@@ -10,6 +10,9 @@ export type Draft = {
 }
 /** Changes that could not be written down yet. They count from now on, and go in with the next write. */
 const unwritten = new Map<string,Partial<Draft>>()
+/** Drafts deleted since the game started. One that is saved again is back. */
+const gone = new Set<string>()
+export const removed = (id: string) => gone.has(id)
 export const drafts = (): Draft[] => records('drafts').flatMap(record => {
   const draft = { ...record as Draft, ...unwritten.get((record as Draft).id) }
   if (typeof draft.title !== 'string') return []
@@ -19,7 +22,7 @@ export const drafts = (): Draft[] => records('drafts').flatMap(record => {
 export const findDraft = (id: string) => drafts().find(draft => draft.id === id)
 export function storeDraft(draft: Draft) {
   const stored = replaceRecord('drafts',draft.id,draft)
-  if (stored) unwritten.delete(draft.id)
+  if (stored) { unwritten.delete(draft.id); gone.delete(draft.id) }
   return stored
 }
 /** Changes some fields of the draft as it is stored now, which may be newer than the copy at hand. */
@@ -35,8 +38,6 @@ export function caughtUp(draft: Draft): Draft {
   const { steamId, steamPublished, published } = findDraft(draft.id) ?? {}
   return { ...draft, steamId: steamId ?? draft.steamId, steamPublished: steamPublished ?? draft.steamPublished, published: published ?? draft.published }
 }
-const gone = new Set<string>()
-export const removed = (id: string) => gone.has(id)
 /** The level stays known as the maker's own, so that a copy of it that comes back pays no coins. */
 export function removeDraft(id: string) {
   claimLevel(id)

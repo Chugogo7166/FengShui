@@ -48,6 +48,11 @@ test('a draft that is being deleted cannot be published again behind its back',a
   expect(await sent).toBe('refused')
   expect(calls.map(call => call.op)).toEqual(['unpublish'])
   expect(findDraft(mine.id)).toBeUndefined()
+  // Saved again from an editor that still had it open, it can be published like any other.
+  storeDraft(mine)
+  const again = upload(mine)
+  await next(live)
+  expect(await again).toMatchObject({ published: true, saved: true })
 })
 test('an update that fails after hiding does not call the level public',async () => {
   const mine = draft({ steamId: '42', steamPublished: true })
