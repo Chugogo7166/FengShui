@@ -22,7 +22,7 @@
 .complete-level::before,.complete-level::after{content:'';flex:0 0 118px;height:2px;background:#a58a6d}
 .complete-title{left:660px;top:380px;width:600px;font-size:calc(97px * var(--type-scale));line-height:1.05;white-space:nowrap}
 .complete-reward{left:833px;top:509px;width:255px;height:46px;display:grid;place-items:center;background:url('/layout-art/complete-label.png') center / 100% 100% no-repeat;color:#53301d;font-size:calc(40px * var(--type-scale));line-height:1;letter-spacing:2px;white-space:nowrap}
-.complete-gain{left:923px;top:606px;width:240px;font:calc(52px * var(--type-scale))/1.1 Patrick,var(--hand)}
+.complete-gain{left:923px;top:606px;width:240px;font:calc(52px * var(--type-scale))/1.1 Patrick,var(--hand);white-space:nowrap}
 .complete-held{left:908px;top:688px;width:270px;color:#674730;font-size:calc(38px * var(--type-scale));line-height:1.1;word-spacing:8px;white-space:nowrap}
 .complete-gain.charm{color:#b3261e}.complete-gain.coins{color:#b0480f}
 .complete-gain.already{color:#674730;font-size:calc(38px * var(--type-scale));line-height:1.5}
@@ -36,6 +36,8 @@
 :lang(en) .complete-title{top:418px;font-size:calc(52px * var(--type-scale))}
 :lang(en) .complete-button{font-size:calc(28px * var(--type-scale));letter-spacing:0}
 :lang(en) .complete-reward{letter-spacing:0;font-size:calc(25px * var(--type-scale))}
+:lang(en) .complete-gain{font-size:calc(38px * var(--type-scale))}
+:lang(en) .complete-gain.already{font-size:calc(26px * var(--type-scale));line-height:2}
 :lang(en) .complete-held{word-spacing:0;font-size:calc(26px * var(--type-scale))}
 :lang(en) .complete-stamp{left:1300px;top:396px;width:120px;height:120px}
 /* The pets look in one after another, then the master's seal comes down. */

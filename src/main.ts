@@ -76,7 +76,8 @@ const router:Router=new Router(root,route=>{
     const index=cat?.levels.indexOf(levelId)??-1
     const level=levels[levelId]
     if(!level||index<0||(!scenario&&!unlocked(categoryId,index)))return levelList(nav,categoryId)
-    const next=scenario==='completeLast'||scenario==='completeCoins'||practice?undefined:cat?.levels.slice(index+1).find(id=>levels[id])
+    const others=scenario==='completeCoins'||practice
+    const next=scenario==='completeLast'||others?undefined:cat?.levels.slice(index+1).find(id=>levels[id])
     const solved=scenario?.startsWith('complete')
     const saved=entryLevel===levelId?progress.levels[levelId]:undefined
     const prior=carry??(scenario?new PreviewSession(level,furniture,rules,saved??(solved?{
@@ -85,7 +86,7 @@ const router:Router=new Router(root,route=>{
     carry=undefined
     return new LevelScreen(stage,level,{
       list:()=>nav.go('levelList'),title:()=>nav.go('title'),quit:nav.quit,
-      next:next?()=>nav.level(next):undefined,howto:()=>howto(stage),settings:()=>settings(stage),preview:Boolean(scenario),
+      next:next?()=>nav.level(next):undefined,graduate:next||others?undefined:()=>nav.go('community'),howto:()=>howto(stage),settings:()=>settings(stage),preview:Boolean(scenario),
       completePreview:scenario?{again:scenario==='completeAgain'}:undefined,
       community:scenario==='completeCoins'?{id:'layout-preview',author:'',paid:true}:undefined,
       name:englishScenario?t('layout.scenario.longName'):undefined,

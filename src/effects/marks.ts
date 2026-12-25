@@ -19,10 +19,14 @@ export function landing(host: HTMLElement, { x, y, w, h }: Box) {
   })))
 }
 /** Drawn banknotes flutter down over the plan when the wealth corner comes right. */
-export function windfall(host: HTMLElement) {
-  show(host,'windfall',Array.from({length:14},(_,i) => {
+export const windfall = (host: HTMLElement) => flutter(host,'windfall',14)
+/** Scraps of coloured paper instead, for finishing the last of the master's levels. */
+export const confetti = (host: HTMLElement) => flutter(host,'windfall confetti',42)
+function flutter(host: HTMLElement, name: string, count: number) {
+  const step = 1064/count
+  show(host,name,Array.from({length:count},(_,i) => {
     const note = el('i')
-    note.style.cssText = `left:${430+i*76+(i*37)%50}px;--d:${(i*7%14)*55}ms;--s:${i%2 ? -1 : 1};--t:${(i*53)%40-20}deg`
+    note.style.cssText = `left:${430+i*step+(i*37)%50}px;--d:${(i*11%count)*770/count}ms;--s:${i%2 ? -1 : 1};--t:${(i*53)%40-20}deg`
     return note
   }))
 }

@@ -254,7 +254,7 @@ npm ci
 | 狀況 | 畫框名稱 | 和第一張的差別 | 編輯器的預覽情境 |
 | --- | --- | --- | --- |
 | 通過，有下一關 | `S04 委託完成－有下一關` | 第一張，全部元件都在 | S04 通過・有下一關 |
-| 通過，無下一關 | `－無下一關` | 刪掉 `result.next`，剩下兩個按鈕置中 | S04 通過・無下一關 |
+| 第 100 關通過 | `－無下一關` | 標題改「正式出師」，`result.next` 換成同位置、同底圖的 `result.graduate`，文字「社群創作」 | S04 通過・無下一關 |
 | 再次通關 | `－再次通關` | `result.reward` 改成「再次通關」，數字改成「已經領過」 | S04 通過・再次通關 |
 | 社群關卡 | `－社群關卡` | `result.prize` 換成銅錢，數字改 `+100` | S04 通過・有銅錢 |
 | 送審沒通過 | `S04 送審未過` | **這是另一個畫面**，另外設計，用 `S04.review.*` 的 ID | S04 送審未通過 |
@@ -289,7 +289,8 @@ result.prize｜無｜一定顯示，官方關卡是玉珮，社群關卡是銅�
 result.gain、result.held｜result.gain、result.held｜一定顯示，數字由遊戲填入｜無
 result.mainMenu｜pause.titleReturn｜一定顯示｜開啟返回主選單確認
 result.restart｜pause.reset｜一定顯示｜開啟重新開始確認
-result.next｜result.next｜有下一關才顯示，沒有時其他按鈕置中｜進入下一關
+result.next｜result.next｜有下一關才顯示｜進入下一關
+result.graduate｜menu.community｜只在第 100 關顯示，取代 result.next｜進入社群創作
 S04.complete.close｜ui.close｜一定顯示，共用｜關閉並回到盤面
 ```
 

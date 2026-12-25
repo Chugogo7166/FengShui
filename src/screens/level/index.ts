@@ -11,7 +11,7 @@ import { missingPieces, primitives, tips, type Tip } from '../../engine/checks'
 import { edgeLine, footprint, openingEdges, pointKey, rect, regionCells, turn } from '../../engine/geometry'
 import { t } from '../../i18n'
 import { playEffect, type Effect } from '../../effects/audio'
-import { landing, windfall } from '../../effects/marks'
+import { confetti, landing, windfall } from '../../effects/marks'
 import { platform } from '../../platform'
 import effects from '../../../data/effects.json'
 import { earnCoins, preferences, progress, saveLevel } from '../../state/progress'
@@ -36,7 +36,9 @@ function levelNumber(n:number) {
 /** Over the closed notebook in the corner of the desk. */
 const overCover=([x,y]:Point)=>x<262&&y>748
 type Held={ id:string; r:Pose['r']; grab:Point; at:Point; node:HTMLElement }
-export type LevelActions = { list():void; next?:()=>void; title():void; quit():void; howto():void; settings():void; solution?:(session:Session)=>void; name?:string; preview?:boolean;
+export type LevelActions = { list():void; next?:()=>void; title():void;
+  /** Set on the last of the master's levels: after it, the commissions of other players are what is left. */
+  graduate?:()=>void; quit():void; howto():void; settings():void; solution?:(session:Session)=>void; name?:string; preview?:boolean;
   /** Set on a level from the community board. Its coins are paid under `id`, unless it is the player's own. */
   community?:{ id:string; author:string; paid:boolean }; completePreview?:{ again:boolean } }
 
@@ -899,7 +901,7 @@ export class LevelScreen implements Screen {
     }
   }
   private complete(saved:LevelSave) {
-    const { next, completePreview, community } = this.actions
+    const { next, graduate, completePreview, community } = this.actions
     const again=completePreview?.again??(community?[community.id,this.level.id].some(id=>progress.visited.includes(id)):saved.cleared)
     const art=(id:string,name=id)=>{
       const node=layoutItem('result.'+id,el('div','complete-art complete-'+id))
@@ -923,9 +925,9 @@ export class LevelScreen implements Screen {
     const content=el('div','complete-content '+(again?'again':'first'),[
       art('paper'),art('confetti'),art('catTop','cat-top'),art('dog'),art('catRight','cat-right'),
       layoutItem('result.level',el('p','complete-level',[caption])),
-      layoutItem('result.title',el('h2','complete-title',[t('result.complete')])),
+      layoutItem('result.title',el('h2','complete-title',[t(graduate?'result.graduated':'result.complete')])),
       art('stamp'),
-      layoutItem('result.reward',el('p','complete-reward',[t(again?'result.rewardAgain':'result.rewardFirst')])),
+      layoutItem('result.reward',el('p','complete-reward',[t(again?'result.rewardAgain':graduate?'result.allDone':'result.rewardFirst')])),
       picture,
       layoutItem('result.gain',el('p','complete-gain '+prize+(from===to?' already':''),[unsaved?t('level.saveError'):community&&!community.paid?t('result.own'):from===to?t('result.already'):t('result.gain',{n:to-from,prize:t('result.'+prize)})])),
       layoutItem('result.held',el('p','complete-held',[t(from===to?'result.heldSame':'result.held',{from,to})])),
@@ -936,10 +938,12 @@ export class LevelScreen implements Screen {
         },Boolean(community)),
         control('restart','pause.reset',()=>confirmation(this.stage,'reset',()=>{dialog.close();this.session.reset();this.toolsOpen=false;this.cancel()})),
         ...(next?[control('next','result.next',()=>{dialog.close();next()},true)]:[]),
+        ...(graduate?[control('graduate','menu.community',()=>{dialog.close();graduate()},true)]:[]),
       ])),
     ])
     const dialog=modal(this.stage,'result.complete',content,'commission-complete')
     for(const pet of content.querySelectorAll<HTMLElement>('.complete-catTop,.complete-dog,.complete-catRight'))pokeable(pet)
+    if(graduate)confetti(dialog)
   }
   private pause() {
     const entry=(id:string,art:string,key:string,action:()=>void,className='')=>{

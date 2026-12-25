@@ -251,6 +251,8 @@ display.fortune	display	財位		Wealth Corner
 display.access	display	可走動線		Walkable Routes
 display.faults	display	犯錯位置		Rule Violations
 result.complete	result	委託完成		Commission Complete
+result.graduated	result，第 100 關過關的大標題	正式出師		Apprentice No More
+result.allDone	result，第 100 關過關	居家全部完成		All Homes Done
 result.levelCaption	result	{category}委託 {n} · {name}		{category} Commission {n} · {name}
 layout.open	layout	調整版面		Edit Layout
 layout.exit	layout	返回遊戲		Back to Game

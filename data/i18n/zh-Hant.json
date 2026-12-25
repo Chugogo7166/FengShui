@@ -1507,6 +1507,8 @@
   "display.access": "可走動線",
   "display.faults": "犯錯位置",
   "result.complete": "委託完成",
+  "result.graduated": "正式出師",
+  "result.allDone": "居家全部完成",
   "result.levelCaption": "{category}委託 {n} · {name}",
   "layout.open": "調整版面",
   "layout.exit": "返回遊戲",

@@ -1507,6 +1507,8 @@
   "display.access": "Walkable Routes",
   "display.faults": "Rule Violations",
   "result.complete": "Commission Complete",
+  "result.graduated": "Apprentice No More",
+  "result.allDone": "All Homes Done",
   "result.levelCaption": "{category} Commission {n} · {name}",
   "layout.open": "Edit Layout",
   "layout.exit": "Back to Game",

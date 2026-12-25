@@ -1507,6 +1507,8 @@
   "display.access": "可走动线",
   "display.faults": "犯错位置",
   "result.complete": "委托完成",
+  "result.graduated": "正式出师",
+  "result.allDone": "居家全部完成",
   "result.levelCaption": "{category}委托 {n} · {name}",
   "layout.open": "调整版面",
   "layout.exit": "返回游戏",
