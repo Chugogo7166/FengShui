@@ -11,7 +11,7 @@
 | 語系 | 編輯 `data/source/` 的 TSV；`npm run text:export` 匯出，簡中以 OpenCC 補齊。見 [09](design/09-i18n.md)。 |
 | 資產 | 美術原檔放入 `assets/raw/`；`npm run assets:build` 產生圖集、背景與檢查報告（統一成 1 倍）。開發時可並行執行 `npm run assets:watch`。 |
 | 字型 | `python -m pip install fonttools brotli`，再執行 `npm run text:export` 與 `npm run fonts:subset`。正式名稱以 OFL 來源為準，衍生子集名稱為 Apprentice Hand Subset。 |
-| 資料維護 | `npm run schemas:export` 產生 JSON Schema，`npm run catalog:export` 匯出試算表可開啟的 TSV。 |
+| 資料維護 | `npm run catalog:export` 把家具和規則匯出成試算表可開啟的 TSV。 |
 | 居家量產 | 第 1、2 關手作，其餘由 `npm run levels:generate` 依 `scripts/levels/commissions.ts` 產生，再用 `npm run levels:audit` 檢查。見 [05](design/05-data-schema.md) 的「居家 100 關」。 |
 | 編輯器 | 「社群創作 → 製作關卡」可畫格局、設定門窗與家具、勾規則，並在同一遊戲畫面試玩。送審成功才留下參考解。官方關卡用第 5 步的「開發工具」載入和存入，見 [07](design/07-level-editor.md)。 |
 

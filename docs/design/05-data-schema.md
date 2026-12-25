@@ -16,7 +16,6 @@ data/
   toys.json           畫面上點了會動的小東西
   source/             文字總表（TSV），在這裡改文字
   i18n/<語言>.json     由文字總表匯出，不手改
-schemas/              每種資料的 JSON Schema（由 src/data/schemas.ts 的 zod 產生）
 ```
 
 ## 座標與方向
