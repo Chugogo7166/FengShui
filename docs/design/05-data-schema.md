@@ -7,12 +7,16 @@
 ```
 data/
   furniture/          家具定義
-  rules/              風水規則（格局）定義，含學徒筆記文案 key
+  rules/              風水規則（格局）定義與筆記圖解
   levels/home/        居家關卡 home-001.json … home-100.json
   campaigns.json      類別、索引貼分頁、關卡順序與解鎖條件
-  effects.json        事件 → 特效對應
+  community/          製作組的示範關卡
+  drawn.json          手工做的關卡，產生器不會蓋掉
+  effects.json        事件 → 音效對應
+  toys.json           畫面上點了會動的小東西
+  source/             文字總表（TSV），在這裡改文字
   i18n/<語言>.json     由文字總表匯出，不手改
-schemas/              每種資料的 JSON Schema（由 src/data/schemas 的 zod 產生）
+schemas/              每種資料的 JSON Schema（由 src/data/schemas.ts 的 zod 產生）
 ```
 
 ## 座標與方向
@@ -33,10 +37,11 @@ schemas/              每種資料的 JSON Schema（由 src/data/schemas 的 zod
   "tall": false,
   "edges": {
     "head":  [[0,0,"N"],[1,0,"N"],[2,0,"N"]],
-    "front": [[0,3,"S"],[1,3,"S"],[2,3,"S"]]
+    "front": [[0,0,"N"],[1,0,"N"],[2,0,"N"]],
+    "back":  [[0,3,"S"],[1,3,"S"],[2,3,"S"]]
   },
   "useSide": ["E", "W"],
-  "tags": ["bed", "rest"],
+  "tags": ["bed", "large"],
   "sprite": "bed_double",
   "hint": "hint.bed_double"
 }
@@ -50,27 +55,29 @@ schemas/              每種資料的 JSON Schema（由 src/data/schemas 的 zod
 | `tall` | 高櫃：擋視線、可當靠山 |
 | `useSide` | 使用面，動線判定要走得到 |
 | `tags` | 規則以 tag 指定對象，新增家具不必改規則 |
-| `sprite` | 一個名稱（引擎旋轉同一張圖），或 `{"r0","r1","r2","r3"}` 四方向各一張；可另加動畫幀 |
+| `sprite` | 圖檔名稱，引擎旋轉同一張圖。四個方向要各畫一張時，檔名加 `_r0` 到 `_r3` |
+| `layer` | 省略時是 `floor`；`overhead` 掛在上方，可以和地上的家具同格 |
+| `mount` | `true` 時背面一定要貼實牆才放得下 |
 
 ## 風水規則
 
 ```json
 {
-  "id": "water_fire",
+  "id": "kit-01",
   "room": "kitchen",
-  "bad":  { "name": "rule.water_fire.bad",  "omen": "rule.water_fire.bad_omen" },
-  "good": { "name": "rule.water_fire.good", "omen": "rule.water_fire.good_omen" },
-  "check": { "type": "notAdjacent", "a": { "tag": "fire" }, "b": { "tag": "water" }, "diagonalOk": true },
-  "highlight": "cellsOfA",
-  "notebook": {
-    "page": "kitchen", "order": 11, "diagram": "notes/water_fire",
-    "where": "rule.water_fire.where", "how": "rule.water_fire.how",
-    "ok": "rule.water_fire.ok", "master": "rule.water_fire.master"
+  "order": 37,
+  "check": { "type": "notAdjacent", "a": { "tag": "fire" }, "b": { "tag": "water" } },
+  "example": {
+    "cols": 5, "rows": 4,
+    "bad":  { "items": [["stove", 0, 0, 0], ["sink", 2, 0, 0]] },
+    "good": { "items": [["stove", 0, 0, 0], ["prep", 2, 0, 0], ["sink", 3, 0, 0]] }
   }
 }
 ```
 
 - `check.type` 對應一個判定元件，其餘欄位是參數。
+- `example` 是筆記圖解的一凶一吉小盤面，每件家具寫成 `[id, x, y, r]`。
+- 文案不在這個檔案，在 `data/source/rules.tsv`，key 是 `rule.<id>.<欄位>`，例如 `rule.kit-01.where`。
 - 老師提點列、學徒筆記、桌面小抄、送審結果都讀同一筆規則資料。
 
 ## 關卡
@@ -89,7 +96,7 @@ schemas/              每種資料的 JSON Schema（由 src/data/schemas 的 zod
     { "id": "bedroom", "label": "room.bedroom", "cells": [[6,0,7,6]] }
   ],
   "blocked": [[6,6,7,3]],
-  "entry":   { "x": 3, "y": 9, "side": "S" },
+  "entry":   { "x": 3, "y": 8, "side": "S", "len": 2 },
   "doors":   [ { "id": "d1", "x": 6, "y": 3, "side": "W", "swing": "in", "movable": true } ],
   "windows": [ { "id": "w1", "x": 9, "y": 0, "side": "N", "len": 2, "movable": true } ],
   "beams":   [ { "x": 12, "y": 0, "w": 1, "h": 6 } ],
@@ -115,15 +122,15 @@ schemas/              每種資料的 JSON Schema（由 src/data/schemas 的 zod
 | `rules` | 老師提點列的標籤，依顯示順序，最多 9 條。每條規則就是一個標籤 |
 | `brief` | 委託信：`client` 與 `text` 都是字串 key，`text` 用 `\|` 分行。玩家關卡直接存文字 |
 | `solution` | 參考解，驗證時必須能過關。`items[].furniture` 指關卡實例 id；`openings` 記錄移動後的位置。舊版陣列格式匯入時轉成 `items`。 |
-| `version` | 資料格式版本；升級時由 `src/data/migrations` 轉換舊關卡（含玩家關卡） |
+| `version` | 資料格式版本；升級時由 `src/data/validation.ts` 的 `migrateLevel` 轉換舊關卡（含玩家關卡） |
 
 ## campaigns.json
 
 ```json
 {
   "categories": [
-    { "id": "home", "label": "category.home", "levels": ["home-001", "home-002"], "tabSize": 10 },
-    { "id": "office", "label": "category.office", "levels": [], "comingSoon": true }
+    { "id": "home", "label": "category.home", "levels": ["home-001", "home-002"], "tabSize": 10, "total": 100 },
+    { "id": "office", "label": "category.office", "levels": [], "tabSize": 10, "total": 1, "comingSoon": true }
   ],
   "unlock": "sequential"
 }
@@ -131,7 +138,7 @@ schemas/              每種資料的 JSON Schema（由 src/data/schemas 的 zod
 
 ## 新增與修改
 
-1. 家具、規則文案：改 JSON，或維護試算表後用腳本匯出。
+1. 家具、規則：改 JSON。文案改 `data/source/` 的 TSV，再跑 `npm run text:export`（[09](09-i18n.md)）。
 2. 關卡：用關卡編輯器存檔，不手改。
 3. `npm run validate`：schema 檢查、所有 id 參照存在、每關參考解可過關、文字 key 都存在於 zh-Hant。建置與 CI 都要跑。
 4. 開發時 Vite 熱更新，資料一改畫面即更新。

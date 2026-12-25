@@ -106,13 +106,14 @@ npm ci
 | S01 主選單 | `S01.background`、`S01.title`、`S01.commissionBook`、`S01.start`、`S01.community`、`S01.settings`、`S01.credits`、`S01.quit` |
 | S02 選擇委託 | `S02.background`、`S02.back`、`S02.title`、`S02.home`、`S02.office`、`S02.site` |
 | S03 關卡列表 | `S03.back`、`S03.heading`、`S03.book`、`S03.tabs` |
-| S04 關卡 | `S04.tips`、`S04.tools`、`S04.properties`、`S04.notebook`、`S04.submit`、`S04.tray` |
+| S04 關卡 | `S04.tips`、`S04.tools`、`S04.properties`、`S04.notebook`、`S04.submit`、`S04.tray`、`S04.letter`、`S04.letterName`、`S04.propertiesName` |
 | S04 送審未過 | `S04.review.heading`、`S04.review.close`、`S04.review.content`、`S04.review.checks`、`S04.review.edit` |
-| S04 委託完成 | `S04.complete.heading`、`S04.complete.close`、`S04.complete.content`、`result.paper`、`result.confetti`、`result.catTop`、`result.dog`、`result.catRight`、`result.level`、`result.title`、`result.stamp`、`result.reward`、`result.prize`、`result.gain`、`result.held`、`result.actions`、`result.mainMenu`、`result.restart`、`result.next` |
+| S04 委託完成 | `S04.complete.heading`、`S04.complete.close`、`S04.complete.content`、`result.paper`、`result.confetti`、`result.catTop`、`result.dog`、`result.catRight`、`result.level`、`result.title`、`result.stamp`、`result.reward`、`result.prize`、`result.gain`、`result.held`、`result.actions`、`result.mainMenu`、`result.restart`、`result.next`、`result.graduate` |
 | S05 學徒筆記 | `S05.heading`、`S05.close`、`S05.content`、`S05.pages`、`S05.tabs`、`S05.pin` |
 | S06 遊戲選單 | `S06.heading`、`S06.close`、`S06.content`、`S06.resume`、`S06.howto`、`S06.settings`、`S06.restart`、`S06.mainMenu`、`S06.quit` |
 | S07 說明、S08 設定、S09 製作誌 | 各有 `.heading`、`.close`、`.content` |
-| S14 關卡編輯器 | `S14.header`、`S14.commands`、`S14.workspace`、`S14.tools`、`S14.preview` |
+| S10 社群創作 | `S10.background`、`S10.back`、`S10.heading`、`S10.menu`、`S10.board` |
+| S14 關卡編輯器 | `S14.steps`、`S14.tools`、`S14.toolbox`、`S14.card`、`S14.notebook`、`S14.send` |
 
 關卡中央的平面圖不在清單裡，它由程式繪製，不能在編輯器移動。清單、筆記內頁這類內容只能整區調整。
 
@@ -340,10 +341,6 @@ B 的完整操作：
 - 放進資料夾的檔名用英文小寫、數字和底線或連字號，照同資料夾現有的寫法。
 - 編輯器接受 8 MB 以下的 PNG、WebP、JPEG。換圖後會拉伸填滿元件，所以長寬比要和元件一致。
 - 家具可以交 2 倍圖，建置時會自動縮成 1 倍。執行 `npm run dev` 時，放進 `assets/raw/` 的 PNG 會自動處理；終端機會列出尺寸不符或沒有透明背景的檔案。
-
-### 目前要留意的地方
-
-- **關卡桌面**：文件要求把 2600×1440 的 `bg_desk.png` 放進 `assets/raw/`，但 12 月 23 日的版本已不再讀取它。現在畫面用的是 `assets/ui/desk.webp`（1920×1080）。要用 2600×1440 的桌面，需先請開發者接回來。
 
 ## 把設計套用到遊戲
 

@@ -18,7 +18,7 @@
 | 關卡編輯器 | [design/07-level-editor.md](design/07-level-editor.md) | [design/05-data-schema.md](design/05-data-schema.md) |
 | 審核畫面或關卡 | [design/18-lens-checklist.md](design/18-lens-checklist.md) | [design/19-lens-audit.md](design/19-lens-audit.md) |
 | Steam 工作坊、社群 | [design/08-community.md](design/08-community.md)、[design/14-community-layout.md](design/14-community-layout.md) | [design/10-rendering-and-art.md](design/10-rendering-and-art.md)（跨平台預留） |
-| 文字、字型、多語系 | [design/09-i18n.md](design/09-i18n.md) | — |
+| 文字、字型、多語系 | [design/09-i18n.md](design/09-i18n.md) | [design/feng-shui-glossary.md](design/feng-shui-glossary.md)（英文術語） |
 | 解析度、美術資源、資源管線、觸控 | [design/10-rendering-and-art.md](design/10-rendering-and-art.md) | — |
 | 交付 Figma 改版、在遊戲調整版面 | [design/15-figma-handoff.md](design/15-figma-handoff.md) | [開發與驗收](development.md) |
 | 第一次用 Figma 或「調整版面」，需要逐步教學 | [design/17-figma-guide.md](design/17-figma-guide.md) | [design/15-figma-handoff.md](design/15-figma-handoff.md) |
@@ -42,13 +42,16 @@
 | [design/12-pending-ui.md](design/12-pending-ui.md) | 設計圖沒畫的介面草稿：旋轉、門窗移動、送審結果、確認彈窗 |
 | [design/13-prototype-interactions.md](design/13-prototype-interactions.md) | 原型的操作手感：拿放家具、旋轉、犯錯標示、門窗拖曳、小抄、講課、快捷鍵 |
 | [design/14-community-layout.md](design/14-community-layout.md) | 社群創作的公佈欄與製圖桌版面 |
+| [design/15-figma-handoff.md](design/15-figma-handoff.md) | Figma 交付規格、「調整版面」編輯器功能、元件 ID |
 | [design/16-ui-decisions.md](design/16-ui-decisions.md) | 設計圖沒寫的介面與操作決定：屋外家具、扔出畫面、屬性卡、便條、通關獎勵 |
 | [design/17-figma-guide.md](design/17-figma-guide.md) | Figma 到遊戲的操作手冊：使用時機、Figma 設定、編輯器步驟、MCP 與 agent |
 | [design/18-lens-checklist.md](design/18-lens-checklist.md) | 從 Lenses 挑出的檢查題：介面、關卡、社群創作 |
 | [design/19-lens-audit.md](design/19-lens-audit.md) | 最近一次用 18 審核的結果 |
-| [TODO.md](TODO.md) | 依里程碑排序的待完成清單，每項附參考檔 |
+| [design/feng-shui-glossary.md](design/feng-shui-glossary.md) | 風水術語的英文譯名與語意 |
+| [TODO.md](TODO.md) | 待完成清單，每項附參考檔；做完的依里程碑列在後面 |
+| [development.md](development.md) | 開發指令、驗收、Steam 設定 |
 | [tech-stack.md](tech-stack.md) | 正式版技術清單 |
-| [game-architecture.md](game-architecture.md) | 第二關原型（`index.html`）的架構萃取，作為判定邏輯的參考 |
+| [game-architecture.md](game-architecture.md) | 第二關原型的架構萃取，作為判定邏輯的參考 |
 
 ## 規則
 

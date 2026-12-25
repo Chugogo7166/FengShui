@@ -13,15 +13,15 @@
 
 | 類別 | 規劃 | 狀態 |
 | --- | --- | --- |
-| 居家 | 100 關，每 10 關一頁索引貼 | 第二關「廚居有序」有原型 |
-| 辦公 | 未定 | 規劃中 |
-| 選址 | 未定 | 暫不考慮，待後續規劃 |
+| 居家 | 100 關，每 10 關一頁索引貼 | 100 關都能玩 |
+| 辦公 | 未定 | 畫面顯示「即將開放」 |
+| 選址 | 未定 | 畫面顯示「即將開放」 |
 
 長期內容是社群創作：玩家用關卡編輯器自訂關卡、發布到 Steam 工作坊、遊玩他人作品（見 [08-community.md](08-community.md)）。
 
 ## 平台
 
-Steam 先上（Electron 打包）；手機（Google Play、iOS）之後再說，但程式從 M1 起就要預留（見 [10-rendering-and-art.md](10-rendering-and-art.md) 的「跨平台預留」）。
+Steam 先上（Electron 打包）；手機（Google Play、iOS）之後再說，但程式要先預留（見 [10-rendering-and-art.md](10-rendering-and-art.md) 的「跨平台預留」）。
 
 ## 美術風格
 

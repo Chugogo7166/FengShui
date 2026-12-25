@@ -27,9 +27,9 @@ interface RuleResult {
 
 | 元件 | 凶的情況 | 用到的規則 |
 | --- | --- | --- |
-| `notAdjacent` | 兩件家具相鄰；可設定斜角、隔牆也算 | kit-01、bed-09b、bth-04、dec-01、liv-06 |
-| `notUnder` | 在橫樑下，或在指定的懸掛家具下 | bed-05、din-01、kit-04、liv-04、dec-03 |
-| `backAgainstWall` | 背面沒有貼實牆，貼著門窗也算 | liv-01、bed-02、kit-03a、stu-04 |
+| `notAdjacent` | 兩件家具相鄰；可設定斜角、隔牆也算 | kit-01、kit-03a、bed-09b、bth-04、dec-01、din-04、liv-06、plt-02、plt-05 |
+| `notUnder` | 在橫樑下，或在指定的懸掛家具下 | bed-05、bed-08b、din-01、kit-04、liv-04、stu-06、dec-03 |
+| `backAgainstWall` | 背面沒有貼實牆，貼著門窗也算 | liv-01、bed-02、kit-03a、stu-04、dec-05 |
 | `notBacking` | 背面隔牆是指定房間 | bed-03、stu-05 |
 | `notInSight` | 從門窗直線看得到，或鏡面照到指定目標 | bed-01、bed-04、ent-05、kit-10、dec-02 等 25 條 |
 | `openingsApart` | 兩個門窗相對；`shared` 另外算同一扇門同時屬於兩邊（廚廁共用一扇門） | ent-01、ent-06、bth-02、kit-02、din-03 |
@@ -41,7 +41,7 @@ interface RuleResult {
 | `keepClear` | 離指定門窗太近；`beside` 另外算門旁邊靠牆的那一格 | bth-05、bed-08b、plt-02 |
 | `frontClear` | 使用面前方被擋住 | bed-09a、bth-06 |
 | `notSameWall` | 兩件家具長邊靠同一面牆 | dec-04 |
-| `absent` | 放了不該用的款式（擇一換件，見 D38） | ent-03、din-05b、kit-09 |
+| `absent` | 放了不該用的款式（擇一換件，見 D38） | ent-03、ent-04、din-05b、kit-09 |
 | `reachable` | 走不到使用面 | 目前只用在送審 |
 | `allOf`、`anyOf`、`not` | 組合上列元件 | |
 
