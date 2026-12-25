@@ -134,6 +134,9 @@ try{
   await button('我的作品').click();await button('大家的').click()
   await page.waitForFunction(()=>document.querySelectorAll('.pin-card').length>1)
   const total=await page.locator('.pin-card strong').allTextContents()
+  // The samples on a board without Steam are not the work of a player: they promise no coins.
+  assert.equal(await page.locator('.pin-card[data-id^="sample-"]').count()>0,true)
+  assert.equal(await page.locator('.pin-card[data-id^="sample-"] .pin-coins').count(),0)
   await page.locator('.pin-card').last().click();await button('不想看到').click()
   await page.waitForFunction(name=>![...document.querySelectorAll('.pin-card strong')].some(node=>node.textContent===name),total.at(-1))
   await button('放回藏起來的',false).click()

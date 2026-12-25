@@ -4,7 +4,7 @@ import type { Source } from '../src/screens/community/source'
 const saved = new Map<string,string>()
 let refuse = false
 vi.stubGlobal('localStorage',{ getItem: (key: string) => saved.get(key) ?? null, setItem: (key: string, value: string) => { if (refuse) throw new Error('full'); saved.set(key,value) } })
-const { pin, withPasted } = await import('../src/screens/community/source')
+const { pin, source, unpaid, withPasted } = await import('../src/screens/community/source')
 const { admit, pack, unpack } = await import('../src/editor/code')
 const bringIn = async (text: string, replaced?: string) => pin(await unpack(text),replaced)
 const { levels } = await import('../src/data/loader')
@@ -77,6 +77,14 @@ test('what Steam answered is not lost while the draft cannot be written',() => {
   expect(findDraft(draft.id)).toMatchObject({ steamId: '42', steamPublished: true })
   storeDraft({ ...findDraft(draft.id)!, title: 'Later' })
   expect(saved.get('fengshui:drafts')).toContain('"steamId":"42"')
+})
+test('coins come from the work of other players, not from the samples or the maker\'s own levels',async () => {
+  const { posts } = await source.list({ ...every, page: 1 })
+  expect(posts.map(post => post.id).sort()).toEqual([1,2,3,4,5,6].map(n => 'sample-00'+n))
+  expect(posts.map(post => unpaid(post))).toEqual(posts.map(() => 'result.sample'))
+  expect(unpaid((await paste('work-friend')).post)).toBeUndefined()
+  storeDraft({ id: 'draft-own', title: 'Mine', author: '', description: '', updated: 1, level: { ...levels['home-001'], id: 'draft-own' } })
+  expect(unpaid((await paste('draft-own')).post)).toBe('result.own')
 })
 test('a level that calls itself one of the game\'s own gets another id',() => {
   expect(admit(levels['home-001']).id).toBe('work-home-001')

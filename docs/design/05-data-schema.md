@@ -9,7 +9,6 @@ data/
   furniture/          家具定義
   rules/              風水規則（格局）定義，含學徒筆記文案 key
   levels/home/        居家關卡 home-001.json … home-100.json
-  levels/office/      辦公關卡
   campaigns.json      類別、索引貼分頁、關卡順序與解鎖條件
   effects.json        事件 → 特效對應
   i18n/<語言>.json     由文字總表匯出，不手改

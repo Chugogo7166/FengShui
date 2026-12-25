@@ -622,6 +622,7 @@ community.fromFile	community	選檔案		Choose File
 community.pinUp	community	貼上佈告欄		Pin It Up
 level.letter	level	委託信		Letter
 result.own	result	自己的作品不發銅錢		No coins for your own home
+result.sample	result、community，製作組的示範	示範作品不發銅錢		Samples pay no coins
 result.remarkClose	送審沒過，提點過了一半以上	就差一點點，再看一眼。		So close. Take one more look.
 result.remarkSome	送審沒過，提點過了一部分	方向對了，一條一條來。		You're on track. One line at a time.
 result.remarkMany	送審沒過，提點一條都沒過	不急，先喝口茶再搬。		No rush. Have some tea, then move things.

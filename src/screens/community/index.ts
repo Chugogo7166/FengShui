@@ -17,7 +17,7 @@ import { LevelScreen } from '../level'
 import { back, howto, purse, settings } from '../menu'
 import { confirmation, modal, unpublishConfirmation, type Screen } from '../router'
 import { toys } from '../toys'
-import { own, paid, pin, source, wanted, type Post, type Sort } from './source'
+import { paid, pin, source, unpaid, wanted, type Post, type Sort } from './source'
 
 export const editorScreen = editor
 export const communityImages = [boardArt]
@@ -131,7 +131,7 @@ export function communityScreen(nav: CommunityNavigation): Screen {
     return image
   }
   const postCard = (post: Post) => pinned(post.id,post.title,[post.author || t('editor.someone'),...(post.level ? [t('community.ruleCount',{ n: post.level.rules.length })] : []),t('community.playCount',{ n: post.plays })].join(' · '),() => details(post),face(post),
-    ...(post.mine ? [] : [el('b','pin-coins' + (paid(post) ? ' paid' : ''),[el('i'),paid(post) ? t('community.got') : t('community.prize',{ n: coinPrize })])]),
+    ...(unpaid(post) ? [] : [el('b','pin-coins' + (paid(post) ? ' paid' : ''),[el('i'),paid(post) ? t('community.got') : t('community.prize',{ n: coinPrize })])]),
     ...(post.level ? [levelMark(post.level)] : []))
   const levelMark = (level: Level) => el('em','pin-level ' + difficulty(level),[t('community.level.' + difficulty(level))])
   const draftCard = (draft: Draft) => pinned(draft.id,draft.title,t(draft.steamPublished ? 'community.published' : draft.published ? 'community.shared' : finished(draft) ? 'community.ready' : 'community.unfinished'),
@@ -156,7 +156,7 @@ export function communityScreen(nav: CommunityNavigation): Screen {
       ...(source.visit && !post.removable ? [button('community.steam',() => { void source.visit?.(post).catch(() => say('community.error')) })] : []),
       ...(post.removable && source.remove ? [button('community.takeDown',() => { dialog.close(); source.remove?.(post); void fill() },'danger')]
         : post.mine ? [] : [button('community.hide',() => { dialog.close(); hideLevel(post.id); void fill() })]),
-    ],post.mine ? null : el('p','post-prize',[el('i'),t(paid(post) ? 'community.prizeTaken' : 'community.prizeAbout',{ n: coinPrize })]))
+    ],post.mine ? null : el('p','post-prize',[el('i'),t(unpaid(post) ?? (paid(post) ? 'community.prizeTaken' : 'community.prizeAbout'),{ n: coinPrize })]))
   }
   function draftDetails(draft: Draft) {
     // This sheet may have been opened before Steam answered an upload, so every action starts from what is stored by then.
@@ -199,7 +199,7 @@ export function communityScreen(nav: CommunityNavigation): Screen {
       leave = () => { source.left(post); leave = () => {} }
       const exit = () => nav.go('community')
       game = new LevelScreen(nav.stage,level,{ name: post.title, list: exit, title: () => nav.go('title'), quit: nav.quit,
-        howto: () => howto(nav.stage), settings: () => settings(nav.stage), community: { id: post.id, author: post.author, paid: !post.mine && !own(level.id) } })
+        howto: () => howto(nav.stage), settings: () => settings(nav.stage), community: { id: post.id, author: post.author, unpaid: unpaid(post,level) } })
       root.replaceChildren(el('div','trial',[game.render()]))
     } catch { if (turn === chosen) say('community.invalid') }
   }

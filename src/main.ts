@@ -88,7 +88,7 @@ const router:Router=new Router(root,route=>{
       list:()=>nav.go('levelList'),title:()=>nav.go('title'),quit:nav.quit,
       next:next?()=>nav.level(next):undefined,graduate:next||others?undefined:()=>nav.go('community'),howto:()=>howto(stage),settings:()=>settings(stage),preview:Boolean(scenario),
       completePreview:scenario?{again:scenario==='completeAgain'}:undefined,
-      community:scenario==='completeCoins'?{id:'layout-preview',author:'',paid:true}:undefined,
+      community:scenario==='completeCoins'?{id:'layout-preview',author:''}:undefined,
       name:englishScenario?t('layout.scenario.longName'):undefined,
       solution:practice?()=>{}:undefined,
     },prior)

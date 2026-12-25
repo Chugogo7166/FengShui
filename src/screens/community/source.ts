@@ -37,6 +37,9 @@ export const wanted = (post: Post) => !progress.hidden.includes(post.id)
 
 const samples = Object.values(import.meta.glob<{ id: string; title: string; author: string; description: string; level: unknown }>('../../../data/community/*.json',{ eager: true, import: 'default' }))
   .map(sample => ({ ...sample, level: levelSchema.parse(sample.level) }))
+/** Why clearing a level pays no coins: only the work of other players does. */
+export const unpaid = (post: Post, level = post.level) => post.mine || own(level?.id ?? post.id) ? 'result.own' as const
+  : samples.some(sample => [post.id,level?.id].includes(sample.id)) ? 'result.sample' as const : undefined
 /** The levels brought in with a code. */
 const pasted = (): Post[] => works().filter(work => !samples.some(sample => sample.id === work.id)).map(work => ({ ...work, mine: own(work.id), removable: true }))
 function matching(posts: Post[], { text, sort, saved }: Query) {
