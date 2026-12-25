@@ -143,7 +143,7 @@ schemas/              每種資料的 JSON Schema（由 src/data/schemas 的 zod
 | --- | --- |
 | 改某一關的規則、格局、家具 | 改 `scripts/levels/commissions.ts` 那一列，再跑 `npm run levels:generate -- 25-25 seconds=30` |
 | 改關名、委託人、委託信 | 改 `data/source/levels.tsv`，再跑 `npm run text:export` |
-| 檢查 | `npm run levels:audit`；可分片平行跑，例如 `npm run levels:audit -- 1/4` |
+| 檢查 | `npm run levels:audit`；可分片平行跑，例如 `npm run levels:audit -- 1/4`。加 `deep` 會花更久找「動兩件就過關」的擺法，一關最多約兩分鐘 |
 | 一次看十關的開局與參考解 | `npm run levels:sheet -- 21-30`，圖在 `.audit/sheets/` |
 | 手工改一關 | 用編輯器的「開發工具」，見 [07](07-level-editor.md)。存入時會把關號記進 `data/drawn.json`，產生器不會再蓋掉它；想交回產生器就把那一行刪掉 |
 

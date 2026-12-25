@@ -10,7 +10,7 @@ import byHand from '../../data/drawn.json'
 import { chapters, samples, tooFew, type Commission } from './commissions'
 import { beamed, corners, pieces, swaps } from './furniture'
 import { tidy } from './tidy'
-import { arrange, astray, blockage, failing, fewestMoves, lost, oddness, randomizer, scatter, type Random } from './furnish'
+import { arrange, astray, blockage, failing, fewestMoves, lost, oddness, randomizer, scatter, thorough, type Random } from './furnish'
 import { flip, plans, shell } from '../../src/data/plans'
 
 const sampling = process.argv.includes('samples'), all = sampling ? samples : chapters.flat()
@@ -124,7 +124,7 @@ for (let n = from; n <= to; n++) {
     const result = attempt(n,commission,n*1000+tries++)
     if ('why' in result) { reasons.set(result.why!,(reasons.get(result.why!) ?? 0)+1); continue }
     found++
-    if ((!best || result.score < best.score) && !fewestMoves(result.level,tooFew(n,commission))) best = result
+    if ((!best || result.score < best.score) && !fewestMoves(result.level,tooFew(n,commission),thorough)) best = result
   }
   if (!best) { console.log(levelId(n)+' FAILED '+commission.title+' '+tries+' tries '+JSON.stringify([...reasons].sort((a,b) => b[1]-a[1]).slice(0,4))); continue }
   const level = levelSchema.parse(best.level)

@@ -4,9 +4,10 @@ import { solutionBoard, verifyLevel } from '../../src/data/validation'
 import { BoardIndex, initialBoard, type Board } from '../../src/engine/board'
 import { evaluate, tips } from '../../src/engine/checks'
 import { chapters, tooFew } from './commissions'
-import { arrange, astray, blockage, failing, fewestMoves, lost, oddness, randomizer } from './furnish'
+import { arrange, astray, blockage, failing, fewestMoves, lost, oddness, randomizer, thorough } from './furnish'
 
-/** Answers the level questions of docs/design/18-lens-checklist.md. Exits with an error when one fails. */
+/** Answers the level questions of docs/design/18-lens-checklist.md. Exits with an error when one fails. `deep` searches longer for short answers. */
+const deep = process.argv.includes('deep')
 const part = process.argv.find(arg => /^\d+\/\d+$/.test(arg))?.split('/').map(Number) ?? [1,1]
 const plan = chapters.flat(), ids = campaigns.categories.find(category => category.id === 'home')!.levels
 const problems: string[] = []
@@ -33,7 +34,7 @@ for (const [i,id] of ids.entries()) {
   const misplaced = [...lost(start,blamed),...astray(new BoardIndex(level,solutionBoard(level),furniture))]
   if (misplaced.length) problems.push('L8 '+id+' has pieces in the wrong room: '+misplaced)
   if (fresh.length > 2) problems.push('L3 '+id+' teaches '+fresh.length+' rules')
-  const short = fewestMoves(level,tooFew(i+1,commission))
+  const short = fewestMoves(level,tooFew(i+1,commission),deep ? thorough : undefined)
   if (short) problems.push('L7 '+id+' is solved by '+short+' moves')
   // A quick search for another answer that stays near the opening, starting with everything on the plan.
   const solution = solutionBoard(level), random = randomizer(i+7)

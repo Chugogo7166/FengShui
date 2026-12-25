@@ -1,7 +1,7 @@
 import type { Furniture, Level, Point, Pose, Rule } from '../../src/data/schemas'
 import { furniture, rules } from '../../src/data/loader'
 import { BoardIndex, instanceId, type Board, type Item } from '../../src/engine/board'
-import { evaluate, submit, tips } from '../../src/engine/checks'
+import { evaluate, evaluateCheck, submit, tips } from '../../src/engine/checks'
 import { furnitureEdges, openingEdges, pointKey, regionCells, same, step } from '../../src/engine/geometry'
 import { Session } from '../../src/state/session'
 
@@ -160,18 +160,29 @@ export const failing = (board: BoardIndex) => {
 }
 /**
  * The fewest pieces and openings a player has to touch, up to `most`. One move is tried in every possible way, so
- * a level that one move solves is always found. Longer answers are searched from the most promising moves only.
+ * a level that one move solves is always found. Longer answers are searched from the `width` most promising layouts only.
+ * At 8 a check takes seconds and misses some; at `thorough` it can take two minutes.
  */
+export const thorough = 160
 export function fewestMoves(level: Level, most: number, width = 8) {
   type Node = { board: Board; touched: string[]; wrong: number }
   const cells = level.rooms.flatMap(room => regionCells(room.cells)), turns = [0,1,2,3] as const
   let nodes: Node[] = [{ board: new Session(level,furniture,rules).save.board, touched: [], wrong: 0 }]
+  // The rule that turned down the last layout is likely to turn down the next, so it is asked first.
+  const order = [...level.rules]
+  const refused = (index: BoardIndex) => {
+    const at = order.findIndex(id => !evaluateCheck(index,rules[id].check).pass)
+    if (at > 0) order.unshift(...order.splice(at,1))
+    return at >= 0
+  }
   for (let count = 1; count <= most; count++) {
     const next: Node[] = []
     for (const { board, touched } of nodes) {
       const session = new Session(level,furniture,rules,{ board, memos: [], cleared: false })
       const add = (id: string, board: Board) => {
-        const index = new BoardIndex(level,board,furniture), result = submit(index,evaluate(index,rules))
+        const index = new BoardIndex(level,board,furniture)
+        if (count === most && refused(index)) return false
+        const result = submit(index,evaluate(index,rules))
         if (result.pass) return true
         next.push({ board, touched: [...touched,id], wrong: failing(index).length+result.missing.length+blockage(index) })
       }
@@ -194,7 +205,7 @@ export function fewestMoves(level: Level, most: number, width = 8) {
     nodes = next.sort((a,b) => a.wrong-b.wrong).filter(({ touched }) => {
       const kind = [...touched].sort().join(), seen = kinds.get(kind) ?? 0
       kinds.set(kind,seen+1)
-      return seen < 3
+      return seen < Math.max(3,width/8)
     }).slice(0,width)
   }
 }
