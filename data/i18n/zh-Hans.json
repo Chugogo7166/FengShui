@@ -1693,6 +1693,7 @@
   "result.coins": "铜钱",
   "result.charm": "玉珮",
   "result.rewardFirst": "首次通关奖励",
+  "result.practice": "当作练习",
   "result.rewardAgain": "再次通关",
   "result.gain": "+{n} {prize}",
   "result.held": "持有 {from} → {to}",

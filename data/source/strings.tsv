@@ -437,6 +437,7 @@ notebook.dragOut	notebook	拖到桌面貼上		Drag to the desk to pin
 result.coins	result	銅錢		Coins
 result.charm	result	玉珮		Jade charm
 result.rewardFirst	result	首次通關獎勵		First-Clear Reward
+result.practice	result，沒有銅錢的作品，獎勵位置的標題	當作練習		Just for Practice
 result.rewardAgain	result	再次通關		Cleared Again
 result.gain	result	+{n} {prize}		+{n} {prize}
 result.held	result	持有 {from} → {to}		Held {from} → {to}

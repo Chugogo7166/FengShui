@@ -1693,6 +1693,7 @@
   "result.coins": "Coins",
   "result.charm": "Jade charm",
   "result.rewardFirst": "First-Clear Reward",
+  "result.practice": "Just for Practice",
   "result.rewardAgain": "Cleared Again",
   "result.gain": "+{n} {prize}",
   "result.held": "Held {from} → {to}",

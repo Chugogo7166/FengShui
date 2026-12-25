@@ -927,7 +927,7 @@ export class LevelScreen implements Screen {
       layoutItem('result.level',el('p','complete-level',[caption])),
       layoutItem('result.title',el('h2','complete-title',[t(graduate?'result.graduated':'result.complete')])),
       art('stamp'),
-      layoutItem('result.reward',el('p','complete-reward',[t(again?'result.rewardAgain':graduate?'result.allDone':'result.rewardFirst')])),
+      layoutItem('result.reward',el('p','complete-reward',[t(community?.unpaid?'result.practice':again?'result.rewardAgain':graduate?'result.allDone':'result.rewardFirst')])),
       picture,
       layoutItem('result.gain',el('p','complete-gain '+prize+(from===to?' already':''),[unsaved?t('level.saveError'):community?.unpaid?t(community.unpaid):from===to?t('result.already'):t('result.gain',{n:to-from,prize:t('result.'+prize)})])),
       layoutItem('result.held',el('p','complete-held',[t(from===to?'result.heldSame':'result.held',{from,to})])),
