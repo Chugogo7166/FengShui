@@ -1,13 +1,14 @@
 import { BoardPainter, cellSize } from '../../board/paint'
 import { planLabels } from '../../board/labels'
 import { furnitureNode } from '../../board/sprites'
-import { calm, flyOff, slide, toss, visible, type Box, type Velocity } from '../../board/toss'
+import { calm, deskExit, edgeLabelBox, flyOff, slide, toss, visible, type Box, type Velocity } from '../../board/toss'
 import { arrows, pointerDrag } from '../../board/pointer'
-import { toLogical } from '../../board/stage'
+import { toLogical, WIDTH } from '../../board/stage'
 import { furniture, levels, rules } from '../../data/loader'
 import type { Furniture, Level, Point, Pose, Rule } from '../../data/schemas'
-import { instanceId, type Aperture } from '../../engine/board'
+import { instanceId, type Aperture, type DeskExit } from '../../engine/board'
 import { missingPieces, primitives, tips, type Tip } from '../../engine/checks'
+import { facingRoom } from '../../engine/facing'
 import { edgeLine, footprint, openingEdges, pointKey, rect, regionCells, turn } from '../../engine/geometry'
 import { t } from '../../i18n'
 import { playEffect, type Effect } from '../../effects/audio'
@@ -25,6 +26,7 @@ import { layoutItem, layoutSurface } from '../../layout/runtime'
 import { firstHome, nextLesson, pawHint } from './coach'
 
 const rotated=(r:Pose['r'])=>((r+1)%4) as Pose['r']
+const edgeLabelSize={width:168,height:72}
 const numerals='〇一二三四五六七八九'
 /** Level numbers are written out in Chinese, as on the drawing. */
 function levelNumber(n:number) {
@@ -35,7 +37,8 @@ function levelNumber(n:number) {
 }
 /** Over the closed notebook in the corner of the desk. */
 const overCover=([x,y]:Point)=>x<262&&y>748
-type Held={ id:string; r:Pose['r']; grab:Point; at:Point; node:HTMLElement }
+/** `r` is how the piece was taken in hand, `shown` how it stands now: along a wall it turns by itself until it is `turned` by hand. */
+type Held={ id:string; r:Pose['r']; shown:Pose['r']; turned:boolean; grab:Point; at:Point; node:HTMLElement }
 export type LevelActions = { list():void; next?:()=>void; title():void;
   /** Set on the last of the master's levels: after it, the commissions of other players are what is left. */
   graduate?:()=>void; quit():void; howto():void; settings():void; solution?:(session:Session)=>void; name?:string; preview?:boolean;
@@ -58,7 +61,13 @@ export class LevelScreen implements Screen {
   private tools=layoutItem('S04.tools',el('div','top-tools'))
   private properties=layoutItem('S04.properties',el('aside','properties'))
   private status=el('div','level-status')
+  private edgeLabels=el('div','edge-labels')
+  private edgeFurniture=el('div')
+  private labelExits=new WeakMap<HTMLButtonElement,DeskExit>()
   private letter=layoutItem('S04.letter',el('aside','letter'))
+  private envelope?:HTMLButtonElement
+  private letterOffset={x:0,y:0}
+  private letterName=layoutItem('S04.letterName',buttonText('',()=>this.openLetter(),'tray-card thrown letter-name'))
   private memoHost=el('div','memos')
   private sheet=el('div','sheet-grid')
   private loose=el('div','loose-items')
@@ -76,6 +85,8 @@ export class LevelScreen implements Screen {
   private held?:Held
   private toolsOpen=false
   private card={gone:false,x:0,y:0}
+  /** All that is left of the details card once it is thrown off the desk; it calls the card back. */
+  private cardName=layoutItem('S04.propertiesName',buttonText('',()=>this.showCard(),'tray-card thrown card-name'))
   private preview?:{def:Furniture;pose:Pose;valid:boolean}
   private highlights:Point[]=[]
   private apertureMode=false
@@ -155,6 +166,7 @@ export class LevelScreen implements Screen {
     if(import.meta.env.DEV){
       this.root.dataset.layoutLevel=this.level.id
       if(this.actions.solution)this.root.dataset.layoutPractice='1'
+      if(this.actions.community)this.root.dataset.layoutPost=this.actions.community.id
     }
     const c=this.cell
     position(this.sheet,302,134,1298,868)
@@ -181,9 +193,12 @@ export class LevelScreen implements Screen {
     const send=this.send=layoutItem('S04.submit',button('level.submit',()=>this.review(),'send'))
     send.setAttribute('aria-label',t('level.submit'))
     send.replaceChildren(el('span','',[t('level.submit')]),el('small','',[t('level.submitCaption')]))
+    this.edgeLabels.append(this.edgeFurniture,this.cardName,this.letterName)
     this.root.append(this.sheet,this.surface,this.boardLabels,this.controls,frame,this.tips,this.tools,
-      this.properties,cover,send,this.tray,this.loose,this.letter,this.memoHost,this.hand,this.coach,this.status)
+      this.properties,cover,send,this.tray,this.loose,this.letter,this.memoHost,this.hand,this.coach,this.status,this.edgeLabels)
     this.letter.hidden=true
+    this.letterName.hidden=true
+    this.letterName.replaceChildren(this.nameTag(t('level.letter')))
     if(this.level.brief&&!this.returning&&!this.actions.preview)this.openLetter()
     this.root.addEventListener('pointermove',event=>{if(this.held&&event.isPrimary)this.carry(toLogical(this.stage,event))})
     // With something in hand, a click on the desk or the plan puts it down there. Key presses keep their own meaning.
@@ -195,7 +210,15 @@ export class LevelScreen implements Screen {
       this.drop()
     },true)
     this.stage.addEventListener('drawing-changed',this.redraw)
-    this.cardDrag()
+    this.dragPaper(this.properties,this.card,(box,to)=>this.discardCard(box,to))
+    this.dragPaper(this.letter,this.letterOffset,(box,to)=>{
+      const exit=deskExit(box,to)
+      this.throwPaper(this.letter,box,to,exit.edge)
+      this.hideLetter()
+      this.markEdgeLabel(this.letterName,exit)
+      this.letterName.hidden=false
+      this.positionEdgeLabels()
+    })
     document.addEventListener('keydown',this.keyboard)
     this.root.addEventListener('contextmenu',event=>{
       if(this.apertureMode){event.preventDefault();this.say('opening.help')}
@@ -220,27 +243,39 @@ export class LevelScreen implements Screen {
     window.clearTimeout(this.toast)
   }
   private letterButton(number:string) {
-    const control=buttonText(number,()=>{if(this.letter.hidden)this.openLetter();else this.foldLetter()},'letter-button')
+    const control=this.envelope=buttonText(number,()=>{if(this.letter.hidden)this.openLetter();else this.foldLetter()},'letter-button')
     control.title=t('level.letter')
     control.setAttribute('aria-label',number+' '+t('level.letter'))
+    control.setAttribute('aria-expanded','false')
     return control
   }
   /** The client's own words: what is wrong, said without naming a rule. */
   private openLetter() {
     const {brief}=this.level
-    if(!brief)return
-    const close=icon('','ui.close',()=>this.foldLetter())
-    close.classList.add('memo-close')
-    close.append(glyph('close'))
-    this.letter.replaceChildren(el('h3','',[t('level.letter')]),el('p','',[letterText(brief.text)]),el('cite','',['— '+t(brief.client)]),close)
+    if(!brief||!this.letter.hidden)return
+    this.letterOffset.x=this.letterOffset.y=0
+    this.letter.style.transform=''
+    this.letter.replaceChildren(el('h3','',[t('level.letter')]),el('p','',[letterText(brief.text)]),el('cite','',['— '+t(brief.client)]))
     this.letter.hidden=false
+    if(document.activeElement===this.letterName)this.envelope?.focus({preventScroll:true})
+    this.letterName.hidden=true
+    this.positionEdgeLabels()
+    this.envelope?.setAttribute('aria-expanded','true')
     if(!calm())this.letter.animate([{translate:'-430px 0',rotate:'-9deg'},{translate:'14px 0',rotate:'1deg',offset:.75},{translate:'0 0',rotate:'0deg'}],{duration:620,delay:260,fill:'backwards',easing:'cubic-bezier(.2,.7,.3,1)'})
   }
+  private hideLetter() {
+    this.letter.hidden=true
+    this.envelope?.setAttribute('aria-expanded','false')
+  }
   private foldLetter() {
-    if(this.letter.hidden)return
-    const put=()=>{this.letter.hidden=true}
-    if(calm()){put();return}
-    this.letter.animate([{translate:'0 0',scale:'1',opacity:1},{translate:'420px 640px',scale:'.12',rotate:'14deg',opacity:.3}],{duration:380,easing:'ease-in'}).finished.then(put,put)
+    if(this.letter.hidden||!this.envelope)return
+    for(const animation of this.letter.getAnimations())animation.cancel()
+    if(calm()){this.hideLetter();return}
+    const paper=this.letter.getBoundingClientRect(),envelope=this.envelope.getBoundingClientRect()
+    const scale=this.stage.getBoundingClientRect().width/WIDTH
+    const dx=(envelope.left+envelope.width/2-paper.left-paper.width/2)/scale
+    const dy=(envelope.top+envelope.height/2-paper.top-paper.height/2)/scale
+    this.letter.animate([{translate:'0 0',scale:'1',opacity:1},{translate:dx+'px '+dy+'px',scale:'.12',rotate:'14deg',opacity:.3}],{duration:380,easing:'ease-in'}).finished.then(()=>this.hideLetter(),()=>{})
   }
   private say(key:string,params?:Record<string,string|number>) {
     window.clearTimeout(this.toast)
@@ -260,6 +295,11 @@ export class LevelScreen implements Screen {
   private poseOf({x,y}:Box,r:Pose['r']):Pose {
     return {x:Math.round((x-this.origin[0])/this.cell),y:Math.round((y-this.origin[1])/this.cell),r}
   }
+  /** Where the piece in hand would stand if it were let go at `box`. */
+  private standing({id,r,turned}:Held,def:Furniture,box:Box):Pose {
+    const middle:Point=[(box.x+box.w/2-this.origin[0])/this.cell,(box.y+box.h/2-this.origin[1])/this.cell]
+    return !turned&&preferences.faceRoom&&facingRoom(this.session.index,id,def,middle,r)||this.poseOf(box,r)
+  }
   private inHouse({x,y,w,h}:Box) {
     return Boolean(this.session.index.room([Math.floor((x+w/2-this.origin[0])/this.cell),Math.floor((y+h/2-this.origin[1])/this.cell)]))
   }
@@ -269,12 +309,24 @@ export class LevelScreen implements Screen {
     this.held.at=at
     const box=this.heldBox(),def=this.session.definition(this.held.id)
     if(!box||!def)return
-    position(this.held.node,box.x,box.y)
-    const pose=this.poseOf(box,this.held.r),valid=!this.session.index.placement(this.held.id,def,pose)
+    const pose=this.standing(this.held,def,box),valid=!this.session.index.placement(this.held.id,def,pose)
     const next=valid||this.inHouse(box)?{def,pose,valid}:undefined
+    this.show(this.held,def,box,next?pose.r:this.held.r)
     if(next?.valid===this.preview?.valid&&next?.pose.x===this.preview?.pose.x&&next?.pose.y===this.preview?.pose.y&&next?.pose.r===this.preview?.pose.r)return
     this.preview=next
     this.paint()
+  }
+  /** Draws the piece in hand around the middle of `box`, turned to `r`. */
+  private show(held:Held,def:Furniture,box:Box,r:Pose['r']) {
+    const [w,h]=this.size(def,r)
+    position(held.node,box.x+(box.w-w)/2,box.y+(box.h-h)/2)
+    if(held.shown===r)return
+    const from=(held.shown-r+4)%4
+    held.shown=r
+    const art=furnitureNode(def,r,this.cell)
+    held.node.replaceChildren(art)
+    if(!calm())art.animate([{rotate:(from===3?-90:from*90)+'deg'},{rotate:'0deg'}],{duration:130,easing:'ease-out'})
+    this.drawProperties()
   }
   private cellAt(event:MouseEvent):Point {
     const [x,y]=toLogical(this.stage,event)
@@ -305,6 +357,7 @@ export class LevelScreen implements Screen {
     this.drawTray()
     this.drawTips()
     this.drawProperties()
+    this.positionEdgeLabels()
     this.drawMemos()
     this.drawLoose()
     this.drawHand()
@@ -325,7 +378,7 @@ export class LevelScreen implements Screen {
     // The paw would lie on the buttons of the piece it points at.
     const lesson=next==='move'&&this.toolsOpen?undefined:next
     const wrong=this.session.index.items.find(item=>Object.values(this.session.results).some(result=>result.culprits.includes(item.id)))
-    const target=lesson&&{move:this.controls.querySelector('[data-furniture="'+wrong?.id+'"]'),note:this.tips.querySelector('.tip.bad'),card:this.tray.querySelector('.tray-card'),send:this.send}[lesson]
+    const target=lesson&&{move:this.controls.querySelector('[data-furniture="'+wrong?.id+'"]'),note:this.tips.querySelector('.tip.bad'),card:this.tray.querySelector('.tray-card')??this.edgeFurniture.querySelector('.tray-card'),send:this.send}[lesson]
     const box=target?.getBoundingClientRect()
     const spot=box&&toLogical(this.stage,{clientX:box.x+box.width/2,clientY:box.y+box.height/2})
     const shown=spot?lesson+' '+spot.map(Math.round):''
@@ -425,8 +478,16 @@ export class LevelScreen implements Screen {
     this.refresh()
   }
   private drawTray() {
-    const {items,loose={}}=this.session.save.board
-    const cards=this.level.tray.filter(item=>!items[instanceId(item)]&&!loose[instanceId(item)]&&instanceId(item)!==this.held?.id)
+    const {items,loose={},thrown=[],thrownAt={}}=this.session.save.board
+    const waiting=this.level.tray.filter(item=>!items[instanceId(item)]&&!loose[instanceId(item)]&&instanceId(item)!==this.held?.id)
+    const cards=waiting.filter(item=>!thrown.includes(instanceId(item)))
+    const allNames=waiting.map(instanceId).filter(id=>thrown.includes(id)),names=allNames.filter(id=>!thrownAt[id])
+    this.edgeFurniture.replaceChildren(...allNames.flatMap(id=>{
+      const exit=thrownAt[id]
+      return exit?[this.markEdgeLabel(this.furnitureName(id),exit)]:[]
+    }))
+    // Pieces put away with a button and old saves without an exit still use the tray.
+    const lanes=cards.length>3||names.length>4?2:1,rows=Math.ceil(names.length/lanes),line=Math.min(72,(cards.length?186:338)/Math.max(1,rows)),room=338-rows*line
     // Up to three cards hang in one column as on the mockup; more of them use two, so none is buried.
     const columns=cards.length>3?2:1,perColumn=Math.ceil(cards.length/columns)
     const fit=perColumn>4?.6:perColumn>2?.65:1
@@ -440,7 +501,7 @@ export class LevelScreen implements Screen {
     for(let column=0;column<columns;column++){
       const members=cards.map((_,i)=>i).filter(i=>i%columns===column)
       const heights=members.map(i=>sizes[i].unit*sizes[i].tall+16)
-      const room=338,total=heights.reduce((sum,h)=>sum+h,0),gap=members.length>1?Math.min(16,(room-total)/(members.length-1)):0
+      const total=heights.reduce((sum,h)=>sum+h,0),gap=members.length>1?Math.min(16,(room-total)/(members.length-1)):0
       let y=Math.max(0,(room-total-gap*(members.length-1))/2)
       members.forEach((i,n)=>{
         const id=instanceId(cards[i]),{def,r,unit}=sizes[i]
@@ -448,7 +509,7 @@ export class LevelScreen implements Screen {
         control.dataset.furniture=id
         control.setAttribute('aria-label',t(def.name))
         control.disabled=this.apertureMode
-        control.append(el('span','tray-label'+(t(def.name).length>3?' long':''),[t(def.name)]),el('span','photo',[furnitureNode(def,r,unit)]))
+        control.append(this.nameTag(t(def.name)),el('span','photo',[furnitureNode(def,r,unit)]))
         const [left,width,centre]=columns===1?[0,268,204]:column?[126,142,72]:[0,142,72]
         control.style.setProperty('--column',centre+'px')
         this.furnitureDrag(control,id)
@@ -456,8 +517,38 @@ export class LevelScreen implements Screen {
         y+=heights[n]+gap
       })
     }
+    names.forEach((id,i)=>{
+      const control=this.furnitureName(id),lane=i%lanes
+      control.style.setProperty('--line',line+'px')
+      this.tray.append(position(control,lane*134,(cards.length?room:room/2)+Math.floor(i/lanes)*line,lanes>1?134:148,line))
+    })
     if(this.apertureMode)this.tray.title=t('opening.tray')
     else this.tray.removeAttribute('title')
+  }
+  private nameTag(name:string) { return el('span','tray-label'+(name.length>3?' long':''),[name]) }
+  private furnitureName(id:string) {
+    const name=t(this.session.definition(id)!.name),control=buttonText('',()=>this.pick(id),'tray-card thrown')
+    control.dataset.furniture=id
+    control.setAttribute('aria-label',name)
+    control.disabled=this.apertureMode
+    control.append(this.nameTag(name))
+    this.furnitureDrag(control,id)
+    return control
+  }
+  private markEdgeLabel(control:HTMLButtonElement,exit:DeskExit) {
+    control.dataset.edge=exit.edge
+    this.labelExits.set(control,exit)
+    return control
+  }
+  private positionEdgeLabels() {
+    const occupied:Box[]=[]
+    for(const control of this.edgeLabels.querySelectorAll<HTMLButtonElement>('button[data-edge]:not([hidden])')){
+      const exit=this.labelExits.get(control)
+      if(!exit)continue
+      const box=edgeLabelBox(exit,edgeLabelSize.width,edgeLabelSize.height,occupied)
+      position(control,box.x,box.y,box.w,box.h)
+      occupied.push(box)
+    }
   }
   private drawLoose() {
     const c=this.cell
@@ -486,13 +577,14 @@ export class LevelScreen implements Screen {
     if(!def)return
     const {items,loose={}}=this.session.save.board,c=this.cell
     const placed=items[id],lying=loose[id],r=placed?.r??lying?.r??0,[w,h]=this.size(def,r)
-    const from:Point=placed?[this.origin[0]+placed.x*c,this.origin[1]+placed.y*c]:lying?[lying.x,lying.y]:[204-w/2,570-h/2]
+    const name=this.edgeFurniture.querySelector<HTMLElement>('[data-furniture="'+id+'"]')
+    const from:Point=placed?[this.origin[0]+placed.x*c,this.origin[1]+placed.y*c]:lying?[lying.x,lying.y]
+      :name?[name.offsetLeft+(name.offsetWidth-w)/2,name.offsetTop+(name.offsetHeight-h)/2]:[204-w/2,570-h/2]
     const node=el('div','held-item',[furnitureNode(def,r,c)])
     const keys=Boolean(document.activeElement?.matches(':focus-visible'))
     this.letGo()
     this.selected=id
-    this.showCard()
-    this.held={id,r,grab:grab??[w/2,h/2],at:at??[from[0]+w/2,from[1]+h/2],node}
+    this.held={id,r,shown:r,turned:false,grab:grab??[w/2,h/2],at:at??[from[0]+w/2,from[1]+h/2],node}
     this.hand.replaceChildren(node)
     this.session.emit({type:'pickedUp',id})
     this.carry(this.held.at)
@@ -526,18 +618,16 @@ export class LevelScreen implements Screen {
   private drop(velocity:Velocity=[0,0]) {
     const box=this.heldBox(),def=this.held&&this.session.definition(this.held.id)
     if(!this.held||!box||!def)return
-    const {id,r,node}=this.held,end=toss(box,velocity),name=t(def.name)
+    const {id,r,node}=this.held,end=toss(box,velocity)
     if(end.gone){
+      const exit=deskExit(box,end)
       this.letGo()
       this.root.append(node)
-      flyOff(node,box,end)
-      this.session.returnToTray(id)
-      this.toolsOpen=false
-      this.say('level.thrown',{name})
-      this.refresh()
+      flyOff(node,box,end,exit.edge)
+      this.throwOut(id,exit)
       return
     }
-    const rest={...box,x:end.x,y:end.y},pose=this.poseOf(rest,r),issue=this.session.index.placement(id,def,pose)
+    const rest={...box,x:end.x,y:end.y},pose=this.standing(this.held,def,rest),issue=this.session.index.placement(id,def,pose)
     if(!issue){this.put(id,pose);return}
     if(this.inHouse(rest)&&!end.thrown){
       // Not a legal spot: the piece stays in hand, over the tiles it cannot use.
@@ -572,7 +662,8 @@ export class LevelScreen implements Screen {
   private placeAt([x,y]:Point) {
     const def=this.held&&this.session.definition(this.held.id)
     if(!this.held||!def)return
-    const {id,r}=this.held,pose:Pose={x,y,r},issue=this.session.index.placement(id,def,pose)
+    const {id,r}=this.held,[w,h]=this.size(def,r)
+    const pose=this.standing(this.held,def,{x:this.origin[0]+x*this.cell,y:this.origin[1]+y*this.cell,w,h}),issue=this.session.index.placement(id,def,pose)
     if(issue){this.highlights=footprint(def,pose);this.say('placement.'+issue);this.paint();return}
     this.put(id,pose)
   }
@@ -585,7 +676,6 @@ export class LevelScreen implements Screen {
     if(this.selected===id&&this.toolsOpen&&this.session.definition(id)){this.pick(id);return}
     this.letGo()
     this.selected=id;this.toolsOpen=true
-    this.showCard()
     this.refresh()
   }
   private rotate() {
@@ -593,9 +683,11 @@ export class LevelScreen implements Screen {
     const def=this.session.definition(this.selected)
     if(!def)return
     if(this.held){
-      const {grab:[gx,gy],r}=this.held,[,h]=this.size(def,r)
-      this.held.r=rotated(r)
-      this.held.grab=[h-gy,gx]
+      // It may have turned along a wall: go on from what is seen, around the same middle. From here on it stays as the player turns it.
+      const {grab:[gx,gy],r,shown}=this.held,[w,h]=this.size(def,r),[across,down]=this.size(def,shown)
+      this.held.r=this.held.shown=rotated(shown)
+      this.held.turned=true
+      this.held.grab=[(h+down)/2-gy,gx+(across-w)/2]
       this.held.node.replaceChildren(furnitureNode(def,this.held.r,this.cell))
       this.preview=undefined
       this.highlights=[]
@@ -638,12 +730,17 @@ export class LevelScreen implements Screen {
   }
   private returnItem() {
     if(!this.selected)return
-    const def=this.session.definition(this.selected)
     this.letGo()
-    this.session.returnToTray(this.selected)
+    this.throwOut(this.selected)
+  }
+  /** Takes a piece off the desk. Only its name stays, at the edge it went over. */
+  private throwOut(id:string,exit?:DeskExit) {
+    const def=this.session.definition(id)
+    this.session.returnToTray(id,exit)
     this.toolsOpen=false
     if(def)this.say('level.thrown',{name:t(def.name)})
     this.refresh()
+    if(!exit&&!calm())this.tray.querySelector('.thrown[data-furniture="'+id+'"]')?.animate([{translate:'-150px 0'},{translate:'8px 0',offset:.7},{translate:'0 0'}],{duration:340,easing:'ease-out'})
   }
   private rewind(redo:boolean) {
     this.letGo()
@@ -670,40 +767,55 @@ export class LevelScreen implements Screen {
   }
   private showCard() {
     if(!this.card.gone)return
-    this.card={gone:false,x:0,y:0}
+    Object.assign(this.card,{gone:false,x:0,y:0})
     this.properties.style.transform=''
+    this.drawProperties()
+    this.positionEdgeLabels()
     this.properties.animate([{translate:'0px -40px',opacity:0},{translate:'0px 0px',opacity:1}],{duration:220,easing:'ease-out'})
   }
-  /** The details card can be pushed around the desk or thrown away; choosing furniture clips in a new one. */
-  private cardDrag() {
+  /** The letter and details card use the same desk boundaries and throwing speed. */
+  private dragPaper(node:HTMLElement,offset:{x:number;y:number},discard:(box:Box,to:{x:number;y:number})=>void) {
     let from:Point=[0,0],start:Point=[0,0]
-    const shift=(x:number,y:number)=>{this.card.x=x;this.card.y=y;this.properties.style.transform='translate('+x+'px,'+y+'px)'}
+    const shift=(x:number,y:number)=>{offset.x=x;offset.y=y;node.style.transform='translate('+x+'px,'+y+'px)'}
     const move=(event:PointerEvent)=>{const [x,y]=toLogical(this.stage,event);shift(start[0]+x-from[0],start[1]+y-from[1])}
-    pointerDrag(this.properties,{
-      start:event=>{from=toLogical(this.stage,event);start=[this.card.x,this.card.y]},
-      move:event=>{this.properties.classList.add('lifted');move(event)},
+    pointerDrag(node,{
+      start:event=>{
+        for(const animation of node.getAnimations())animation.cancel()
+        from=toLogical(this.stage,event);start=[offset.x,offset.y]
+      },
+      move:event=>{node.classList.add('lifted');move(event)},
       end:(event,moved,[vx,vy])=>{
-        this.properties.classList.remove('lifted')
+        node.classList.remove('lifted')
         if(!moved)return
         move(event)
-        const scale=this.stage.getBoundingClientRect().width/1920
-        const node=this.properties,box={x:node.offsetLeft+this.card.x,y:node.offsetTop+this.card.y,w:node.offsetWidth,h:node.offsetHeight}
+        const bounds=node.getBoundingClientRect(),scale=this.stage.getBoundingClientRect().width/WIDTH
+        const [x,y]=toLogical(this.stage,{clientX:bounds.left,clientY:bounds.top})
+        const box={x,y,w:bounds.width/scale,h:bounds.height/scale}
         const end=toss(box,[vx/scale,vy/scale])
-        if(end.gone){this.discardCard(end);return}
-        shift(this.card.x+end.x-box.x,this.card.y+end.y-box.y)
+        if(end.gone){discard(box,end);return}
+        shift(offset.x+end.x-box.x,offset.y+end.y-box.y)
         slide(node,end.x-box.x,end.y-box.y)
       },
-      cancel:()=>{this.properties.classList.remove('lifted');shift(...start)},
+      cancel:()=>{node.classList.remove('lifted');shift(...start)},
     })
   }
-  private discardCard(to?:{x:number;y:number}) {
-    const node=this.properties,box={x:node.offsetLeft+this.card.x,y:node.offsetTop+this.card.y,w:node.offsetWidth,h:node.offsetHeight}
+  private throwPaper(node:HTMLElement,box:Box,to:{x:number;y:number},edge:DeskExit['edge']) {
+    if(calm())return
+    const copy=node.cloneNode(true) as HTMLElement
+    delete copy.dataset.layoutId
+    copy.inert=true
+    this.root.append(copy)
+    flyOff(copy,box,to,edge)
+  }
+  private discardCard(box:Box,to:{x:number;y:number}) {
+    const exit=deskExit(box,to)
     if(this.apertureMode)this.toggleOpenings()
-    const copy=node.cloneNode(true)
-    if(copy instanceof HTMLElement){delete copy.dataset.layoutId;copy.inert=true;this.root.append(copy);flyOff(copy,box,to??{x:box.x,y:box.y})}
+    this.throwPaper(this.properties,box,to,exit.edge)
     this.card.gone=true
     this.say('property.discarded')
+    this.markEdgeLabel(this.cardName,exit)
     this.drawProperties()
+    this.positionEdgeLabels()
   }
   private drawProperties() {
     const def=this.selected?this.session.definition(this.selected)??this.session.index.items.find(i=>i.id===this.selected)?.def:undefined
@@ -728,7 +840,7 @@ export class LevelScreen implements Screen {
       }
       content.push(button('opening.done',()=>this.toggleOpenings(),'primary'))
     }else if(def){
-      const r=this.held?.r??item?.pose.r??this.session.save.board.loose?.[this.selected??'']?.r??0
+      const r=this.held?.shown??item?.pose.r??this.session.save.board.loose?.[this.selected??'']?.r??0
       const w=def.cells[0].length,h=def.cells.length,[across,down]=r%2?[h,w]:[w,h]
       const edge=def.edges.head?.[0]??def.edges.front?.[0]
       content.push(el('div','property-figure',[furnitureNode(def,r,Math.min(47,230/across,190/down))]),el('h3','marker pen',[t(def.name)]),
@@ -738,11 +850,11 @@ export class LevelScreen implements Screen {
           el('div','',[el('dt','',[t(def.edges.head?'property.head':'property.facing')]),el('dd','',[edge?t('property.toward',{side:t('direction.'+turn(edge[2],r))}):t('ui.none')])]),
         ]),el('p','item-hint',[t(def.hint)]))
     }else content.push(el('p','property-empty',[t('property.select')]))
-    const away=icon('','property.discard',()=>this.discardCard())
-    away.classList.add('card-toss')
-    away.append(glyph('close'))
     this.properties.classList.toggle('gone',this.card.gone)
-    this.properties.replaceChildren(el('h2','',[t(this.apertureMode?'opening.mode':'property.title')]),...content,away)
+    this.properties.replaceChildren(el('h2','',[t(this.apertureMode?'opening.mode':'property.title')]),...content)
+    this.cardName.hidden=!this.card.gone
+    this.cardName.setAttribute('aria-label',t('property.callBack'))
+    this.cardName.replaceChildren(this.nameTag(t('property.title')))
   }
   private openNotes(id?:string, tab?:string) {
     playEffect('page')
@@ -888,9 +1000,10 @@ export class LevelScreen implements Screen {
     ])
     const dialog=modal(this.stage,'result.title',content,'result')
   }
-  previewState(state: 'openings'|'review'|'notes'|'notePage'|'pause'|'display'|'moveMemo', detail?:string, tab?:string) {
-    if (!this.actions.preview) return
-    if (state==='openings') this.toggleOpenings()
+  /** Opens one of the level's own windows from outside: for the layout editor, on the way back from it, and for the slides of the cheats. */
+  openState(state: 'letter'|'openings'|'review'|'notes'|'notePage'|'pause'|'display'|'moveMemo', detail?:string, tab?:string) {
+    if (state==='letter') this.openLetter()
+    else if (state==='openings') this.toggleOpenings()
     else if(state==='review') this.review()
     else if(state==='notes'||state==='notePage') this.openNotes(detail??(state==='notePage'?this.level.rules[0]:undefined),tab)
     else if(state==='pause') this.pause()

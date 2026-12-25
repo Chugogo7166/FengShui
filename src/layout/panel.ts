@@ -7,6 +7,7 @@ import {
   snapAxis, union, zoomAround, zoomLimits, type Axis, type Bounds, type View,
 } from './editing'
 import { svgIcon, tool } from './icons'
+import { findPlace } from './place'
 import { readScenario, scenarios } from './scenarios'
 import defaults from './layout.json'
 import './panel.css'
@@ -523,6 +524,23 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
     preview.set('layout-language',language.value||defaultLanguage)
     frame.src='?'+preview
   }
+  const leaving=el('dialog','layout-leaving')
+  /** Back to the game, to the place on show. Where the player cannot be there, it says so first. */
+  async function leave() {
+    const shown=(frame.contentWindow as Window&{layoutPlace?():string}|null)?.layoutPlace?.()
+    const place=new URLSearchParams(shown??context)
+    if(!shown)place.set('layout-scene',scene.value)
+    place.delete('layout')
+    place.set('layout-resume','')
+    if(await findPlace(place).catch(()=>undefined)){location.assign('?'+place);return}
+    const stay=button('layout.leaveStay',()=>leaving.close(),'primary')
+    stay.autofocus=true
+    leaving.setAttribute('aria-label',t('layout.leaveTitle'))
+    leaving.replaceChildren(el('h2','',[t('layout.leaveTitle')]),
+      el('p','',[t('layout.leaveBody',{scene:t('layout.scenario.'+readScenario(place.get('layout-scene')))})]),
+      el('footer','',[button('layout.leaveGo',()=>location.assign(location.pathname)),stay]))
+    leaving.showModal()
+  }
   scene.onchange=()=>{
     finishDrag()
     clearSelection()
@@ -877,7 +895,7 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
     send();commit(before)
   }
   function shortcut(event:KeyboardEvent) {
-    if(!editing||event.defaultPrevented)return
+    if(!editing||event.defaultPrevented||leaving.open)return
     const target=event.target as HTMLElement|null
     const tag=target?.tagName
     if(['INPUT','SELECT','TEXTAREA'].includes(tag??''))return
@@ -1131,7 +1149,7 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
       label('layout.scenario',scene),label('layout.resolution',size),label('layout.language',language),
     ]),
     viewControls,
-    el('div','layout-bar-actions',[switchMode,button('layout.exit',()=>location.assign(location.pathname))]),
+    el('div','layout-bar-actions',[switchMode,button('layout.exit',()=>{void leave()})]),
   ])
   const inspector=el('aside','layout-inspector',[
     el('div','layout-inspector-header',[heading('layout.inspector'),el('div','layout-history',[undo,redo])]),
@@ -1163,7 +1181,7 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
     ]),
     el('div','layout-inspector-footer',[file,referenceFile,differences,save,status]),
   ])
-  app.replaceChildren(el('main','layout-workspace',[bar,el('div','layout-body',[stage,inspector])]))
+  app.replaceChildren(el('main','layout-workspace',[bar,el('div','layout-body',[stage,inspector]),leaving]))
   setView(view)
   updateReference()
   loadPreview()

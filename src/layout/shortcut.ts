@@ -1,11 +1,14 @@
 import { t } from '../i18n'
-import { button } from '../screens/dom'
+import { button, el } from '../screens/dom'
 
-export function mountLayoutShortcut(stage: HTMLElement, entry: () => string) {
+/** The developers' own buttons, in one small stack that can be dragged out of the way. */
+export function mountDevTools(stage: HTMLElement, entry: () => string, cheat: () => void) {
   const positionKey = 'fengshui.layoutShortcutPosition'
   let drag: { pointerId: number; x: number; y: number; left: number; top: number } | undefined
   let dragged = false
-  const open = button('layout.open', () => location.assign(entry()), 'layout-open')
+  const layout = button('layout.open', () => location.assign(entry()), 'layout-open')
+  const cheats = button('cheat.open', cheat, 'cheat-open')
+  const open = el('div', 'dev-tools', [layout, cheats])
   open.popover = 'manual'
 
   open.addEventListener('click', event => {
@@ -20,11 +23,12 @@ export function mountLayoutShortcut(stage: HTMLElement, entry: () => string) {
   }
 
   open.addEventListener('pointerdown', event => {
-    if (event.button !== 0 || drag) return
+    if (event.button !== 0 || drag || !(event.target instanceof HTMLButtonElement)) return
     const { left, top } = open.getBoundingClientRect()
     drag = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, left, top }
     dragged = false
-    open.setPointerCapture(event.pointerId)
+    // By the button that was pressed, so that a press without a drag is still a click on it.
+    event.target.setPointerCapture(event.pointerId)
   })
   open.addEventListener('pointermove', event => {
     if (drag?.pointerId !== event.pointerId) return
@@ -41,7 +45,19 @@ export function mountLayoutShortcut(stage: HTMLElement, entry: () => string) {
   })
 
   function keepOnScreen() {
-    if (open.style.left) place(open.offsetLeft, open.offsetTop)
+    if (open.style.left) {
+      place(open.offsetLeft, open.offsetTop)
+      return
+    }
+    open.style.removeProperty('top')
+    const toolbar = stage.querySelector('.screen-root > :not(.screen-leaving) .top-tools:not(.editor-playing > .top-tools)')
+    if (!toolbar) return
+    const shortcuts = open.getBoundingClientRect()
+    const tools = toolbar.getBoundingClientRect()
+    if (shortcuts.left < tools.right && shortcuts.right > tools.left && shortcuts.top < tools.bottom && shortcuts.bottom > tools.top) {
+      const limit = document.documentElement.clientHeight - shortcuts.height
+      open.style.top = `${Math.max(shortcuts.top, Math.min(tools.bottom + 6, limit))}px`
+    }
   }
 
   function keepOnTop() {
@@ -54,7 +70,10 @@ export function mountLayoutShortcut(stage: HTMLElement, entry: () => string) {
   }
   keepOnTop()
   new MutationObserver(records => {
-    if (records.some(record => record.target === stage || record.target instanceof HTMLDialogElement)) keepOnTop()
+    if (records.some(({target}) => target === stage || target instanceof Element && target.matches('dialog, .screen-root, .screen-root > *, .top-tools'))) {
+      keepOnTop()
+      keepOnScreen()
+    }
   }).observe(stage, { childList: true, attributes: true, attributeFilter: ['open'], subtree: true })
   document.addEventListener('fullscreenchange', keepOnTop)
   const savedPosition = sessionStorage.getItem(positionKey)
@@ -63,8 +82,10 @@ export function mountLayoutShortcut(stage: HTMLElement, entry: () => string) {
     if (Number.isFinite(left) && Number.isFinite(top)) place(left, top)
   }
   window.addEventListener('resize', keepOnScreen)
+  new ResizeObserver(keepOnScreen).observe(open)
   stage.addEventListener('locale-changed', () => {
-    open.textContent = t('layout.open')
+    layout.textContent = t('layout.open')
+    cheats.textContent = t('cheat.open')
     keepOnScreen()
   })
 }

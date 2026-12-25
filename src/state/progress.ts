@@ -9,6 +9,8 @@ const levelSave = z.object({
     items: z.record(z.string(),z.object({ x: z.number().int().nonnegative(), y: z.number().int().nonnegative(), r: rotation })),
     openings: z.record(z.string(), coordinate),
     loose: z.record(z.string(),z.object({ x: z.number(), y: z.number(), r: rotation })).optional(),
+    thrown: z.array(z.string()).optional(),
+    thrownAt: z.record(z.string(),z.object({ edge:z.enum(['left','right','top','bottom']), along:z.number().nonnegative() })).optional().catch(undefined),
   }),
   memos: z.array(z.object({ id: z.string(), x: z.number(), y: z.number() })).max(4),
 })
@@ -39,6 +41,8 @@ export const languages = ['zh-Hant','zh-Hans','en'] as const
 const settings = z.object({
   language: z.enum(languages), textSize: z.number().min(1).max(1.4),
   drawing:z.object({grid:z.boolean(),names:z.boolean(),facing:z.boolean(),fortune:z.boolean(),access:z.boolean(),faults:z.boolean()}).default({grid:true,names:false,facing:false,fortune:false,access:false,faults:true}),
+  /** Whether furniture turns its front to the room when it is dragged against a wall. */
+  faceRoom: z.boolean().default(true),
   seen: z.array(z.string()).default([]),
   music: z.number().min(0).max(1), sound: z.number().min(0).max(1),
 })
@@ -73,6 +77,6 @@ export function earnCoins(...names: string[]): Gain & { unsaved?: boolean } {
 }
 export const preferences = read(settings,'settings') ?? {
   language: (/^en/i.test(platform.language()) ? 'en' : /^zh-(CN|SG|Hans)/i.test(platform.language()) ? 'zh-Hans' : 'zh-Hant') as 'en' | 'zh-Hans' | 'zh-Hant',
-  textSize: 1, seen: [] as string[], drawing:{grid:true,names:false,facing:false,fortune:false,access:false,faults:true}, music: 0.5, sound: 0.7,
+  textSize: 1, seen: [] as string[], drawing:{grid:true,names:false,facing:false,fortune:false,access:false,faults:true}, music: 0.5, sound: 0.7, faceRoom: true,
 }
 export function savePreferences() { platform.write('settings',JSON.stringify(preferences)) }

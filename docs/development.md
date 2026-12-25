@@ -19,7 +19,9 @@
 
 開著 `npm run dev` 時執行 `npm run test:browser`。Windows 預設用常見安裝路徑的 Chrome，或以 `FENGSHUI_CHROME` 指向 Chrome / Chromium。其他平台也可先安裝 Playwright Chromium。可用 `FENGSHUI_TEST_URL` 指定伺服器。腳本驗證 1920×1080、2560×1440、3840×2160、1280×800 的遊戲流程及畫布實際像素，截圖存於 `dist/smoke/`。
 
-`npm run test:play` 以滑鼠實際操作家具、屬性卡、便條與門窗，驗證拖到屋外、扔出畫面與收回。
+`npm run test:play` 以滑鼠實際操作家具、屬性卡、便條與門窗，驗證拖到屋外、扔出畫面與收回，以及貼牆時自動轉向。
+
+`npm run test:devtools` 驗證開發工具：從「調整版面」返回遊戲的對應畫面，以及金手指的解鎖與開局投影片。
 
 `npm run test:timing` 用假的 Steam 測慢回覆、拖到一半開選單、還沒完成就離開等時序問題。
 

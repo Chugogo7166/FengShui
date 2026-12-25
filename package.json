@@ -18,6 +18,7 @@
     "schemas:export": "vite-node scripts/schemas.ts",
     "test:browser": "node scripts/browser-smoke.mjs",
     "test:layout": "node scripts/layout-smoke.mjs",
+    "test:devtools": "node scripts/devtools-smoke.mjs",
     "levels:audit": "vite-node scripts/levels/audit.ts",
     "levels:sheet": "vite-node scripts/levels/sheet.ts",
     "levels:generate": "vite-node scripts/levels/generate.ts",

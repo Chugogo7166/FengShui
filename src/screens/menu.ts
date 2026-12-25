@@ -7,6 +7,7 @@ import { furnitureNode } from '../board/sprites'
 import { campaigns, furniture, levels } from '../data/loader'
 import { playEffect } from '../effects/audio'
 import { t } from '../i18n'
+import { unlocked } from '../state/access'
 import { preferences, progress, savePreferences } from '../state/progress'
 import { applyLocale } from '../i18n'
 import { button, buttonText, el, glyph, keepFocus, position } from './dom'
@@ -68,12 +69,6 @@ export function category(nav:Navigation):Screen {
       layoutItem('S02.title',position(el('h1','map-title',[t('category.title'),sealArt()]),730,8,480,116)),...buttons)
     return root
   } }
-}
-export function unlocked(categoryId:string,index:number) {
-  const cat=campaigns.categories.find(c=>c.id===categoryId)
-  // A level whose data was rejected cannot be cleared, so it must not lock the ones after it.
-  const previous=cat?.levels.slice(0,index).filter(id=>levels[id]).at(-1)
-  return !!cat&&(!previous||Boolean(progress.levels[previous]?.cleared))
 }
 export function levelList(nav:Navigation,categoryId:string,initialPage=0):Screen {
   const root=el('main','list-screen'+(categoryId==='home'?' home-list':''))
@@ -138,25 +133,23 @@ export function settings(stage:HTMLElement) {
   })
   const dialog=modal(stage,'menu.settings',el('div','settings-form',[
     makeRange('music',0,1),makeRange('sound',0,1),makeRange('textSize',1,1.4),el('div','settings-row',[t('settings.language'),langs]),
-    el('div','settings-row',[t('level.display'),drawingToggles(stage)]),el('div','settings-row',[t('settings.display'),view]),
+    el('div','settings-row',[t('level.display'),drawingToggles(stage)]),
+    el('div','settings-row',[t('settings.placing'),el('div','settings-toggles',[toggle('settings.faceRoom',()=>preferences.faceRoom,()=>{preferences.faceRoom=!preferences.faceRoom})])]),
+    el('div','settings-row',[t('settings.display'),view]),
   ]),'settings')
+}
+/** A box that is ticked or not. */
+export function toggle(key:string,on:()=>boolean,flip:()=>void) {
+  const control=button(key,()=>{flip();savePreferences();update()}),box=el('i','rule-box')
+  const update=()=>{box.replaceChildren(...(on()?[glyph('check')]:[]));control.setAttribute('aria-pressed',String(on()))}
+  control.prepend(box)
+  update()
+  return control
 }
 /** What the floor plan shows. The level listens for `drawing-changed`. */
 function drawingToggles(stage:HTMLElement) {
-  const list=el('div','settings-toggles')
-  const update=()=>list.replaceChildren(...(Object.keys(preferences.drawing) as Array<keyof typeof preferences.drawing>).map(key=>{
-    const control=button('display.'+key,()=>{
-      preferences.drawing[key]=!preferences.drawing[key]
-      savePreferences();stage.dispatchEvent(new Event('drawing-changed'));update()
-      list.querySelector<HTMLElement>('[data-shows='+key+']')?.focus()
-    })
-    control.dataset.shows=key
-    control.prepend(el('i','rule-box',preferences.drawing[key]?[glyph('check')]:[]))
-    control.setAttribute('aria-pressed',String(preferences.drawing[key]))
-    return control
-  }))
-  update()
-  return list
+  return el('div','settings-toggles',(Object.keys(preferences.drawing) as Array<keyof typeof preferences.drawing>).map(key=>
+    toggle('display.'+key,()=>preferences.drawing[key],()=>{preferences.drawing[key]=!preferences.drawing[key];stage.dispatchEvent(new Event('drawing-changed'))})))
 }
 export function displayOptions(stage:HTMLElement) {
   modal(stage,'level.display',drawingToggles(stage),'settings')

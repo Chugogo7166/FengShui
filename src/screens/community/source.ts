@@ -123,3 +123,11 @@ export function withPasted(remote: Source): Source {
   }
 }
 export const source = steam ? withPasted(workshop(steam)) : local
+/** Looks a post up by its id, through the whole board. */
+export async function findPost(id: string) {
+  for (let page = 1; ; page++) {
+    const { posts, total } = await source.list({ text: '', sort: 'newest', saved: false, page })
+    const post = posts.find(post => post.id === id)
+    if (post || !posts.length || page * source.perPage >= total) return post
+  }
+}

@@ -36,9 +36,9 @@ type Tool = Openable | 'beam'
 type Brush = { from: Point; to: Point }
 type Chosen = { kind: 'opening'; id: string } | { kind: 'beam'; at: number } | { kind: 'piece'; id: string }
 
-let active: Draft | undefined
+let active: { draft?: Draft; step?: Step } = {}
 /** Opens this draft the next time the editor is shown; without one it starts a new level. */
-export function setDraft(draft: Draft | undefined) { active = draft }
+export function setDraft(draft: Draft | undefined, step?: Step) { active = { draft, step } }
 export function newDraft(): Draft {
   const id = 'draft-' + crypto.randomUUID(), title = t('editor.untitled')
   return { id, title, author: '', description: '', level: useShell(blankLevel(id,title),shell(plans.suite,[]),furniture), updated: Date.now() }
@@ -115,6 +115,7 @@ export class EditorScreen implements Screen {
     const sheet = position(el('div','sheet-grid'),302,134,1298,868)
     sheet.style.backgroundSize = CELL + 'px ' + CELL + 'px'
     sheet.style.backgroundPosition = (origin[0] - 302) % CELL + 'px ' + (origin[1] - 134) % CELL + 'px'
+    if (import.meta.env.DEV) this.root.dataset.layoutDraft = this.draft.id
     this.status.setAttribute('role','status')
     const cover = layoutItem('S14.notebook',button('notebook.title',() => this.openNotes(),'notebook-cover'))
     cover.setAttribute('aria-label',t('notebook.title'))
@@ -764,7 +765,7 @@ export class EditorScreen implements Screen {
     else this.test()
   }
   /** Plays the drawing as a real level. Passing it records the answer. */
-  private test() {
+  test(): LevelScreen | undefined {
     const missing = this.missing
     if (missing) { this.go(choreStep[missing]); this.say('editor.chore.' + missing); return }
     const level = cropped(this.level), back = () => {
@@ -785,6 +786,7 @@ export class EditorScreen implements Screen {
     const trial = el('div','trial',[this.game.render(),button('editor.backToDrawing',back,'trial-back')])
     this.root.classList.add('editor-playing')
     this.root.append(trial)
+    return this.game
   }
   private menu() {
     const entry = (art: string, key: string, action: () => void) => {
@@ -806,7 +808,7 @@ export class EditorScreen implements Screen {
 }
 
 export function editor(nav: CommunityNavigation): Screen {
-  const draft = nav.preview ? { ...newDraft(), title: t(levels['home-002'].title), level: { ...levels['home-002'], title: t(levels['home-002'].title) } } : active ?? newDraft()
-  active = undefined
-  return new EditorScreen(nav,draft)
+  const { draft = newDraft(), step } = nav.preview ? { draft: { ...newDraft(), title: t(levels['home-002'].title), level: { ...levels['home-002'], title: t(levels['home-002'].title) } } } : active
+  active = {}
+  return new EditorScreen(nav,draft,step)
 }

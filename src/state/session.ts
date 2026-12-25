@@ -1,5 +1,5 @@
 import type { Level, Point, Pose, Rule } from '../data/schemas'
-import { BoardIndex, initialBoard, instanceId, rivals, type Aperture, type Board, type Catalog } from '../engine/board'
+import { BoardIndex, initialBoard, instanceId, rivals, type Aperture, type Board, type Catalog, type DeskExit } from '../engine/board'
 import { evaluate, submit } from '../engine/checks'
 
 export type Memo = { id: string; x: number; y: number }
@@ -18,6 +18,7 @@ export type SessionEvent =
   | { type: 'pickedUp' | 'placed' | 'rotated' | 'returnedToTray' | 'putAside' | 'openingMoved'; id: string }
   | { type: 'ruleChanged'; id: string; pass: boolean }
   | { type: 'submitted' | 'levelCleared' | 'changed' }
+const rest = (board: Board, ids: string[]) => (board.thrown ?? []).filter(id => !ids.includes(id))
 function without<T>(values: Record<string,T> | undefined, id: string) {
   const { [id]: _, ...rest } = values ?? {}
   return rest
@@ -32,7 +33,8 @@ export class Session {
   constructor(readonly level: Level, readonly catalog: Catalog, readonly rules: Record<string,Rule>, saved?: LevelSave) {
     // A level may have changed since it was saved. What it no longer has, or has no room for, is dropped.
     const known = <T>(values: Record<string,T> = {}) => Object.fromEntries(Object.entries(values).filter(([id]) => this.definition(id)))
-    this.save = saved ? { ...saved, board: this.fitting({ ...saved.board, items: known(saved.board.items), loose: known(saved.board.loose) }) }
+    this.save = saved ? { ...saved, board: this.fitting({ ...saved.board, items: known(saved.board.items), loose: known(saved.board.loose),
+      thrown: saved.board.thrown?.filter(id => this.definition(id)), thrownAt: saved.board.thrownAt && known(saved.board.thrownAt) }) }
       : { board: initialBoard(level), memos: [], cleared: false }
     this.index = new BoardIndex(level,this.save.board,catalog)
     this.results = evaluate(this.index,rules)
@@ -98,21 +100,25 @@ export class Session {
     const prior = board.items[id]
     if (!prior || prior.x !== pose.x || prior.y !== pose.y || prior.r !== pose.r) {
       const own = rivals(this.level,id)
-      const others = (poses: Record<string,Pose> = {}) => Object.fromEntries(Object.entries(poses).filter(([other]) => !own.includes(other)))
-      this.commit({ ...board, items: { ...others(board.items), [id]: pose }, loose: others(board.loose) },{ type: rotation ? 'rotated' : 'placed', id })
+      const others = <T>(values: Record<string,T> = {}) => Object.fromEntries(Object.entries(values).filter(([other]) => !own.includes(other)))
+      this.commit({ ...board, items: { ...others(board.items), [id]: pose }, loose: others(board.loose), thrown: rest(board,own),
+        thrownAt: board.thrownAt && others(board.thrownAt) },{ type: rotation ? 'rotated' : 'placed', id })
     }
   }
-  returnToTray(id: string) {
-    const { items, loose } = this.save.board
-    if (!this.definition(id) || !items[id] && !loose?.[id]) return
-    this.commit({ ...this.save.board, items: without(items,id), loose: without(loose,id) },{ type: 'returnedToTray', id })
+  returnToTray(id: string, exit?: DeskExit) {
+    const board = this.save.board, { items, loose } = board
+    if (!this.definition(id) || !items[id] && !loose?.[id] && !exit) return
+    const prior = board.thrownAt?.[id]
+    if (exit && board.thrown?.includes(id) && prior?.edge === exit.edge && prior.along === exit.along) return
+    const thrownAt = exit ? { ...board.thrownAt, [id]: exit } : board.thrownAt && without(board.thrownAt,id)
+    this.commit({ ...board, items: without(items,id), loose: without(loose,id), thrown: [...rest(board,[id]),id], thrownAt },{ type: 'returnedToTray', id })
   }
   /** Leaves furniture on the desk outside the plan. */
   putAside(id: string, spot: Pose) {
     if (!this.definition(id)) return
     const board = this.save.board, prior = board.loose?.[id]
     if (prior && prior.x === spot.x && prior.y === spot.y && prior.r === spot.r) return
-    this.commit({ ...board, items: without(board.items,id), loose: { ...without(board.loose,id), [id]: spot } },{ type: 'putAside', id })
+    this.commit({ ...board, items: without(board.items,id), loose: { ...without(board.loose,id), [id]: spot }, thrown: rest(board,[id]), thrownAt: board.thrownAt && without(board.thrownAt,id) },{ type: 'putAside', id })
   }
   openingCandidate(opening: Aperture, point: Point) {
     if (!this.slides(opening.id,point)) return

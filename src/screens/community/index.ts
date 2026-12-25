@@ -34,7 +34,8 @@ function difficulty(level: Level) {
 /** Where the player left the board; coming back from a level returns there. */
 const place: { view: View; sort: Sort; text: string; page: number } = { view: 'all', sort: 'newest', text: '', page: 0 }
 
-export function communityScreen(nav: CommunityNavigation): Screen {
+/** With `start` the board opens straight on that level, and `ready` is called with it. */
+export function communityScreen(nav: CommunityNavigation, start?: { post: Post; ready(game: LevelScreen): void }): Screen {
   const root = layoutItem('S10.background',el('main','board-screen'))
   root.style.backgroundImage = 'url(' + boardArt + ')'
   const wall = layoutItem('S10.board',el('section','pin-board')), menu = layoutItem('S10.menu',el('nav','board-menu'))
@@ -244,6 +245,7 @@ export function communityScreen(nav: CommunityNavigation): Screen {
       root.append(...toys(['boardDog','boardCat']),layoutItem('S10.back',position(back(() => nav.go('title')),66,48,190,74)),position(purse('S10.purse'),277,45),
         layoutItem('S10.heading',el('h1','board-title',[t('community.title'),el('i','seal-art')])),menu,wall,status)
       refresh()
+      if (start) void play(start.post).then(() => { if (game) start.ready(game) })
       return root
     },
     dispose() { gone = true; game?.dispose(); leave() },

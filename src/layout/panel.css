@@ -292,3 +292,10 @@
   .layout-preview-options{grid-template-columns:repeat(2,minmax(0,1fr))}
   .layout-preview-options label:first-child{grid-column:1 / -1}
 }
+.layout-leaving{width:min(460px,calc(100vw - 32px));padding:22px 24px;border:1px solid var(--layout-line);border-radius:12px;background:var(--layout-surface);color:var(--layout-ink);font:inherit;box-shadow:0 18px 50px #20293947}
+.layout-leaving::backdrop{background:#20293966}
+.layout-leaving h2{font-size:17px;font-weight:700}
+.layout-leaving p{margin:10px 0 20px;color:var(--layout-muted)}
+.layout-leaving footer{display:flex;justify-content:flex-end;gap:10px}
+.layout-leaving .primary{background:var(--layout-accent);border-color:var(--layout-accent);color:#fff}
+.layout-leaving .primary:hover:not(:disabled){background:#1f42bd}

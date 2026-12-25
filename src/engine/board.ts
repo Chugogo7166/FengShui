@@ -1,8 +1,10 @@
 import type { Edge, Furniture, Level, Opening, Point, Pose } from '../data/schemas'
 import { edgeKey, footprint, furnitureEdges, openingEdges, opposite, pointKey, rect, regionCells, same, sides, step, turn } from './geometry'
 
-/** `loose` is furniture lying on the desk outside the plan, in screen units. It takes no part in any rule. */
-export type Board = { items: Record<string, Pose>; openings: Record<string, Point>; loose?: Record<string, Pose> }
+/** The coordinate along the side of the desk that the piece went over. */
+export type DeskExit = { edge: 'left' | 'right' | 'top' | 'bottom'; along: number }
+/** `loose` and `thrown` are furniture outside the plan, with `thrownAt` recording the desk edge when known. */
+export type Board = { items: Record<string, Pose>; openings: Record<string, Point>; loose?: Record<string, Pose>; thrown?: string[]; thrownAt?: Record<string, DeskExit> }
 export type Catalog = Record<string, Furniture>
 export type Item = { id: string; def: Furniture; pose: Pose; cells: Point[] }
 export type Aperture = Opening & { id: string; kind: 'entry' | 'door' | 'window'; movable: boolean; swing?: 'in' | 'out' }

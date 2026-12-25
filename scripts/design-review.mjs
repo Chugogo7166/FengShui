@@ -56,7 +56,7 @@ try {
     await page.addInitScript(saved=>localStorage.setItem('fengshui:progress',saved),cleared(['S02','S03'].includes(key)?4:key==='letter'?0:1))
     const shot=async file=>{
       await page.waitForFunction(()=>!document.querySelector('.screen-entering,.splash'))
-      await page.addStyleTag({content:'.layout-open{display:none!important}'})
+      await page.addStyleTag({content:'.dev-tools{display:none!important}'})
       await page.waitForTimeout(450)
       await page.evaluate(()=>document.fonts.ready)
       await page.screenshot({path:out+'/'+file+'.jpg',quality:90})

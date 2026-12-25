@@ -95,7 +95,7 @@ hint.toilet	hint	 避開屋內中央。		Keep away from the center.
 hint.tv_stand	hint，18 字內	會發光發聲，先看它對著誰。		It glows and makes noise; see who it faces.
 hint.wardrobe	hint	 高櫃可以遮擋直線視線。		A tall cabinet blocks a direct sightline.
 howto.step1	howto	從左側拖出家具卡，放到平面圖上。點一下家具再點格子也可以。		Drag a furniture card from the left onto the plan, or tap it and then a tile.
-howto.step2	howto	家具可以先放在屋外的桌面上；扔出畫面才會變回小卡。		Furniture can wait on the desk outside. Throw it off the screen to turn it back into a card.
+howto.step2	howto	家具可以先放在屋外的桌面上；扔出畫面就只剩名牌，點一下拿回來。		Furniture can wait on the desk outside. Throw it off the screen and only its name stays. Tap the name to bring it back.
 howto.step3	howto	點選家具後可以旋轉，再點一下就能拿起來。能移動的門窗可以直接沿牆拖曳。		Select furniture to rotate it, and tap again to pick it up. Doors and windows that can move are dragged along their walls.
 howto.step4	howto	點老師提點翻開筆記。圖解拖到桌面，或按「貼到桌面」；扔出桌面就收回。		Tap a tip to open the notebook. Drag a diagram onto the desk, or press Pin to Desk. Toss it off to put it back.
 howto.step5	howto	 必放家具到位、規則全吉且動線可走後，按完稿送審。		Submit when all required furniture is placed, the rules pass, and routes are clear.
@@ -118,7 +118,7 @@ level.placed	level	 已擺放。		Placed.
 level.progress	level	{n} / {total}		{n} / {total}
 level.redo	level	 下一步		Redo
 level.renderer	level	 平面圖無法啟動畫面。		The board renderer could not start.
-level.return	level	收成小卡		To Card
+level.return	level	收起來		Put Away
 level.rotate	level	 ↻ 旋轉		↻ Rotate
 level.rotated	level	 已旋轉。		Rotated.
 level.saveError	level	 無法保存進度。		Progress could not be saved.
@@ -209,6 +209,8 @@ settings.language	settings	 語言		Language
 settings.music	settings	 音樂音量		Music
 settings.sound	settings	 音效音量		Sound Effects
 settings.textSize	settings	 字體大小		Text Size
+settings.placing	settings	擺放家具		Placing Furniture
+settings.faceRoom	settings，拖到牆邊時自動轉向的開關	貼牆時正面朝外		Face the Room Along Walls
 settings.unavailable	settings	 無法切換視窗		Fullscreen unavailable
 settings.window	settings	 切換視窗		Exit Fullscreen
 status.bad	status	 凶		Bad
@@ -257,6 +259,21 @@ result.allDone	result，第 100 關過關	居家全部完成		All Homes Done
 result.levelCaption	result	{category}委託 {n} · {name}		{category} Commission {n} · {name}
 layout.open	layout	調整版面		Edit Layout
 layout.exit	layout	返回遊戲		Back to Game
+layout.leaveTitle	layout，返回遊戲前的提醒	遊戲裡還到不了這個畫面		The Game Cannot Show This Screen Yet
+layout.leaveBody	layout，返回遊戲前的提醒	「{scene}」照目前的遊戲進度進不去：關卡還沒解鎖、過關條件還沒達成，或這個情境只存在編輯器裡。離開後會回到遊戲主選單。		Your progress does not lead to “{scene}”. Its level is locked, its result is not reached yet, or it exists in the editor only. Leaving takes you to the main menu.
+layout.leaveStay	layout，返回遊戲前的提醒	留在編輯器		Stay in the Editor
+layout.leaveGo	layout，返回遊戲前的提醒	回到主選單		Go to the Main Menu
+cheat.open	開發用，調整版面下方的橫排按鈕	金手指		Cheats
+cheat.title	cheat	金手指		Cheats
+cheat.unlock	cheat，開關	解鎖所有關卡		Unlock All Levels
+cheat.unlockAbout	cheat	每一關都能進去。通關紀錄和玉珮不變，再按一次就恢復。		Every level can be entered. Cleared levels and charms stay as they are. Press again to undo.
+cheat.browse	cheat，按鈕與投影片標題	瀏覽關卡開局		Browse Opening Boards
+cheat.browseAbout	cheat	像投影片一樣，一關一關看剛進去時的樣子。		See each level as it first opens, one slide at a time.
+cheat.caption	cheat	{n} / {total}　{name}		{n} / {total}  {name}
+cheat.slider	cheat，投影片滑桿的說明	選擇關卡		Choose a level
+cheat.previous	cheat	← 上一關		← Previous
+cheat.next	cheat	下一關 →		Next →
+cheat.enter	cheat	進入這關		Enter Level
 layout.scenario	layout	預覽情境		Preview Scenario
 layout.preview	layout	遊戲預覽		Game Preview
 layout.resolution	layout	畫面比例		Aspect Ratio
@@ -426,9 +443,9 @@ level.beam	level	橫樑		Beam
 level.north	level	北		N
 level.unit	level	單位：格		Unit: tile
 level.loose	level	先放在屋外，還沒算進平面圖。		Left outside. It is not on the plan yet.
-level.thrown	level	{name}收成小卡了。		{name} went back to its card.
-property.discard	property	扔掉屬性卡		Toss the Card
-property.discarded	property	屬性卡扔掉了。點一件家具就會再夾一張。		Card tossed. Select furniture to clip a new one.
+level.thrown	level	{name}扔出去了，點名牌就拿回來。		{name} is off the desk. Tap its name to bring it back.
+property.discarded	property	屬性卡扔掉了。點名牌就拿回來。		Card tossed. Tap its name to bring it back.
+property.callBack	property，屬性卡扔掉後的名牌	把家具屬性卡拿回來		Bring Back the Details Card
 property.head	property	床頭		Headboard
 property.toward	property	朝{side}		{side}
 notebook.returned	notebook	小抄收回筆記本了。		The note is back in your notebook.

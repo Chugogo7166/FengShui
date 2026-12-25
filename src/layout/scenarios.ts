@@ -12,6 +12,11 @@ export const routeScenarios = {
   title:'title',category:'category',levelList:'list',level:'level',community:'community',editor:'editor',
 } as const satisfies Record<Route,Scenario>
 
+/** The window a scenario is about, where it is about one. */
+export const sceneDialogs: Partial<Record<Scenario,string>> = {
+  failed:'S04.review',complete:'S04.complete',completeCoins:'S04.complete',completeAgain:'S04.complete',completeLast:'S04.complete',completeEnglish:'S04.complete',
+  notes:'S05',notePage:'S05',pause:'S06',howto:'S07',settings:'S08',credits:'S09',
+}
 export function readScenario(value: string | null): Scenario {
   return scenarios.find(id=>id===value)??'title'
 }
@@ -20,7 +25,8 @@ export function layoutEntry(stage: HTMLElement, route: Route, category: string) 
   const dialogs = [...stage.querySelectorAll<HTMLDialogElement>('dialog[open][data-layout-surface]')]
   const notebook = dialogs.find(dialog=>dialog.dataset.layoutSurface==='S05')
     ?.querySelector<HTMLElement>('[data-layout-rule]')
-  const playing = stage.querySelector<HTMLElement>('.level-screen:not(.editor-screen)')
+  const playing = stage.querySelector<HTMLElement>('.level-screen:not(.editor-screen, .cheat-slide *)')
+  const drawing = stage.querySelector<HTMLElement>('.editor-screen')
   const base = playing ? 'level' : routeScenarios[route]
   const openings = Boolean(stage.querySelector('.opening-mode[aria-pressed="true"]'))
   const next = Boolean(stage.querySelector('[data-layout-id="result.next"]'))
@@ -36,6 +42,9 @@ export function layoutEntry(stage: HTMLElement, route: Route, category: string) 
   if (base==='level'||base==='list') params.set('layout-category',category)
   if (playing?.dataset.layoutLevel) params.set('layout-level',playing.dataset.layoutLevel)
   if (playing?.dataset.layoutPractice) params.set('layout-practice','1')
+  if (playing?.dataset.layoutPost) params.set('layout-post',playing.dataset.layoutPost)
+  if (drawing?.dataset.layoutDraft) params.set('layout-draft',drawing.dataset.layoutDraft)
+  if (drawing?.dataset.step) params.set('layout-step',drawing.dataset.step)
   if (openings) params.set('layout-openings','1')
   const page = stage.querySelector('.list-tabs .active')
   if (page?.parentElement) params.set('layout-page',String([...page.parentElement.children].indexOf(page)))

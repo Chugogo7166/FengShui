@@ -82,3 +82,36 @@ test('a piece that a dropped alternative stood in the way of stays', () => {
   const session = new Session(level, furniture, rules, { board: { items, openings: {} }, memos: [], cleared: false })
   expect(Object.keys(session.save.board.items)).toEqual(['lamp_round', 'other'])
 })
+
+test('what was thrown off the desk is remembered until it is taken back',() => {
+  const session = new Session(levels['home-001'],furniture,rules)
+  session.returnToTray('sofa')
+  expect(session.save.board.thrown).toEqual(['sofa'])
+  const saved = progressSchema.parse({ version: 1, levels: { 'home-001': JSON.parse(JSON.stringify(session.save)) } }).levels['home-001']
+  const reopened = new Session(levels['home-001'],furniture,rules,saved)
+  expect(reopened.save.board.thrown).toEqual(['sofa'])
+  reopened.putAside('sofa',{ x: 100, y: 100, r: 0 })
+  expect(reopened.save.board.thrown).toEqual([])
+  reopened.undo()
+  expect(reopened.save.board.thrown).toEqual(['sofa'])
+  reopened.reset()
+  expect(reopened.save.board.thrown ?? []).toEqual([])
+})
+
+test('a throw keeps its exit through save, undo and redo, even before the piece was first placed',() => {
+  const level=levels['home-001'],id='coffee_table',left={edge:'left',along:360} as const,top={edge:'top',along:630} as const
+  const session=new Session(level,furniture,rules)
+  session.returnToTray(id,left)
+  session.returnToTray(id,top)
+  expect(session.save.board.thrown).toEqual([id])
+  session.undo()
+  expect(session.save.board.thrownAt?.[id]).toEqual(left)
+  session.redo()
+  const saved=progressSchema.parse({version:1,levels:{[level.id]:JSON.parse(JSON.stringify(session.save))}}).levels[level.id]
+  const reopened=new Session(level,furniture,rules,saved)
+  expect(reopened.save.board.thrownAt?.[id]).toEqual(top)
+  reopened.putAside(id,{x:100,y:100,r:0})
+  expect(reopened.save.board.thrownAt?.[id]).toBeUndefined()
+  reopened.undo()
+  expect(reopened.save.board.thrownAt?.[id]).toEqual(top)
+})
