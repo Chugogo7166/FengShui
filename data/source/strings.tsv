@@ -564,13 +564,14 @@ editor.group.a	editor	甲		A
 editor.group.b	editor	乙		B
 editor.noRoom	editor	圖上沒有空位了。		There is no room left on the plan.
 editor.rulesFull	editor	一關最多 {n} 條提點。		A level holds up to {n} tips.
+editor.suggested	editor，按「幫我挑幾條」之後	挑了 {n} 條：{names}		Added {n}: {names}
 editor.nothingToSuggest	editor	目前沒有更多合適的提點。先多放幾件家具。		No more tips fit yet. Add some furniture first.
 editor.answerGone	editor	改動後原本的解法不能用了，要再試玩一次。		That change broke your solution. Play it again.
 editor.emptySheet	editor	選一個現成格局，或直接在這裡畫房間。		Pick a floor plan, or start painting rooms here.
 editor.chore.rooms	editor	畫好房間和大門		Draw rooms and a front door
 editor.chore.connected	editor	每間房都走得到		Connect every room
 editor.chore.furniture	editor	放幾件家具		Add furniture
-editor.chore.rules	editor	挑至少一條提點		Choose at least one tip
+editor.chore.rules	editor	挑一條提點		Choose a tip
 editor.chore.fault	editor	開局留一個問題		Leave something to fix
 editor.chore.solved	editor	自己試玩過關		Clear it yourself
 editor.stepHint.rooms	editor	先畫出房間，或挑一個現成格局。		Paint the rooms, or pick a floor plan.

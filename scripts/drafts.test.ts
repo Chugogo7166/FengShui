@@ -2,7 +2,7 @@ import { expect, test, vi } from 'vitest'
 import { furniture, levels, rules } from '../src/data/loader'
 import type { Level } from '../src/data/schemas'
 import { verifyLevel } from '../src/data/validation'
-import { addOpening, addPiece, blankLevel, chores, cropped, openingSpots, paintRoom, recheck, roomKinds, spread, tidy } from '../src/engine/edit'
+import { addOpening, addPiece, blankLevel, chores, cropped, openingSpots, paintRoom, recheck, roomKinds, spread, suggestions, tidy } from '../src/engine/edit'
 import { rect } from '../src/engine/geometry'
 import { Session } from '../src/state/session'
 import { pack, unpack } from '../src/editor/code'
@@ -116,4 +116,10 @@ test('what Steam answers does not undo what was drawn in the meantime', () => {
   expect(findDraft(draft.id)).toMatchObject({ title: 'Second', steamId: '7' })
   expect(amendDraft('draft-gone', { steamId: '7' })).toBe(false)
   expect(findDraft('draft-gone')).toBeUndefined()
+})
+
+test('suggested tips are about the furniture of the level, also while it is still in its cards', () => {
+  expect(suggestions(['a', 'b', 'c', 'd', 'e'], { a: 'good', b: 'pending', c: 'idle', d: 'bad', e: 'pending' })).toEqual(['d', 'b', 'e', 'a'])
+  const all = Object.fromEntries(Array.from({ length: 12 }, (_, i) => ['r' + i, i < 6 ? 'bad' as const : 'pending' as const]))
+  expect(suggestions(Object.keys(all), all)).toEqual(['r0', 'r1', 'r2', 'r3', 'r4'])
 })

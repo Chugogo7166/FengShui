@@ -12,7 +12,7 @@ import { verifyLevel } from '../data/validation'
 import { BoardIndex, initialBoard, instanceId, type Aperture } from '../engine/board'
 import { evaluate, idle, tips, type Tip } from '../engine/checks'
 import { addOpening, addPiece, blankLevel, changeOpening, changePiece, chores, cropped, drawingGrid, nearestSpot, openingSpots, paintRoom, recheck, removeOpening,
-  removePiece, roomKinds, spotToward, spread, tidy, useShell, type Chore, type Openable, type RoomKind } from '../engine/edit'
+  removePiece, roomKinds, spotToward, spread, suggestions, tidy, useShell, type Chore, type Openable, type RoomKind } from '../engine/edit'
 import { edgeLine, openingEdges, rect, regionCells, turn } from '../engine/geometry'
 import { t } from '../i18n'
 import { steam } from '../platform/steam'
@@ -154,11 +154,14 @@ export class EditorScreen implements Screen {
     this.status.textContent = t(key,params)
     this.toast = window.setTimeout(() => { this.status.textContent = '' },3200)
   }
+  /** Says what a change did, unless the change itself had something to say. */
+  private report(key: string, params?: Record<string,string | number>) { if (!this.status.textContent) this.say(key,params) }
   /** Every change goes through here: it can be undone, it is saved, and a broken answer is dropped. */
   private commit(next: Level) {
     if (JSON.stringify(next) === JSON.stringify(this.level)) { this.refresh(); return }
     const solved = Boolean(this.level.solution)
     this.past = [...this.past.slice(-59),this.level]
+    this.status.replaceChildren()
     this.future = []
     this.adopt(recheck(next,furniture,rules))
     if (solved && !this.level.solution) this.say('editor.answerGone')
@@ -649,7 +652,7 @@ export class EditorScreen implements Screen {
       else this.commit(changePiece(this.level,id,{ start: undefined }))
       return
     }
-    if (id) { this.chosen = undefined; this.say('level.thrown',{ name: t(def.name) }); this.commit(removePiece(this.level,id)) }
+    if (id) { this.chosen = undefined; this.commit(removePiece(this.level,id)); this.report('level.thrown',{ name: t(def.name) }) }
     else this.refresh()
   }
   private put(def: Furniture, id: string | undefined, pose: Pose) {
@@ -743,13 +746,14 @@ export class EditorScreen implements Screen {
     this.rule = id
     this.commit({ ...this.level, rules: on ? this.level.rules.filter(rule => rule !== id) : [...this.level.rules,id] })
   }
-  /** Fills the list with rules this home already breaks, then some it keeps. */
   private suggest() {
     const all = Object.values(rules).sort((a,b) => a.order - b.order).map(rule => rule.id), status = this.judge(all)
-    const bad = all.filter(id => status[id] === 'bad'), good = all.filter(id => status[id] === 'good')
-    const picks = [...new Set([...this.level.rules,...bad.slice(0,5),...good.slice(0,2)])].slice(0,maxRules)
-    if (picks.length === this.level.rules.length) { this.say('editor.nothingToSuggest'); return }
-    this.commit({ ...this.level, rules: picks })
+    const picks = suggestions(all.filter(id => !this.level.rules.includes(id)),status).slice(0,maxRules - this.level.rules.length)
+    if (!picks.length) { this.say('editor.nothingToSuggest'); return }
+    this.ruleRoom = rules[picks[0]].room
+    this.rule = picks[0]
+    this.commit({ ...this.level, rules: [...this.level.rules,...picks] })
+    this.report('editor.suggested',{ n: picks.length, names: picks.map(id => t('rule.' + id + '.label')).join(' · ') })
   }
   private openNotes() {
     notebook(this.nav.stage,Object.values(rules),this.level.rules,this.rule,undefined,id => { if (id) this.rule = id })

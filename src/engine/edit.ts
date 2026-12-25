@@ -1,6 +1,6 @@
 import type { Furniture, Level, Opening, Point, Pose, Rule } from '../data/schemas'
 import { BoardIndex, initialBoard, instanceId, type Aperture, type Catalog } from './board'
-import { evaluate, submit, tips } from './checks'
+import { evaluate, submit, tips, type Tip } from './checks'
 import { openingEdges, pointKey, regionCells, sides, step } from './geometry'
 
 /** Changes a level maker can make. Each returns a new level; walls, openings and furniture are kept lawful. */
@@ -199,6 +199,11 @@ export function chores(level: Level, catalog: Catalog, rules: Record<string,Rule
     fault: told.some(tip => tip.status !== 'good'),
     solved: Boolean(level.solution),
   }
+}
+/** Which of `ids` suit a level: those it breaks, then those about furniture still in its cards, then a few it keeps. */
+export function suggestions(ids: string[], status: Record<string,Tip['status'] | 'idle'>) {
+  const of = (wanted: Tip['status']) => ids.filter(id => status[id] === wanted), bad = of('bad').slice(0,5)
+  return [...bad,...of('pending').slice(0,5-bad.length),...of('good').slice(0,2)]
 }
 /** Drops a recorded answer that a later change has broken. */
 export function recheck(level: Level, catalog: Catalog, rules: Record<string,Rule>): Level {
