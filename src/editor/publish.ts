@@ -5,13 +5,30 @@ import { publish } from '../platform/steam/workshop'
 import { button, el, letterText } from '../screens/dom'
 import { modal } from '../screens/router'
 import { pack } from './code'
-import type { Draft } from './drafts'
+import { amendDraft, type Draft } from './drafts'
 import { claimLevel } from '../state/progress'
 
+type Sent = { agreement: boolean; published: boolean; saved: boolean; change: Partial<Draft> }
+const underway = new Map<string,Promise<Sent | undefined>>()
+/** The upload of a draft that Steam has yet to answer. */
+export const uploading = (id: string) => underway.get(id)
 /**
- * The last step: put the level on the Workshop, or hand it over as a code. `change` gets only what publishing decides;
- * the maker may have gone on drawing by the time Steam answers.
+ * Sends a draft to Steam and stores what comes of it, whatever is on screen by then. Asked again before Steam has
+ * answered, it joins the first upload: two of them would make two Workshop items.
  */
+function upload(draft: Draft) {
+  const send = async (): Promise<Sent | undefined> => {
+    const result = await publish(draft)
+    if (!result) return
+    const change = { steamId: result.id, steamPublished: result.published || draft.steamPublished, ...(result.published ? { published: draft.level } : {}) }
+    return { agreement: result.agreement, published: result.published, saved: amendDraft(draft.id,change), change }
+  }
+  const sent = underway.get(draft.id) ?? send().finally(() => underway.delete(draft.id))
+  underway.set(draft.id,sent)
+  return sent
+}
+
+/** The last step: put the level on the Workshop, or hand it over as a code. `change` hears what publishing decides. */
 export function publishDialog(nav: { stage: HTMLElement }, draft: Draft, change: (change: Partial<Draft>) => void) {
   const { level } = draft, picture = levelPicture(level,{ width: 620, height: 420 }).canvas
   const code = el('textarea','level-code'), status = el('p','publish-status')
@@ -20,27 +37,31 @@ export function publishDialog(nav: { stage: HTMLElement }, draft: Draft, change:
   code.setAttribute('aria-label',t('editor.code'))
   status.setAttribute('role','status')
   code.onfocus = () => code.select()
-  void pack(draft).then(text => { code.value = text })
   const share = (next: Partial<Draft>, key: string) => { draft = { ...draft, ...next }; change(next); status.textContent = t(key) }
-  const upload = button(draft.steamPublished ? 'community.steamUpdate' : 'community.steamPublish',async () => {
-    upload.disabled = true
+  const send = async () => {
+    sender.disabled = true
     status.textContent = t('community.loading')
     try {
-      const result = await publish(draft)
-      if (!result) return
-      share({ steamId: result.id, steamPublished: result.published || draft.steamPublished, ...(result.published ? { published: level } : {}) },
-        result.agreement ? 'community.agreement' : result.published ? 'community.published' : 'community.error')
-      if (result.agreement) await steam?.('open',{ id: result.id })
-    } catch { status.textContent = t('community.error') } finally { upload.disabled = false }
-  },'primary')
+      const sent = await upload(draft)
+      if (!sent) return
+      share(sent.change,sent.agreement ? 'community.agreement' : !sent.published ? 'community.error' : sent.saved ? 'community.published' : 'editor.saveFailed')
+      if (sent.agreement) await steam?.('open',{ id: sent.change.steamId })
+    } catch { status.textContent = t('community.error') } finally { sender.disabled = false }
+  }
+  const sender = button(draft.steamPublished ? 'community.steamUpdate' : 'community.steamPublish',send,'primary')
+  if (uploading(draft.id)) void send()
   const copy = button('editor.copyCode',async () => {
+    if (!code.value) return
     try { await navigator.clipboard.writeText(code.value) } catch { code.select(); document.execCommand('copy') }
+    amendDraft(draft.id,{ published: level })
     share({ published: level },'editor.copied')
   },steam ? '' : 'primary')
+  copy.disabled = true
+  void pack(draft).then(text => { code.value = text; copy.disabled = false })
   const brief = level.brief ? el('p','publish-brief',[letterText(level.brief.text)]) : null
   modal(nav.stage,'editor.publishTitle',el('div','publish-sheet',[
     el('figure','publish-picture',[picture]),
     el('section','',[el('h3','marker pen',[draft.title]),el('p','',[t('community.by',{ name: draft.author || t('editor.someone') })]),brief,
-      ...(steam ? [upload] : []),el('p','publish-about',[t('editor.codeAbout')]),code,copy,status]),
+      ...(steam ? [sender] : []),el('p','publish-about',[t('editor.codeAbout')]),code,copy,status]),
   ]),'publish')
 }

@@ -17,13 +17,13 @@ vi.stubGlobal('window', {
     },
   },
 })
-const { bringIn, source } = await import('../src/screens/community/source')
-const { pack } = await import('../src/editor/code')
+const { pin, source } = await import('../src/screens/community/source')
+const { pack, unpack } = await import('../src/editor/code')
 const { earnCoins, progress } = await import('../src/state/progress')
 
 test('one level pays once, also when it comes from Steam and as a code', async () => {
   const code = await pack({ id: level.id, title: level.title, author: 'Author', description: '', level })
-  await bringIn(code)
+  pin(await unpack(code))
   const { posts } = await source.list({ text: '', sort: 'newest', saved: false, page: 1 })
   expect(posts).toHaveLength(2)
   for (const post of posts) {
@@ -34,4 +34,11 @@ test('one level pays once, also when it comes from Steam and as a code', async (
     earnCoins(post.id, played.id)
   }
   expect(progress.coins).toBe(100)
+})
+
+test('another name of a level that has paid is remembered, so that name alone pays nothing later', () => {
+  const paid = progress.coins
+  expect(earnCoins('work-a').to).toBe(paid + 100)
+  expect(earnCoins('456', 'work-a').to).toBe(paid + 100)
+  expect(earnCoins('456', 'work-renamed').to).toBe(paid + 100)
 })

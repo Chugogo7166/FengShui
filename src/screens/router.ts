@@ -1,3 +1,4 @@
+import { dropDrags } from '../board/pointer'
 import { el, glyph, icon, button } from './dom'
 import { t } from '../i18n'
 import { layoutItem, layoutSurface } from '../layout/runtime'
@@ -71,6 +72,7 @@ export function modal(stage: HTMLElement, title: string, content: HTMLElement, c
     if(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom)dialog.close()
   })
   dialog.classList.add('screen-entering')
+  dropDrags()
   dialog.showModal()
   void settled(dialog).then(()=>dialog.classList.remove('screen-entering'))
   return dialog

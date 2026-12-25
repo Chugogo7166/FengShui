@@ -67,3 +67,18 @@ test('reopening a save after its level groups two placed pieces still leaves onl
   const loaded = new Session(revised, furniture, rules, old.save)
   expect(Object.keys(loaded.save.board.items)).toHaveLength(1)
 })
+
+test('a piece that a dropped alternative stood in the way of stays', () => {
+  const level: Level = {
+    ...blankLevel('test-order', 'Order'), grid: { cols: 7, rows: 4 }, requireAccess: false,
+    rooms: [{ id: 'living', label: 'room.living', cells: [[0, 0, 7, 4]] }], entry: { x: 0, y: 3, side: 'S', len: 1 },
+    tray: [
+      { furniture: 'lamp_round', choice: 'lamps' },
+      { furniture: 'lamp_round', instance: 'second', choice: 'lamps' },
+      { furniture: 'lamp_round', instance: 'other' },
+    ],
+  }
+  const items = { lamp_round: { x: 1, y: 1, r: 0 as const }, second: { x: 3, y: 1, r: 0 as const }, other: { x: 3, y: 1, r: 0 as const } }
+  const session = new Session(level, furniture, rules, { board: { items, openings: {} }, memos: [], cleared: false })
+  expect(Object.keys(session.save.board.items)).toEqual(['lamp_round', 'other'])
+})

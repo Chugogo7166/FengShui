@@ -1,8 +1,9 @@
 import './community.css'
 import boardArt from '../../../assets/ui/community.webp'
 import { levelPicture } from '../../board/picture'
-import { amendDraft, drafts, removeDraft, type Draft } from '../../editor/drafts'
-import { publishDialog } from '../../editor/publish'
+import { amendDraft, drafts, findDraft, removeDraft, type Draft } from '../../editor/drafts'
+import { unpack } from '../../editor/code'
+import { publishDialog, uploading } from '../../editor/publish'
 import { editor, setDraft, type CommunityNavigation } from '../../editor/screen'
 import { furniture, rules } from '../../data/loader'
 import type { Level } from '../../data/schemas'
@@ -16,7 +17,7 @@ import { LevelScreen } from '../level'
 import { back, howto, purse, settings } from '../menu'
 import { confirmation, modal, unpublishConfirmation, type Screen } from '../router'
 import { toys } from '../toys'
-import { bringIn, own, paid, source, wanted, type Post, type Sort } from './source'
+import { own, paid, pin, source, wanted, type Post, type Sort } from './source'
 
 export const editorScreen = editor
 export const communityImages = [boardArt]
@@ -158,22 +159,32 @@ export function communityScreen(nav: CommunityNavigation): Screen {
     ],post.mine ? null : el('p','post-prize',[el('i'),t(paid(post) ? 'community.prizeTaken' : 'community.prizeAbout',{ n: coinPrize })]))
   }
   function draftDetails(draft: Draft) {
-    const change = (next: Partial<Draft>) => { draft = { ...draft, ...next }; amendDraft(draft.id,next); void fill() }
+    // This sheet may have been opened before Steam answered an upload, so every action starts from what is stored by then.
+    const latest = async () => {
+      const sent = uploading(draft.id)
+      if (sent) { say('community.loading'); await sent.catch(() => {}); say('') }
+      return findDraft(draft.id)
+    }
     const hide = async () => {
-      if (!draft.steamId) return
-      try { await steam?.('unpublish',{ id: draft.steamId }); change({ steamPublished: false }); say('community.unpublished') }
-      catch { say('community.error') }
+      const { steamId } = await latest() ?? {}
+      if (!steamId) return false
+      try { await steam?.('unpublish',{ id: steamId }) } catch { say('community.error'); return false }
+      amendDraft(draft.id,{ steamPublished: false }); void fill(); say('community.unpublished')
+      return true
     }
     const forget = () => { removeDraft(draft.id); void fill() }
+    const discard = async () => {
+      dialog.close()
+      const published = (await latest())?.steamPublished
+      if (gone) return
+      if (published) unpublishConfirmation(nav.stage,forget,() => { void hide().then(hidden => { if (hidden) forget() }) })
+      else forget()
+    }
     const dialog = sheet(draft.title,draft.author,draft.level,draft.description,picture(draft.level,310,230),[
-      button('community.open',() => { dialog.close(); setDraft(draft); nav.go('editor') },'primary'),
-      ...(finished(draft) ? [button(draft.published ? 'community.steamUpdate' : 'editor.publish',() => { dialog.close(); publishDialog(nav,draft,change) })] : []),
+      button('community.open',() => { dialog.close(); setDraft(findDraft(draft.id) ?? draft); nav.go('editor') },'primary'),
+      ...(finished(draft) ? [button(draft.published ? 'community.steamUpdate' : 'editor.publish',() => { dialog.close(); publishDialog(nav,findDraft(draft.id) ?? draft,() => { void fill() }) })] : []),
       ...(draft.steamPublished ? [button('community.steamHide',() => { dialog.close(); void hide() })] : []),
-      button('community.delete',() => confirmation(nav.stage,'delete',() => {
-        dialog.close()
-        if (draft.steamPublished) unpublishConfirmation(nav.stage,forget,() => { void hide().then(() => { if (!draft.steamPublished) forget() }) })
-        else forget()
-      }),'danger'),
+      button('community.delete',() => confirmation(nav.stage,'delete',() => { void discard() }),'danger'),
     ])
   }
   async function play(post: Post) {
@@ -207,10 +218,10 @@ export function communityScreen(nav: CommunityNavigation): Screen {
       pinUp.disabled = true
       problem.textContent = t('community.checking')
       try {
-        const text = input.value, { post, problem: snag } = await bringIn(text,text === offered)
-        // The player may have closed the dialog, or left, while the code was being checked.
-        if (gone) return
-        if (!dialog.open) { void fill(); return }
+        const text = input.value, parcel = await unpack(text)
+        // Closing the dialog, or putting another code in, while this one was being read calls it off.
+        if (!dialog.open || input.value !== text) { problem.textContent = ''; return }
+        const { post, problem: snag } = pin(parcel,text === offered)
         if (snag) { offered = snag === 'older' ? text : ''; problem.textContent = t('community.' + snag); return }
         dialog.close(); show('all'); details(post)
       } catch { problem.textContent = t('community.invalid') } finally { pinUp.disabled = false }

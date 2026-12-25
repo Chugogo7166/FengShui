@@ -61,12 +61,14 @@ export function hideLevel(id: string) { progress.hidden.push(id); keep() }
 export function showHidden() { progress.hidden = []; keep() }
 /** A level shared both on Steam and as a code goes by two ids; having passed it under one of them is enough. */
 export function earnCoins(...names: string[]): Gain & { unsaved?: boolean } {
-  const { coins: from, visited } = progress
-  if (names.some(name => visited.includes(name))) return { from, to: from }
-  Object.assign(progress,{ coins: from + coinPrize, visited: [...visited,...new Set(names)] })
+  const { coins: from, visited } = progress, unknown = [...new Set(names)].filter(name => !visited.includes(name))
+  if (!unknown.length) return { from, to: from }
+  const paid = names.some(name => visited.includes(name))
+  // Another name of a level that has paid is remembered too, so that meeting it under that name alone pays nothing.
+  Object.assign(progress,{ coins: paid ? from : from + coinPrize, visited: [...visited,...unknown] })
   if (keep()) return { from, to: progress.coins }
   Object.assign(progress,{ coins: from, visited })
-  return { from, to: from, unsaved: true }
+  return paid ? { from, to: from } : { from, to: from, unsaved: true }
 }
 export const preferences = read(settings,'settings') ?? {
   language: (/^en/i.test(platform.language()) ? 'en' : /^zh-(CN|SG|Hans)/i.test(platform.language()) ? 'zh-Hans' : 'zh-Hant') as 'en' | 'zh-Hans' | 'zh-Hant',

@@ -123,6 +123,18 @@ try {
       'releasing while the menu is open must not move the fridge to the desk')
   })
 
+  await check('a menu opened and closed again during a drag still calls the drag off', async page => {
+    await level(page)
+    await startDrag(page, fridge, [380, 700])
+    await page.keyboard.press('m')
+    await visible(page, 'dialog.pause[open]')
+    await page.keyboard.press('Escape')
+    await page.locator('dialog.pause').waitFor({ state: 'detached' })
+    await page.mouse.up()
+    assert.equal(await page.locator('.held-item').count(), 0)
+    assert.equal(await page.locator('.loose-item[data-furniture="fridge"]').count(), 0)
+  })
+
   await check('submit while holding and pointercancel preserve the last committed board', async page => {
     await level(page)
     await page.locator(fridge).first().click()
@@ -228,6 +240,40 @@ try {
       { editable: '新稿', public: '舊稿' })
   })
 
+  await check('publishing again before Steam answers joins the first upload, and deleting waits for it', async page => {
+    await boardFixture(page)
+    await page.evaluate(async () => {
+      const { levels } = await import('/src/data/loader.ts')
+      const { storeDraft } = await import('/src/editor/drafts.ts')
+      const level = { ...levels['home-001'], id: 'draft-twice', title: '發兩次' }
+      storeDraft({ id: level.id, title: level.title, author: '', description: '', level, updated: 1 })
+    })
+    const card = page.locator('.pin-card').filter({ hasText: '發兩次' })
+    const press = name => page.getByRole('button', { name, exact: true }).click()
+    await press('我的作品')
+    for (const first of [true, false]) {
+      await card.click()
+      await visible(page, 'dialog.post[open]')
+      await press('發布委託')
+      await visible(page, 'dialog.publish[open]')
+      if (first) await press('發布到 Steam')
+      await page.waitForFunction(() => window.testPublishes.length > 0)
+      await page.keyboard.press('Escape')
+      await page.locator('dialog.publish').waitFor({ state: 'detached' })
+    }
+    assert.equal(await page.evaluate(() => window.testPublishes.length), 1)
+    await card.click()
+    await visible(page, 'dialog.post[open]')
+    await page.locator('dialog.post[open] .post-actions .danger').click()
+    await visible(page, 'dialog.confirm[open]')
+    await page.locator('dialog.confirm[open] .danger').click()
+    await page.waitForTimeout(200)
+    assert.equal(await card.count(), 1, 'nothing is deleted while Steam has yet to answer')
+    await page.evaluate(() => window.testPublishes[0].resolve({ id: '271', agreement: false, published: true }))
+    await visible(page, 'dialog.confirm[open]')
+    assert.equal(await page.locator('dialog.confirm[open] .danger').count(), 2, 'it asks what to do with the Workshop item')
+  })
+
   await check('notebook page turn retains focus and Escape returns it to the cover', async page => {
     await level(page)
     const cover = page.locator('.notebook-cover')
@@ -275,6 +321,8 @@ try {
     }, null, { timeout: 1000 }).catch(() => {})
     assert.equal(await page.locator('dialog.post[open]').count(), 0,
       'the dismissed board must not open a post dialog on the title')
+    assert.equal(await page.evaluate(async () => (await import('/src/state/works.ts')).works().length), 0,
+      'closing the dialog calls the code off')
   })
 
   await check('saving a post restores keyboard focus to its replacement on the board', async page => {

@@ -20,4 +20,9 @@ export function amendDraft(id: string, change: Partial<Draft>) {
   const draft = findDraft(id)
   return draft ? storeDraft({ ...draft, ...change }) : false
 }
+/** The draft as it is at hand, with what publishing has stored since. */
+export function caughtUp(draft: Draft): Draft {
+  const { steamId, steamPublished, published } = findDraft(draft.id) ?? {}
+  return { ...draft, steamId: steamId ?? draft.steamId, steamPublished: steamPublished ?? draft.steamPublished, published: published ?? draft.published }
+}
 export const removeDraft = (id: string) => replaceRecord('drafts',id)

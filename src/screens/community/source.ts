@@ -1,4 +1,4 @@
-import { admit, unpack } from '../../editor/code'
+import { admit, type Parcel } from '../../editor/code'
 import { drafts } from '../../editor/drafts'
 import type { Level } from '../../data/schemas'
 import { levelSchema } from '../../data/schemas'
@@ -63,14 +63,15 @@ function keep({ id, title, author, description, level, plays, saved }: Post, cha
   const added = works().find(work => work.id === id)?.added ?? 0
   storeWork({ id, title, author, description, level, plays, saved, added, ...change })
 }
+const contents = ({ title, author, description, level }: Parcel) => JSON.stringify([title,author,description,migrateLevel(level)])
 /**
- * Brings in a level from another player's code or file and pins it on the board. When the board already has another
- * version of it, nothing changes unless `replace` is set.
+ * Pins a level from another player's code or file on the board. When the board already has another version of it,
+ * nothing changes unless `replace` is set.
  */
-export async function bringIn(text: string, replace = false): Promise<{ post: Post; problem?: 'older' | 'unsaved' }> {
-  const parcel = await unpack(text), known = works().find(work => work.id === parcel.id), { plays, saved } = known ?? { plays: 0, saved: false }
+export function pin(parcel: Parcel, replace = false): { post: Post; problem?: 'older' | 'unsaved' } {
+  const known = works().find(work => work.id === parcel.id), { plays, saved } = known ?? { plays: 0, saved: false }
   const post = { ...parcel, plays, saved, mine: own(parcel.id), removable: true }
-  if (known && !replace && JSON.stringify([known.title,known.level]) !== JSON.stringify([parcel.title,migrateLevel(parcel.level)])) return { post, problem: 'older' }
+  if (known && !replace && contents(known) !== contents(parcel)) return { post, problem: 'older' }
   return storeWork({ ...parcel, plays, saved, added: Date.now() }) ? { post } : { post, problem: 'unsaved' }
 }
 

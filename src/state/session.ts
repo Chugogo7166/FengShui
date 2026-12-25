@@ -45,15 +45,16 @@ export class Session {
       if (!lost) break
       delete openings[lost.id]
     }
-    const index = new BoardIndex(this.level,{ ...board, openings },this.catalog)
-    // Pieces that have become alternatives of each other cannot all stay.
+    // One piece at a time: a piece stays when it fits beside those that stayed before it, and one per choice.
     const taken = new Set<string>()
-    const items = Object.fromEntries(this.level.tray.flatMap(item => {
+    let items: Board['items'] = {}
+    for (const item of this.level.tray) {
       const id = instanceId(item), pose = board.items[id]
-      if (!pose || item.choice && taken.has(item.choice) || index.placement(id,this.definition(id)!,pose)) return []
+      if (!pose || item.choice && taken.has(item.choice)) continue
+      if (new BoardIndex(this.level,{ items, openings },this.catalog).placement(id,this.definition(id)!,pose)) continue
       if (item.choice) taken.add(item.choice)
-      return [[id,pose]]
-    }))
+      items = { ...items, [id]: pose }
+    }
     return { ...board, items, openings }
   }
   /** Whether a movable opening of this level can be slid from its first place to `point`. */

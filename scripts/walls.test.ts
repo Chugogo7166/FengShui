@@ -97,3 +97,35 @@ test('a door cannot slide across a partition into a different adjoining room', (
   expect(session.openingCandidate(session.index.apertures[1], [3, 2])).toBeDefined()
   expect(session.openingCandidate(session.index.apertures[1], [3, 4])).toBeUndefined()
 })
+
+test('a window cannot jump past a stretch where the wall has a room behind it', () => {
+  const level = room({
+    rooms: [
+      { id: 'living', label: 'room.living', cells: [[0, 1, 9, 5]] },
+      { id: 'study', label: 'room.study', cells: [[2, 0, 3, 1]] },
+    ],
+    windows: [{ id: 'w', x: 1, y: 1, side: 'N', len: 1, movable: true }],
+  })
+  const session = new Session(level, furniture, rules), [, opening] = session.index.apertures
+  expect([[0, 1], [3, 1], [6, 1]].map(point => Boolean(session.openingCandidate(opening, point as [number, number])))).toEqual([true, false, false])
+})
+
+test('the tile next to a door counts as beside it only along the wall', () => {
+  const level = room({
+    rooms: [
+      { id: 'bedroom', label: 'room.bedroom', cells: [[0, 1, 9, 5], [2, 0, 1, 1]] },
+      { id: 'bathroom', label: 'room.bathroom', cells: [[3, 0, 3, 1]] },
+    ],
+    doors: [{ id: 'd', x: 3, y: 1, side: 'N', len: 1, movable: false, swing: 'in' }],
+    tray: [{ furniture: 'cactus' }],
+  })
+  const passes = (x: number) => evaluateCheck(new BoardIndex(level, { openings: {}, items: { cactus: { x, y: 1, r: 0 } } }, furniture),
+    { type: 'keepClear', a: { id: 'cactus' }, openings: 'doors', safeDistance: 1, beside: true }).pass
+  expect([passes(2), passes(4)]).toEqual([true, false])
+})
+
+test('a room drawn with many overlapping rectangles is measured like any other', () => {
+  const level = room({ grid: { cols: 40, rows: 30 }, entry: { x: 0, y: 29, side: 'S', len: 1 },
+    rooms: [{ id: 'living', label: 'room.living', cells: Array.from({ length: 200 }, () => [0, 0, 40, 30] as [number, number, number, number]) }] })
+  expect(new BoardIndex(level, initialBoard(level), furniture).span).toEqual([0, 0, 40, 30])
+})

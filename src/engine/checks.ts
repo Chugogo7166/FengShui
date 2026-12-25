@@ -201,7 +201,7 @@ export function evaluateCheck(board: BoardIndex, check: Check): RuleResult {
     case 'keepClear': {
       const target = new Set(openings(board,check.openings).flatMap(a => lookingIn(a).flatMap(([x,y,side]) => {
         const cells = check.beside ? sides.filter(next => next !== side && next !== opposite(side)).map(next => step([x,y],next))
-          .filter(cell => board.room(cell) === board.room([x,y])).map(pointKey) : []
+          .filter(cell => board.room(cell) === board.room([x,y]) && board.solid([...cell,opposite(side)])).map(pointKey) : []
         let cell: Point = [x,y]
         for (let i = 0; i < check.safeDistance && board.room(cell) === board.room([x,y]); i++) {
           cells.push(pointKey(cell))

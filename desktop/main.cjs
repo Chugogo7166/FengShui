@@ -20,7 +20,7 @@ const savePath = key => path.join(app.getPath('userData'),'saves',key+'.json')
 function opened(key,read) {
   try {
     const save=JSON.parse(read()), value=JSON.parse(save.value)
-    return key!=='progress'||value?.version===1&&typeof value.levels==='object'&&value.levels ? save : null
+    return key!=='progress'||value?.version===1&&value.levels&&typeof value.levels==='object'&&!Array.isArray(value.levels) ? save : null
   } catch { return null }
 }
 function readSave(key) {

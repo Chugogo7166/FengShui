@@ -4,8 +4,9 @@ import type { Source } from '../src/screens/community/source'
 const saved = new Map<string,string>()
 let refuse = false
 vi.stubGlobal('localStorage',{ getItem: (key: string) => saved.get(key) ?? null, setItem: (key: string, value: string) => { if (refuse) throw new Error('full'); saved.set(key,value) } })
-const { bringIn, withPasted } = await import('../src/screens/community/source')
-const { admit, pack } = await import('../src/editor/code')
+const { pin, withPasted } = await import('../src/screens/community/source')
+const { admit, pack, unpack } = await import('../src/editor/code')
+const bringIn = async (text: string, replace?: boolean) => pin(await unpack(text),replace)
 const { levels } = await import('../src/data/loader')
 const { works } = await import('../src/state/works')
 
@@ -55,11 +56,12 @@ test('a code that cannot be saved is not reported as pinned',async () => {
   expect((await bringIn(code)).problem).toBeUndefined()
 })
 test('another version of a level on the board replaces it only when asked twice',async () => {
-  const code = (title: string, source: string) => pack({ id: 'work-a', title, author: '', description: '', level: { ...levels[source], id: 'work-a' } })
+  const code = (title: string, source: string, author = '') => pack({ id: 'work-a', title, author, description: '', level: { ...levels[source], id: 'work-a' } })
   await bringIn(await code('First','home-001'))
   const second = await code('Second','home-002')
   expect((await bringIn(second)).problem).toBe('older')
-  expect(works().map(work => work.title)).toEqual(['First'])
+  expect((await bringIn(await code('First','home-001','someone else'))).problem).toBe('older')
+  expect(works()).toMatchObject([{ title: 'First', author: '' }])
   expect((await bringIn(second,true)).problem).toBeUndefined()
   expect(works().map(work => work.title)).toEqual(['Second'])
 })

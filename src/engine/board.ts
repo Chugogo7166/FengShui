@@ -40,10 +40,12 @@ class House {
     return house
   }
   private constructor(readonly level: Level, moved: Board['openings']) {
-    for (const room of level.rooms) for (const cell of regionCells(room.cells)) this.rooms.set(pointKey(cell), room.id)
-    const cells = level.rooms.flatMap(room => regionCells(room.cells)), xs = cells.map(([x]) => x), ys = cells.map(([,y]) => y)
-    const [left,top] = [Math.min(...xs),Math.min(...ys)]
-    this.span = [left,top,Math.max(...xs)-left+1,Math.max(...ys)-top+1]
+    let [left,top,right,bottom] = [Infinity,Infinity,-Infinity,-Infinity]
+    for (const room of level.rooms) for (const [x,y] of regionCells(room.cells)) {
+      this.rooms.set(pointKey([x,y]), room.id)
+      left = Math.min(left,x); top = Math.min(top,y); right = Math.max(right,x); bottom = Math.max(bottom,y)
+    }
+    this.span = this.rooms.size ? [left,top,right-left+1,bottom-top+1] : [0,0,level.grid.cols,level.grid.rows]
     this.outside = new Set(regionCells(level.blocked).map(pointKey))
     this.beams = new Set(level.beams.flatMap(b => rect(b.x, b.y, b.w, b.h)).map(pointKey))
     const legacyEntry = level.entry.y === level.grid.rows && level.entry.side === 'S'
@@ -89,12 +91,16 @@ class House {
   }
   boundary([x,y,side]: Edge) { return this.room([x,y]) !== this.room(step([x,y], side)) }
   solid(edge: Edge) { return this.boundary(edge) && !this.openings.has(edgeKey(edge)) }
-  /** Names the unbroken stretch of wall an edge belongs to, seen from its room. Doors and windows do not break it. */
-  wall([x,y,side]: Edge) {
-    const room = this.room([x,y]), back = 'NS'.includes(side) ? 'W' : 'N'
+  /**
+   * Names the unbroken stretch of wall an edge belongs to, seen from its room. Doors and windows do not break it.
+   * With `between`, the stretch also ends where the room behind the wall changes.
+   */
+  wall([x,y,side]: Edge, between = false) {
+    const room = this.room([x,y]), other = this.room(step([x,y],side)), back = 'NS'.includes(side) ? 'W' : 'N'
     if (!room || !this.boundary([x,y,side])) return
     let start: Point = [x,y]
-    for (let next = step(start,back); this.room(next) === room && this.boundary([...next,side]); next = step(start,back)) start = next
+    const goesOn = (cell: Point) => this.room(cell) === room && this.boundary([...cell,side]) && (!between || this.room(step(cell,side)) === other)
+    for (let next = step(start,back); goesOn(next); next = step(start,back)) start = next
     return [room,...start,side].join()
   }
   walkableEdge(edge: Edge) {
@@ -173,8 +179,8 @@ export class BoardIndex {
   }
   /** Whether an opening can be slid along its own wall to `point`, between the same two rooms. */
   slides({ x, y, side }: Opening, point: Point) {
-    const wall = this.wall([x,y,side]), behind = (cell: Point) => this.wall([...step(cell,side),opposite(side)])
-    return wall !== undefined && wall === this.wall([...point,side]) && behind([x,y]) === behind(point)
+    const wall = this.house.wall([x,y,side],true)
+    return wall !== undefined && wall === this.house.wall([...point,side],true)
   }
   accessPoints(item: Item): Point[] {
     const own = new Set(item.cells.map(pointKey))
