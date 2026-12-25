@@ -5,44 +5,47 @@ import { publish } from '../platform/steam/workshop'
 import { button, el, letterText } from '../screens/dom'
 import { modal } from '../screens/router'
 import { pack } from './code'
-import { amendDraft, findDraft, type Draft } from './drafts'
+import { amendDraft, findDraft, removeDraft, removed, storeDraft, type Draft } from './drafts'
 import { claimLevel } from '../state/progress'
 
 /** What came of an upload. `version` is the `updated` of the draft that was sent. */
 type Sent = { agreement: boolean; published: boolean; saved: boolean; version: number; change: Partial<Draft> }
-const underway = new Map<string,Promise<Sent | undefined>>(), leaving = new Map<string,Promise<boolean>>()
-/** The upload of a draft that Steam has yet to answer. */
-export const uploading = (id: string) => underway.get(id)
+type Errand = 'upload' | 'hide' | 'delete'
+const last = new Map<string,{ errand: Errand; turn: Promise<unknown> }>()
 /**
- * Sends a draft to Steam and stores what comes of it, whatever is on screen by then. Asked again before Steam has
- * answered, it joins the first upload: two of them would make two Workshop items.
+ * What the maker asks of Steam for one draft happens one after another, in the order it was asked. Asking for the same
+ * thing again joins the one that waits: two uploads would make two Workshop items.
  */
-function upload(draft: Draft) {
-  const send = async (): Promise<Sent | undefined> => {
-    await leaving.get(draft.id)?.catch(() => {})
-    const result = await publish(draft)
-    if (!result) return
-    const change = { steamId: result.id, steamPublished: result.published || draft.steamPublished, ...(result.published ? { published: draft.level } : {}) }
-    return { agreement: result.agreement, published: result.published, saved: amendDraft(draft.id,change), version: draft.updated, change }
-  }
-  const sent = underway.get(draft.id) ?? send().finally(() => underway.delete(draft.id))
-  underway.set(draft.id,sent)
-  return sent
+function inLine<T>(id: string, errand: Errand, task: () => Promise<T>): Promise<T> {
+  const before = last.get(id)
+  if (before?.errand === errand) return before.turn as Promise<T>
+  const turn: Promise<T> = (before?.turn ?? Promise.resolve()).then(task,task).finally(() => { if (last.get(id)?.turn === turn) last.delete(id) })
+  last.set(id,{ errand, turn })
+  return turn
 }
-/** Hides the Workshop item of a draft. Uploads of that draft and this wait for each other. */
-export function takeDown(id: string) {
-  const hide = async () => {
-    await underway.get(id)?.catch(() => {})
-    const steamId = findDraft(id)?.steamId
-    if (!steamId) return false
-    await steam?.('unpublish',{ id: steamId })
-    amendDraft(id,{ steamPublished: false })
-    return true
-  }
-  const hidden = hide().finally(() => leaving.delete(id))
-  leaving.set(id,hidden)
-  return hidden
-}
+/** Everything asked of Steam for this draft that it has yet to answer. */
+export const pending = (id: string) => last.get(id)
+/** Sends a draft to Steam and stores what comes of it, whatever is on screen by then. */
+export const upload = (draft: Draft) => inLine(draft.id,'upload',async (): Promise<Sent | 'unsaved' | undefined> => {
+  if (removed(draft.id)) throw new Error('The draft is gone')
+  const now = findDraft(draft.id), steamId = now?.steamId ?? draft.steamId
+  // A new Workshop item is only made when its number can be kept: without it the maker could never change or hide it.
+  if (steam && !steamId && !(now ? amendDraft(draft.id,{}) : storeDraft(draft))) return 'unsaved'
+  const result = await publish({ ...draft, steamId })
+  if (!result) return
+  const steamPublished = result.published || (findDraft(draft.id) ?? draft).steamPublished
+  const change = { steamId: result.id, steamPublished, ...(result.published ? { published: draft.level } : {}) }
+  return { agreement: result.agreement, published: result.published, saved: amendDraft(draft.id,change), version: draft.updated, change }
+})
+/** Hides the Workshop item of a draft, and with `remove` deletes the draft once Steam has done so. */
+export const takeDown = (id: string, remove = false) => inLine(id,remove ? 'delete' : 'hide',async () => {
+  const steamId = findDraft(id)?.steamId
+  if (!steam || !steamId) return false
+  await steam('unpublish',{ id: steamId })
+  if (remove) removeDraft(id)
+  else amendDraft(id,{ steamPublished: false })
+  return true
+})
 
 /** The last step: put the level on the Workshop, or hand it over as a code. `change` hears what publishing decides. */
 export function publishDialog(nav: { stage: HTMLElement }, draft: Draft, change: (change: Partial<Draft>) => void) {
@@ -60,12 +63,13 @@ export function publishDialog(nav: { stage: HTMLElement }, draft: Draft, change:
     try {
       const sent = await upload(draft)
       if (!sent) return
+      if (sent === 'unsaved') { status.textContent = t('editor.saveFailed'); return }
       share(sent.change,sent.agreement ? 'community.agreement' : !sent.published ? 'community.error' : !sent.saved ? 'editor.saveFailed' : sent.version === draft.updated ? 'community.published' : 'community.publishedBefore')
       if (sent.agreement) await steam?.('open',{ id: sent.change.steamId })
     } catch { status.textContent = t('community.error') } finally { sender.disabled = false }
   }
   const sender = button(draft.steamPublished ? 'community.steamUpdate' : 'community.steamPublish',send,'primary')
-  if (uploading(draft.id)) void send()
+  if (pending(draft.id)?.errand === 'upload') void send()
   const copy = button('editor.copyCode',async () => {
     if (!code.value) return
     try { await navigator.clipboard.writeText(code.value) } catch { code.select(); document.execCommand('copy') }

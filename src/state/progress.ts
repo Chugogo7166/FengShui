@@ -55,7 +55,8 @@ export function saveLevel(id: string, value: LevelSave) {
 }
 const keep = () => platform.write('progress',JSON.stringify(progress))
 export function claimLevel(id: string) {
-  if (!progress.made.includes(id)) { progress.made.push(id); keep() }
+  if (!progress.made.includes(id)) progress.made.push(id)
+  return keep()
 }
 export function hideLevel(id: string) { progress.hidden.push(id); keep() }
 export function showHidden() { progress.hidden = []; keep() }

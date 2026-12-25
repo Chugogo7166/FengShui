@@ -318,6 +318,21 @@ try {
     await page.locator('dialog.notebook-modal').waitFor({ state: 'detached' })
     assert.equal(await cover.evaluate(node => node === document.activeElement), true)
   })
+  await check('a file still being read gives way to a code pasted after it', async page => {
+    await boardFixture(page)
+    await page.evaluate(() => {
+      const read = File.prototype.text
+      File.prototype.text = async function () { await new Promise(resolve => { window.testReadFile = resolve }); return read.call(this) }
+    })
+    await page.getByRole('button', { name: '輸入關卡碼', exact: true }).click()
+    await visible(page, 'dialog.code-modal[open]')
+    await page.locator('dialog.code-modal input[type=file]').setInputFiles({ name: 'level.txt', mimeType: 'text/plain', buffer: Buffer.from('from the file') })
+    await page.waitForFunction(() => !!window.testReadFile)
+    await page.locator('dialog.code-modal textarea').fill('pasted later')
+    await page.evaluate(() => window.testReadFile())
+    await page.waitForTimeout(100)
+    assert.equal(await page.locator('dialog.code-modal textarea').inputValue(), 'pasted later')
+  })
   await check('a code check dismissed with Escape does not open a dialog on the title', async page => {
     await boardFixture(page)
     const code = await page.evaluate(async () => {

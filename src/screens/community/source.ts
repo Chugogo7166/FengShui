@@ -61,10 +61,11 @@ const local: Source = {
   left() {},
   remove: post => { removeWork(post.id) },
 }
+/** Only what changes is taken from the card: its level may have been replaced since the card was drawn. */
 function keep({ id, title, author, description, level, plays, saved }: Post, change: { saved?: boolean; plays?: number }) {
   if (!level) return
-  const added = works().find(work => work.id === id)?.added ?? 0
-  storeWork({ id, title, author, description, level, plays, saved, added, ...change })
+  const known = works().find(work => work.id === id) ?? { id, title, author, description, level, plays, saved, added: 0 }
+  storeWork({ ...known, ...change })
 }
 const contents = ({ title, author, description, level }: Parcel) => JSON.stringify([title,author,description,migrateLevel(level)])
 /**

@@ -1,5 +1,6 @@
 import type { Level } from '../data/schemas'
 import { migrateLevel } from '../data/validation'
+import { claimLevel } from '../state/progress'
 import { records, replaceRecord } from '../state/records'
 
 /** A level its maker is still working on. `published` is the copy others get until it is published again. */
@@ -34,4 +35,13 @@ export function caughtUp(draft: Draft): Draft {
   const { steamId, steamPublished, published } = findDraft(draft.id) ?? {}
   return { ...draft, steamId: steamId ?? draft.steamId, steamPublished: steamPublished ?? draft.steamPublished, published: published ?? draft.published }
 }
-export const removeDraft = (id: string) => replaceRecord('drafts',id)
+const gone = new Set<string>()
+export const removed = (id: string) => gone.has(id)
+/** The level stays known as the maker's own, so that a copy of it that comes back pays no coins. */
+export function removeDraft(id: string) {
+  claimLevel(id)
+  if (!replaceRecord('drafts',id)) return false
+  unwritten.delete(id)
+  gone.add(id)
+  return true
+}

@@ -3,7 +3,7 @@ import boardArt from '../../../assets/ui/community.webp'
 import { levelPicture } from '../../board/picture'
 import { drafts, findDraft, removeDraft, type Draft } from '../../editor/drafts'
 import { unpack } from '../../editor/code'
-import { publishDialog, takeDown, uploading } from '../../editor/publish'
+import { pending, publishDialog, takeDown } from '../../editor/publish'
 import { editor, setDraft, type CommunityNavigation } from '../../editor/screen'
 import { furniture, rules } from '../../data/loader'
 import type { Level } from '../../data/schemas'
@@ -161,23 +161,22 @@ export function communityScreen(nav: CommunityNavigation): Screen {
   function draftDetails(draft: Draft) {
     // This sheet may have been opened before Steam answered an upload, so every action starts from what is stored by then.
     const latest = async () => {
-      const sent = uploading(draft.id)
-      if (sent) { say('community.loading'); await sent.catch(() => {}); say('') }
+      while (pending(draft.id)) { say('community.loading'); await pending(draft.id)?.turn.catch(() => {}); say('') }
       return findDraft(draft.id)
     }
-    const hide = async () => {
+    const hide = async (remove = false) => {
       say('community.loading')
-      const hidden = await takeDown(draft.id).catch(() => false)
+      const hidden = await takeDown(draft.id,remove).catch(() => false)
       void fill()
       say(hidden ? 'community.unpublished' : 'community.error')
-      return hidden
     }
     const forget = () => { removeDraft(draft.id); void fill() }
     const discard = async () => {
       dialog.close()
-      const published = (await latest())?.steamPublished
+      const { steamId, steamPublished } = await latest() ?? {}
       if (gone) return
-      if (published) unpublishConfirmation(nav.stage,forget,() => { void hide().then(hidden => { if (hidden) forget() }) })
+      // An item whose first upload broke off is on Steam as well; only one that was hidden can be left there without asking.
+      if (steamId && steamPublished !== false) unpublishConfirmation(nav.stage,forget,() => { void hide(true) })
       else forget()
     }
     const dialog = sheet(draft.title,draft.author,draft.level,draft.description,picture(draft.level,310,230),[
@@ -206,26 +205,29 @@ export function communityScreen(nav: CommunityNavigation): Screen {
   function enterCode() {
     const input = el('textarea','level-code'), problem = el('p','publish-status')
     // The code that would replace a level already on the board, and the version it would replace. Pinning it a second time does so.
-    let offered: { text: string; known?: string } | undefined
+    let offered: { text: string; known?: string } | undefined, turn = 0
+    // Whatever goes into the box last counts: a file still being read or a code still being checked gives way to it.
+    input.oninput = () => { turn++ }
     input.setAttribute('aria-label',t('editor.code')); input.placeholder = t('community.codeHint')
     problem.setAttribute('role','status')
     const file = el('input')
     file.type = 'file'; file.accept = '.json,.txt'; file.hidden = true
     file.onchange = async () => {
-      const chosen = file.files?.[0]
+      const chosen = file.files?.[0], asked = ++turn
+      offered = undefined
       input.value = problem.textContent = ''
       try {
         const text = await chosen?.text() ?? ''
-        if (chosen === file.files?.[0]) input.value = text
-      } catch { problem.textContent = t('community.unreadable') }
+        if (asked === turn) input.value = text
+      } catch { if (asked === turn) problem.textContent = t('community.unreadable') }
     }
     const pinUp = button('community.pinUp',async () => {
       pinUp.disabled = true
       problem.textContent = t('community.checking')
       try {
-        const text = input.value, parcel = await unpack(text)
+        const text = input.value, asked = turn, parcel = await unpack(text)
         // Closing the dialog, or putting another code in, while this one was being read calls it off.
-        if (!dialog.open || input.value !== text) { problem.textContent = ''; return }
+        if (!dialog.open || asked !== turn) { problem.textContent = ''; return }
         const { post, problem: snag, known } = pin(parcel,offered?.text === text ? offered.known : undefined)
         if (snag) { offered = snag === 'older' ? { text, known } : undefined; problem.textContent = t('community.' + snag); return }
         dialog.close(); show('all'); details(post)

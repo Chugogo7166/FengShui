@@ -18,6 +18,7 @@ const remote = (count: number): Source => ({
   fetch: async () => undefined, save: async () => {}, started() {}, left() {},
 })
 const paste = async (id: string, brief = levels['home-001'].brief!) => bringIn(await pack({ id, title: 'Pasted '+id, author: 'a friend', description: '', level: { ...levels['home-001'], id, brief } }))
+const code = (title: string, source: string, author = '') => pack({ id: 'work-a', title, author, description: '', level: { ...levels[source], id: 'work-a' } })
 beforeEach(() => saved.clear())
 
 test('levels brought in with a code stay on the Steam board, and no Steam level goes missing',async () => {
@@ -57,7 +58,6 @@ test('a code that cannot be saved is not reported as pinned',async () => {
   expect((await bringIn(code)).problem).toBeUndefined()
 })
 test('another version of a level on the board replaces it only when asked twice',async () => {
-  const code = (title: string, source: string, author = '') => pack({ id: 'work-a', title, author, description: '', level: { ...levels[source], id: 'work-a' } })
   await bringIn(await code('First','home-001'))
   const second = await code('Second','home-002')
   const { problem, known } = await bringIn(second)
@@ -85,6 +85,13 @@ test('coins come from the work of other players, not from the samples or the mak
   expect(unpaid((await paste('work-friend')).post)).toBeUndefined()
   storeDraft({ id: 'draft-own', title: 'Mine', author: '', description: '', updated: 1, level: { ...levels['home-001'], id: 'draft-own' } })
   expect(unpaid((await paste('draft-own')).post)).toBe('result.own')
+})
+test('starting a level from an old card does not bring the old level back',async () => {
+  const { post } = await bringIn(await code('First','home-001'))
+  const { known } = await bringIn(await code('Second','home-002'))
+  await bringIn(await code('Second','home-002'),known)
+  source.started(post)
+  expect(works().map(({ title, plays }) => [title,plays])).toEqual([['Second',1]])
 })
 test('a level that calls itself one of the game\'s own gets another id',() => {
   expect(admit(levels['home-001']).id).toBe('work-home-001')
