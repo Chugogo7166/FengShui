@@ -111,7 +111,7 @@ stage.addEventListener('locale-changed',()=>{
 async function start(enter=()=>router.go('title')) {
   const opening=splash()
   root.append(opening.node)
-  await preload([...menuImages,...communityImages,...completeImages,...layoutImages(),...spriteImages],[boardAssets(devicePixelRatio||1)],opening.progress)
+  await preload([...menuImages,...communityImages,...completeImages,...layoutImages(),...spriteImages],[boardAssets()],opening.progress)
   enter()
 }
 /** Opens the windows of the layout editor's address, one over the other. In the game only those the player could open. */

@@ -1334,7 +1334,6 @@
   "furniture.toilet": "Toilet",
   "furniture.tv_stand": "TV Stand",
   "furniture.wardrobe": "Wardrobe",
-  "game.seal": "印",
   "game.title": "Feng Shui Apprentice",
   "hint.aquarium": "Keep at least one side accessible.",
   "hint.bed_double": "Headboard to a wall, clear of beams",
@@ -1479,7 +1478,6 @@
   "ui.cancel": "Cancel",
   "ui.close": "Close",
   "ui.done": "Done",
-  "ui.empty": "Furniture",
   "ui.loading": "Loading…",
   "ui.none": "None",
   "community.download": "Steam is downloading this level. Try again once installation finishes.",
@@ -1818,7 +1816,6 @@
   "editor.pickRule": "Point at a tip on the left to see what it says.",
   "editor.letter": "Client's Letter",
   "editor.client": "Client",
-  "editor.clientHint": "Xiao Ye, who just moved in",
   "editor.brief": "The Trouble",
   "editor.briefHint": "What feels off at home?",
   "editor.someone": "A neighbour",
@@ -1930,6 +1927,5 @@
   "editor.move.right": "Move right",
   "editor.move.up": "Move up",
   "editor.move.down": "Move down",
-  "editor.levelNameHint": "Name this home",
   "result.tips": "Tips"
 }

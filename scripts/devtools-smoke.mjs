@@ -42,7 +42,7 @@ async function visit(levels,run){
   await context.close()
 }
 const cases=[
-  ()=>visit({'home-001':empty,'home-002':empty},async({page,layer,window,button,settled,edit,leave,back,open})=>{
+  ()=>visit({'home-001':empty,'home-002':empty},async({page,layer,window,settled,edit,leave,back,open})=>{
     await open()
     await layer('S01.start').click()
     await layer('S02.home').click()
@@ -69,7 +69,7 @@ const cases=[
     await window('S04.review').waitFor()
     step('so does the marking of a plan that has not passed')
   }),
-  ()=>visit({},async({page,layer,window,button,edit,leave,back,open})=>{
+  ()=>visit({},async({page,layer,window,button,leave,back,open})=>{
     await open('?layout')
     const scene=page.getByLabel('預覽情境'),notice=page.locator('.layout-leaving[open]')
     const choose=async(id,selector)=>{await scene.selectOption(id);await page.frameLocator('iframe').locator(selector).waitFor()}
@@ -92,7 +92,7 @@ const cases=[
     await leave();await back();await window('S09').waitFor()
     step('the credits open over the title')
   }),
-  async()=>visit({'home-001':await solved('home-001'),'home-002':await solved('home-002')},async({page,window,edit,leave,back,open})=>{
+  async()=>visit({'home-001':await solved('home-001'),'home-002':await solved('home-002')},async({page,window,leave,back,open})=>{
     await open('?layout')
     const scene=page.getByLabel('預覽情境')
     await scene.selectOption('completeAgain')
@@ -130,7 +130,7 @@ const cases=[
     step('the level editor comes back on the same step')
     assert.ok(draft)
   }),
-  ()=>visit({},async({page,layer,button,settled,back,open})=>{
+  ()=>visit({},async({page,layer,button,settled,open})=>{
     await open()
     const shortcuts=async()=>{
       const [layout,cheats]=await page.locator('.dev-tools').evaluate(node=>[...node.children].map(child=>({

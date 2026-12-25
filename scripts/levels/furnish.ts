@@ -1,7 +1,7 @@
-import type { Furniture, Level, Point, Pose, Rule } from '../../src/data/schemas'
+import type { Furniture, Level, Point, Pose } from '../../src/data/schemas'
 import { furniture, rules } from '../../src/data/loader'
 import { BoardIndex, instanceId, type Board, type Item } from '../../src/engine/board'
-import { evaluate, evaluateCheck, submit, tips } from '../../src/engine/checks'
+import { evaluate, evaluateCheck, submit } from '../../src/engine/checks'
 import { furnitureEdges, openingEdges, pointKey, regionCells, same, step } from '../../src/engine/geometry'
 import { Session } from '../../src/state/session'
 
@@ -24,7 +24,7 @@ const homes: Record<string,string[]> = {
   big_plant: ['living'], potted: ['living','entryway','study','kitchen'],
 }
 /** The rooms of this home a piece belongs in. Without a kitchen of its own, a home cooks in the living room; nobody washes there. */
-export function home(def: Furniture, level: Level) {
+function home(def: Furniture, level: Level) {
   const wanted = def.tags.map(tag => homes[tag]).find(Boolean) ?? ['living','study','entryway']
   const present = wanted.filter(id => level.rooms.some(room => room.id === id))
   return present.length || wanted[0] === 'bathroom' ? present : ['living']
@@ -61,7 +61,7 @@ export function oddness(board: BoardIndex) {
       cost += share(front.map(([x,y,side]) => step([x,y],side)),cell => !board.room(cell) || board.occupancy.has(pointKey(cell)))
     }
     // Chairs along the long sides need room to pull out.
-    if (has(item,'table') && has(item,'large')) cost += 2.5*['left','right'].filter(name => furnitureEdges(item.def,item.pose,name as 'left').some(edge => board.solid(edge) || board.occupancy.get(pointKey(step([edge[0],edge[1]],edge[2])))?.some(other => other.def.layer === 'floor'))).length
+    if (has(item,'table') && has(item,'large')) cost += 2.5*['left','right'].filter(name => furnitureEdges(item.def,item.pose,name).some(edge => board.solid(edge) || board.occupancy.get(pointKey(step([edge[0],edge[1]],edge[2])))?.some(other => other.def.layer === 'floor'))).length
     const near = (tag: string, weight: number, reach = 1) => {
       const others = board.items.filter(other => other !== item && has(other,tag))
       if (others.length) cost += weight*Math.max(0,Math.min(...others.map(other => apart(item,other)))-reach)
@@ -93,7 +93,7 @@ export function oddness(board: BoardIndex) {
   return cost
 }
 
-export type Target = (board: BoardIndex) => number
+type Target = (board: BoardIndex) => number
 type Options = { steps: number; heat: number; openings: boolean; random: Random; target: Target; frozen?: ReadonlySet<string> }
 /** Anneals a layout towards the lowest target. Every layout on the way is legal, so any of them can be saved. */
 export function arrange(level: Level, start: Board, options: Options) {
@@ -209,9 +209,3 @@ export function fewestMoves(level: Level, most: number, width = 8) {
     }).slice(0,width)
   }
 }
-/** Rules with something on the plan, in the tray or in the walls to judge. */
-export function judged(level: Level, board: BoardIndex) {
-  const results = evaluate(board,rules), pending = new Set(tips(board,rules,results).filter(tip => tip.status === 'pending').map(tip => tip.rule))
-  return level.rules.filter(id => pending.has(id) || results[id].pass !== undefined)
-}
-export type { Rule }

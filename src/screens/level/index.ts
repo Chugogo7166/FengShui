@@ -5,7 +5,7 @@ import { calm, deskExit, edgeLabelBox, flyOff, slide, toss, visible, type Box, t
 import { arrows, pointerDrag } from '../../board/pointer'
 import { toLogical, WIDTH } from '../../board/stage'
 import { furniture, levels, rules } from '../../data/loader'
-import type { Furniture, Level, Point, Pose, Rule } from '../../data/schemas'
+import type { Furniture, Level, Point, Pose } from '../../data/schemas'
 import { instanceId, type Aperture, type DeskExit } from '../../engine/board'
 import { missingPieces, primitives, tips, type Tip } from '../../engine/checks'
 import { facingRoom } from '../../engine/facing'
@@ -120,7 +120,7 @@ export class LevelScreen implements Screen {
     position(this.surface,...this.origin,w,h)
     position(this.boardLabels,...this.origin,w,h)
     position(this.controls,...this.origin,w,h)
-    this.painter=new BoardPainter(this.surface,this.cell,()=>{})
+    this.painter=new BoardPainter(this.surface,this.cell)
     this.unsubscribe=this.session.subscribe(event=>{
       if(event.type==='changed'&&!actions.preview&&!actions.solution&&!saveLevel(level.id,this.session.save))this.say('level.saveError')
       if(event.type==='ruleChanged')this.turned.add(event.id)
@@ -408,7 +408,7 @@ export class LevelScreen implements Screen {
     this.controls.replaceChildren()
     for(const [x,y] of rect(0,0,cols,rows)){
       const cell=button('level.placeAt',()=>{if(this.held)this.placeAt([x,y]);else if(this.apertureMode)this.finishOpening([x,y]);else if(this.selected){this.selected=undefined;this.refresh()}},'grid-target',{x:x+1,y:y+1})
-      cell.title=cell.textContent??''
+      cell.title=cell.textContent
       cell.setAttribute('aria-label',cell.title)
       cell.textContent=''
       cell.tabIndex=-1
@@ -431,7 +431,7 @@ export class LevelScreen implements Screen {
       const edges=openingEdges(a)
       const [x,y]=edgeLine(edges[0],c),[,,x2,y2]=edgeLine(edges[edges.length-1],c)
       const btn=button('opening.'+a.kind,()=>{this.apertureId=a.id;if(!this.apertureMode)this.toggleOpenings(a.id);else this.refresh()},'opening-target'+(!a.movable?' fixed':'')+(a.id===this.apertureId?' chosen':''))
-      btn.setAttribute('aria-label',t('opening.'+a.kind));btn.title=btn.textContent??'';btn.textContent=''
+      btn.setAttribute('aria-label',t('opening.'+a.kind));btn.title=btn.textContent;btn.textContent=''
       if(a.movable)pointerDrag(btn,{
         start:()=>{this.apertureId=a.id;if(this.apertureMode)this.paint()},
         move:event=>{const p=this.snapOpening(a,event);this.openingPreview=this.session.openingCandidate(a,p)?{...a,x:p[0],y:p[1]}:undefined;this.paint()},

@@ -1,7 +1,7 @@
 import type { Direction, Edge, Furniture, Opening, Point, Pose, Region } from '../data/schemas'
 
 export const sides = ['N', 'E', 'S', 'W'] as const
-export const offsets: Point[] = [[0,-1],[1,0],[0,1],[-1,0]]
+const offsets: Point[] = [[0,-1],[1,0],[0,1],[-1,0]]
 export const opposite = (side: Direction) => sides[(sides.indexOf(side) + 2) % 4]
 export const turn = (side: Direction, r: number) => sides[(sides.indexOf(side) + r) % 4]
 export const pointKey = ([x, y]: Point) => x + ',' + y

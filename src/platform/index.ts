@@ -8,7 +8,7 @@ export interface Platform {
   achievement?(key:string):void
 }
 
-export const localPlatform: Platform = {
+const localPlatform: Platform = {
   read(key) {
     try { return localStorage.getItem('fengshui:' + key) } catch { return null }
   },

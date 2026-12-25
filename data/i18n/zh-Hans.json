@@ -1334,7 +1334,6 @@
   "furniture.toilet": "马桶",
   "furniture.tv_stand": "电视柜",
   "furniture.wardrobe": "衣柜",
-  "game.seal": "印",
   "game.title": "风水学徒",
   "hint.aquarium": "任一侧留出通路。",
   "hint.bed_double": "床头靠实墙，避开横梁",
@@ -1479,7 +1478,6 @@
   "ui.cancel": "取消",
   "ui.close": "关闭",
   "ui.done": "完成",
-  "ui.empty": "家具",
   "ui.loading": "载入中……",
   "ui.none": "无",
   "community.download": "Steam 正在下载关卡。安装完成后再点一次开始挑战。",
@@ -1818,7 +1816,6 @@
   "editor.pickRule": "指着左边的提点，看它在说什么。",
   "editor.letter": "委托信",
   "editor.client": "委托人",
-  "editor.clientHint": "刚搬家的小叶",
   "editor.brief": "家里的烦恼",
   "editor.briefHint": "家里哪里怪怪的？",
   "editor.someone": "一位街坊",
@@ -1930,6 +1927,5 @@
   "editor.move.right": "往右移",
   "editor.move.up": "往上移",
   "editor.move.down": "往下移",
-  "editor.levelNameHint": "替这个家取个名字",
   "result.tips": "提点"
 }

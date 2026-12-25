@@ -78,7 +78,6 @@ furniture.stove	furniture	 爐灶		Stove
 furniture.toilet	furniture	 馬桶		Toilet
 furniture.tv_stand	furniture	 電視櫃		TV Stand
 furniture.wardrobe	furniture	 衣櫃		Wardrobe
-game.seal	game	 印		印
 game.title	game	 風水學徒		Feng Shui Apprentice
 hint.aquarium	hint	 任一側留出通路。		Keep at least one side accessible.
 hint.bed_double	hint	床頭靠實牆，避開橫樑		Headboard to a wall, clear of beams
@@ -223,7 +222,6 @@ ui.back	ui	返回		Back
 ui.cancel	ui	 取消		Cancel
 ui.close	ui	 關閉		Close
 ui.done	ui	 完成		Done
-ui.empty	ui	 家具		Furniture
 ui.loading	ui	 載入中……		Loading…
 ui.none	ui	 無		None
 community.download	community	Steam 正在下載關卡。安裝完成後再點一次開始挑戰。		Steam is downloading this level. Try again once installation finishes.
@@ -562,7 +560,6 @@ editor.pickPiece	editor	從左邊拖家具到圖上，或點一件來調整。		
 editor.pickRule	editor	指著左邊的提點，看它在說什麼。		Point at a tip on the left to see what it says.
 editor.letter	editor	委託信		Client's Letter
 editor.client	editor	委託人		Client
-editor.clientHint	editor	剛搬家的小葉		Xiao Ye, who just moved in
 editor.brief	editor	家裡的煩惱		The Trouble
 editor.briefHint	editor	家裡哪裡怪怪的？		What feels off at home?
 editor.someone	editor	一位街坊		A neighbour
@@ -674,5 +671,4 @@ editor.move.left	editor	往左移		Move left
 editor.move.right	editor	往右移		Move right
 editor.move.up	editor	往上移		Move up
 editor.move.down	editor	往下移		Move down
-editor.levelNameHint	editor，關名欄的提示	替這個家取個名字		Name this home
 result.tips	result，考卷分數下的小字	提點		Tips

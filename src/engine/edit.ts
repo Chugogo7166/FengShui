@@ -1,7 +1,7 @@
 import type { Furniture, Level, Opening, Point, Pose, Rule } from '../data/schemas'
 import { BoardIndex, initialBoard, instanceId, type Aperture, type Catalog } from './board'
 import { evaluate, submit, tips, type Tip } from './checks'
-import { openingEdges, pointKey, regionCells, sides, step } from './geometry'
+import { pointKey, regionCells, sides } from './geometry'
 
 /** Changes a level maker can make. Each returns a new level; walls, openings and furniture are kept lawful. */
 export const drawingGrid = { cols: 13, rows: 9 }

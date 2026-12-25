@@ -1,5 +1,5 @@
 import { furniture } from '../data/loader'
-import type { Level, Pose } from '../data/schemas'
+import type { Level } from '../data/schemas'
 import { BoardIndex, initialBoard } from '../engine/board'
 import { edgeLine, openingEdges, opposite, pointKey, rect, sides, step } from '../engine/geometry'
 import { spriteUrl } from './sprites'
@@ -69,7 +69,7 @@ export function levelPicture(level: Level, { width, height, tint, pad = 14, pape
       if (!image) continue
       ctx.save()
       ctx.translate(pose.x * c + (flat ? h : w) / 2,pose.y * c + (flat ? w : h) / 2)
-      ctx.rotate((pose as Pose).r * Math.PI / 2)
+      ctx.rotate(pose.r * Math.PI / 2)
       ctx.drawImage(image,-w / 2,-h / 2,w,h)
       ctx.restore()
     }

@@ -241,7 +241,7 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
     list()
   }
   function renderTree(nodes=layers()) {
-    const focused=(document.activeElement as HTMLElement)?.dataset.layoutTreeFocus
+    const focused=(document.activeElement as HTMLElement|null)?.dataset.layoutTreeFocus
     const term=search.value.trim().toLowerCase()
     const children=new Map<string,string[]>()
     const names=new Map<HTMLElement,string>([...nodes].map(([id,node])=>[node,id]))
@@ -646,7 +646,7 @@ export function mountLayoutPanel(app: HTMLElement, params: URLSearchParams) {
     if(!document)return
     frameObserver?.disconnect()
     frameObserver=new MutationObserver(records=>{
-      if(records.some(record=>!(record.target instanceof document.defaultView!.Element && (record.target as Element).closest('.layout-decorations'))))list()
+      if(records.some(record=>!(record.target instanceof document.defaultView!.Element && record.target.closest('.layout-decorations'))))list()
     })
     frameObserver.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open']})
     const shell=document.createElement('style')

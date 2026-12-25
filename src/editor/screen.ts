@@ -39,7 +39,7 @@ type Chosen = { kind: 'opening'; id: string } | { kind: 'beam'; at: number } | {
 let active: { draft?: Draft; step?: Step } = {}
 /** Opens this draft the next time the editor is shown; without one it starts a new level. */
 export function setDraft(draft: Draft | undefined, step?: Step) { active = { draft, step } }
-export function newDraft(): Draft {
+function newDraft(): Draft {
   const id = 'draft-' + crypto.randomUUID(), title = t('editor.untitled')
   return { id, title, author: '', description: '', level: useShell(blankLevel(id,title),shell(plans.suite,[]),furniture), updated: Date.now() }
 }
@@ -80,12 +80,11 @@ export class EditorScreen implements Screen {
   private send = layoutItem('S14.send',buttonText('',() => this.finish(),'send'))
   private hand = el('div','hand')
   private status = el('div','level-status')
-  private painter = new BoardPainter(this.surface,CELL,() => {})
+  private painter = new BoardPainter(this.surface,CELL)
   private past: Level[] = []
   private future: Level[] = []
   private level: Level
   private index: BoardIndex
-  private told: Tip[] = []
   private step: Step
   private room: RoomKind | 'outside' = 'living'
   private tool?: Tool
@@ -106,11 +105,7 @@ export class EditorScreen implements Screen {
     this.level = spread(draft.level)
     this.index = this.measure()
   }
-  private measure() {
-    const index = new BoardIndex(this.level,initialBoard(this.level),furniture)
-    this.told = tips(index,rules,evaluate(index,rules))
-    return index
-  }
+  private measure() { return new BoardIndex(this.level,initialBoard(this.level),furniture) }
   render() {
     const sheet = position(el('div','sheet-grid'),302,134,1298,868)
     sheet.style.backgroundSize = CELL + 'px ' + CELL + 'px'

@@ -6,7 +6,7 @@ import { settled } from './preload'
 
 export type Route = 'title'|'category'|'levelList'|'level'|'community'|'editor'
 export interface Screen { render(): HTMLElement; dispose?(): void; ready?: Promise<unknown> }
-export const screenIds: Record<Route,string> = {title:'S01',category:'S02',levelList:'S03',level:'S04',community:'S10',editor:'S14'}
+const screenIds: Record<Route,string> = {title:'S01',category:'S02',levelList:'S03',level:'S04',community:'S10',editor:'S14'}
 export class Router {
   route: Route = 'title'
   current?: Screen
@@ -48,7 +48,7 @@ function loadingIcon() {
   return node
 }
 
-export function closeDialogs() {
+function closeDialogs() {
   document.querySelectorAll('dialog').forEach(dialog => dialog.close())
 }
 const modalIds: Record<string,string> = {

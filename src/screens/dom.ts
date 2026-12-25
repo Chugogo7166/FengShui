@@ -6,7 +6,6 @@ export function el<K extends keyof HTMLElementTagNameMap>(tag: K, className = ''
   for (const piece of content) if (piece != null) node.append(piece)
   return node
 }
-export const label = (key: string, params?: Record<string,string|number>) => t(key,params)
 export function button(key: string, action: () => void, className = '', params?: Record<string,string|number>) {
   return buttonText(t(key,params),action,className)
 }
@@ -47,10 +46,6 @@ export function glyph(name: keyof typeof glyphs) {
 }
 /** A letter is stored in lines; on paper it runs on, with spaces only where the words need them. */
 export const letterText = (key: string) => t(key).replace(/([\w.,!?'’])\|/g,'$1 ').replaceAll('|','')
-/** Text where [square brackets] mark the words painted over with a highlighter. */
-export function highlighted(text: string) {
-  return text.split(/(\[[^\]]*\])/).filter(Boolean).map(part => part.startsWith('[') ? el('mark','pen',[part.slice(1,-1)]) : part)
-}
 /** Redraws `host` and hands the keyboard focus to the control that took over from the focused one, or else to the first that matches `next`. */
 export function keepFocus(host: HTMLElement, draw: () => void, next?: string) {
   const focused = document.activeElement, name = (node: Element) => node.getAttribute('aria-label') ?? node.textContent

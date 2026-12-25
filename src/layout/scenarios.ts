@@ -8,7 +8,7 @@ export const scenarioRoutes = {
 } as const satisfies Record<string,Route>
 export type Scenario = keyof typeof scenarioRoutes
 export const scenarios = Object.keys(scenarioRoutes) as Scenario[]
-export const routeScenarios = {
+const routeScenarios = {
   title:'title',category:'category',levelList:'list',level:'level',community:'community',editor:'editor',
 } as const satisfies Record<Route,Scenario>
 

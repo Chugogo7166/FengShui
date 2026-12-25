@@ -104,7 +104,7 @@ function drawUnit(g:Graphics,id:string,w:number,h:number) {
   for(let i=1;i<n;i++)line(g,w*i/n,h*.1,w*i/n,h*.9,ink)
   for(let i=0;i<n;i++)line(g,w*(i+.36)/n,h*.77,w*(i+.64)/n,h*.77,ink,3)
 }
-export function furnitureArt(g: Graphics, item: Furniture, pose: Pose, c: number, ghost=false, textures:Record<string,Texture>={}) {
+function furnitureArt(g: Graphics, item: Furniture, pose: Pose, c: number, ghost=false, textures:Record<string,Texture>={}) {
   const cells=footprint(item,pose)
   if(item.cells.some(row=>row.includes('.'))){
     for(const [x,y] of cells)tile(g,x*c+3,y*c+3,c-6,c-6,colors[item.id]??0xe6bc95)
@@ -202,7 +202,7 @@ export class BoardPainter {
   private disposed=false
   private observer?:ResizeObserver
   private view?: [BoardIndex,View]
-  constructor(private host:HTMLElement, private size:number,private ready:()=>void) {}
+  constructor(private host:HTMLElement, private size:number) {}
   async start() {
     const app = new Application()
     const bounds=this.host.getBoundingClientRect()
@@ -222,16 +222,14 @@ export class BoardPainter {
       this.art?.position.set(PAD*scale,PAD*scale)
       if(this.view)this.paint(...this.view)
     }
-    const art=boardAssets(bounds.width/this.host.clientWidth*(devicePixelRatio||1)).then(textures=>{
+    const art=boardAssets().then(textures=>{
       if(this.disposed)return
       this.textures=textures
       if(this.view)this.paint(...this.view)
-      this.ready()
     })
     this.observer=new ResizeObserver(update)
     this.observer.observe(document.documentElement)
     update()
-    this.ready()
     await art
   }
   draw(index:BoardIndex,view:View){this.view=[index,view];this.paint(index,view)}
@@ -279,18 +277,17 @@ export class BoardPainter {
         continue
       }
       furnitureArt(items,item.def,item.pose,c,false,this.textures)
-      if(view.selected===item.id&&!view.apertureMode){
-        const shape=new Set(item.cells.map(pointKey))
-        for(const [x,y] of item.cells)for(const side of sides){
-          if(!shape.has(pointKey(step([x,y],side))))line(overlay,...edgeLine([x,y,side],c),teal,3.6,.95)
-        }
-        const left=Math.min(...item.cells.map(([x])=>x))*c
-        const right=(Math.max(...item.cells.map(([x])=>x))+1)*c
-        const top=Math.min(...item.cells.map(([,y])=>y))*c
-        const bottom=(Math.max(...item.cells.map(([,y])=>y))+1)*c
-        for(const [x,y] of [[left,top],[right,top],[left,bottom],[right,bottom]]){
-          overlay.roundRect(x-6,y-6,12,12,2.5).fill(0xfffdf6).stroke({color:teal,width:2.2})
-        }
+      if(view.selected!==item.id||view.apertureMode)continue
+      const shape=new Set(item.cells.map(pointKey))
+      for(const [x,y] of item.cells)for(const side of sides){
+        if(!shape.has(pointKey(step([x,y],side))))line(overlay,...edgeLine([x,y,side],c),teal,3.6,.95)
+      }
+      const left=Math.min(...item.cells.map(([x])=>x))*c
+      const right=(Math.max(...item.cells.map(([x])=>x))+1)*c
+      const top=Math.min(...item.cells.map(([,y])=>y))*c
+      const bottom=(Math.max(...item.cells.map(([,y])=>y))+1)*c
+      for(const [x,y] of [[left,top],[right,top],[left,bottom],[right,bottom]]){
+        overlay.roundRect(x-6,y-6,12,12,2.5).fill(0xfffdf6).stroke({color:teal,width:2.2})
       }
     }
     for(const options of view.openings??[])for(const edge of openingEdges(options)){

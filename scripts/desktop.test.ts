@@ -7,14 +7,14 @@ const filename = path.resolve('desktop/main.cjs')
 const source = readFileSync(filename, 'utf8')
 
 function bridge(local?: string, cloud?: string) {
-  const handlers = new Map<string, (...args: any[]) => void>()
+  const handlers = new Map<string, (...args: unknown[]) => void>()
   const files = new Map<string, string>()
   if (local) files.set(path.join('profile', 'saves', 'progress.json'), local)
   const webContents = { on() {}, setWindowOpenHandler() {} }
   const electron = {
     app: { getPath: () => 'profile', whenReady: () => ({ then: (ready: () => void) => ready() }), on() {} },
     BrowserWindow: class { webContents = webContents; loadURL() {} },
-    ipcMain: { on: (name: string, handler: (...args: any[]) => void) => handlers.set(name, handler), handle() {} },
+    ipcMain: { on: (name: string, handler: (...args: unknown[]) => void) => handlers.set(name, handler), handle() {} },
     session: { defaultSession: { setPermissionRequestHandler() {} } },
     protocol: { registerSchemesAsPrivileged() {}, handle() {} },
   }

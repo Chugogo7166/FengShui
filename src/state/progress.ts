@@ -27,7 +27,7 @@ export const progressSchema = z.object({
   version: z.literal(1),
   levels: z.record(z.string(),z.unknown()).transform(levels => Object.fromEntries(Object.entries(levels).flatMap(([id,value]) => {
     const result = levelSave.safeParse(value)
-    return result.success ? [[id,result.data as LevelSave]] : []
+    return result.success ? [[id,result.data]] : []
   }))),
   coins: z.number().int().nonnegative().optional().catch(undefined),
   /** Levels by other players that have already paid out, under every id they are known by. */
@@ -46,7 +46,7 @@ const settings = z.object({
   seen: z.array(z.string()).default([]),
   music: z.number().min(0).max(1), sound: z.number().min(0).max(1),
 })
-function read<T>(schema: z.ZodType<T,unknown>, key: string): T | undefined {
+function read<T>(schema: z.ZodType<T>, key: string): T | undefined {
   try {
     const result = schema.safeParse(JSON.parse(platform.read(key) ?? 'null'))
     if (result.success) return result.data
@@ -75,8 +75,8 @@ export function earnCoins(...names: string[]): Gain & { unsaved?: boolean } {
   Object.assign(progress,{ coins: from, visited })
   return paid ? { from, to: from } : { from, to: from, unsaved: true }
 }
-export const preferences = read(settings,'settings') ?? {
-  language: (/^en/i.test(platform.language()) ? 'en' : /^zh-(CN|SG|Hans)/i.test(platform.language()) ? 'zh-Hans' : 'zh-Hant') as 'en' | 'zh-Hans' | 'zh-Hant',
-  textSize: 1, seen: [] as string[], drawing:{grid:true,names:false,facing:false,fortune:false,access:false,faults:true}, music: 0.5, sound: 0.7, faceRoom: true,
-}
+export const preferences = read(settings,'settings') ?? settings.parse({
+  language: /^en/i.test(platform.language()) ? 'en' : /^zh-(CN|SG|Hans)/i.test(platform.language()) ? 'zh-Hans' : 'zh-Hant',
+  textSize: 1, music: 0.5, sound: 0.7,
+})
 export function savePreferences() { platform.write('settings',JSON.stringify(preferences)) }

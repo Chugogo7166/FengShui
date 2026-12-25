@@ -3,7 +3,7 @@ const strings = JSON.parse(await readFile('data/i18n/zh-Hant.json','utf8'))
 const table = value => String(value).replaceAll('\t',' ').replaceAll('\n',' ')
 const formats = {
   furniture: { header: ['id','name','hint','cells','element','tags'], row: v => [v.id,strings[v.name],strings[v.hint],v.cells.join('/'),v.element,v.tags.join(',')] },
-  rules: { header: ['id','bad','good','where','how','ok','master'], row: v => [v.id,strings[v.bad.name],strings[v.good.name],...['where','how','ok','master'].map(key=>strings[v.notebook[key]])] },
+  rules: { header: ['id','bad','good','where','why','how','master'], row: v => [v.id,...['bad','good','where','why','how','master'].map(key=>strings['rule.'+v.id+'.'+key])] },
 }
 await mkdir('dist/catalog',{recursive:true})
 for (const [dir,{header,row}] of Object.entries(formats)) {

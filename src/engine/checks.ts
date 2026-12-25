@@ -139,24 +139,26 @@ export function evaluateCheck(board: BoardIndex, check: Check): RuleResult {
       const watchedOpenings = watched ? openings(board,watched) : []
       const blocks = (item: Item) => item.def.tall || Boolean(softBlocker && matches(item,softBlocker))
       const cells: Point[] = [], bad = new Set<Item>()
+      const blame = (at: Point[], ...items: Item[]) => { for (const item of items) bad.add(item); cells.push(...at) }
       for (const item of select(board,check.a)) {
         // Seen from an opening.
         for (const a of from ? openings(board,from) : []) {
           for (const line of lookingIn(a)) {
             const hit = look(board,line,undefined,other => other !== item && blocks(other)).find(seen => seen.item === item)
-            if (hit) { bad.add(item); cells.push(...hit.cells) }
+            if (hit) blame(hit.cells,item)
           }
-          if (check.wide) for (const start of openingCells(a)) for (const cell of item.cells)
-            if (visible(board,start,cell,item)) { bad.add(item); cells.push(cell) }
+          if (!check.wide) continue
+          for (const start of openingCells(a)) for (const cell of item.cells)
+            if (visible(board,start,cell,item)) blame([cell],item)
         }
         // Looking out along one of its own sides.
         for (const line of edge ? face(item,edge) : []) {
           const entered = (seen: Seen) => !through || !seen.item ||
             face(seen.item,through).some(([x,y,side]) => side === opposite(line[2]) && same([x,y],seen.cells[seen.cells.length-1]))
           for (const seen of look(board,line,item,blocks)) {
-            if (seen.item && b && matches(seen.item,b) && entered(seen)) { bad.add(item).add(seen.item); cells.push(...seen.cells) }
+            if (seen.item && b && matches(seen.item,b) && entered(seen)) blame(seen.cells,item,seen.item)
             const near = !check.sameRoom || board.room(seen.cells[seen.cells.length-1]) === board.room(item.cells[0])
-            if (seen.opening && near && watchedOpenings.includes(seen.opening)) { bad.add(item); cells.push(...seen.cells) }
+            if (seen.opening && near && watchedOpenings.includes(seen.opening)) blame(seen.cells,item)
           }
         }
       }
