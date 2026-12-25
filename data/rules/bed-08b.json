@@ -19,6 +19,13 @@
         "a": {"tag": "dresser"},
         "openings": "windows",
         "safeDistance": 1
+      },
+      {
+        "type": "keepClear",
+        "a": {"tag": "dresser"},
+        "openings": {"kind": "door", "room": "bathroom"},
+        "safeDistance": 1,
+        "beside": true
       }
     ]
   },

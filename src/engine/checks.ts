@@ -73,10 +73,10 @@ function visible(board: BoardIndex, from: Point, to: Point, target: Item) {
 const neighbours = (board: BoardIndex, [x,y,side]: Edge) => board.occupancy.get(pointKey(step([x,y],side))) ?? []
 /** Whether a tile lies in a named part of the home. */
 export function inZone(board: BoardIndex, zone: string, radius: number): (cell: Point) => boolean {
-  const { cols, rows } = board.level.grid
-  const column = (x: number) => Math.abs(x-(cols-1)/2) <= cols/6
-  if (zone === 'center') return ([x,y]) => column(x) && Math.abs(y-(rows-1)/2) <= rows/6
-  if (zone === 'south') return ([x,y]) => column(x) && y >= rows*2/3
+  const [left,top,cols,rows] = board.span
+  const column = (x: number) => Math.abs(x-left-(cols-1)/2) <= cols/6
+  if (zone === 'center') return ([x,y]) => column(x) && Math.abs(y-top-(rows-1)/2) <= rows/6
+  if (zone === 'south') return ([x,y]) => column(x) && y-top >= rows*2/3
   if (zone === 'entrance') {
     const doorstep = openings(board,'entry').flatMap(openingCells)
     return cell => doorstep.some(([x,y]) => Math.max(Math.abs(cell[0]-x),Math.abs(cell[1]-y)) <= radius && board.room(cell) === board.room([x,y]))
@@ -165,6 +165,10 @@ export function evaluateCheck(board: BoardIndex, check: Check): RuleResult {
     case 'openingsApart': {
       const targets = openings(board,check.to)
       const culprits = new Set<string>(), cells: Point[] = []
+      for (const a of check.shared ? openings(board,check.from).filter(a => targets.includes(a)) : []) {
+        culprits.add(a.id)
+        cells.push(...openingCells(a))
+      }
       for (const a of openings(board,check.from)) for (const line of lookingIn(a)) for (const seen of look(board,line)) {
         if (!seen.opening || seen.opening === a || !targets.includes(seen.opening)) continue
         culprits.add(a.id).add(seen.opening.id)
@@ -196,7 +200,8 @@ export function evaluateCheck(board: BoardIndex, check: Check): RuleResult {
     }
     case 'keepClear': {
       const target = new Set(openings(board,check.openings).flatMap(a => lookingIn(a).flatMap(([x,y,side]) => {
-        const cells: string[] = []
+        const cells = check.beside ? sides.filter(next => next !== side && next !== opposite(side)).map(next => step([x,y],next))
+          .filter(cell => board.room(cell) === board.room([x,y])).map(pointKey) : []
         let cell: Point = [x,y]
         for (let i = 0; i < check.safeDistance && board.room(cell) === board.room([x,y]); i++) {
           cells.push(pointKey(cell))

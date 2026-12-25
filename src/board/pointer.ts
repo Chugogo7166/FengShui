@@ -32,8 +32,11 @@ export function pointerDrag(
     }
     target.setPointerCapture(id)
     handlers.start(down)
+    // A dialog opened from the keyboard while something is in hand calls the drag off.
+    const covered = () => Boolean(document.querySelector('dialog[open]')) && !target.closest('dialog')
     const move = (event: PointerEvent) => {
       if(event.pointerId!==id)return
+      if(covered()){cancel(event);return}
       trail = [...trail.slice(-11),{ x: event.clientX, y: event.clientY, t: event.timeStamp }]
       moved ||= Math.hypot(event.clientX-down.clientX,event.clientY-down.clientY)>4
       if(moved)handlers.move(event)
@@ -46,6 +49,7 @@ export function pointerDrag(
     }
     const up = (event: PointerEvent) => {
       if(event.pointerId!==id)return
+      if(covered()){cancel(event);return}
       clear()
       if (!moved && Math.hypot(event.clientX-down.clientX,event.clientY-down.clientY) > 4) { moved = true; handlers.move(event) }
       handlers.end(event,moved,speed(event))

@@ -2,11 +2,11 @@ import { expect, test, vi } from 'vitest'
 import { furniture, levels, rules } from '../src/data/loader'
 import type { Level } from '../src/data/schemas'
 import { verifyLevel } from '../src/data/validation'
-import { addOpening, addPiece, blankLevel, chores, cropped, openingSpots, paintRoom, recheck, roomKinds, tidy } from '../src/engine/edit'
+import { addOpening, addPiece, blankLevel, chores, cropped, openingSpots, paintRoom, recheck, roomKinds, spread, tidy } from '../src/engine/edit'
 import { rect } from '../src/engine/geometry'
 import { Session } from '../src/state/session'
 import { pack, unpack } from '../src/editor/code'
-import { drafts, storeDraft } from '../src/editor/drafts'
+import { amendDraft, drafts, findDraft, storeDraft } from '../src/editor/drafts'
 
 const records = new Map<string, string>()
 vi.stubGlobal('localStorage', {
@@ -90,4 +90,30 @@ test('a draft this version cannot read is kept when another one is saved', () =>
   storeDraft({ id: 'draft-new', title: 'New', author: '', description: '', updated: 1, level: levels['home-001'] })
   expect(drafts().map(draft => draft.id)).toEqual(['draft-new'])
   expect(records.get('fengshui:drafts')).toContain('from-a-later-version')
+})
+
+test('the editor checklist judges the opening on the same crop as the published level', () => {
+  const level: Level = {
+    ...blankLevel('test-checklist', 'Checklist crop'),
+    grid: { cols: 7, rows: 5 },
+    rooms: [{ id: 'kitchen', label: 'room.kitchen', cells: [[0, 0, 7, 5]] }],
+    entry: { x: 0, y: 4, side: 'S', len: 1 },
+    tray: [{ furniture: 'stove', start: { x: 1, y: 1, r: 0 } }],
+    rules: ['kit-08'],
+    solution: { items: [{ furniture: 'stove', x: 0, y: 0, r: 0 }] },
+  }
+  const drawing = spread(level)
+  expect(verifyLevel(cropped(drawing), furniture, rules)).toEqual([])
+  expect(new Session(cropped(drawing), furniture, rules).submit().pass).toBe(true)
+  expect(chores(drawing, furniture, rules).fault).toBe(false)
+})
+
+test('what Steam answers does not undo what was drawn in the meantime', () => {
+  const draft = { id: 'draft-late', title: 'First', author: '', description: '', updated: 1, level: levels['home-001'] }
+  storeDraft(draft)
+  storeDraft({ ...draft, title: 'Second' })
+  expect(amendDraft(draft.id, { steamId: '7' })).toBe(true)
+  expect(findDraft(draft.id)).toMatchObject({ title: 'Second', steamId: '7' })
+  expect(amendDraft('draft-gone', { steamId: '7' })).toBe(false)
+  expect(findDraft('draft-gone')).toBeUndefined()
 })

@@ -181,20 +181,19 @@
   "solution": {
     "items": [
       {"x": 0, "y": 1, "r": 3, "furniture": "bed_double"},
-      {"x": 7, "y": 3, "r": 3, "furniture": "sofa_small"},
-      {"x": 0, "y": 5, "r": 2, "furniture": "desk"},
-      {"x": 3, "y": 5, "r": 1, "furniture": "bookshelf"},
-      {"x": 5, "y": 7, "r": 1, "furniture": "toilet"},
-      {"x": 12, "y": 1, "r": 1, "furniture": "stove"},
-      {"x": 8, "y": 2, "r": 2, "furniture": "sink"},
-      {"x": 12, "y": 4, "r": 0, "furniture": "cactus"}
+      {"x": 10, "y": 3, "r": 0, "furniture": "sofa_small"},
+      {"x": 0, "y": 7, "r": 0, "furniture": "desk"},
+      {"x": 3, "y": 6, "r": 1, "furniture": "bookshelf"},
+      {"x": 4, "y": 5, "r": 0, "furniture": "toilet"},
+      {"x": 7, "y": 0, "r": 3, "furniture": "stove"},
+      {"x": 9, "y": 0, "r": 0, "furniture": "sink"},
+      {"x": 7, "y": 5, "r": 2, "furniture": "cactus"}
     ],
     "openings": {
-      "d1": [10, 2],
-      "d2": [6, 0],
-      "d3": [6, 6],
-      "w1": [7, 0],
-      "w2": [1, 0],
+      "d2": [6, 4],
+      "d3": [6, 8],
+      "w3": [12, 3],
+      "d1": [8, 2],
       "w4": [0, 6]
     }
   }

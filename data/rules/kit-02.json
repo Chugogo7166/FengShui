@@ -5,7 +5,8 @@
   "check": {
     "type": "openingsApart",
     "from": {"kind": "door", "room": "kitchen"},
-    "to": {"kind": "door", "room": "bathroom"}
+    "to": {"kind": "door", "room": "bathroom"},
+    "shared": true
   },
   "example": {
     "cols": 5,

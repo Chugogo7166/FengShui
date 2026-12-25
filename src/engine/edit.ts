@@ -202,14 +202,12 @@ export function chores(level: Level, catalog: Catalog, rules: Record<string,Rule
 }
 /** Drops a recorded answer that a later change has broken. */
 export function recheck(level: Level, catalog: Catalog, rules: Record<string,Rule>): Level {
-  const { solution: _, ...rest } = level
-  // Judged on the cut sheet: that is the home others play, and some rules ask for its middle.
-  const home = cropped(level), { solution } = home
+  const { solution, ...rest } = level
   if (!solution) return level
-  const ids = home.tray.map(instanceId)
+  const ids = level.tray.map(instanceId)
   if (solution.items.some(item => !ids.includes(item.furniture))) return rest
-  const openings = [...home.doors,...home.windows], walls = new BoardIndex(home,{ items: {}, openings: {} },catalog)
+  const openings = [...level.doors,...level.windows], walls = new BoardIndex(level,{ items: {}, openings: {} },catalog)
   if (Object.entries(solution.openings ?? {}).some(([id,point]) => !openings.some(value => value.id === id && value.movable && walls.slides(value,point)))) return rest
-  const board = new BoardIndex(home,{ items: Object.fromEntries(solution.items.map(({ furniture, ...pose }) => [furniture,pose])), openings: solution.openings ?? {} },catalog)
+  const board = new BoardIndex(level,{ items: Object.fromEntries(solution.items.map(({ furniture, ...pose }) => [furniture,pose])), openings: solution.openings ?? {} },catalog)
   return board.apertures.every(value => board.openingValid(value)) && submit(board,evaluate(board,rules)).pass ? level : rest
 }

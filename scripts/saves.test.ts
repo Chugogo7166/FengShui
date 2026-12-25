@@ -44,3 +44,26 @@ test('a layout update recovers a room door from an obsolete saved coordinate', (
   const reopened = new Session(updated, furniture, rules, prior.save)
   expect(reopened.submit().pass).toBe(true)
 })
+
+test('recovering a damaged coin field counts a Workshop clear only once', () => {
+  const restored = progressSchema.parse({ version: 1, levels: {}, coins: 'damaged', visited: ['123', 'draft-coins'] })
+  expect(restored.coins).toBe(100)
+})
+
+test('reopening a save after its level groups two placed pieces still leaves only one alternative', () => {
+  const original: Level = {
+    ...blankLevel('test-choice', 'Old choices'),
+    grid: { cols: 6, rows: 4 },
+    rooms: [{ id: 'living', label: 'room.living', cells: [[0, 0, 6, 4]] }],
+    entry: { x: 0, y: 3, side: 'S', len: 1 },
+    tray: [
+      { furniture: 'lamp_round', start: { x: 1, y: 1, r: 0 } },
+      { furniture: 'lamp_candle', start: { x: 3, y: 1, r: 0 } },
+    ],
+  }
+  const old = new Session(original, furniture, rules)
+  expect(old.submit().pass).toBe(true)
+  const revised = { ...original, tray: original.tray.map(({ start, ...item }) => ({ ...item, choice: 'lamp' })) }
+  const loaded = new Session(revised, furniture, rules, old.save)
+  expect(Object.keys(loaded.save.board.items)).toHaveLength(1)
+})

@@ -3,6 +3,8 @@ const path = require('node:path')
 const os = require('node:os')
 const { tracking } = require('../src/platform/steam/native.cjs')
 
+/** Bytes in a level file; a larger one is neither sent nor opened. */
+const largest = 250000
 const language = { tchinese:'zh-Hant', schinese:'zh-Hans', english:'en' }
 const idFrom = value => {
   if (typeof value !== 'string' || !/^\d{1,20}$/.test(value)) throw new Error('Invalid Workshop id')
@@ -64,18 +66,18 @@ function connect(appId) {
         if (!info || !(workshop.state(id)&4) || workshop.state(id)&8) { workshop.download(id,true); return null }
         const root = await fs.realpath(info.folder)
         const file = await fs.realpath(path.join(root,'level.json'))
-        if (path.dirname(file) !== root || (await fs.stat(file)).size>250000) throw new Error('Invalid Workshop payload')
+        if (path.dirname(file) !== root || (await fs.stat(file)).size>largest) throw new Error('Invalid Workshop payload')
         return JSON.parse(await fs.readFile(file,'utf8'))
       }
       case 'publish': {
-        const text = JSON.stringify(data.level)
-        if (!text || text.length>250000 || !data.level?.solution) throw new Error('Missing approved level')
+        const text = JSON.stringify({level:data.level,author:String(data.author??'').slice(0,30)})
+        if (Buffer.byteLength(text)>largest || !data.level?.solution) throw new Error('Missing approved level')
         if (!/^[\w+/=]+$/.test(data.preview ?? '') || data.preview.length>1100000) throw new Error('Invalid preview')
         const staging = await fs.mkdtemp(path.join(os.tmpdir(),'fengshui-workshop-'))
         try {
           const content = path.join(staging,'content'), preview = path.join(staging,'preview.png')
           await fs.mkdir(content)
-          await fs.writeFile(path.join(content,'level.json'),JSON.stringify({level:data.level,author:String(data.author??'').slice(0,30)}))
+          await fs.writeFile(path.join(content,'level.json'),text)
           await fs.writeFile(preview,Buffer.from(data.preview,'base64'))
           const item = data.id ? { itemId:idFrom(data.id) } : await workshop.createItem(appId)
           try {

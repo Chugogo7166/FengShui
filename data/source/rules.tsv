@@ -469,7 +469,7 @@ rule.kit-08.good_caption	rule	廚避中央		Center kept clear
 rule.kit-08.tip	rule	先找屋心和南方，再考慮廚房。		Find the center and due south before placing the kitchen.
 rule.kit-08.bad_omen	rule	失和		Discord
 rule.kit-08.good_omen	rule	和睦		Harmony
-rule.kit-08.subtitle	rule	全屋方位與廚房位置		Where the kitchen sits in the house as a whole
+rule.kit-08.subtitle	rule	全屋方位與爐灶位置		Where the stove sits in the house as a whole
 rule.kit-08.where	rule	從整間屋子的平面圖看，|廚房占了住宅正中央，或落在正南方。		Look at the floor plan of the whole home.|The kitchen takes up the center or sits due south.
 rule.kit-08.why	rule	民俗講究屋心安定，忌爐火擾動。|南方和廚房都屬火，又有火過旺之意。		Tradition says stove fire disturbs the home's center.|South and kitchen are both fire, so that's too much heat.
 rule.kit-08.how	rule	先找出屋心和正南方，廚房在哪裡？|避開這兩處，哪裡備餐也方便？		Find the center and due south. Where's the kitchen?|Where else could you put it and still cook comfortably?

@@ -100,7 +100,7 @@ export function arrange(level: Level, start: Board, options: Options) {
   const { random, target, frozen } = options
   const ids = Object.keys(start.items).filter(id => !frozen?.has(id))
   const definition = (id: string) => furniture[level.tray.find(item => instanceId(item) === id)!.furniture]
-  const originals = [...level.doors,...level.windows].filter(a => a.movable)
+  const originals = [...level.doors,...level.windows].filter(a => a.movable), drawn = new BoardIndex(level,{ items: {}, openings: {} },furniture)
   let index = new BoardIndex(level,start,furniture), cost = target(index)
   let best = index, lowest = cost
   for (let i = 0; i < options.steps && lowest > 0; i++) {
@@ -109,7 +109,7 @@ export function arrange(level: Level, start: Board, options: Options) {
     if (options.openings && originals.length && random(9) === 0) {
       const a = originals[random(originals.length)], [x,y] = index.board.openings[a.id] ?? [a.x,a.y], across = 'NS'.includes(a.side)
       const point: Point = across ? [random(level.grid.cols),y] : [x,random(level.grid.rows)]
-      if (index.room(point) !== index.room([a.x,a.y])) continue
+      if (!drawn.slides(a,point)) continue
       const { [a.id]: _, ...rest } = index.board.openings
       next = new BoardIndex(level,{ ...index.board, openings: same(point,[a.x,a.y]) ? rest : { ...rest, [a.id]: point } },furniture)
       const moved = next.apertures.find(value => value.id === a.id)!
@@ -182,6 +182,7 @@ export function fewestMoves(level: Level, most: number, width = 8) {
         const others = Object.fromEntries(Object.entries(items).filter(([other]) => !own.includes(other)))
         for (const [x,y] of cells) for (const r of turns)
           if (!session.index.placement(id,def,{ x, y, r }) && add(id,{ ...board, items: { ...others, [id]: { x, y, r } } })) return count
+        if (item.optional && board.items[id] && add(id,{ ...board, items })) return count
       }
       for (const opening of session.index.apertures.filter(value => value.movable && !touched.includes(value.id))) for (const cell of cells) {
         const moved = same(cell,[opening.x,opening.y]) ? undefined : session.openingCandidate(opening,cell)

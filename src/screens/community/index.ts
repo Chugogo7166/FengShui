@@ -1,7 +1,7 @@
 import './community.css'
 import boardArt from '../../../assets/ui/community.webp'
 import { levelPicture } from '../../board/picture'
-import { drafts, removeDraft, storeDraft, type Draft } from '../../editor/drafts'
+import { amendDraft, drafts, removeDraft, type Draft } from '../../editor/drafts'
 import { publishDialog } from '../../editor/publish'
 import { editor, setDraft, type CommunityNavigation } from '../../editor/screen'
 import { furniture, rules } from '../../data/loader'
@@ -41,7 +41,7 @@ export function communityScreen(nav: CommunityNavigation): Screen {
   wall.append(bar,cardsHost,footer)
   status.setAttribute('role','status')
   const say = (key: string) => { status.textContent = key && t(key) }
-  let game: LevelScreen | undefined, serial = 0, gone = false
+  let game: LevelScreen | undefined, serial = 0, chosen = 0, gone = false
   let leave = () => {}
 
   const picture = (level: Level, width: number, height: number) => levelPicture(level,{ width: width * 2, height: height * 2, pad: 16 }).canvas
@@ -88,7 +88,9 @@ export function communityScreen(nav: CommunityNavigation): Screen {
       return control
     }
     cardsHost.classList.toggle('own',own)
+    const at = cardsHost.contains(document.activeElement) ? (document.activeElement as HTMLElement).dataset.id : undefined
     cardsHost.replaceChildren(...(cards.length ? cards : [emptyNote()]))
+    if (at) (cards.find(card => card.dataset.id === at) ?? cardsHost.querySelector('button'))?.focus()
     keepFocus(footer,() => footer.replaceChildren(...(pages > 1 ? [turn(-1,'notebook.prev'),el('span','',[place.page + 1 + ' / ' + pages]),turn(1,'notebook.next')] : []),
       ...(progress.hidden.length && !own ? [button('community.showHidden',() => { showHidden(); void fill() },'board-hidden',{ n: progress.hidden.length })] : [])),'.board-turn')
   }
@@ -113,8 +115,9 @@ export function communityScreen(nav: CommunityNavigation): Screen {
       return control
     })))
   }
-  function pinned(title: string, note: string, open: () => void, face: Node, ...marks: Node[]) {
+  function pinned(id: string, title: string, note: string, open: () => void, face: Node, ...marks: Node[]) {
     const card = buttonText('',open,'pin-card')
+    card.dataset.id = id
     card.append(el('i','pin'),el('span','pin-picture',[face]),el('strong',title.length > 10 ? 'long' : '',[title]),el('small','',[note]),...marks)
     card.setAttribute('aria-label',title + ' ' + note)
     return card
@@ -126,11 +129,11 @@ export function communityScreen(nav: CommunityNavigation): Screen {
     image.alt = ''
     return image
   }
-  const postCard = (post: Post) => pinned(post.title,[post.author || t('editor.someone'),...(post.level ? [t('community.ruleCount',{ n: post.level.rules.length })] : []),t('community.playCount',{ n: post.plays })].join(' · '),() => details(post),face(post),
+  const postCard = (post: Post) => pinned(post.id,post.title,[post.author || t('editor.someone'),...(post.level ? [t('community.ruleCount',{ n: post.level.rules.length })] : []),t('community.playCount',{ n: post.plays })].join(' · '),() => details(post),face(post),
     ...(post.mine ? [] : [el('b','pin-coins' + (paid(post) ? ' paid' : ''),[el('i'),paid(post) ? t('community.got') : t('community.prize',{ n: coinPrize })])]),
     ...(post.level ? [levelMark(post.level)] : []))
   const levelMark = (level: Level) => el('em','pin-level ' + difficulty(level),[t('community.level.' + difficulty(level))])
-  const draftCard = (draft: Draft) => pinned(draft.title,t(draft.steamPublished ? 'community.published' : draft.published ? 'community.shared' : finished(draft) ? 'community.ready' : 'community.unfinished'),
+  const draftCard = (draft: Draft) => pinned(draft.id,draft.title,t(draft.steamPublished ? 'community.published' : draft.published ? 'community.shared' : finished(draft) ? 'community.ready' : 'community.unfinished'),
     () => draftDetails(draft),picture(draft.level,320,190))
 
   function sheet(title: string, author: string, level: Level | undefined, about: string, art: Node, actions: Node[], reward: Node | null = null) {
@@ -155,10 +158,10 @@ export function communityScreen(nav: CommunityNavigation): Screen {
     ],post.mine ? null : el('p','post-prize',[el('i'),t(paid(post) ? 'community.prizeTaken' : 'community.prizeAbout',{ n: coinPrize })]))
   }
   function draftDetails(draft: Draft) {
-    const change = (next: Draft) => { storeDraft(next); void fill() }
+    const change = (next: Partial<Draft>) => { draft = { ...draft, ...next }; amendDraft(draft.id,next); void fill() }
     const hide = async () => {
       if (!draft.steamId) return
-      try { await steam?.('unpublish',{ id: draft.steamId }); draft = { ...draft, steamPublished: false }; change(draft); say('community.unpublished') }
+      try { await steam?.('unpublish',{ id: draft.steamId }); change({ steamPublished: false }); say('community.unpublished') }
       catch { say('community.error') }
     }
     const forget = () => { removeDraft(draft.id); void fill() }
@@ -174,10 +177,11 @@ export function communityScreen(nav: CommunityNavigation): Screen {
     ])
   }
   async function play(post: Post) {
+    const turn = ++chosen
     say('community.loading')
     try {
       const level = await source.fetch(post)
-      if (gone) return
+      if (gone || turn !== chosen) return
       if (!level) { say('community.download'); return }
       say('')
       source.started(post)
@@ -186,10 +190,12 @@ export function communityScreen(nav: CommunityNavigation): Screen {
       game = new LevelScreen(nav.stage,level,{ name: post.title, list: exit, title: () => nav.go('title'), quit: nav.quit,
         howto: () => howto(nav.stage), settings: () => settings(nav.stage), community: { id: post.id, author: post.author, paid: !post.mine && !own(level.id) } })
       root.replaceChildren(el('div','trial',[game.render()]))
-    } catch { say('community.invalid') }
+    } catch { if (turn === chosen) say('community.invalid') }
   }
   function enterCode() {
     const input = el('textarea','level-code'), problem = el('p','publish-status')
+    // The code that would replace a level already on the board. Pinning it a second time does so.
+    let offered = ''
     input.setAttribute('aria-label',t('editor.code')); input.placeholder = t('community.codeHint')
     problem.setAttribute('role','status')
     const file = el('input')
@@ -200,8 +206,14 @@ export function communityScreen(nav: CommunityNavigation): Screen {
     const pinUp = button('community.pinUp',async () => {
       pinUp.disabled = true
       problem.textContent = t('community.checking')
-      try { const post = await bringIn(input.value); dialog.close(); show('all'); details(post) }
-      catch { problem.textContent = t('community.invalid') } finally { pinUp.disabled = false }
+      try {
+        const text = input.value, { post, problem: snag } = await bringIn(text,text === offered)
+        // The player may have closed the dialog, or left, while the code was being checked.
+        if (gone) return
+        if (!dialog.open) { void fill(); return }
+        if (snag) { offered = snag === 'older' ? text : ''; problem.textContent = t('community.' + snag); return }
+        dialog.close(); show('all'); details(post)
+      } catch { problem.textContent = t('community.invalid') } finally { pinUp.disabled = false }
     },'primary')
     const dialog = modal(nav.stage,'community.enterCode',el('div','code-entry',[el('p','',[t('community.codeAbout')]),input,file,problem,el('footer','dialog-actions',[
       button('community.fromFile',() => file.click()),

@@ -32,13 +32,13 @@ interface RuleResult {
 | `backAgainstWall` | 背面沒有貼實牆，貼著門窗也算 | liv-01、bed-02、kit-03a、stu-04 |
 | `notBacking` | 背面隔牆是指定房間 | bed-03、stu-05 |
 | `notInSight` | 從門窗直線看得到，或鏡面照到指定目標 | bed-01、bed-04、ent-05、kit-10、dec-02 等 25 條 |
-| `openingsApart` | 兩個門窗相對 | ent-01、ent-06、bth-02、kit-02、din-03 |
+| `openingsApart` | 兩個門窗相對；`shared` 另外算同一扇門同時屬於兩邊（廚廁共用一扇門） | ent-01、ent-06、bth-02、kit-02、din-03 |
 | `faces` | 前方沒有指定的家具 | liv-05 |
 | `touching` | 指定的一面沒有靠著目標 | plt-06 |
 | `notOppositeEntry` | 朝向和大門相反 | kit-07 |
 | `placeAt` | 沒有放在財位 | plt-01、liv-07 |
-| `notInZone` | 在中央、正南、玄關或指定房間 | bth-01、ent-02、kit-08、plt-03、plt-04 |
-| `keepClear` | 離指定門窗太近 | bth-05、bed-08b、plt-02 |
+| `notInZone` | 在中央、正南、玄關或指定房間；中央與正南以房子的範圍算，不受圖紙大小影響 | bth-01、ent-02、kit-08、plt-03、plt-04 |
+| `keepClear` | 離指定門窗太近；`beside` 另外算門旁邊靠牆的那一格 | bth-05、bed-08b、plt-02 |
 | `frontClear` | 使用面前方被擋住 | bed-09a、bth-06 |
 | `notSameWall` | 兩件家具長邊靠同一面牆 | dec-04 |
 | `absent` | 放了不該用的款式（擇一換件，見 D38） | ent-03、din-05b、kit-09 |
@@ -50,7 +50,12 @@ interface RuleResult {
 - 直線遇到牆或 `tall` 家具就停，開著的門擋不住。
 - `wide` 加看斜線，`softBlocker` 指定還有哪些家具擋得住，`sameRoom` 不計穿過房門才看到的窗。
 
-門窗也有合法位置：整段開口的兩側都只能是同一間房（或屋外），不能跨過隔間牆。玩家拖曳、編輯器和關卡產生器都用 `BoardIndex.openingValid`。
+門窗也有合法位置：整段開口的兩側都只能是同一間房（或屋外），不能跨過隔間牆。玩家拖曳、編輯器和關卡產生器都用 `BoardIndex.openingValid`。滑動時牆兩側的房間都不能換，由 `BoardIndex.slides` 判斷。
+
+文字說的是房間、判定看的是家具時，以家具為準：
+
+- kit-08 說廚房不能在屋心或正南，判定看爐灶的位置。格局是畫死的，玩家只能移動爐灶。
+- plt-02 說大盆栽不能擋路，判定看它離門幾格、有沒有貼著沙發。走道真的被堵死時，由送審的動線檢查攔下。
 
 ## 規則資料
 
@@ -69,4 +74,5 @@ interface RuleResult {
 
 - `scripts/rules.test.ts`：每條規則都要把自己的凶圖判成凶、吉圖判成吉。
 - `scripts/validate.test.ts`：每個官方關卡的格局與擺放都要合法，參考解都要能過關。
+- `scripts/rule-text.test.ts`：判定要和規則總表的文字一致，專收曾經不一致的例子。
 - `npm run levels:audit`：檢查開局有凶、難度、重複與委託信，題目見 [18](18-lens-checklist.md)。

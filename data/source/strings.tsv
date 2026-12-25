@@ -176,6 +176,7 @@ placement.outside	placement	 屋外不能放家具。		Furniture must stay indoo
 placement.overlap	placement	 這裡與別件家具重疊。		This overlaps another piece.
 placement.swing	placement	 要保留門扇與進出空間。		Leave the door swing and passage clear.
 placement.wall	placement	 家具不能橫跨隔牆。		Furniture cannot cross a wall.
+placement.mount	placement	 背後要整面靠著實牆。		It needs a solid wall all along its back.
 property.dimensions	property	{w} × {h} 格		{w} × {h}
 property.element	property	 五行		Element
 property.facing	property	 朝向		Facing
@@ -227,6 +228,8 @@ community.download	community	Steam 正在下載關卡。安裝完成後再點一
 community.loading	community	讀取中…		Loading…
 community.error	community	工作坊操作未完成。請確認 Steam 已連線後再試。		Workshop request failed. Check your Steam connection and try again.
 community.invalid	community	這份關卡讀不出來，請確認關卡碼是否完整。		This level could not be read. Check that the code is complete.
+community.older	community	板子上已經有這一關的另一個版本。再按一次「貼上佈告欄」就換成這一份。		The board already holds another version of this level. Press again to replace it.
+community.unsaved	community	存不進檔案，這一關還沒貼上去。		Could not save. The level is not on the board yet.
 community.details	community	委託單		Commission
 community.steamPublish	community	發布到 Steam		Publish to Steam
 community.steamUpdate	community	重新發布		Republish
@@ -597,7 +600,7 @@ community.view.saved	community	收藏		Saved
 community.view.mine	community	我的作品		Mine
 community.enterCode	community	輸入關卡碼		Enter a Code
 community.by	community	{name} 出題		By {name}
-community.playCount	community	{n} 人玩過		{n} plays
+community.playCount	community	{n} 人玩過		Plays: {n}
 community.ruleCount	community，卡片上的難度	提點 {n} 條		{n} tips
 community.got	community	已領		Got it
 community.save	community	收藏		Save

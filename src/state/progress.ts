@@ -15,6 +15,11 @@ const levelSave = z.object({
 /** Coins for passing another player's level. Each one pays once, so replaying it cannot be farmed. */
 export const coinPrize = 100
 const ids = z.array(z.string()).catch([])
+/** How many levels have paid out. One met on Steam is listed twice: under its number there and under its own name. */
+const prizes = (visited: string[]) => {
+  const numbers = visited.filter(id => /^\d+$/.test(id)).length
+  return Math.max(numbers,visited.length - numbers)
+}
 /** One unreadable level or field must not cost the player the rest of their progress. */
 export const progressSchema = z.object({
   version: z.literal(1),
@@ -29,7 +34,7 @@ export const progressSchema = z.object({
   made: ids,
   /** Levels the player no longer wants to see on the board. */
   hidden: ids,
-}).transform(saved => ({ ...saved, coins: saved.coins ?? saved.visited.length * coinPrize }))
+}).transform(saved => ({ ...saved, coins: saved.coins ?? prizes(saved.visited) * coinPrize }))
 export const languages = ['zh-Hant','zh-Hans','en'] as const
 const settings = z.object({
   language: z.enum(languages), textSize: z.number().min(1).max(1.4),

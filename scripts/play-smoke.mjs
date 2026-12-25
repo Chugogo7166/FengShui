@@ -102,7 +102,7 @@ try{
   await button('上一步').click()
   assert.deepEqual((await saved()).board.items.fridge,{x:1,y:2,r:1})
   step('undo brings it back')
-  await drag(cell(1,2),[2,1050])
+  await drag(cell(1,2),[2,1078])
   await card('冰箱').waitFor()
   step('pushed mostly past the edge it becomes a card too')
 

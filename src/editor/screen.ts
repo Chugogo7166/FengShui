@@ -25,7 +25,7 @@ import { confirmation, modal, type Route, type Screen } from '../screens/router'
 import { pokeable } from '../screens/toys'
 import type { Session } from '../state/session'
 import { clip, limits } from './code'
-import { storeDraft, type Draft } from './drafts'
+import { amendDraft, findDraft, storeDraft, type Draft } from './drafts'
 import { shelfNames, shelves, type Shelf } from './shelves'
 import { publishDialog } from './publish'
 
@@ -171,7 +171,10 @@ export class EditorScreen implements Screen {
   }
   private save() {
     this.draft = { ...this.draft, level: cropped(this.level), updated: Date.now() }
-    if (!this.nav.preview && !storeDraft(this.draft)) this.say('editor.saveFailed')
+    if (this.nav.preview) return
+    const { title, author, description, level, updated } = this.draft
+    // What publishing decided may have been stored by a dialog that outlived the last editor.
+    if (!amendDraft(this.draft.id,{ title, author, description, level, updated }) && !storeDraft(this.draft)) this.say('editor.saveFailed')
   }
   private describe(change: Partial<Pick<Draft,'title' | 'author' | 'description'>>) {
     this.draft = { ...this.draft, ...change }
@@ -756,7 +759,7 @@ export class EditorScreen implements Screen {
   }
 
   private finish() {
-    if (this.canPublish) publishDialog(this.nav,this.draft,draft => { this.draft = draft; storeDraft(draft); this.refresh() })
+    if (this.canPublish) publishDialog(this.nav,findDraft(this.draft.id) ?? this.draft,change => { this.draft = { ...this.draft, ...change }; amendDraft(this.draft.id,change); this.refresh() })
     else this.test()
   }
   /** Plays the drawing as a real level. Passing it records the answer. */

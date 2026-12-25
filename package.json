@@ -25,6 +25,7 @@
     "predev": "npm run assets:build",
     "prebuild": "npm run assets:build",
     "test:play": "node scripts/play-smoke.mjs",
+    "test:timing": "node scripts/timing-smoke.mjs",
     "test:editor": "node scripts/editor-roundtrip.mjs"
   },
   "repository": {

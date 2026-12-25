@@ -45,9 +45,9 @@ test('the desktop save bridge persists pasted works, favorites and play counts',
   expect(desktop('game:read', 'works')).toBe(value)
 })
 
-test('a newer cloud save with invalid JSON cannot hide a readable local save', () => {
+test.each(['{', '{}', 'null', '[]'])('a newer cloud save holding %s cannot hide a readable local save', broken => {
   const good = JSON.stringify({ version: 1, levels: { 'home-001': { cleared: true, board: { items: {}, openings: {} }, memos: [] } } })
-  const desktop = bridge(JSON.stringify({ updated: 1, value: good }), JSON.stringify({ updated: 2, value: '{' }))
+  const desktop = bridge(JSON.stringify({ updated: 1, value: good }), JSON.stringify({ updated: 2, value: broken }))
   expect(desktop('game:read', 'progress')).toBe(good)
 })
 

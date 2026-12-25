@@ -79,3 +79,21 @@ test('a two-tile door reserves swing space on the chosen side', () => {
   expect(check('out')).toEqual(['swing', undefined])
   expect(check('in')).toEqual([undefined, 'swing'])
 })
+
+test('a door cannot slide across a partition into a different adjoining room', () => {
+  const level: Level = {
+    ...blankLevel('test-divider', 'Divider'),
+    grid: { cols: 8, rows: 6 },
+    rooms: [
+      { id: 'living', label: 'room.living', cells: [[0, 0, 4, 6]] },
+      { id: 'bedroom', label: 'room.bedroom', cells: [[4, 0, 4, 3]] },
+      { id: 'bathroom', label: 'room.bathroom', cells: [[4, 3, 4, 3]] },
+    ],
+    entry: { x: 0, y: 5, side: 'S', len: 1 },
+    doors: [{ id: 'd', x: 3, y: 1, side: 'E', len: 1, movable: true, swing: 'in' }],
+    requireAccess: false,
+  }
+  const session = new Session(level, furniture, rules)
+  expect(session.openingCandidate(session.index.apertures[1], [3, 2])).toBeDefined()
+  expect(session.openingCandidate(session.index.apertures[1], [3, 4])).toBeUndefined()
+})

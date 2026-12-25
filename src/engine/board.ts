@@ -6,7 +6,9 @@ export type Board = { items: Record<string, Pose>; openings: Record<string, Poin
 export type Catalog = Record<string, Furniture>
 export type Item = { id: string; def: Furniture; pose: Pose; cells: Point[] }
 export type Aperture = Opening & { id: string; kind: 'entry' | 'door' | 'window'; movable: boolean; swing?: 'in' | 'out' }
-export type PlacementIssue = 'outside' | 'bounds' | 'overlap' | 'wall' | 'swing' | 'opening' | 'mount'
+/** Why a piece cannot stand somewhere. Each has a line of text under `placement.`. */
+export const placementIssues = ['outside','bounds','overlap','wall','swing','mount'] as const
+export type PlacementIssue = typeof placementIssues[number]
 export const instanceId = (item: Level['tray'][number]) => item.instance ?? item.furniture
 /** The piece and its alternatives: whichever is put down takes the place of the others. */
 export function rivals(level: Level, id: string) {
@@ -27,6 +29,8 @@ class House {
   readonly openings = new Map<string, Aperture>()
   readonly clearance = new Set<string>()
   readonly wealth: Point | undefined
+  /** The tiles the home spans, whatever the size of the sheet it is drawn on: left, top, width, height. */
+  readonly span: readonly [number,number,number,number]
 
   static of(level: Level, openings: Board['openings']) {
     const known = memory.get(openings)
@@ -37,6 +41,9 @@ class House {
   }
   private constructor(readonly level: Level, moved: Board['openings']) {
     for (const room of level.rooms) for (const cell of regionCells(room.cells)) this.rooms.set(pointKey(cell), room.id)
+    const cells = level.rooms.flatMap(room => regionCells(room.cells)), xs = cells.map(([x]) => x), ys = cells.map(([,y]) => y)
+    const [left,top] = [Math.min(...xs),Math.min(...ys)]
+    this.span = [left,top,Math.max(...xs)-left+1,Math.max(...ys)-top+1]
     this.outside = new Set(regionCells(level.blocked).map(pointKey))
     this.beams = new Set(level.beams.flatMap(b => rect(b.x, b.y, b.w, b.h)).map(pointKey))
     const legacyEntry = level.entry.y === level.grid.rows && level.entry.side === 'S'
@@ -136,6 +143,7 @@ export class BoardIndex {
   get openings() { return this.house.openings }
   get clearance() { return this.house.clearance }
   get wealth() { return this.house.wealth }
+  get span() { return this.house.span }
 
   private layer(def: Furniture) { return def.layer === 'overhead' ? this.overhead : this.occupancy }
   inBounds(cell: Point) { return this.house.inBounds(cell) }
@@ -163,10 +171,10 @@ export class BoardIndex {
     const taken = new Set(this.apertures.filter(value => value.id !== opening.id).flatMap(openingEdges).map(edgeKey))
     return edges.every(edge => this.room([edge[0],edge[1]]) === room && this.room(step([edge[0],edge[1]],side)) === other && !taken.has(edgeKey(edge)))
   }
-  /** Whether an opening can be slid along its own wall to `point`. */
+  /** Whether an opening can be slid along its own wall to `point`, between the same two rooms. */
   slides({ x, y, side }: Opening, point: Point) {
-    const wall = this.wall([x,y,side])
-    return wall !== undefined && wall === this.wall([...point,side])
+    const wall = this.wall([x,y,side]), behind = (cell: Point) => this.wall([...step(cell,side),opposite(side)])
+    return wall !== undefined && wall === this.wall([...point,side]) && behind([x,y]) === behind(point)
   }
   accessPoints(item: Item): Point[] {
     const own = new Set(item.cells.map(pointKey))

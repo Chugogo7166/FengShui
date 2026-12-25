@@ -14,7 +14,7 @@
         "type": "notInSight",
         "a": {"tag": "altar"},
         "edge": "front",
-        "openings": "doors"
+        "openings": {"kind": "door", "room": "kitchen"}
       }
     ]
   },

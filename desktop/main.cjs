@@ -16,17 +16,16 @@ catch (error) { console.error('Steam initialization:',error.message) }
 
 const allowed = event => event.sender === window?.webContents && event.senderFrame?.url === url
 const savePath = key => path.join(app.getPath('userData'),'saves',key+'.json')
-/** A save as written below, or null when it or the text inside it cannot be read. */
-function opened(read) {
+/** A save as written below, or null when the game could not read what is inside it. */
+function opened(key,read) {
   try {
-    const save=JSON.parse(read())
-    JSON.parse(save.value)
-    return save
+    const save=JSON.parse(read()), value=JSON.parse(save.value)
+    return key!=='progress'||value?.version===1&&typeof value.levels==='object'&&value.levels ? save : null
   } catch { return null }
 }
 function readSave(key) {
-  const local=opened(()=>readFileSync(savePath(key),'utf8'))
-  const cloud=key==='progress'?opened(()=>steam?.readCloud('progress.json')):null
+  const local=opened(key,()=>readFileSync(savePath(key),'utf8'))
+  const cloud=key==='progress'?opened(key,()=>steam?.readCloud('progress.json')):null
   return (cloud&&cloud.updated>(local?.updated??0)?cloud:local)?.value??null
 }
 ipcMain.on('game:read',(event,key)=>{

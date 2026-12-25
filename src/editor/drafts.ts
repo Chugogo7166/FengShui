@@ -13,5 +13,11 @@ export const drafts = (): Draft[] => records('drafts').flatMap(record => {
   try { return [{ ...draft, level: migrateLevel(draft.level), published: draft.published ? migrateLevel(draft.published) : undefined }] }
   catch { return [] }
 }).sort((a,b) => b.updated - a.updated)
+export const findDraft = (id: string) => drafts().find(draft => draft.id === id)
 export const storeDraft = (draft: Draft) => replaceRecord('drafts',draft.id,draft)
+/** Changes some fields of the draft as it is stored now, which may be newer than the copy at hand. */
+export function amendDraft(id: string, change: Partial<Draft>) {
+  const draft = findDraft(id)
+  return draft ? storeDraft({ ...draft, ...change }) : false
+}
 export const removeDraft = (id: string) => replaceRecord('drafts',id)
