@@ -235,6 +235,7 @@ community.steamPublish	community	發布到 Steam		Publish to Steam
 community.steamUpdate	community	重新發布		Republish
 community.steamHide	community	下架		Unpublish
 community.published	community	已發布		Published
+community.publishedBefore	community，上傳途中又改了內容	上傳的是修改前的版本。再按一次，換成現在這一份。		The version from before your changes went up. Press again to send this one.
 community.unpublished	community	未公開		Private
 community.agreement	community	請到 Steam 接受工作坊協議。		Accept the Workshop agreement in Steam.
 confirm.unpublish.title	confirm	要下架 Steam 作品嗎？		Unpublish the Steam item?

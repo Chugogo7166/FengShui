@@ -6,9 +6,10 @@ let refuse = false
 vi.stubGlobal('localStorage',{ getItem: (key: string) => saved.get(key) ?? null, setItem: (key: string, value: string) => { if (refuse) throw new Error('full'); saved.set(key,value) } })
 const { pin, withPasted } = await import('../src/screens/community/source')
 const { admit, pack, unpack } = await import('../src/editor/code')
-const bringIn = async (text: string, replace?: boolean) => pin(await unpack(text),replace)
+const bringIn = async (text: string, replaced?: string) => pin(await unpack(text),replaced)
 const { levels } = await import('../src/data/loader')
 const { works } = await import('../src/state/works')
+const { amendDraft, findDraft, storeDraft } = await import('../src/editor/drafts')
 
 const every = { text: '', sort: 'newest' as const, saved: false }
 const remote = (count: number): Source => ({
@@ -59,11 +60,23 @@ test('another version of a level on the board replaces it only when asked twice'
   const code = (title: string, source: string, author = '') => pack({ id: 'work-a', title, author, description: '', level: { ...levels[source], id: 'work-a' } })
   await bringIn(await code('First','home-001'))
   const second = await code('Second','home-002')
-  expect((await bringIn(second)).problem).toBe('older')
+  const { problem, known } = await bringIn(second)
+  expect(problem).toBe('older')
   expect((await bringIn(await code('First','home-001','someone else'))).problem).toBe('older')
   expect(works()).toMatchObject([{ title: 'First', author: '' }])
-  expect((await bringIn(second,true)).problem).toBeUndefined()
+  expect((await bringIn(second,known)).problem).toBeUndefined()
   expect(works().map(work => work.title)).toEqual(['Second'])
+  expect((await bringIn(await code('Third','home-003'),known)).problem).toBe('older')
+})
+test('what Steam answered is not lost while the draft cannot be written',() => {
+  const draft = { id: 'draft-full-disk', title: 'Mine', author: '', description: '', updated: 1, level: { ...levels['home-001'], id: 'draft-full-disk' } }
+  storeDraft(draft)
+  refuse = true
+  expect(amendDraft(draft.id,{ steamId: '42', steamPublished: true })).toBe(false)
+  refuse = false
+  expect(findDraft(draft.id)).toMatchObject({ steamId: '42', steamPublished: true })
+  storeDraft({ ...findDraft(draft.id)!, title: 'Later' })
+  expect(saved.get('fengshui:drafts')).toContain('"steamId":"42"')
 })
 test('a level that calls itself one of the game\'s own gets another id',() => {
   expect(admit(levels['home-001']).id).toBe('work-home-001')

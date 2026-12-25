@@ -1491,6 +1491,7 @@
   "community.steamUpdate": "重新发布",
   "community.steamHide": "下架",
   "community.published": "已发布",
+  "community.publishedBefore": "上传的是修改前的版本。再按一次，换成现在这一份。",
   "community.unpublished": "未公开",
   "community.agreement": "请到 Steam 接受工作坊协议。",
   "confirm.unpublish.title": "要下架 Steam 作品吗？",

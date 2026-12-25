@@ -1491,6 +1491,7 @@
   "community.steamUpdate": "Republish",
   "community.steamHide": "Unpublish",
   "community.published": "Published",
+  "community.publishedBefore": "The version from before your changes went up. Press again to send this one.",
   "community.unpublished": "Private",
   "community.agreement": "Accept the Workshop agreement in Steam.",
   "confirm.unpublish.title": "Unpublish the Steam item?",

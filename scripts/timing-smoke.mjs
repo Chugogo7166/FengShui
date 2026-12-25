@@ -274,6 +274,37 @@ try {
     assert.equal(await page.locator('dialog.confirm[open] .danger').count(), 2, 'it asks what to do with the Workshop item')
   })
 
+  await check('an upload of an older version does not pass for the current one', async page => {
+    await boardFixture(page)
+    const keep = (title, updated) => page.evaluate(async ([title, updated]) => {
+      const { levels } = await import('/src/data/loader.ts')
+      const { findDraft, storeDraft } = await import('/src/editor/drafts.ts')
+      const level = { ...levels['home-001'], id: 'draft-older', title }
+      storeDraft({ author: '', description: '', ...findDraft(level.id), id: level.id, title, level, updated })
+    }, [title, updated])
+    const press = name => page.getByRole('button', { name, exact: true }).click()
+    const open = async () => {
+      await page.locator('.pin-card').filter({ hasText: '改到一半' }).click()
+      await visible(page, 'dialog.post[open]')
+      await press('發布委託')
+      await visible(page, 'dialog.publish[open]')
+    }
+    await keep('改到一半', 1)
+    await press('我的作品')
+    await open()
+    await press('發布到 Steam')
+    await page.waitForFunction(() => window.testPublishes.length === 1)
+    await page.keyboard.press('Escape')
+    await page.locator('dialog.publish').waitFor({ state: 'detached' })
+    await keep('改好了', 2)
+    await open()
+    await page.evaluate(() => window.testPublishes[0].resolve({ id: '272', agreement: false, published: true }))
+    await page.waitForFunction(() => document.querySelector('.publish .publish-status')?.textContent.includes('修改前的版本'))
+    await page.locator('dialog.publish .primary').first().click()
+    await page.waitForFunction(() => window.testPublishes.length === 2)
+    assert.deepEqual(await page.evaluate(() => [window.testPublishes[1].data.id, window.testPublishes[1].data.title]), ['272', '改好了'])
+  })
+
   await check('notebook page turn retains focus and Escape returns it to the cover', async page => {
     await level(page)
     const cover = page.locator('.notebook-cover')

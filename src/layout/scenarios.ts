@@ -28,7 +28,7 @@ export function layoutEntry(stage: HTMLElement, route: Route, category: string) 
   const modalScenarios: Record<string,Scenario> = {
     S05:notebook?.dataset.layoutRule?'notePage':'notes',
     S06:'pause',S07:'howto',S08:'settings',S09:'credits',
-    'S04.review':'failed','S04.complete':next?complete:'completeLast',
+    'S04.review':'failed','S04.complete':next||complete==='completeCoins'?complete:'completeLast',
   }
   const scene = [...dialogs].reverse().map(dialog=>modalScenarios[dialog.dataset.layoutSurface!]).find(Boolean)
     ?? (openings?'openings':base)

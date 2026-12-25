@@ -7,18 +7,27 @@ export type Draft = {
   id: string; title: string; author: string; description: string; level: Level; updated: number;
   published?: Level; steamId?: string; steamPublished?: boolean
 }
+/** Changes that could not be written down yet. They count from now on, and go in with the next write. */
+const unwritten = new Map<string,Partial<Draft>>()
 export const drafts = (): Draft[] => records('drafts').flatMap(record => {
-  const draft = record as Draft
+  const draft = { ...record as Draft, ...unwritten.get((record as Draft).id) }
   if (typeof draft.title !== 'string') return []
   try { return [{ ...draft, level: migrateLevel(draft.level), published: draft.published ? migrateLevel(draft.published) : undefined }] }
   catch { return [] }
 }).sort((a,b) => b.updated - a.updated)
 export const findDraft = (id: string) => drafts().find(draft => draft.id === id)
-export const storeDraft = (draft: Draft) => replaceRecord('drafts',draft.id,draft)
+export function storeDraft(draft: Draft) {
+  const stored = replaceRecord('drafts',draft.id,draft)
+  if (stored) unwritten.delete(draft.id)
+  return stored
+}
 /** Changes some fields of the draft as it is stored now, which may be newer than the copy at hand. */
 export function amendDraft(id: string, change: Partial<Draft>) {
   const draft = findDraft(id)
-  return draft ? storeDraft({ ...draft, ...change }) : false
+  if (!draft) return false
+  const stored = storeDraft({ ...draft, ...change })
+  if (!stored) unwritten.set(id,{ ...unwritten.get(id),...change })
+  return stored
 }
 /** The draft as it is at hand, with what publishing has stored since. */
 export function caughtUp(draft: Draft): Draft {

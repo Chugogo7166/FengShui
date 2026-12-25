@@ -5,11 +5,12 @@ import { publish } from '../platform/steam/workshop'
 import { button, el, letterText } from '../screens/dom'
 import { modal } from '../screens/router'
 import { pack } from './code'
-import { amendDraft, type Draft } from './drafts'
+import { amendDraft, findDraft, type Draft } from './drafts'
 import { claimLevel } from '../state/progress'
 
-type Sent = { agreement: boolean; published: boolean; saved: boolean; change: Partial<Draft> }
-const underway = new Map<string,Promise<Sent | undefined>>()
+/** What came of an upload. `version` is the `updated` of the draft that was sent. */
+type Sent = { agreement: boolean; published: boolean; saved: boolean; version: number; change: Partial<Draft> }
+const underway = new Map<string,Promise<Sent | undefined>>(), leaving = new Map<string,Promise<boolean>>()
 /** The upload of a draft that Steam has yet to answer. */
 export const uploading = (id: string) => underway.get(id)
 /**
@@ -18,14 +19,29 @@ export const uploading = (id: string) => underway.get(id)
  */
 function upload(draft: Draft) {
   const send = async (): Promise<Sent | undefined> => {
+    await leaving.get(draft.id)?.catch(() => {})
     const result = await publish(draft)
     if (!result) return
     const change = { steamId: result.id, steamPublished: result.published || draft.steamPublished, ...(result.published ? { published: draft.level } : {}) }
-    return { agreement: result.agreement, published: result.published, saved: amendDraft(draft.id,change), change }
+    return { agreement: result.agreement, published: result.published, saved: amendDraft(draft.id,change), version: draft.updated, change }
   }
   const sent = underway.get(draft.id) ?? send().finally(() => underway.delete(draft.id))
   underway.set(draft.id,sent)
   return sent
+}
+/** Hides the Workshop item of a draft. Uploads of that draft and this wait for each other. */
+export function takeDown(id: string) {
+  const hide = async () => {
+    await underway.get(id)?.catch(() => {})
+    const steamId = findDraft(id)?.steamId
+    if (!steamId) return false
+    await steam?.('unpublish',{ id: steamId })
+    amendDraft(id,{ steamPublished: false })
+    return true
+  }
+  const hidden = hide().finally(() => leaving.delete(id))
+  leaving.set(id,hidden)
+  return hidden
 }
 
 /** The last step: put the level on the Workshop, or hand it over as a code. `change` hears what publishing decides. */
@@ -44,7 +60,7 @@ export function publishDialog(nav: { stage: HTMLElement }, draft: Draft, change:
     try {
       const sent = await upload(draft)
       if (!sent) return
-      share(sent.change,sent.agreement ? 'community.agreement' : !sent.published ? 'community.error' : sent.saved ? 'community.published' : 'editor.saveFailed')
+      share(sent.change,sent.agreement ? 'community.agreement' : !sent.published ? 'community.error' : !sent.saved ? 'editor.saveFailed' : sent.version === draft.updated ? 'community.published' : 'community.publishedBefore')
       if (sent.agreement) await steam?.('open',{ id: sent.change.steamId })
     } catch { status.textContent = t('community.error') } finally { sender.disabled = false }
   }

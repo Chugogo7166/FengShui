@@ -1,9 +1,9 @@
 import './community.css'
 import boardArt from '../../../assets/ui/community.webp'
 import { levelPicture } from '../../board/picture'
-import { amendDraft, drafts, findDraft, removeDraft, type Draft } from '../../editor/drafts'
+import { drafts, findDraft, removeDraft, type Draft } from '../../editor/drafts'
 import { unpack } from '../../editor/code'
-import { publishDialog, uploading } from '../../editor/publish'
+import { publishDialog, takeDown, uploading } from '../../editor/publish'
 import { editor, setDraft, type CommunityNavigation } from '../../editor/screen'
 import { furniture, rules } from '../../data/loader'
 import type { Level } from '../../data/schemas'
@@ -166,11 +166,11 @@ export function communityScreen(nav: CommunityNavigation): Screen {
       return findDraft(draft.id)
     }
     const hide = async () => {
-      const { steamId } = await latest() ?? {}
-      if (!steamId) return false
-      try { await steam?.('unpublish',{ id: steamId }) } catch { say('community.error'); return false }
-      amendDraft(draft.id,{ steamPublished: false }); void fill(); say('community.unpublished')
-      return true
+      say('community.loading')
+      const hidden = await takeDown(draft.id).catch(() => false)
+      void fill()
+      say(hidden ? 'community.unpublished' : 'community.error')
+      return hidden
     }
     const forget = () => { removeDraft(draft.id); void fill() }
     const discard = async () => {
@@ -205,14 +205,19 @@ export function communityScreen(nav: CommunityNavigation): Screen {
   }
   function enterCode() {
     const input = el('textarea','level-code'), problem = el('p','publish-status')
-    // The code that would replace a level already on the board. Pinning it a second time does so.
-    let offered = ''
+    // The code that would replace a level already on the board, and the version it would replace. Pinning it a second time does so.
+    let offered: { text: string; known?: string } | undefined
     input.setAttribute('aria-label',t('editor.code')); input.placeholder = t('community.codeHint')
     problem.setAttribute('role','status')
     const file = el('input')
     file.type = 'file'; file.accept = '.json,.txt'; file.hidden = true
     file.onchange = async () => {
-      try { input.value = await file.files?.[0]?.text() ?? '' } catch { problem.textContent = t('community.unreadable') }
+      const chosen = file.files?.[0]
+      input.value = problem.textContent = ''
+      try {
+        const text = await chosen?.text() ?? ''
+        if (chosen === file.files?.[0]) input.value = text
+      } catch { problem.textContent = t('community.unreadable') }
     }
     const pinUp = button('community.pinUp',async () => {
       pinUp.disabled = true
@@ -221,8 +226,8 @@ export function communityScreen(nav: CommunityNavigation): Screen {
         const text = input.value, parcel = await unpack(text)
         // Closing the dialog, or putting another code in, while this one was being read calls it off.
         if (!dialog.open || input.value !== text) { problem.textContent = ''; return }
-        const { post, problem: snag } = pin(parcel,text === offered)
-        if (snag) { offered = snag === 'older' ? text : ''; problem.textContent = t('community.' + snag); return }
+        const { post, problem: snag, known } = pin(parcel,offered?.text === text ? offered.known : undefined)
+        if (snag) { offered = snag === 'older' ? { text, known } : undefined; problem.textContent = t('community.' + snag); return }
         dialog.close(); show('all'); details(post)
       } catch { problem.textContent = t('community.invalid') } finally { pinUp.disabled = false }
     },'primary')

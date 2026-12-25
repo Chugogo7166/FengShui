@@ -66,12 +66,12 @@ function keep({ id, title, author, description, level, plays, saved }: Post, cha
 const contents = ({ title, author, description, level }: Parcel) => JSON.stringify([title,author,description,migrateLevel(level)])
 /**
  * Pins a level from another player's code or file on the board. When the board already has another version of it,
- * nothing changes unless `replace` is set.
+ * nothing changes and that version is returned as `known`. Passing it back as `replaced` lets the new one take its place.
  */
-export function pin(parcel: Parcel, replace = false): { post: Post; problem?: 'older' | 'unsaved' } {
+export function pin(parcel: Parcel, replaced?: string): { post: Post; problem?: 'older' | 'unsaved'; known?: string } {
   const known = works().find(work => work.id === parcel.id), { plays, saved } = known ?? { plays: 0, saved: false }
   const post = { ...parcel, plays, saved, mine: own(parcel.id), removable: true }
-  if (known && !replace && contents(known) !== contents(parcel)) return { post, problem: 'older' }
+  if (known && ![contents(parcel),replaced].includes(contents(known))) return { post, problem: 'older', known: contents(known) }
   return storeWork({ ...parcel, plays, saved, added: Date.now() }) ? { post } : { post, problem: 'unsaved' }
 }
 
